@@ -1,0 +1,27 @@
+Tideline 潮线鱼市
+
+单一零售市场，含三段山墙。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原包许可明确列出接收方的商用、修改和再分发权利，详见下列原文。
+项目原始资料
+  licenses/032-LICENSE.txt  ←  PA-1231-market.zip / LICENSE.txt
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/veiculos/bicicleta.glb
+上游原件 SHA-256  1520bbe087339f2ab6153aac0558b9f495f4eb903f7b6828d79a49b1c923e9a3
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  77,264 三角面，内嵌图像 1 张 PNG。
+PA-1231-market.zip / Tideline.glb
+ZIP SHA-256  68db8f280f7c6d9dc1d365d16d0352a621cada06a53d965fcf138eae89ed3892
+GLB SHA-256  f72908ebfc1da54893852bc611e8868f41b8228cc760f2fb065699ca2dabb9fb
+far.glb  9,549 三角面，内嵌图像 1 张 PNG。
+PA-1231-market.zip / Tideline-LOD1.glb
+ZIP SHA-256  68db8f280f7c6d9dc1d365d16d0352a621cada06a53d965fcf138eae89ed3892
+GLB SHA-256  dda8e5c560a258c6d86a7a59b1b62476b816d162944169f478b9329d451e009a
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

@@ -233,7 +233,7 @@ setInterval(() => {
       if (!r.emptySince) r.emptySince = now;
       else if (now - r.emptySince > EMPTY_ROOM_MS) {
         for (const s of sessions.values()) if (s.room === r) s.room = null;
-        rooms.delete(code); log('close room', code);
+        rooms.delete(code); r.close(); log('close room', code);
       }
     } else r.emptySince = 0;
   }

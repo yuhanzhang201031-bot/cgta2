@@ -13,6 +13,11 @@ export interface LandTile {
   buildings: Building[]; own: number; cells: Map<number, Building[]>; bridges: Bridge[];
 }
 interface MidTile { h: Int16Array; used: number }
+interface Near { x: number; z: number; r: number }
+/** What one server room needs: `need` may be read on the spot, all three layers are never dropped while the room lives. */
+interface RoomTiles { need: Set<number>; land: Set<number>; h6: Set<number>; h5: Set<number> }
+/** Who asked for a tile. A browser has one match and asks without a name. */
+type Asker = object | null;
 
 /** Height on a triangulated grid, split the way the terrain mesh and the small maps split a cell. */
 function tri(h: Int16Array, W: number, gx: number, gz: number) {
@@ -21,13 +26,23 @@ function tri(h: Int16Array, W: number, gx: number, gz: number) {
   return (fx > fz ? a + fx * (b - a) + fz * (d - b) : a + fz * (c - a) + fx * (d - c)) * 0.1;
 }
 
+/** tiles kept above what the rooms need, for ground that far questions ask about */
+const SPARE = 8;
+/** the coarse levels are kept this much farther out than full detail */
+const MID_REACH = { h6: 2, h5: 4 } as const;
+const noTiles = (): RoomTiles => ({ need: new Set(), land: new Set(), h6: new Set(), h5: new Set() });
+
 export class BigStore {
   land = new Map<number, LandTile>();
   private mid: Record<MidLevel, Map<number, MidTile>> = { h5: new Map(), h6: new Map() };
   private has: Record<string, TileSet> = {};
   private busy = new Set<string>();
   private failed = new Map<string, { n: number; at: number }>();
-  private queue: { path: string; d: number; go: () => Promise<void> }[] = [];
+  /** waiting reads; `by`: who still wants this one and how near it is to them (`d` is the nearest of those) */
+  private queue: { path: string; d: number; by: Map<Asker, number>; go: () => Promise<void> }[] = [];
+  /** the room being stepped now: questions about far ground queue their reads in its name */
+  private asker: Asker = null;
+  private readonly baseCapacity: number;
   private clock = 0;
   /** called after a full-detail tile has arrived or is about to be dropped (the renderer builds and frees its scenery) */
   onLand = new Set<(t: LandTile, loaded: boolean) => void>();
@@ -35,17 +50,23 @@ export class BigStore {
 
   constructor(public manifest: BigManifest, public base: Int16Array, public source: TileSource, public capacity = 48, private parallel = 6) {
     for (const [k, v] of Object.entries(manifest.has)) this.has[k] = new TileSet(v.side, v.bits);
+    this.baseCapacity = capacity;
   }
 
   exists(layer: string, x: number, z: number) { return this.has[layer]?.has(x, z) ?? false; }
 
   // ------------------------------------------------------------------------------------------- loading
   private wantTile(path: string, d: number, put: (raw: Uint8Array) => void) {
-    if (this.busy.has(path)) return;
+    if (this.busy.has(path)) {
+      // still waiting for another room: note that this one wants it too, so it stays when the other moves on
+      const q = this.rooms.size ? this.queue.find((o) => o.path === path) : undefined;
+      if (q && !q.by.has(this.asker)) { q.by.set(this.asker, d); q.d = Math.min(q.d, d); }
+      return;
+    }
     const f = this.failed.get(path);
     if (f && this.now() < f.at) return;
     this.busy.add(path);
-    this.queue.push({ path, d, go: async () => {
+    this.queue.push({ path, d, by: new Map([[this.asker, d]]), go: async () => {
       try { const raw = await this.source.load(path); this.stats.bytes += raw.byteLength; put(raw); this.failed.delete(path); }
       catch (e) {
         // a lost connection or a missing file: try again later, and keep answering from the coarser level meanwhile
@@ -93,19 +114,27 @@ export class BigStore {
     return t;
   }
 
+  /** Take back everything `who` is still waiting for; a read somebody else also wants stays in the queue. */
+  private unask(who: Asker) {
+    this.queue = this.queue.filter((q) => {
+      if (!q.by.delete(who)) return true;
+      if (q.by.size) { q.d = Math.min(...q.by.values()); return true; }
+      this.busy.delete(q.path); return false;
+    });
+  }
+
   /** Keep the full-detail ground within r of each point loaded, nearest first, and drop what has not been used lately. */
-  focus(points: { x: number; z: number; r: number }[]) {
+  focus(points: Near[]) {
     const stamp = ++this.clock;
-    // a request still waiting may be for ground nobody is near any more
-    for (const q of this.queue) this.busy.delete(q.path);
-    this.queue.length = 0;
+    // a request still waiting may be for ground nobody is near any more (on a server: nobody in this room)
+    this.unask(this.asker);
     for (const p of points) {
       this.around(p, LAND_SIZE, LAND_SIDE, (x, z, d) => {
         if (!this.exists('land', x, z)) return;
         const t = this.land.get(z * LAND_SIDE + x);
         if (t) t.used = stamp; else this.wantTile(`land/${x}_${z}.bin`, d, (raw) => this.putLand(x, z, raw));
       });
-      for (const l of ['h6', 'h5'] as const) this.around({ ...p, r: p.r * (l === 'h6' ? 2 : 4) }, MID[l].size, MID[l].side, (x, z, d) => { this.wantMid(l, x, z, d + 500, stamp); });
+      for (const l of ['h6', 'h5'] as const) this.around({ ...p, r: p.r * MID_REACH[l] }, MID[l].size, MID[l].side, (x, z, d) => { this.wantMid(l, x, z, d + 500, stamp); });
     }
     this.pump();
     this.trim(stamp);
@@ -136,43 +165,68 @@ export class BigStore {
   }
 
   private trim(stamp: number) {
-    const cut = (m: Map<number, { used: number }>, cap: number, drop?: (t: any) => void) => {
+    const cut = (m: Map<number, { used: number }>, cap: number, keep: Set<number>, drop?: (t: any) => void) => {
       if (m.size <= cap) return;
-      const old = [...m].filter(([, t]) => t.used < stamp).sort((a, b) => a[1].used - b[1].used);
+      const old = [...m].filter(([k, t]) => t.used < stamp && !keep.has(k)).sort((a, b) => a[1].used - b[1].used);
       for (const [k, t] of old.slice(0, m.size - cap)) { drop?.(t); m.delete(k); }
     };
-    cut(this.land, this.capacity, (t: LandTile) => { this.stats.dropped++; for (const f of this.onLand) f(t, false); });
-    cut(this.mid.h6, this.capacity * 2); cut(this.mid.h5, this.capacity * 2);
+    cut(this.land, this.capacity, this.held.land, (t: LandTile) => { this.stats.dropped++; for (const f of this.onLand) f(t, false); });
+    cut(this.mid.h6, Math.max(this.capacity * 2, this.held.h6.size + SPARE), this.held.h6); cut(this.mid.h5, Math.max(this.capacity * 2, this.held.h5.size + SPARE), this.held.h5);
   }
 
   // ------------------------------------------------------------------------------------------- server: near ground first
   /**
-   * Server only (where tiles can be read on the spot). Full-detail tiles that units stand on or are about to reach,
-   * set by keepNear(). With it set, a question about ground outside it, such as a long sight line or an AI looking
-   * far ahead, is answered from the coarse levels and that tile is read in the background, instead of reading and
-   * unpacking about 1.5 MB from disk in the middle of a step. Null (never called): every tile is read on the spot.
+   * Server only (where tiles can be read on the spot). One store serves every room on the map, so each room keeps its
+   * own record of the full-detail tiles its units stand on (`need`) and are about to reach, set by keepNear() and
+   * removed by release(). A tile that any room needs may be read on the spot. A question about other ground, such as
+   * a long sight line or an AI looking far ahead, is answered from the coarse levels and that tile is read in the
+   * background, instead of reading and unpacking about 1.5 MB from disk in the middle of a step. With no rooms
+   * (keepNear never called, or all released) every tile is read on the spot.
    */
-  private hot: Set<number> | null = null;
+  private rooms = new Map<object, RoomTiles>();
+  /** all rooms' records together */
+  private held: RoomTiles = noTiles();
   private midReads = 0;
   /** coarse tiles a server may still read on the spot in one step; past that the base grid answers */
   midBudget = 4;
   /** counts since the match began: tiles read on the spot near units, coarse tiles read on the spot, questions answered coarse, background reads queued */
   farStats = { nearReads: 0, midReads: 0, coarse: 0, queued: 0, hot: 0 };
   /**
-   * `need`: ground that units stand on now; only these tiles may still be read on the spot. `want`: ground they are
-   * about to reach; read in the background (focus) so it is there when they arrive. Old tiles are dropped.
+   * Record what `room` needs, in place of what it needed before. `need`: ground that its units stand on now; these
+   * tiles may still be read on the spot. `want`: ground they are about to reach; read in the background (focus) so it
+   * is there when they arrive. Nothing a room needs or wants is dropped, whichever room asks for more.
    */
-  keepNear(need: { x: number; z: number; r: number }[], want: { x: number; z: number; r: number }[] = []) {
-    const hot = new Set<number>();
-    for (const p of need) this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z)) hot.add(z * LAND_SIDE + x); });
-    this.hot = hot; this.farStats.hot = hot.size;
-    // never drop what is needed now or about to be
-    let all = hot.size; for (const p of want) this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z) && !hot.has(z * LAND_SIDE + x)) all++; });
-    if (all + 8 > this.capacity) this.capacity = all + 8;
-    this.focus([...need, ...want]);
+  keepNear(room: object, need: Near[], want: Near[] = []) {
+    const r = noTiles(), all = [...need, ...want];
+    for (const p of need) this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z)) r.need.add(z * LAND_SIDE + x); });
+    for (const p of all) {
+      this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z)) r.land.add(z * LAND_SIDE + x); });
+      for (const l of ['h6', 'h5'] as const) this.around({ ...p, r: p.r * MID_REACH[l] }, MID[l].size, MID[l].side, (x, z) => { if (this.exists(l, x, z)) r[l].add(z * MID[l].side + x); });
+    }
+    this.rooms.set(room, r); this.sumRooms();
+    this.asker = room;
+    this.focus(all);
   }
-  /** start of a server step */
-  stepStart() { this.midReads = 0; }
+  /** A room has closed: forget what it needed and take back its waiting reads. The other rooms keep theirs. */
+  release(room: object) {
+    this.unask(room);
+    if (this.asker === room) this.asker = null;
+    if (!this.rooms.delete(room)) return;
+    this.sumRooms();
+    this.trim(++this.clock);
+    this.pump();
+  }
+  /** rooms with a record now */
+  roomCount() { return this.rooms.size; }
+  private sumRooms() {
+    const h = this.held = noTiles();
+    for (const r of this.rooms.values()) for (const k of ['need', 'land', 'h6', 'h5'] as const) for (const t of r[k]) h[k].add(t);
+    this.farStats.hot = h.need.size;
+    // room for what all of them need, and a few more; back down when a room closes
+    this.capacity = Math.max(this.baseCapacity, h.land.size + SPARE);
+  }
+  /** start of a server step of `room` */
+  stepStart(room: object) { this.midReads = 0; this.asker = room; }
 
   /** Is the full-detail ground at a point ready (or known to be open sea)? */
   ready(x: number, z: number) {
@@ -190,10 +244,10 @@ export class BigStore {
     let t = this.land.get(tz * LAND_SIDE + tx);
     if (!t && this.source.sync && this.exists('land', tx, tz)) {
       const k = tz * LAND_SIDE + tx;
-      if (!this.hot || this.hot.has(k)) {
+      if (!this.rooms.size || this.held.need.has(k)) {
         t = this.putLand(tx, tz, this.source.sync(`land/${tx}_${tz}.bin`));
         this.trim(this.clock);
-        if (this.hot) this.farStats.nearReads++;
+        if (this.rooms.size) this.farStats.nearReads++;
       } else {
         // ground no unit is near: answer from the coarse levels and fetch the tile in the background (keepNear)
         this.farStats.coarse++;
@@ -212,7 +266,7 @@ export class BigStore {
       const { size, n, side } = MID[l], tx = Math.floor((x + ROOT_HALF) / size), tz = Math.floor((z + ROOT_HALF) / size), k = tz * side + tx;
       let m = this.mid[l].get(k);
       if (!m && this.source.sync && this.exists(l, tx, tz)) {
-        if (!this.hot || this.midReads < this.midBudget) { this.midReads++; if (this.hot) this.farStats.midReads++; m = { h: decodeHeights(this.source.sync(`${l}/${tx}_${tz}.bin`), 0, n + 1, n + 1), used: this.clock }; this.mid[l].set(k, m); }
+        if (!this.rooms.size || this.midReads < this.midBudget) { this.midReads++; if (this.rooms.size) this.farStats.midReads++; m = { h: decodeHeights(this.source.sync(`${l}/${tx}_${tz}.bin`), 0, n + 1, n + 1), used: this.clock }; this.mid[l].set(k, m); }
         else this.wantMid(l, tx, tz, 1e6);
       }
       if (m) { m.used = this.clock; return tri(m.h, n + 1, (x + ROOT_HALF - tx * size) / size * n, (z + ROOT_HALF - tz * size) / size * n); }

@@ -1,0 +1,126 @@
+{
+  "id": "pa049-woodland-edge",
+  "name": "林下地被 · 蕨、灌木、草及腐殖层",
+  "changes": "PA49 合并原透明通道，调整分枝和植被分布，重配落叶层与自制苔藓。远档削减内层叶簇。展示用枫树不在两件 GLB 中。",
+  "original_sources": [
+    {
+      "title": "fern_02",
+      "author": "Rob Tuytel / Rico Cilliers",
+      "source": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "grass_medium_01",
+      "author": "Rob Tuytel / Rico Cilliers",
+      "source": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "shrub_sorrel_01",
+      "author": "Rico Cilliers",
+      "source": "https://polyhaven.com/a/shrub_sorrel_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "shrub_04",
+      "author": "Rico Cilliers",
+      "source": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "forest_leaves_02",
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/forest_leaves_02",
+      "license": "CC0-1.0"
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "licenses/SOURCES.md",
+      "bytes": 3585,
+      "sha256": "66ee092feb81afae22cf9cc993e82222f5afae9c44224ea301d176037b5bb5cf"
+    },
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "sources.json",
+      "bytes": 12460,
+      "sha256": "d4d83eff3be893a7312e961e7a830f149fe7e95bc4361fbf7e519553dfa50b69"
+    },
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "ground-reuse.json",
+      "bytes": 1370,
+      "sha256": "878f07f595d7aeebbdec7ba3c23b1f9381b6f9507d805e65294d0f00153acd38"
+    },
+    {
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "sources.json",
+      "bytes": 2136,
+      "sha256": "382da83abf2d6b3a24e7b07d8b8bef30eafe9681f1ef0e784d2cbad29e2c2f18"
+    },
+    {
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "来源.md",
+      "bytes": 3039,
+      "sha256": "13466d6411f15a74a03bc0b619218b9e408461976696a4924ded0c0f52b29a7b"
+    },
+    {
+      "archive": "PA-1231-石脊草坡-v2-候选美术.zip",
+      "archive_sha256": "63ab6796d1daea52eabd16b3c3ef8c0d1db7c80cfc002162ac4dbe5db002635d",
+      "member": "sources/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 6524108,
+      "sha256": "e56da43e4e1fb45a3ed3578d7d3471f319cdcb3ee8e9f3c3c56c11cd91a0e82e",
+      "meshes": 23,
+      "instances": 442,
+      "triangles_unique": 77174,
+      "triangles_instanced": 596147,
+      "zero_area_unique": 0,
+      "embedded_images": 15,
+      "external_refs": 0,
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "WoodlandEdge-LOD0.glb",
+      "sha_record": {
+        "archive": "PA-1231-understory.zip",
+        "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+        "member": "verification.json",
+        "bytes": 5671,
+        "sha256": "328e98e88247a02b9278d8786d768c40bc980425bc5e6e1bb804db7a63b44c4f"
+      }
+    },
+    "far.glb": {
+      "bytes": 5767156,
+      "sha256": "9c6d4a9ba4e7cf9898ff8dcca9c97654a52b09a1149ba1bfa42a930d6a28f583",
+      "meshes": 23,
+      "instances": 442,
+      "triangles_unique": 50496,
+      "triangles_instanced": 293826,
+      "zero_area_unique": 0,
+      "embedded_images": 15,
+      "external_refs": 0,
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "WoodlandEdge-LOD1.glb",
+      "sha_record": {
+        "archive": "PA-1231-understory.zip",
+        "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+        "member": "verification.json",
+        "bytes": 5671,
+        "sha256": "328e98e88247a02b9278d8786d768c40bc980425bc5e6e1bb804db7a63b44c4f"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

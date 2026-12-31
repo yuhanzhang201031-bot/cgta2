@@ -1,0 +1,78 @@
+{
+  "near.glb": [
+    {
+      "name": "bark",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 831490,
+      "sha256": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "ash",
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "channels": "P",
+      "bytes": 181423,
+      "sha256": "5ec987db3829a839856c32c79b18a33a78f209e911cad55c65abfb77f30e2d29",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "oak",
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "channels": "P",
+      "bytes": 238115,
+      "sha256": "24451223cf396d22910a4932b8bb996a7274e63d81e24128c96a430ab67822b1",
+      "materials": [
+        "2/baseColorTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "bark",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 831490,
+      "sha256": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "ash",
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "channels": "P",
+      "bytes": 181423,
+      "sha256": "5ec987db3829a839856c32c79b18a33a78f209e911cad55c65abfb77f30e2d29",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "oak",
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024,
+      "channels": "P",
+      "bytes": 238115,
+      "sha256": "24451223cf396d22910a4932b8bb996a7274e63d81e24128c96a430ab67822b1",
+      "materials": [
+        "2/baseColorTexture"
+      ]
+    }
+  ]
+}

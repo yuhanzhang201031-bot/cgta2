@@ -1,0 +1,101 @@
+{
+  "id": "pa083-fern-grass",
+  "name": "蕨与草簇 · 纯植被补件",
+  "changes": "PA83 原透明通道与底色合并，布置 18 株蕨和短草。远档简化网格。只含植物，不含底板。",
+  "original_sources": [
+    {
+      "title": "fern_02",
+      "author": "Rob Tuytel / Rico Cilliers",
+      "source": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "grass_medium_01",
+      "author": "Rob Tuytel / Rico Cilliers",
+      "source": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0-1.0"
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA83-CreeksideSparseVegetation.zip",
+      "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+      "member": "README.md",
+      "bytes": 5059,
+      "sha256": "281052201cb65e40851c6c8e967d1f93c5bdc304b89e69ca3206b8bab1dc0ae2"
+    },
+    {
+      "archive": "PA83-CreeksideSparseVegetation.zip",
+      "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+      "member": "sources-and-dependencies.json",
+      "bytes": 6776,
+      "sha256": "a4b759c1fd0bf52b5300188c355e9414a648db1f8539d2343d519695cd59357c"
+    },
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "licenses/SOURCES.md",
+      "bytes": 3585,
+      "sha256": "66ee092feb81afae22cf9cc993e82222f5afae9c44224ea301d176037b5bb5cf"
+    },
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "sources.json",
+      "bytes": 12460,
+      "sha256": "d4d83eff3be893a7312e961e7a830f149fe7e95bc4361fbf7e519553dfa50b69"
+    },
+    {
+      "archive": "PA-1231-石脊草坡-v2-候选美术.zip",
+      "archive_sha256": "63ab6796d1daea52eabd16b3c3ef8c0d1db7c80cfc002162ac4dbe5db002635d",
+      "member": "sources/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 2220160,
+      "sha256": "2e3aa862f2790332b51b8f15984bd90ecfdd530cb0dcae60b677cb12fe2a8a6a",
+      "meshes": 6,
+      "instances": 18,
+      "triangles_unique": 6591,
+      "triangles_instanced": 15098,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA83-CreeksideSparseVegetation.zip",
+      "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+      "member": "PA83-PlantsOnly-LOD0.glb",
+      "sha_record": {
+        "archive": "PA83-CreeksideSparseVegetation.zip",
+        "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+        "member": "verification.json",
+        "bytes": 5368,
+        "sha256": "1a54c57f0f7ff160df0f221aa0c65b41f909740447e802a94ab10134c9c31289"
+      }
+    },
+    "far.glb": {
+      "bytes": 2174140,
+      "sha256": "c12ce98f7676cac21c4f4ea4b8f99cf885d14238ca313c6bb8a8d5cbca670180",
+      "meshes": 6,
+      "instances": 18,
+      "triangles_unique": 5077,
+      "triangles_instanced": 11335,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA83-CreeksideSparseVegetation.zip",
+      "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+      "member": "PA83-PlantsOnly-LOD1.glb",
+      "sha_record": {
+        "archive": "PA83-CreeksideSparseVegetation.zip",
+        "archive_sha256": "a4fac0c0645da1a748b0025f480d34cd6f3a3c0e3919287eeea794c6043ddffd",
+        "member": "verification.json",
+        "bytes": 5368,
+        "sha256": "1a54c57f0f7ff160df0f221aa0c65b41f909740447e802a94ab10134c9c31289"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

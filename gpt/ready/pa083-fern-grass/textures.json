@@ -1,0 +1,150 @@
+{
+  "near.glb": [
+    {
+      "name": "fern_02_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 95386,
+      "sha256": "c1d7f07166d59a78555ca20501866830d2bafa2b84e0dc8afaa9c065f82bfce5",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "fern_02_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 453371,
+      "sha256": "955c75cc4c49a9d2e6476696317448cf5778a39b7d89f480b470c9da8d9a98a9",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "fern_02_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 73244,
+      "sha256": "540dc3b716e472b94d02b71655b36d36a6c33b89eec01096ed97270cccc0f85c",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 301618,
+      "sha256": "a88e1a4aa7e620e48b8e9aaed59ce7306118d130f9d0ccca6e1a5c7fad11ba47",
+      "materials": [
+        "1/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 913462,
+      "sha256": "17a4d3e1c1d7c18a33f10a0c237e69272075faddec31a3f5a8f46ad88a7c89ab",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 150555,
+      "sha256": "6921b8442ff020dbf8100093d4d2f2cdc4994f157fa52fc89cbfc88de9b758b3",
+      "materials": [
+        "1/metallicRoughnessTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "fern_02_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 95386,
+      "sha256": "c1d7f07166d59a78555ca20501866830d2bafa2b84e0dc8afaa9c065f82bfce5",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "fern_02_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 453371,
+      "sha256": "955c75cc4c49a9d2e6476696317448cf5778a39b7d89f480b470c9da8d9a98a9",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "fern_02_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 73244,
+      "sha256": "540dc3b716e472b94d02b71655b36d36a6c33b89eec01096ed97270cccc0f85c",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 301618,
+      "sha256": "a88e1a4aa7e620e48b8e9aaed59ce7306118d130f9d0ccca6e1a5c7fad11ba47",
+      "materials": [
+        "1/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 913462,
+      "sha256": "17a4d3e1c1d7c18a33f10a0c237e69272075faddec31a3f5a8f46ad88a7c89ab",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 150555,
+      "sha256": "6921b8442ff020dbf8100093d4d2f2cdc4994f157fa52fc89cbfc88de9b758b3",
+      "materials": [
+        "1/metallicRoughnessTexture"
+      ]
+    }
+  ]
+}

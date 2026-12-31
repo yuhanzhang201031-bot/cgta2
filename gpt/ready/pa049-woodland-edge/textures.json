@@ -1,0 +1,366 @@
+{
+  "near.glb": [
+    {
+      "name": "understory-normal",
+      "mime": "image/jpeg",
+      "width": 857,
+      "height": 1000,
+      "channels": "RGB",
+      "bytes": 659314,
+      "sha256": "ed7d070051194691db75050ff90c0987ad3fee36d9ade789e723eb716ea5933b",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "understory-color",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1400,
+      "channels": "RGB",
+      "bytes": 686570,
+      "sha256": "8b0bb3497751c170872ca86f1eb5c9e9aac6fcf295a8965a6c3995fe43ffe239",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "understory-rough",
+      "mime": "image/jpeg",
+      "width": 439,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 41626,
+      "sha256": "f65b9386b03c6cb44a91fce85b587c6c18334226d6875cff1f2713c0d990b4a5",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 100788,
+      "sha256": "13975a1d25a20724c8c87ebaaebbd5755a332bbda9e63c7db97a53becd045608",
+      "materials": [
+        "6/normalTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 379666,
+      "sha256": "e504f3e1489080ab863754e1d39c01edd76b4e1456663d9d2520e164295f9f57",
+      "materials": [
+        "6/baseColorTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 56402,
+      "sha256": "dc38655228fe61da4167df43f5ce5d3804b0c35f2a61fbd26e2e43ca979f6ae3",
+      "materials": [
+        "6/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "fern_02_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 71470,
+      "sha256": "5a1e91ea117594ca9b44991dc7a91e550c233735d960cf1ceead3e41f2b8d1be",
+      "materials": [
+        "7/normalTexture"
+      ]
+    },
+    {
+      "name": "fern_02_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 342749,
+      "sha256": "70af945cc819c67a0c7695acf943cb78364576be2c081f837123609c709dc8eb",
+      "materials": [
+        "7/baseColorTexture"
+      ]
+    },
+    {
+      "name": "fern_02_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 52489,
+      "sha256": "3790b400053050c4e46afdbeb73ebf1968a5018ce7cf86af5e52a15a20053f22",
+      "materials": [
+        "7/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 224318,
+      "sha256": "9dc73633b146e9108f157eea2f370775f3b7c2c48c88a4b7ea0ecfc0bb5f3d6e",
+      "materials": [
+        "8/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 684477,
+      "sha256": "a7755e7751783a29c7e1b21b59f96bc2235e900d23c4b8649053705f2d0a29ea",
+      "materials": [
+        "8/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 106240,
+      "sha256": "1287e9f76c006581e452030ca9c663590039dfb8a47f848b9fcff8152087b4dc",
+      "materials": [
+        "8/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 89335,
+      "sha256": "eec3b336ff4f13c2f3e24745151f28978ad89aa0a383b197216055c249c2887d",
+      "materials": [
+        "9/normalTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 478727,
+      "sha256": "91f95c32a1081e0b2799d1a4ac82f376bbd80ecf51b9fc50ad9cffbdf3acc6d9",
+      "materials": [
+        "9/baseColorTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 31196,
+      "sha256": "db8a46df3ddc9488eac98ab14da64db11c10025203efa14e543d5b52946932eb",
+      "materials": [
+        "9/metallicRoughnessTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "understory-normal",
+      "mime": "image/jpeg",
+      "width": 857,
+      "height": 1000,
+      "channels": "RGB",
+      "bytes": 659314,
+      "sha256": "ed7d070051194691db75050ff90c0987ad3fee36d9ade789e723eb716ea5933b",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "understory-color",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1400,
+      "channels": "RGB",
+      "bytes": 686570,
+      "sha256": "8b0bb3497751c170872ca86f1eb5c9e9aac6fcf295a8965a6c3995fe43ffe239",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "understory-rough",
+      "mime": "image/jpeg",
+      "width": 439,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 41626,
+      "sha256": "f65b9386b03c6cb44a91fce85b587c6c18334226d6875cff1f2713c0d990b4a5",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 100788,
+      "sha256": "13975a1d25a20724c8c87ebaaebbd5755a332bbda9e63c7db97a53becd045608",
+      "materials": [
+        "6/normalTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 379666,
+      "sha256": "e504f3e1489080ab863754e1d39c01edd76b4e1456663d9d2520e164295f9f57",
+      "materials": [
+        "6/baseColorTexture"
+      ]
+    },
+    {
+      "name": "shrub_04_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 56402,
+      "sha256": "dc38655228fe61da4167df43f5ce5d3804b0c35f2a61fbd26e2e43ca979f6ae3",
+      "materials": [
+        "6/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "fern_02_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 71470,
+      "sha256": "5a1e91ea117594ca9b44991dc7a91e550c233735d960cf1ceead3e41f2b8d1be",
+      "materials": [
+        "7/normalTexture"
+      ]
+    },
+    {
+      "name": "fern_02_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 342749,
+      "sha256": "70af945cc819c67a0c7695acf943cb78364576be2c081f837123609c709dc8eb",
+      "materials": [
+        "7/baseColorTexture"
+      ]
+    },
+    {
+      "name": "fern_02_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 52489,
+      "sha256": "3790b400053050c4e46afdbeb73ebf1968a5018ce7cf86af5e52a15a20053f22",
+      "materials": [
+        "7/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 224318,
+      "sha256": "9dc73633b146e9108f157eea2f370775f3b7c2c48c88a4b7ea0ecfc0bb5f3d6e",
+      "materials": [
+        "8/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 684477,
+      "sha256": "a7755e7751783a29c7e1b21b59f96bc2235e900d23c4b8649053705f2d0a29ea",
+      "materials": [
+        "8/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 106240,
+      "sha256": "1287e9f76c006581e452030ca9c663590039dfb8a47f848b9fcff8152087b4dc",
+      "materials": [
+        "8/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 89335,
+      "sha256": "eec3b336ff4f13c2f3e24745151f28978ad89aa0a383b197216055c249c2887d",
+      "materials": [
+        "9/normalTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_diff_1k",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 478727,
+      "sha256": "91f95c32a1081e0b2799d1a4ac82f376bbd80ecf51b9fc50ad9cffbdf3acc6d9",
+      "materials": [
+        "9/baseColorTexture"
+      ]
+    },
+    {
+      "name": "shrub_sorrel_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 31196,
+      "sha256": "db8a46df3ddc9488eac98ab14da64db11c10025203efa14e543d5b52946932eb",
+      "materials": [
+        "9/metallicRoughnessTexture"
+      ]
+    }
+  ]
+}

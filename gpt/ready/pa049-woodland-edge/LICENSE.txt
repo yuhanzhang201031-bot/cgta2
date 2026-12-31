@@ -1,0 +1,13 @@
+林下地被 · 蕨、灌木、草及腐殖层
+
+PA49 合并原透明通道，调整分枝和植被分布，重配落叶层与自制苔藓。远档削减内层叶簇。展示用枫树不在两件 GLB 中。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+下列素材适用 CC0 1.0 Universal，可用于商业改编及公开再分发。
+https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven · https://polyhaven.com/license
+fern_02 — Rob Tuytel / Rico Cilliers · https://polyhaven.com/a/fern_02
+grass_medium_01 — Rob Tuytel / Rico Cilliers · https://polyhaven.com/a/grass_medium_01
+shrub_sorrel_01 — Rico Cilliers · https://polyhaven.com/a/shrub_sorrel_01
+shrub_04 — Rico Cilliers · https://polyhaven.com/a/shrub_04
+forest_leaves_02 — Rob Tuytel · https://polyhaven.com/a/forest_leaves_02

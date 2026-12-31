@@ -1,0 +1,14 @@
+溪畔花境 · 乔木、绿篱及草本组合
+
+PA56 自制几何与植物排列，使用 EZ Tree 叶片和 ambientCG 树皮。远档调整冠层抽稀及边缘，保留叶片纹理。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+下列素材适用 CC0 1.0 Universal，可用于商业改编及公开再分发。
+https://creativecommons.org/publicdomain/zero/1.0/
+Bark001 — ambientCG / Lennart Demes · https://ambientcg.com/view?id=Bark001
+https://docs.ambientcg.com/license/
+
+ash.png 与 oak.png · Daniel Greenheck / EZ Tree · MIT
+Copyright (c) 2024 Daniel Greenheck
+https://github.com/dgreenheck/ez-tree/tree/dcf309bd86bd521083d9c70f01f2de45fdc7c457
+MIT 许可允许商业改编及再分发。副本或实质部分须保留版权和许可声明，原文附 EZ-Tree-MIT.txt。

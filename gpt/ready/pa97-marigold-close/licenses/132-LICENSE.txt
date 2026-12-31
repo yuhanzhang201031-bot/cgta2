@@ -1,0 +1,7 @@
+PA97 Marigold Close
+Original fictional architecture, original art textures and authored scripts are supplied for the user's use, modification and redistribution. No third-party rights are claimed over them.
+Reusable planter model:
+Kayque Rotondo and Cláudia Dias Roxinol, kit-cidade-lowpoly, CC0 1.0 Universal.
+Fixed upstream commit 7936e2e069c0dee5804eff67b023a3f982af415d.
+Source https://github.com/kayquer/kit-cidade-lowpoly/tree/7936e2e069c0dee5804eff67b023a3f982af415d
+Original LICENSE and CITATION.cff distributed unchanged in sources/; original model in sources/vaso_planta.glb. 

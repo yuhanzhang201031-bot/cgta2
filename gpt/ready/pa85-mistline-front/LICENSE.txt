@@ -1,0 +1,32 @@
+Mistline 等候厅入口外观
+
+普通民用玻璃门面与入口外观。仅计入口样件。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原创归属依据原包所附创作说明。项目原创部分依据项目方本次公开交接授权，原包未另授独立的公众商用许可。
+项目原始资料
+  licenses/136-来源与许可.md  ←  PA-1231-PA85-Mistline-普通等候厅外观.zip / 来源与许可.md
+  licenses/136-credits.csv  ←  PA-1231-PA85-Mistline-普通等候厅外观.zip / credits.csv
+  licenses/136-heartbeat-LICENSE  ←  PA-1231-PA85-Mistline-普通等候厅外观.zip / sources/heartbeat-LICENSE
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/banco_praca.glb
+上游原件 SHA-256  72e923e6de5a3558a32e3203d2885213ba39f1c5dbbcc049f7b64fcb38b0b32e
+Heartbeat Observatory · Jaron Bragg · CC0 1.0 Universal
+四项基础构件的来源及使用记录见 licenses/136-credits.csv 和 licenses/136-heartbeat-LICENSE。
+https://github.com/JaronKBragg7337/asset-pack-ue-threejs-blender-unity/tree/ad01d0606fc292267ef2d997b07b6e594caf0ca0/exports/GLTF
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  23,978 三角面，内嵌图像 4 张 JPEG、2 张 PNG。
+PA-1231-PA85-Mistline-普通等候厅外观.zip / models/Mistline-Waiting-Hall-LOD0.glb
+ZIP SHA-256  c0edc81340debe201fd3a035011ecaab73366f34e421edf57725b6cda5e2669e
+GLB SHA-256  954281a4c5a72f212adff07175b2580a9d1b11b6ee12629a22b56d7dc05fa691
+far.glb  7,210 三角面，内嵌图像 4 张 JPEG、2 张 PNG。
+PA-1231-PA85-Mistline-普通等候厅外观.zip / models/Mistline-Waiting-Hall-LOD1.glb
+ZIP SHA-256  c0edc81340debe201fd3a035011ecaab73366f34e421edf57725b6cda5e2669e
+GLB SHA-256  f76f21452c82ab7876a18f6a46c56a771ce6cc924eca8b25b02a2f76545d25a6
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

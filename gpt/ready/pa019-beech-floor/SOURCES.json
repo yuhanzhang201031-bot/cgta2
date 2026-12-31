@@ -1,0 +1,100 @@
+{
+  "id": "pa019-beech-floor",
+  "name": "榉树下 · 落叶、树皮、苔藓及石粒",
+  "changes": "PA19 v2 自制叶片、苔藓和碎屑，使用林地、树皮和巨石的图像素材。远档简化细枝、落叶和苔芽。",
+  "original_sources": [
+    {
+      "title": "forest_leaves_02",
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/forest_leaves_02",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "namaqualand_boulder_03",
+      "author": "Dario Barresi / Jenelle van Heerden",
+      "source": "https://polyhaven.com/a/namaqualand_boulder_03",
+      "license": "CC0-1.0"
+    },
+    {
+      "author": "ambientCG / Lennart Demes",
+      "license": "CC0-1.0",
+      "source": "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/app/public/textures/bark/Bark001_1K-JPG/Bark001_1K-JPG_Color.jpg",
+      "sha256": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474"
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "来源.md",
+      "bytes": 3039,
+      "sha256": "13466d6411f15a74a03bc0b619218b9e408461976696a4924ded0c0f52b29a7b"
+    },
+    {
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "sources.json",
+      "bytes": 2136,
+      "sha256": "382da83abf2d6b3a24e7b07d8b8bef30eafe9681f1ef0e784d2cbad29e2c2f18"
+    },
+    {
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "licenses/Foliage-and-bark-policy.md",
+      "bytes": 1378,
+      "sha256": "c4c67cf955536e61d9ac3fdf13830114edcd4c19c9aa0356ed0862cedf64140a"
+    },
+    {
+      "archive": "PA-1231-石脊草坡-v2-候选美术.zip",
+      "archive_sha256": "63ab6796d1daea52eabd16b3c3ef8c0d1db7c80cfc002162ac4dbe5db002635d",
+      "member": "sources/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 9059008,
+      "sha256": "ccb92eccfbcbe153c6e64de9b8a79bbb1dceaab71001fc6d40480146d258695c",
+      "meshes": 6,
+      "instances": 6,
+      "triangles_unique": 69604,
+      "triangles_instanced": 69604,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "UnderBeech-LOD0.glb",
+      "sha_record": {
+        "archive": "PA52-民用GLB只读预导入检查.zip",
+        "archive_sha256": "3356e5b8986573dde7505b9f6bed68a54160aae874ca3d93597a39a1308d4043",
+        "member": "results/glb-results.csv",
+        "bytes": 36801,
+        "sha256": "71a7e82367e6f44d406116cb7dc01c41f1185d40740d72aa3aa7574a699eb61b"
+      }
+    },
+    "far.glb": {
+      "bytes": 547048,
+      "sha256": "55e025955e1b2a885da9138d888ff0f2528151a40444ab842809f48b7bd679cf",
+      "meshes": 4,
+      "instances": 4,
+      "triangles_unique": 5267,
+      "triangles_instanced": 5267,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA-1231-forestfloor-v2.zip",
+      "archive_sha256": "515c64818adefb244ec6d4be61eac582b2c87b091565c87c7f91ae94c0197b31",
+      "member": "UnderBeech-LOD1.glb",
+      "sha_record": {
+        "archive": "PA52-民用GLB只读预导入检查.zip",
+        "archive_sha256": "3356e5b8986573dde7505b9f6bed68a54160aae874ca3d93597a39a1308d4043",
+        "member": "results/glb-results.csv",
+        "bytes": 36801,
+        "sha256": "71a7e82367e6f44d406116cb7dc01c41f1185d40740d72aa3aa7574a699eb61b"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

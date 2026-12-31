@@ -1,0 +1,30 @@
+Juniper Mews 错层住宅
+
+六层及八层两翼组成一组中层住宅，远档取 PA110 配套 LOD2。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原包许可明确列出接收方的商用、修改和再分发权利，详见下列原文。
+项目原始资料
+  licenses/100-LICENSE.txt  ←  PA-67-JuniperMews.zip / LICENSE.txt
+  licenses/148-LICENSE-original-art.txt  ←  PA-1231-PA110-JuniperMews-LOD2补件.zip / LICENSE-original-art.txt
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/banco_praca.glb
+上游原件 SHA-256  72e923e6de5a3558a32e3203d2885213ba39f1c5dbbcc049f7b64fcb38b0b32e
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/vaso_planta.glb
+上游原件 SHA-256  6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  72,116 三角面，内嵌图像 4 张 JPEG、1 张 PNG。
+PA-67-JuniperMews.zip / JuniperMews-LOD0.glb
+ZIP SHA-256  ec2808151de5e143101e8bd65ea36f50f1a9faeda20b942f555d9390ad973c19
+GLB SHA-256  07831e38491376e49a4876f674ec627bc7a0273c46b5bdb03a712508aa871a47
+far.glb  42,336 三角面，内嵌图像 4 张 JPEG、1 张 PNG。
+PA-1231-PA110-JuniperMews-LOD2补件.zip / JuniperMews-LOD2.glb
+ZIP SHA-256  75eef6d1d9642cf5820417e481f326ae0059896567dc9ac77e9ea99ef7576aaf
+GLB SHA-256  e9fc2de4a4bc87e66d744c6bb7f6d59589ef8205858fcd101549189e52a08bd5
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

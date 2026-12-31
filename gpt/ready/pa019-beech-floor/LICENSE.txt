@@ -1,0 +1,12 @@
+榉树下 · 落叶、树皮、苔藓及石粒
+
+PA19 v2 自制叶片、苔藓和碎屑，使用林地、树皮和巨石的图像素材。远档简化细枝、落叶和苔芽。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+下列素材适用 CC0 1.0 Universal，可用于商业改编及公开再分发。
+https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven · https://polyhaven.com/license
+forest_leaves_02 — Rob Tuytel · https://polyhaven.com/a/forest_leaves_02
+namaqualand_boulder_03 — Dario Barresi / Jenelle van Heerden · https://polyhaven.com/a/namaqualand_boulder_03
+Bark001 — ambientCG / Lennart Demes · https://ambientcg.com/view?id=Bark001
+https://docs.ambientcg.com/license/

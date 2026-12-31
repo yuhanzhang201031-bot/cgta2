@@ -1,0 +1,28 @@
+Marigold Close 金盏巷
+
+三间相连低楼外观为一个模型。按 PA101 原说明沿用 PA97 远档。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+PA97 和 PA101 许可原文列出用户使用、修改和再分发权利。
+项目原始资料
+  licenses/133-LICENSE.txt  ←  PA-101-MarigoldClose-v2.zip / LICENSE.txt
+  licenses/132-LICENSE.txt  ←  PA-97-MarigoldClose.zip / LICENSE.txt
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/vaso_planta.glb
+上游原件 SHA-256  6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  84,898 三角面，内嵌图像 6 张 JPEG、1 张 PNG。
+PA-101-MarigoldClose-v2.zip / MarigoldClose-LOD0-PA101.glb
+ZIP SHA-256  692c8b9eb9aebb2a0d327d4cf985e8fbf046a174602cc562b1cc8b07c672c4f0
+GLB SHA-256  ac7283969bed03e7644dc4670232be1bcede0fe114af409c8cd23a5e7b440ac3
+far.glb  54,740 三角面，内嵌图像 6 张 JPEG、1 张 PNG。
+PA-97-MarigoldClose.zip / MarigoldClose-LOD1.glb
+ZIP SHA-256  11a6fbe7994c4a59c48b61b3d0f7aee3afd43f7f2fe2a98bddd2b3909fe05069
+GLB SHA-256  9b34be2aadbd7ebd33ce4567b6d91aba31b78358fa83f700e9f265aeb82edbdb
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

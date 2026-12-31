@@ -1,0 +1,4 @@
+Original fictional Juniper Mews exterior and five self-generated textures: original decorative art for this user's project; user may reuse, edit, distribute and commercialize the original work. No third-party architectural design rights asserted.
+Upstream vase and bench assets (vaso_planta.glb and banco_praca.glb): Kayque Rotondo and Cláudia Dias Roxinol, kit-cidade-lowpoly.
+https://github.com/kayquer/kit-cidade-lowpoly/tree/7936e2e069c0dee5804eff67b023a3f982af415d
+CC0 1.0 Universal (public domain dedication), original LICENSE and CITATION.cff retained. Credit included even though CC0 does not require attribution.

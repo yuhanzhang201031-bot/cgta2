@@ -1,0 +1,158 @@
+{
+  "id": "pa041-maple",
+  "name": "枫树 · Acer_large_1",
+  "changes": "PA41 统一缩放、根部对齐、遮罩及纹理适配，增加根须。v2 远档略放大原作者 LOD2 叶簇并调整叶色。",
+  "original_sources": [
+    {
+      "artist_license_record": {
+        "uid": "b5d2833c258f4054a01ee2b4ef85adf0",
+        "name": "Maple trees pack (lowpoly, game ready, LODs)",
+        "viewerUrl": "https://sketchfab.com/3d-models/maple-trees-pack-lowpoly-game-ready-lods-b5d2833c258f4054a01ee2b4ef85adf0",
+        "license": {
+          "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+          "label": "CC Attribution",
+          "fullName": "Creative Commons Attribution",
+          "requirements": "Author must be credited. Commercial use is allowed.",
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "slug": "by"
+        },
+        "author": {
+          "displayName": "LOLIPOP",
+          "username": "lolipop_1707",
+          "profileUrl": "https://sketchfab.com/lolipop_1707"
+        }
+      },
+      "upstream": "https://github.com/milnet01/Vestige/blob/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/ASSET_LICENSES.md",
+      "fixed_commit": "8eb6f5deb43ef94384571f6e690d36f7ee43c0e2"
+    },
+    {
+      "upstream_original_files": {
+        "maple/maple_acer_large_1_lod0.gltf": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/maple_acer_large_1_lod0.gltf",
+          "size": 5315,
+          "sha256": "7df18738d6f2ce3922a2c1583b3487246bbbcd36ea4ef7f456cf59f858d7b75a"
+        },
+        "maple/maple_acer_large_1_lod2.gltf": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/maple_acer_large_1_lod2.gltf",
+          "size": 5293,
+          "sha256": "34ad8ec33a65f25d561323460c34acf72b98ff2a2e18a2debb81863b93b22910"
+        },
+        "maple/Bark_Mat_baseColor.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Bark_Mat_baseColor.png",
+          "size": 2216864,
+          "sha256": "3c1ac23b1cdbf60130ebf741e2897c4872be8e0128aadf0671a937e8148816f5"
+        },
+        "maple/Bark_Mat_metallicRoughness.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Bark_Mat_metallicRoughness.png",
+          "size": 1716680,
+          "sha256": "07061a0f62e4ccc19bd003e83ccc0219575be88c801deee61615d5842f166788"
+        },
+        "maple/Bark_Mat_normal.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Bark_Mat_normal.png",
+          "size": 2691217,
+          "sha256": "5db237085a277656e8d3793d6baf8dd5e127d18e5bb407e2c987bfbe4914ebc9"
+        },
+        "maple/Cluster_Mat_baseColor.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Cluster_Mat_baseColor.png",
+          "size": 637830,
+          "sha256": "d97b50eaa7d4855f05e6e83ab8c7e07bc52911ae1b85186d975e8a2218e44ee0"
+        },
+        "maple/Cluster_Mat_metallicRoughness.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Cluster_Mat_metallicRoughness.png",
+          "size": 822757,
+          "sha256": "7e31673c1c9e3dbc5ca11b5790cc72f9d3c12be2200c076888780840fdb01e9a"
+        },
+        "maple/Cluster_Mat_normal.png": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/Cluster_Mat_normal.png",
+          "size": 1165887,
+          "sha256": "43fbd62283e63eb4ff7cc859385865300cbc53f087751234af324409fefc244f"
+        },
+        "maple/maple_acer_large_1_lod0.bin": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/maple_acer_large_1_lod0.bin",
+          "size": 1015420,
+          "sha256": "9205385ad456143809a9760547c9220e4b1052940b1800aef4de71e037e57a85"
+        },
+        "maple/maple_acer_large_1_lod2.bin": {
+          "url": "https://raw.githubusercontent.com/milnet01/Vestige/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/assets/models/nature/gameready/maple/maple_acer_large_1_lod2.bin",
+          "size": 208584,
+          "sha256": "76a1c01afdfbeaa7d2cf0f04a13fa87dce2a80802c9ed055b56e474d406c11d1"
+        }
+      }
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA-1231-treecanopy.zip",
+      "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+      "member": "licenses/author-license-confirmation.json",
+      "bytes": 1491,
+      "sha256": "8a4d4c0289364691a55e6ea80f4b9d99582ba898ac34f0322dff68224e3ff825"
+    },
+    {
+      "archive": "PA41-v2-TreeCanopy.zip",
+      "archive_sha256": "5bdcd5f2f425b51a6f85bc58f3c11071cdd90f92701ed4a56812c3c101fe00e2",
+      "member": "licenses/来源与修改.md",
+      "bytes": 3946,
+      "sha256": "46a20c8f912d2bad9939713de23bd87c248b4b25fceab2cac5c64cea318be370"
+    },
+    {
+      "archive": "PA-1231-treecanopy.zip",
+      "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+      "member": "source-files.json",
+      "bytes": 6578,
+      "sha256": "68c471e1a808110c5ad7d3d83704e889e74eb9f07cca9ecb938b73d9bb86d0f8"
+    },
+    {
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "source-proof/Vestige-ASSET_LICENSES.md",
+      "bytes": 19120,
+      "sha256": "6ca9f91c0f9b2eb58792e9eb8f8bb4de12ba50288ad1c8baf998600b9b5e0ff6"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 2769344,
+      "sha256": "3daa408880cbb68584e7d81c0a8da4e15c7db991b680afd7143177732213aaf6",
+      "meshes": 3,
+      "instances": 3,
+      "triangles_unique": 24074,
+      "triangles_instanced": 24074,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA-1231-treecanopy.zip",
+      "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+      "member": "Maple-LOD0.glb",
+      "sha_record": {
+        "archive": "PA-1231-treecanopy.zip",
+        "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+        "member": "verification.json",
+        "bytes": 9549,
+        "sha256": "513a63415e8347d17fd80f253f175b7c073f9c190adbfaa3ebfa9e85c6ae7c4b"
+      }
+    },
+    "far.glb": {
+      "bytes": 1936836,
+      "sha256": "909aa36f2c2f1e3127229b3ad38b5660837cee8c6c51a698449983d24a1cb319",
+      "meshes": 3,
+      "instances": 3,
+      "triangles_unique": 4994,
+      "triangles_instanced": 4994,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA41-v2-TreeCanopy.zip",
+      "archive_sha256": "5bdcd5f2f425b51a6f85bc58f3c11071cdd90f92701ed4a56812c3c101fe00e2",
+      "member": "Maple-LOD2-v2.glb",
+      "sha_record": {
+        "archive": "PA41-v2-TreeCanopy.zip",
+        "archive_sha256": "5bdcd5f2f425b51a6f85bc58f3c11071cdd90f92701ed4a56812c3c101fe00e2",
+        "member": "verification.json",
+        "bytes": 2589,
+        "sha256": "0b1a85c16d4dab99826234987eb7542103aa1a898b77c6f1f9112877ce6be8a2"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

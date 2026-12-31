@@ -1,0 +1,106 @@
+{
+  "id": "pa058-summer-verge",
+  "name": "夏草坡 · 草丛、碎石及草地",
+  "changes": "PA58 对草簇做缩放、减面及合批。混合草地与砾石图层，加入自制草叶、花和石粒。远档保留部分实例。",
+  "original_sources": [
+    {
+      "title": "grass_medium_01",
+      "author": "Rob Tuytel / Rico Cilliers",
+      "source": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "grass_ground",
+      "author": "Charlotte Baglioni",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "gravel_ground_01",
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/gravel_ground_01",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "leafy_grass",
+      "author": "Charlotte Baglioni",
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0-1.0"
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA58-SummerVerge.zip",
+      "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+      "member": "SOURCES.md",
+      "bytes": 3647,
+      "sha256": "6fae13fec8e6d2de9994aec6b7adb109bdc7c0076b85f289772b53ac6969b5fa"
+    },
+    {
+      "archive": "PA58-SummerVerge.zip",
+      "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+      "member": "sources.json",
+      "bytes": 7525,
+      "sha256": "f94fbf05efe5b12c6f2550f3f0ff8f9836fe2cb0e50fcd1db6d1ac3c96272c53"
+    },
+    {
+      "archive": "PA-1231-understory.zip",
+      "archive_sha256": "15124794ac08ff19084aecb5d5149b48cb4a152b32a9a25ac931afced40edc92",
+      "member": "sources.json",
+      "bytes": 12460,
+      "sha256": "d4d83eff3be893a7312e961e7a830f149fe7e95bc4361fbf7e519553dfa50b69"
+    },
+    {
+      "archive": "PA-1231-石脊草坡-v2-候选美术.zip",
+      "archive_sha256": "63ab6796d1daea52eabd16b3c3ef8c0d1db7c80cfc002162ac4dbe5db002635d",
+      "member": "sources/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 12259412,
+      "sha256": "068e6c58839f467135862e08792e24de1d64209b9b08739ff727bcb50918013e",
+      "meshes": 19,
+      "instances": 19,
+      "triangles_unique": 156544,
+      "triangles_instanced": 156544,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA58-SummerVerge.zip",
+      "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+      "member": "SummerVerge_LOD0.glb",
+      "sha_record": {
+        "archive": "PA58-SummerVerge.zip",
+        "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+        "member": "verification.json",
+        "bytes": 2998,
+        "sha256": "b8c1cf2b2580aca2c0c70baf85e69fa4bd7385092efb2743c43c0bae2eb63653"
+      }
+    },
+    "far.glb": {
+      "bytes": 6901264,
+      "sha256": "f3a66d6a9c3145115688323159ad05496f38c85134489a62928530fa1a0a9b87",
+      "meshes": 18,
+      "instances": 18,
+      "triangles_unique": 58620,
+      "triangles_instanced": 58620,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA58-SummerVerge.zip",
+      "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+      "member": "SummerVerge_LOD1.glb",
+      "sha_record": {
+        "archive": "PA58-SummerVerge.zip",
+        "archive_sha256": "464fd2cccc05f7901c439a30df0bac7c53416f16bb1eaba2fd2ca4fd5534d76d",
+        "member": "verification.json",
+        "bytes": 2998,
+        "sha256": "b8c1cf2b2580aca2c0c70baf85e69fa4bd7385092efb2743c43c0bae2eb63653"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

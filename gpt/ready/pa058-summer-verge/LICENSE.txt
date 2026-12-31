@@ -1,0 +1,12 @@
+夏草坡 · 草丛、碎石及草地
+
+PA58 对草簇做缩放、减面及合批。混合草地与砾石图层，加入自制草叶、花和石粒。远档保留部分实例。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+下列素材适用 CC0 1.0 Universal，可用于商业改编及公开再分发。
+https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven · https://polyhaven.com/license
+grass_medium_01 — Rob Tuytel / Rico Cilliers · https://polyhaven.com/a/grass_medium_01
+grass_ground — Charlotte Baglioni · https://polyhaven.com/a/grass_ground
+gravel_ground_01 — Rob Tuytel · https://polyhaven.com/a/gravel_ground_01
+leafy_grass — Charlotte Baglioni · https://polyhaven.com/a/leafy_grass

@@ -1,0 +1,1301 @@
+{
+  "base_commit": "6062d84a9d29b2a79ca38c275261689dbdc13999",
+  "groups": {
+    "AuburnHouse": [
+      {
+        "path": "gpt/ready/AuburnHouse/LICENSE.txt",
+        "bytes": 418,
+        "sha256": "82bd5f14a43b57ecad5736e2deca6a64bd7e033ed876af1e15ef1f3b7071a41d",
+        "git_blob": "5ff1b47034c0fe9193d7060681b75f6d82ab50bf"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/README.md",
+        "bytes": 2433,
+        "sha256": "e988566601668190efae967fdc8f93ddf441e5335d7c5b1e550a19fa0c063472",
+        "git_blob": "0a771d467b95c6532e424a15b89dbf2f86d0dace"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/far.glb",
+        "bytes": 4827920,
+        "sha256": "fa6182ce4aef04ceb9dfabdf83b533c850a895315509febb3d1a19d833976e83",
+        "git_blob": "4855555c377d40b663ecbd634a7f41b332fe8d66"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/near.glb",
+        "bytes": 7833468,
+        "sha256": "d95887ab1563c4a717b68b27d90a1e9cea8a0883b51c6459d0af7cf1ec894207",
+        "git_blob": "06ab7a91dbf1ed4cb5bf066c2dfc7ba560d1554a"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/ashlar-normal.png",
+        "bytes": 874764,
+        "sha256": "02d9e9fd5552c13ab08d7b6db0f0ff33fefdc589e7fea27849d501f03f0e50b5",
+        "git_blob": "c486c29174dcdbc5344853c733f72105f60f6cb5"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/blue-slate.jpg",
+        "bytes": 200422,
+        "sha256": "f5b7fb2d18a9b3e4493a34a56f7349f49f74182a4417007e182b6e91cc5d4e1e",
+        "git_blob": "3e2480bc4259896e98d1c64a15dc5bb8fa48cb45"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/carved-stone.jpg",
+        "bytes": 154089,
+        "sha256": "11ea1f8985e25cdd1d764056c036b37666d37e7f8ff96554e4b90b2813b8198f",
+        "git_blob": "8920516cd9d8c85da28d490b66486d8f013e259c"
+      },
+      {
+        "path": "gpt/ready/AuburnHouse/sources/honey-ashlar.jpg",
+        "bytes": 161578,
+        "sha256": "a821d7bdb877d65f88fc28d4223dbbfbf7378d803e5a4dcd0eba38488568fab3",
+        "git_blob": "198a54eae5cc1b7639d228d42f9914307ea4651f"
+      }
+    ],
+    "OrielCourt": [
+      {
+        "path": "gpt/ready/OrielCourt/LICENSE.txt",
+        "bytes": 437,
+        "sha256": "d7ffa786e6c1be310c7775a7e80cc0ab5d434c1932d525af0a29eb75ec20de99",
+        "git_blob": "815b3e0426114f4f75d796754755bafeab5199d3"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/README.md",
+        "bytes": 2674,
+        "sha256": "aa9415bcbd810de083b8fb656a703419bfb54392aa4f0f3f70ae9aa7bb53d9a6",
+        "git_blob": "14e122c35a829a3f53b1c68137920029d4849fbd"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/far.glb",
+        "bytes": 4032280,
+        "sha256": "c123b15285365395be030f4196c4ca92b076c80128c5cff8227d947dfd3e2541",
+        "git_blob": "70f21e040b8cc2db80151f45a79f02df08d9baaa"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/mid.glb",
+        "bytes": 4880164,
+        "sha256": "6ea96d2235ebe3f76275ca525895a25c8b6b548167a093ca2a87612229175bd0",
+        "git_blob": "362b496576dbbc7f19fc9c1670633a8bdfd149e3"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/near.glb",
+        "bytes": 7663376,
+        "sha256": "ffde146e023c0d82d4fe709d16467e4a111471896ed2c41b0c997dc9567084e4",
+        "git_blob": "2b95ac6529283f50f715c4ce0790b6642bb88f5b"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/entry-stone.jpg",
+        "bytes": 140532,
+        "sha256": "2ff1b3b5c1b5779b2c68197326964b762b573553f02c4ed98a5e81129df10a78",
+        "git_blob": "8074a8950102472fbebcdc974e4a8b3d9808a542"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/russet-brick.jpg",
+        "bytes": 369515,
+        "sha256": "9f4f52b17550dc2a9116e1f68de7955f497158ef94cf7a715abd4773d26f9df9",
+        "git_blob": "b48eaf5348da553e3200d2326baf5d07e38db85c"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/russet-normal.png",
+        "bytes": 1010612,
+        "sha256": "2d9242f3baddc0fae4c34d01b4cc9231e3ed22de59ee6b0f38d2e2a3825328a7",
+        "git_blob": "d95f3b30b50263795de04d233ee18dc6d03885cc"
+      },
+      {
+        "path": "gpt/ready/OrielCourt/sources/zinc-weathering.jpg",
+        "bytes": 106078,
+        "sha256": "b8435f95e8a02180f9bce21b2d302684aa28681c507e3e3e07250987563b91c9",
+        "git_blob": "7273e37e22cbb0b5ebe7be54c133f37649943761"
+      }
+    ],
+    "QuayGardens": [
+      {
+        "path": "gpt/ready/QuayGardens/LICENSE.txt",
+        "bytes": 465,
+        "sha256": "83ca740e0d5389c4f0d835d7ae269aa062bf4c04a1cee29366677857fafbb8e5",
+        "git_blob": "1b351ee6b61ed37d6fc0a455974b048d734682c4"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/README.md",
+        "bytes": 2319,
+        "sha256": "d1ecb1a6b46a16d50527b7e8c6503f2a48eb308d801d431686d107ecc92ee3d6",
+        "git_blob": "9045807503c2d3c46717586c9600ac934d4beb64"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/far.glb",
+        "bytes": 3403544,
+        "sha256": "a7ba3ea4d86d9049df3282ae2f4003a33cf7e86865eaf3a21ba583375f49cdb4",
+        "git_blob": "8904d1386df90b3ca6aab1f1de8c28889519c614"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/near.glb",
+        "bytes": 5706972,
+        "sha256": "f2de0154623ac2b81bb8b580682dc03789b8fea3cbdc5d49743b87f8eceb6dc4",
+        "git_blob": "91f4f9768faa97bd8fec7a47ed99e99d819c1305"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/sources/brick-normal.png",
+        "bytes": 1003546,
+        "sha256": "0f61c08ec8740d4f1af6fce90c3c1cd6b3e9afe2bf2859f32c0adc72ea18655e",
+        "git_blob": "fe0fec28843244ba07477964e07f1d6e5fcf53c0"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/sources/lime-plaster.jpg",
+        "bytes": 95637,
+        "sha256": "c78aba77a436d4cfdea680d3abc4b6cc9c0c80257856af10961572ab10733952",
+        "git_blob": "401c62db22dd707eedc8bd40155983a81457d4dc"
+      },
+      {
+        "path": "gpt/ready/QuayGardens/sources/ochre-brick.jpg",
+        "bytes": 348453,
+        "sha256": "7dcdd168d6e763bb58c8d08f1c2fca9ddb7a7c56fa6f23b40b201053c80a553c",
+        "git_blob": "836a839069b5ef2b4b961f3f7a80c02155c505b9"
+      }
+    ],
+    "SableSwitch": [
+      {
+        "path": "gpt/ready/SableSwitch/LICENSE.txt",
+        "bytes": 529,
+        "sha256": "c6f7c98d08f3f47f1f874a2eeb3aa01ff2749cca6b3abb982f57f55c4d6f3166",
+        "git_blob": "c4381fb5d1d71b1fc93a07e053a6117deb2e6403"
+      },
+      {
+        "path": "gpt/ready/SableSwitch/README.md",
+        "bytes": 2119,
+        "sha256": "67ad889f2e37f93e8984c46c08aa22437e129e0b674da7e6ed4045427f8a49b6",
+        "git_blob": "cdafe51e968768343b0b1226866a8cf113190639"
+      },
+      {
+        "path": "gpt/ready/SableSwitch/far.glb",
+        "bytes": 2249456,
+        "sha256": "c09da7d960553c931fcaf40e1622a5fc86af12598fc2e2e665ac01da0648410b",
+        "git_blob": "1d88940b23a0005fd557f20ec931250a66b939ac"
+      },
+      {
+        "path": "gpt/ready/SableSwitch/near.glb",
+        "bytes": 3418440,
+        "sha256": "d4754edbbcc589ef30f3af645e4ee7e852433a40480b0aee5c5c31fd8835baf3",
+        "git_blob": "18ff99bead5b76e1547a193a711cde70346683ed"
+      },
+      {
+        "path": "gpt/ready/SableSwitch/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/SableSwitch/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      }
+    ],
+    "SoraCourt": [
+      {
+        "path": "gpt/ready/SoraCourt/LICENSE.txt",
+        "bytes": 711,
+        "sha256": "501c72949ab62dc03268ea7caf3d4de0951a2793b10979614ca9d52309bdb37b",
+        "git_blob": "ba206e2d3283fbbb43635f11d78422a0b307e119"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/README.md",
+        "bytes": 2825,
+        "sha256": "19cbd9339da71b89bff58a57410a165b48a1c106a5722b78639ffdf43bef2c51",
+        "git_blob": "178610b47eee29024ace716ab954043d161dd276"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/far.glb",
+        "bytes": 5785440,
+        "sha256": "e0273bb3d8bf46936572dad49720ec972dc5ae8cbc5cc2f3d24caac12a586335",
+        "git_blob": "cc8d9e6806edc4d48edc47418f9a1efba6079468"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/near.glb",
+        "bytes": 7511916,
+        "sha256": "099b9fb9b6fd607770dccd44b653c36fca9cd3a30739757ee50656dee8899332",
+        "git_blob": "595b751785d9b217f4f52759e6ff5a5ebcadc0c9"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/basalt-stone.jpg",
+        "bytes": 261072,
+        "sha256": "a90c29b9a7063e06caecd2ae28dd2b1a76cc29994a2b10f761f4e794bbe2775f",
+        "git_blob": "c153b80c5e9b82626dea695f5453c46072f9dc54"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/cedar-grain.jpg",
+        "bytes": 200171,
+        "sha256": "9d2ba93cf4c1017804bbbb049d1375bdbe9828508132c9ba99f892c5beec3420",
+        "git_blob": "7542f5ad25db7442c786bd470df2db89065e0409"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/shell-stone-normal.png",
+        "bytes": 807528,
+        "sha256": "53d60f7e5a84844f6d28be4be841e7e455056a2dfa4ba2c0201cf7fca0b6ee6d",
+        "git_blob": "6767a1f231af95add6828250466defa983962c04"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/shell-stone.jpg",
+        "bytes": 142493,
+        "sha256": "dfa491dbe3a2d3e7e90f705804db105379a2c1ef76c95da21f7fa81dc788dd25",
+        "git_blob": "7a04b46c77180d5d6de1cd2a5350bab98d7047f3"
+      },
+      {
+        "path": "gpt/ready/SoraCourt/sources/white-satin-stone.jpg",
+        "bytes": 143723,
+        "sha256": "7ed3cd0dff92c4523cc4f2a682bfd5c4c2d80cb6c3a2f64adca75cbe8e09db7d",
+        "git_blob": "0269cdb0af4fc866aa7157109f5610cba9cf3894"
+      }
+    ],
+    "VerdeCorner": [
+      {
+        "path": "gpt/ready/VerdeCorner/LICENSE.txt",
+        "bytes": 474,
+        "sha256": "8db374bb0bf571e1ab6323ab801391cd69987a899b9138894392e75de3f3feb5",
+        "git_blob": "4a27a48ec0de79048ce4368a7a41608edd756792"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/README.md",
+        "bytes": 2689,
+        "sha256": "c51eaa4b4ea58db491081024c3ad349d2c630ac1f2083c81102a8ca20d1b7c86",
+        "git_blob": "75f193b8be3c8def46947f18c6012c707a59898e"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/far.glb",
+        "bytes": 2313712,
+        "sha256": "8eebbd3d6f929573d3ce201871a6a4f04306c67db1afdab210d0b9413f63d8b2",
+        "git_blob": "a37a7e628ab6454ff23e79b2f89d17bbf9ce7e71"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/mid.glb",
+        "bytes": 3161108,
+        "sha256": "2f09a565ba5e6d358429f0daaca895285d90fb5e91bf5f61f1560aff98aa6d2b",
+        "git_blob": "dae0d2cb91150e06375bc18855beac2f025ded45"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/near.glb",
+        "bytes": 4356052,
+        "sha256": "52d12c6dba08b7017df577b581564c7839a2c859e70495c2cf64612d7892c746",
+        "git_blob": "85d69fe64ae71a1e78ae45377e0879924041da33"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/VerdeCorner/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      }
+    ],
+    "folio-kiln": [
+      {
+        "path": "gpt/ready/folio-kiln/LICENSE.txt",
+        "bytes": 1841,
+        "sha256": "6f85c05b0db48afbd957ef2c00a4eb6d2cf5f8e72abb73946f1250bb5aa07c2f",
+        "git_blob": "790cbc63a2c682c805c2fe0735e4d2c9c33cc951"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "41595ae8504efb83b19579f4c16d1b8fe859dd217f24f66a374988ac79351f3e",
+        "git_blob": "2075c025150a9fe0c05c91228f96cb6a3bc3373f"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/far.glb",
+        "bytes": 1164348,
+        "sha256": "20aaeeca2d2ad3aaecf8c5b2a0e97ebaccf3402af7fe7f674bbc7d74203704fd",
+        "git_blob": "41b8c427cf4b050f0c356f6f21dbb74f040796b8"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/licenses/015-来源与检索.md",
+        "bytes": 2102,
+        "sha256": "e561bd165340d6ad7229386b32a462dbb94a633083a4422fc5e2dd4b4adda46f",
+        "git_blob": "22b9a2e30ace3013e484804749681ba608d0e667"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/folio-kiln/near.glb",
+        "bytes": 3337876,
+        "sha256": "c729f26646f9ce15bbefbfcda7e0ab6622ea794e8858380176f16f56255aecd8",
+        "git_blob": "4739693cdd067fc4939e7207bc05b1f5c9bdb14b"
+      }
+    ],
+    "pa019-beech-floor": [
+      {
+        "path": "gpt/ready/pa019-beech-floor/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa019-beech-floor/LICENSE.txt",
+        "bytes": 846,
+        "sha256": "43c728f8f1ecb3509f237b06c3fc4197dfe02436f8eaeda7740e8cb424cbc494",
+        "git_blob": "157de5a3abddcd4f6482e86e54f283649e747afa"
+      },
+      {
+        "path": "gpt/ready/pa019-beech-floor/SOURCES.json",
+        "bytes": 4021,
+        "sha256": "5348d64ef4a59073d2d05b31a9f670f23836720416a2a3dd5ed413b6f9e1bb6d",
+        "git_blob": "cc6ce781c96947a8cc32a7dcb6cae9eca1c8cd9e"
+      },
+      {
+        "path": "gpt/ready/pa019-beech-floor/far.glb",
+        "bytes": 547048,
+        "sha256": "55e025955e1b2a885da9138d888ff0f2528151a40444ab842809f48b7bd679cf",
+        "git_blob": "cfc769d60970129f90ac7c70d4c9f35ee2015ffb"
+      },
+      {
+        "path": "gpt/ready/pa019-beech-floor/near.glb",
+        "bytes": 9059008,
+        "sha256": "ccb92eccfbcbe153c6e64de9b8a79bbb1dceaab71001fc6d40480146d258695c",
+        "git_blob": "712561b05d2c55a669e4459c69f6cb3c1609a8cb"
+      },
+      {
+        "path": "gpt/ready/pa019-beech-floor/textures.json",
+        "bytes": 3652,
+        "sha256": "2cae6aa49ee49692e4e4013bc42141f2b2fc176270caea9186b83ea2896f60e9",
+        "git_blob": "e27e4cd9648345b93a573a61e1c5fe39e317ef35"
+      }
+    ],
+    "pa041-maple": [
+      {
+        "path": "gpt/ready/pa041-maple/LICENSE.txt",
+        "bytes": 940,
+        "sha256": "21b9a9130ed097198b68d2f83ad9b2224beba854ef966becd9b04b0191e851ef",
+        "git_blob": "b8ce0d24f7f394f7a858b6aff12ce19369a00398"
+      },
+      {
+        "path": "gpt/ready/pa041-maple/SOURCES.json",
+        "bytes": 7795,
+        "sha256": "6e7d7772497f4f4e77e846fc175c497ba6196b239bf0aa2f1ccd8498ddc185f2",
+        "git_blob": "d563c9c240638ad266458a5263330a31a631d7f8"
+      },
+      {
+        "path": "gpt/ready/pa041-maple/far.glb",
+        "bytes": 1936836,
+        "sha256": "909aa36f2c2f1e3127229b3ad38b5660837cee8c6c51a698449983d24a1cb319",
+        "git_blob": "3fbf45bb548faeba6bd67788515acf8ae5a7336b"
+      },
+      {
+        "path": "gpt/ready/pa041-maple/near.glb",
+        "bytes": 2769344,
+        "sha256": "3daa408880cbb68584e7d81c0a8da4e15c7db991b680afd7143177732213aaf6",
+        "git_blob": "8f1645b7e8e5ec0e0be6c98e2e9889bf7d411b61"
+      },
+      {
+        "path": "gpt/ready/pa041-maple/textures.json",
+        "bytes": 3914,
+        "sha256": "92d6e6e33b13a2379543dad11fd9e93174bda2a758ebdb024e9c9e58814dc26a",
+        "git_blob": "dce022549b0936305cc6403901078cb9dbbcdb87"
+      }
+    ],
+    "pa041-pine": [
+      {
+        "path": "gpt/ready/pa041-pine/LICENSE.txt",
+        "bytes": 914,
+        "sha256": "f521a16a4c441c25deac82ef7205553a91bda9fc540f50a91f2728b03182edd7",
+        "git_blob": "c0f8d2cc234649a8a3ccfd2f6930dbec97e2271a"
+      },
+      {
+        "path": "gpt/ready/pa041-pine/SOURCES.json",
+        "bytes": 7742,
+        "sha256": "647bcf0f8aabbb605eb741ba858db17cb1a1090c7f80ab2f290e2e902ada9b89",
+        "git_blob": "6743452a7e40017a72581b581a153e7ee8b33bb2"
+      },
+      {
+        "path": "gpt/ready/pa041-pine/far.glb",
+        "bytes": 1700724,
+        "sha256": "f22e37c3af44e4a4b48bd19dec8278dcf09b88ff46dfc133fbe89071bef1d9c2",
+        "git_blob": "957c9e1420ec9cbbd408f3e1ab3ad7ceeac6e556"
+      },
+      {
+        "path": "gpt/ready/pa041-pine/near.glb",
+        "bytes": 2083264,
+        "sha256": "123dc34b0f6d84a70c5a5a6b4a1075cfd683be8c867d9e9003875e85a6b94dfb",
+        "git_blob": "ec4d4fb311ae5b829f98590fbbf64d3be471109d"
+      },
+      {
+        "path": "gpt/ready/pa041-pine/textures.json",
+        "bytes": 3918,
+        "sha256": "db93d09001f1c4e9bf1d8a073af58587172b91b0d83ce79c5360808658e9c60c",
+        "git_blob": "48ebdf6c297a3a400887ebdb8d402231959b1714"
+      }
+    ],
+    "pa049-woodland-edge": [
+      {
+        "path": "gpt/ready/pa049-woodland-edge/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa049-woodland-edge/LICENSE.txt",
+        "bytes": 951,
+        "sha256": "7c17edf50396665acc56d4d122192b0370522d808b9d42d6755e0fabb0a88902",
+        "git_blob": "365bf4c0fcfbe9f09cede6f301bc3c7806710659"
+      },
+      {
+        "path": "gpt/ready/pa049-woodland-edge/SOURCES.json",
+        "bytes": 4684,
+        "sha256": "2a43ad9354680691e47667680d96332513471c8f56809788dddaf49874c8f0d7",
+        "git_blob": "61af751f05115fe1169cf7ecb763e8084d90cf10"
+      },
+      {
+        "path": "gpt/ready/pa049-woodland-edge/far.glb",
+        "bytes": 5767156,
+        "sha256": "9c6d4a9ba4e7cf9898ff8dcca9c97654a52b09a1149ba1bfa42a930d6a28f583",
+        "git_blob": "732f71ad5a4eeebe3e65020ebdd48054382c63e1"
+      },
+      {
+        "path": "gpt/ready/pa049-woodland-edge/near.glb",
+        "bytes": 6524108,
+        "sha256": "e56da43e4e1fb45a3ed3578d7d3471f319cdcb3ee8e9f3c3c56c11cd91a0e82e",
+        "git_blob": "d7f1fa36b0cd3a3beb10cd5a030d2ae1ee1ac3ed"
+      },
+      {
+        "path": "gpt/ready/pa049-woodland-edge/textures.json",
+        "bytes": 9354,
+        "sha256": "76016db9b43dce698ce9849f6e3d73551db8849e4f50a9c5745a30369535dff9",
+        "git_blob": "388857297d5e6b807ed3c9143cc2cd9cbe510841"
+      }
+    ],
+    "pa056-creek-garden": [
+      {
+        "path": "gpt/ready/pa056-creek-garden/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/EZ-Tree-MIT.txt",
+        "bytes": 1073,
+        "sha256": "20e4afadfb10c67952b3d73cd2982d21d165ab4ae82b0dd9e4d6f2166ee349b6",
+        "git_blob": "d4d05f5e3ce7f9f87babc06fed2b4ea5c150de62"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/LICENSE.txt",
+        "bytes": 925,
+        "sha256": "575ae6badf02227f9273ce3dfc6035ea901031745cbdf6751cfb2fe791db7897",
+        "git_blob": "f2f9e86e64db079cf06c22982dc9c97d6e23ea3d"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/SOURCES.json",
+        "bytes": 4660,
+        "sha256": "8766c9660fbdf570eefcc223098e65a7b8395fca4ff0c31bad539e8d13763d65",
+        "git_blob": "1aa2b457d61e44e1aa9c225958c31cf4b7eac754"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/far.glb",
+        "bytes": 2007320,
+        "sha256": "4d2b60786501ec0966e749313714e8b29eebffc6f8e260561c072dd3147765fa",
+        "git_blob": "6adaf288b119000df578cdaba9a007197c8f634e"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/near.glb",
+        "bytes": 4989620,
+        "sha256": "b10a2b453795b734b411cd3486602a81feabe930cade46aadd1c8391550467ca",
+        "git_blob": "8bd1302083fd230cc0f10b6164b6d9080fd529ac"
+      },
+      {
+        "path": "gpt/ready/pa056-creek-garden/textures.json",
+        "bytes": 1800,
+        "sha256": "22db2419d454b65cbd8b3fac4fe827290159277b69befadac4793c21a8fa2161",
+        "git_blob": "e8230c226a7762e756c60f56d71498de394f29fa"
+      }
+    ],
+    "pa058-summer-verge": [
+      {
+        "path": "gpt/ready/pa058-summer-verge/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa058-summer-verge/LICENSE.txt",
+        "bytes": 858,
+        "sha256": "7612816be5786b2533cd765adc74319b4e53313537358ef6095e03e01bfe8e35",
+        "git_blob": "52d2c8d7fb03b22511875919443ecc03c76549d4"
+      },
+      {
+        "path": "gpt/ready/pa058-summer-verge/SOURCES.json",
+        "bytes": 3897,
+        "sha256": "8448da58ec82d4d083673706925acbce6d76b2ab2cef56f71722043e7eafedd5",
+        "git_blob": "47d9aedc34023abba506c96ee113fc984c182e1d"
+      },
+      {
+        "path": "gpt/ready/pa058-summer-verge/far.glb",
+        "bytes": 6901264,
+        "sha256": "f3a66d6a9c3145115688323159ad05496f38c85134489a62928530fa1a0a9b87",
+        "git_blob": "48f691bf3bfee14b16c531f6c781299ffdd67f7a"
+      },
+      {
+        "path": "gpt/ready/pa058-summer-verge/near.glb",
+        "bytes": 12259412,
+        "sha256": "068e6c58839f467135862e08792e24de1d64209b9b08739ff727bcb50918013e",
+        "git_blob": "9f084e3dabfa344fb57b91214186c5c3a04e6c26"
+      },
+      {
+        "path": "gpt/ready/pa058-summer-verge/textures.json",
+        "bytes": 3808,
+        "sha256": "d291b3867fb7be78918d8903f4df1901da2011e377ab73d4740ccf026d16be81",
+        "git_blob": "681f2914213c8a328f14d137a89d9a01d0db681e"
+      }
+    ],
+    "pa083-fern-grass": [
+      {
+        "path": "gpt/ready/pa083-fern-grass/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa083-fern-grass/LICENSE.txt",
+        "bytes": 680,
+        "sha256": "c13d8c8f32e99287120434662a874ba283894f0de186ee6f8c3e9bdd90e1f46a",
+        "git_blob": "aec8684bc427303c2cd15e6cf65fd3340cf6774d"
+      },
+      {
+        "path": "gpt/ready/pa083-fern-grass/SOURCES.json",
+        "bytes": 3931,
+        "sha256": "a26f549b8b7d452d2a3403358606891132abd5224aeece976036ef5cef182075",
+        "git_blob": "91f277a48aa112ec4aee70deec19e773844ed96e"
+      },
+      {
+        "path": "gpt/ready/pa083-fern-grass/far.glb",
+        "bytes": 2174140,
+        "sha256": "c12ce98f7676cac21c4f4ea4b8f99cf885d14238ca313c6bb8a8d5cbca670180",
+        "git_blob": "b4f86218cfb1e929b4c69c9b59e9cc3f9d7ac2ef"
+      },
+      {
+        "path": "gpt/ready/pa083-fern-grass/near.glb",
+        "bytes": 2220160,
+        "sha256": "2e3aa862f2790332b51b8f15984bd90ecfdd530cb0dcae60b677cb12fe2a8a6a",
+        "git_blob": "64be84a4d71e7f3c08d744c8d88e86cbe613fe25"
+      },
+      {
+        "path": "gpt/ready/pa083-fern-grass/textures.json",
+        "bytes": 3770,
+        "sha256": "c4816fa00cab3ee1faf214b7ab7e6f3f19479bcd0a7189a8e5542f0903422685",
+        "git_blob": "03e3c7d1ff7fa81d9b7ac0bec29b7d2e888b1650"
+      }
+    ],
+    "pa123-fir": [
+      {
+        "path": "gpt/ready/pa123-fir/LICENSE.txt",
+        "bytes": 936,
+        "sha256": "f00fdc29c8cf55df98905d942c7dd0f25e8f1882ce82f3233bd3e871650505b6",
+        "git_blob": "ab59d02ba25a57cbdb91fc548c8c817e9a037d06"
+      },
+      {
+        "path": "gpt/ready/pa123-fir/SOURCES.json",
+        "bytes": 4516,
+        "sha256": "c7567717b13bc10877b2fec7cbbe097faf96ce989e510e962b8027c68335482d",
+        "git_blob": "a204635ad2554db2520f8b7d6328e593ac848297"
+      },
+      {
+        "path": "gpt/ready/pa123-fir/far.glb",
+        "bytes": 5578480,
+        "sha256": "f64f0937a4e8c281a60c4fc4c92008108fe7d0bc49f20a767f811b832dc79d23",
+        "git_blob": "6cb0f66c3c9f09e62ac7a1bd7e7d369178238b49"
+      },
+      {
+        "path": "gpt/ready/pa123-fir/near.glb",
+        "bytes": 5737552,
+        "sha256": "6574f63b645d308c8911ebb59faea6523eab2e33867f1c07aa7fe69307f9a814",
+        "git_blob": "54a1646cd1b04056ec6608c99763d86d70fbc193"
+      },
+      {
+        "path": "gpt/ready/pa123-fir/textures.json",
+        "bytes": 3804,
+        "sha256": "e20ace8a7323dbcdb88f7347825ff4ddb2995e4d53b09f4210326fe6ebabcf0c",
+        "git_blob": "6489fadc37d61cd3232cc05c80ce564d1788afe9"
+      }
+    ],
+    "pa33-meridian-hall": [
+      {
+        "path": "gpt/ready/pa33-meridian-hall/LICENSE.txt",
+        "bytes": 1798,
+        "sha256": "f72becbceabc882b348558a25a9e5d00b9dc199c4a6e726cceb0092f89566fb2",
+        "git_blob": "e7821ebf5993456ec8d99cbf8368ddb67c79feaa"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "566c03f4ef064eda75d0f7e18efb7f8baba969afc7550a997e7540e347a80e32",
+        "git_blob": "7af3cd87a4f7cbbcdc7648eab6a7f10e18871507"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/far.glb",
+        "bytes": 735212,
+        "sha256": "60e89adf2afb3850245cd34e0de39da2c65d6a1c1e2758ce738d63dbfbb14d39",
+        "git_blob": "3c1dbe56f5f4ff8273c31dbf9ae899f01fd8304e"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/licenses/018-来源与筛选.md",
+        "bytes": 2193,
+        "sha256": "6778571439652c0dc357d26a56f606205be4e524b38b9580bfc92d07225e3490",
+        "git_blob": "0f02a1e24d12792112a0e8d443d19329f67e9fe9"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa33-meridian-hall/near.glb",
+        "bytes": 1243660,
+        "sha256": "73e9b48a572c19f838cc69facec761efc358cfee02a77ced3f2375b52a678582",
+        "git_blob": "9b3b9ff2ae2ee267fc58431a5f3cfb0531041d17"
+      }
+    ],
+    "pa39-aster": [
+      {
+        "path": "gpt/ready/pa39-aster/LICENSE.txt",
+        "bytes": 1836,
+        "sha256": "66e3b291ed1e9b7589e30a81870f34bc1aeafda7c8b85ad5f58cce2b2d6c5aa6",
+        "git_blob": "3b6982f1f9d29de6e670472eba434b8d81590f28"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "b50805cb5519c701322cbc252b24b53ad90f086b8422a791c2a125cdad993902",
+        "git_blob": "464af11ef1737641bc8f8f11f4df9258de50b539"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/far.glb",
+        "bytes": 396972,
+        "sha256": "d9e3ec7192e7ad29062b47e0c088e5fa8924d0dcebff548b59f1622d94f7f84b",
+        "git_blob": "c67112a8206b98fde0c5c53df581d2ddcfd8aab5"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/licenses/004-来源与筛选.md",
+        "bytes": 2588,
+        "sha256": "8fcc7ec5130b17c1d6b237a82ca4375ac9b9b3901a60951021d4705bdb841ffc",
+        "git_blob": "dffb113eeabcb7524696cf930064e6a1d085ae71"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa39-aster/near.glb",
+        "bytes": 709892,
+        "sha256": "c6bf0ccca4763e4f90165c8b6b0fd7c4c1220672813fe3794349049cdfbca766",
+        "git_blob": "0d3bc2054d284f408a944c628bc91d83a3023d10"
+      }
+    ],
+    "pa39-harbor": [
+      {
+        "path": "gpt/ready/pa39-harbor/LICENSE.txt",
+        "bytes": 1842,
+        "sha256": "3c3b1a1082619af637e09c0e6437bf86ce3a446dcc66141c66193c6e2696f431",
+        "git_blob": "4abf5f8c0c2998379446f939001d47fd088f9ca8"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "7161e909ab0203dcaad6642d46e4dfc60e3aa7dc61e42a2be8c50ca84bc581b7",
+        "git_blob": "d052cc28cd8e54360ddc111be321856375a507d5"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/far.glb",
+        "bytes": 412036,
+        "sha256": "0565ec62ae90628df37f9a662409833c1a19706f68f2ffc21c26e6eff63f3606",
+        "git_blob": "1aa38ee701cb1333d253871c8a551fedf21551a2"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/licenses/004-来源与筛选.md",
+        "bytes": 2588,
+        "sha256": "8fcc7ec5130b17c1d6b237a82ca4375ac9b9b3901a60951021d4705bdb841ffc",
+        "git_blob": "dffb113eeabcb7524696cf930064e6a1d085ae71"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa39-harbor/near.glb",
+        "bytes": 730024,
+        "sha256": "dcc7ca8adb64d1e27fada3748210a820b26bdf0b1914deaaba0096d214f54d16",
+        "git_blob": "850dc507ec73f2749c207f07457e403481d2738f"
+      }
+    ],
+    "pa39-loom": [
+      {
+        "path": "gpt/ready/pa39-loom/LICENSE.txt",
+        "bytes": 1406,
+        "sha256": "fe44893a267dcae38c13593fdad41dbeb39960b28d7f50d031ccf31827773752",
+        "git_blob": "9ad30cfa9ec46e9ba4c3ee589f23a9654572cc85"
+      },
+      {
+        "path": "gpt/ready/pa39-loom/SHA256SUMS.txt",
+        "bytes": 325,
+        "sha256": "46f51798a5f043228fb98f246f1fc3ad8e31fb014eee1809be3fc194e7c8a85b",
+        "git_blob": "4b50c2afefbbdef36f42c9f71a2edbd8e4e1bebf"
+      },
+      {
+        "path": "gpt/ready/pa39-loom/far.glb",
+        "bytes": 306448,
+        "sha256": "6d1a98b3ae1916ba59f221c8f7bfb7f9ec27a8788010a51d715f12344d990b17",
+        "git_blob": "c5d919c7a9c006838cbe53799c493f67ac061d75"
+      },
+      {
+        "path": "gpt/ready/pa39-loom/licenses/004-来源与筛选.md",
+        "bytes": 2588,
+        "sha256": "8fcc7ec5130b17c1d6b237a82ca4375ac9b9b3901a60951021d4705bdb841ffc",
+        "git_blob": "dffb113eeabcb7524696cf930064e6a1d085ae71"
+      },
+      {
+        "path": "gpt/ready/pa39-loom/near.glb",
+        "bytes": 616292,
+        "sha256": "97b9fb89a655b1b0238ec8a0f9b23c63429c405922c72380aa900ec0ee6b20ad",
+        "git_blob": "cdfe7080a7fcafc969f27887b8c549d6a3b7789c"
+      }
+    ],
+    "pa39-rill": [
+      {
+        "path": "gpt/ready/pa39-rill/LICENSE.txt",
+        "bytes": 1837,
+        "sha256": "8c33efce33841a89d10ff73350a67eb3738096be9eb38c85c2b46ee539434500",
+        "git_blob": "e0fecafcf489cc328ce5ed747cce4dab9a910300"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "a82bbbff7b81226cbff78ea537d29b8531d53a45cce17c8a19aeb95e9ee20b44",
+        "git_blob": "3e311a343212c0ccdc58c1d7a1972ff20e335ff0"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/far.glb",
+        "bytes": 309100,
+        "sha256": "ccb683ee45ae16dbd67937115e9c6ae48b9103a17f7831215d4929f0f0d4c50a",
+        "git_blob": "9e8e48816a94cf8d3dddad21d20d4a0e1b08875d"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/licenses/004-来源与筛选.md",
+        "bytes": 2588,
+        "sha256": "8fcc7ec5130b17c1d6b237a82ca4375ac9b9b3901a60951021d4705bdb841ffc",
+        "git_blob": "dffb113eeabcb7524696cf930064e6a1d085ae71"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa39-rill/near.glb",
+        "bytes": 608420,
+        "sha256": "777cc71bba013585a888c87e6e79441c2e0bda35645b879aef0c0ef1fa2686f0",
+        "git_blob": "d8b11f15e3dc171ce9b3f8d173f0fab2c10808d3"
+      }
+    ],
+    "pa67-juniper-mews": [
+      {
+        "path": "gpt/ready/pa67-juniper-mews/LICENSE.txt",
+        "bytes": 2106,
+        "sha256": "98ee764ff54164b561911895dbf4e6c163ee98fb6431814737fcf1fa4cfff360",
+        "git_blob": "174d01f677035359e6e62493e3ac3950f0934258"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/SHA256SUMS.txt",
+        "bytes": 608,
+        "sha256": "d8e11c14b6219097ac9ebce772386f48e6d0236037bb11e7aabb5a0f46bf3e86",
+        "git_blob": "a792d46c86826266394e7b9e82d84aa63ebdcf1a"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/far.glb",
+        "bytes": 4076016,
+        "sha256": "e9fc2de4a4bc87e66d744c6bb7f6d59589ef8205858fcd101549189e52a08bd5",
+        "git_blob": "0a004701afdf2f6cfcc4bbb46200e9581a19b761"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/licenses/100-LICENSE.txt",
+        "bytes": 623,
+        "sha256": "ad8f85640c51832f21564e8ac03f6fed47f710a495f92f29a8c50396fd59560f",
+        "git_blob": "dd22e6917b4180ac7f1ee6774d1e88da0d55f5b1"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/licenses/148-LICENSE-original-art.txt",
+        "bytes": 623,
+        "sha256": "ad8f85640c51832f21564e8ac03f6fed47f710a495f92f29a8c50396fd59560f",
+        "git_blob": "dd22e6917b4180ac7f1ee6774d1e88da0d55f5b1"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa67-juniper-mews/near.glb",
+        "bytes": 5704416,
+        "sha256": "07831e38491376e49a4876f674ec627bc7a0273c46b5bdb03a712508aa871a47",
+        "git_blob": "9f7841e44e3d9222dab64244819e8100942362c5"
+      }
+    ],
+    "pa85-mistline-front": [
+      {
+        "path": "gpt/ready/pa85-mistline-front/LICENSE.txt",
+        "bytes": 2439,
+        "sha256": "db1bd52b41385f2fdcd888ac0a6c432787eaa48741f09046196b72d2302faacb",
+        "git_blob": "0cdb834a9949b1d2d8302b10ca54303ef269294f"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/SHA256SUMS.txt",
+        "bytes": 699,
+        "sha256": "110ddf00a0c6b86d215a990a1970c68434ba95dd2c853d589f87c5fdbcadc661",
+        "git_blob": "7d9eeef1806a7e02f37b1d2b983943100439a789"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/far.glb",
+        "bytes": 1153196,
+        "sha256": "f76f21452c82ab7876a18f6a46c56a771ce6cc924eca8b25b02a2f76545d25a6",
+        "git_blob": "4766d54fd7ecdad7f52ae7813c9336c258c67979"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/licenses/136-credits.csv",
+        "bytes": 815,
+        "sha256": "02b8e812fc805b452872570e736ed9149bf11e4e143de94e5ae28721061be8db",
+        "git_blob": "dedd24cbc37d21a12472cf71add636be219fd2a0"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/licenses/136-heartbeat-LICENSE",
+        "bytes": 7133,
+        "sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0",
+        "git_blob": "1147e26eaa42c54cfeace27b891ee876e2d740eb"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/licenses/136-来源与许可.md",
+        "bytes": 4090,
+        "sha256": "7bd2605759562c48bc53e3d80946c477e3608faa964f7f1eb514dd96ec30131b",
+        "git_blob": "e11e558e08ba06350664d44945b85b80e12aae73"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa85-mistline-front/near.glb",
+        "bytes": 2596512,
+        "sha256": "954281a4c5a72f212adff07175b2580a9d1b11b6ee12629a22b56d7dc05fa691",
+        "git_blob": "ad1edbb0ba91ec4fa4b8d7a0c267dc5337c2d843"
+      }
+    ],
+    "pa97-marigold-close": [
+      {
+        "path": "gpt/ready/pa97-marigold-close/LICENSE.txt",
+        "bytes": 1840,
+        "sha256": "3cb401c21b28811983a222a03fbcdfca2a5265dcb37a0ef1ff0ecaf722fd4c13",
+        "git_blob": "2b0c3ee25918215fa0eccfbe1fc3260414db1fc5"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/SHA256SUMS.txt",
+        "bytes": 595,
+        "sha256": "cf583e362a54f7b054efaeb6c0ecfec588f1b3d857d0bee239318ceafe264ada",
+        "git_blob": "0c88fb3ade20edf235745ab60a876d0fdae93332"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/far.glb",
+        "bytes": 5608168,
+        "sha256": "9b34be2aadbd7ebd33ce4567b6d91aba31b78358fa83f700e9f265aeb82edbdb",
+        "git_blob": "f10cff3df5e649cec6be00506d3db6cdc21f40fd"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/licenses/132-LICENSE.txt",
+        "bytes": 588,
+        "sha256": "ff1538b562183bf7cdb7c6238a392ec5434e5c7b33a47dfdd7e2f28bc47936aa",
+        "git_blob": "d62fd0cc7ed42bbd41dd108bef37b991c5363277"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/licenses/133-LICENSE.txt",
+        "bytes": 561,
+        "sha256": "d3ab49628307f0fe203652c8dc49b300cba4ac26aa9c3ffdd9acede1aea79081",
+        "git_blob": "c48872c8bd29e9a54d5bcf9049b0beef1ef80554"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/pa97-marigold-close/near.glb",
+        "bytes": 7233760,
+        "sha256": "ac7283969bed03e7644dc4670232be1bcede0fe114af409c8cd23a5e7b440ac3",
+        "git_blob": "ea3f40873b9dce4d2e3210c5f2a488003aa77d06"
+      }
+    ],
+    "tideline-market": [
+      {
+        "path": "gpt/ready/tideline-market/LICENSE.txt",
+        "bytes": 1666,
+        "sha256": "d90aa7651c321ef1c9fcde009a372c3a8b580c821a89c7932ac5d64ade608d0c",
+        "git_blob": "3e6ae64ed4a0d0ba161a1f6e4c19a11d0b50f6d9"
+      },
+      {
+        "path": "gpt/ready/tideline-market/SHA256SUMS.txt",
+        "bytes": 504,
+        "sha256": "6618e57ee8c003a89d62e0d1b87c6dc21fbad8f4889c7130acf51746dbcdd4cf",
+        "git_blob": "dc4e892a5924c69f0961fb9d52fc7a81fe3082ab"
+      },
+      {
+        "path": "gpt/ready/tideline-market/far.glb",
+        "bytes": 923352,
+        "sha256": "dda8e5c560a258c6d86a7a59b1b62476b816d162944169f478b9329d451e009a",
+        "git_blob": "c5a69e6a32926b2591a788cb598d3a225a8b5aa7"
+      },
+      {
+        "path": "gpt/ready/tideline-market/licenses/032-LICENSE.txt",
+        "bytes": 391,
+        "sha256": "e45a1934076bf2632a1d52e0e64e85dd7b5d45084a21754b310d47d6fb312503",
+        "git_blob": "f1c82d8c866b3e7d31abc4d563be8891bbd171d8"
+      },
+      {
+        "path": "gpt/ready/tideline-market/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/tideline-market/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/tideline-market/near.glb",
+        "bytes": 3559508,
+        "sha256": "f72908ebfc1da54893852bc611e8868f41b8228cc760f2fb065699ca2dabb9fb",
+        "git_blob": "be18968dd6c435fa32537ee16f269c59ada08d31"
+      }
+    ],
+    "tidemark-library": [
+      {
+        "path": "gpt/ready/tidemark-library/LICENSE.txt",
+        "bytes": 1831,
+        "sha256": "5416ac87e23d16b57027d61812c4a9fa40af2992e5ab73c2bc6bb1c5738cfd7f",
+        "git_blob": "aeafb6f0999d24ca5a6201e6890ac3d535cd85f1"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "86b460018975f6068c58d75628d621e91b0beb76d89759c777aee41258b29111",
+        "git_blob": "ead25a3ea1f0d31da8886595a7bead0dec6b0d55"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/far.glb",
+        "bytes": 364988,
+        "sha256": "24797e08980b6e0c9537726042abc845335a08eb2de275316a86828bb2c8edcf",
+        "git_blob": "0eeeafe0af88bfd81f73dd0a0ccba4bec422d015"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/licenses/031-来源与许可.md",
+        "bytes": 2654,
+        "sha256": "b6025a3b5f405c03350da9f497f8ad289d181136c3363ea44352e1d83ab1e8e4",
+        "git_blob": "a02e9e8988711115f5cf32ef8d44935bfbc57354"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/tidemark-library/near.glb",
+        "bytes": 1375604,
+        "sha256": "14f6485c921e5cc3463b746a16ab1e9dc39c99aa998d38fb9669f26d84d25d2a",
+        "git_blob": "5ba6ebddeaf9e10c9efb214ab91b049f42cd7867"
+      }
+    ],
+    "v10-ribbed-wall": [
+      {
+        "path": "gpt/ready/v10-ribbed-wall/LICENSE.txt",
+        "bytes": 1282,
+        "sha256": "33a49bf1360058f63a288517a1713049996864cd924c41783fb9135929e55df5",
+        "git_blob": "7a162a8791d0c7479b9088c894cd09523681bfe8"
+      },
+      {
+        "path": "gpt/ready/v10-ribbed-wall/SHA256SUMS.txt",
+        "bytes": 316,
+        "sha256": "f5c12afc62336ad7e2c201b084f61aeefa0ca654434fbff7072c8963675b67ed",
+        "git_blob": "c26405499c54bce7b871f54d96a8bb21b7b3769b"
+      },
+      {
+        "path": "gpt/ready/v10-ribbed-wall/far.glb",
+        "bytes": 145996,
+        "sha256": "76330e6c3a9de917114d340b19339d12a02e24f6e656a9d9e504e014c2de45b6",
+        "git_blob": "61c6dff912ecbb13ea656a5c9e62610a38766d25"
+      },
+      {
+        "path": "gpt/ready/v10-ribbed-wall/licenses/247-README.md",
+        "bytes": 2909,
+        "sha256": "ee02e16bb4728b0c6e0c77206c837ce606dda57ccbaaec30cea2d81734fe2102",
+        "git_blob": "1742ab3c9b3e2dc607803d24b45db23f4d3cdb0b"
+      },
+      {
+        "path": "gpt/ready/v10-ribbed-wall/near.glb",
+        "bytes": 1274128,
+        "sha256": "6dc247efcc9fa27f5d236a7f9a27a1e59be1eac560402aa2850782ee09b4f637",
+        "git_blob": "d887cec9c1414281bce77655bb09ce18456afa79"
+      }
+    ],
+    "HelioArc": [
+      {
+        "path": "gpt/ready/HelioArc/LICENSE-far.txt",
+        "bytes": 548,
+        "sha256": "90e26c0bb8d3cc8bda5db8ebfc37c279aaa970a217840d28829b76317bc5fb3a",
+        "git_blob": "6da0ce6c2c914afa3f609fc3bbb9116053d495a2"
+      },
+      {
+        "path": "gpt/ready/HelioArc/LICENSE.txt",
+        "bytes": 397,
+        "sha256": "d0aba743068bfcc0a1835ef99879d20c8ad5dd980cad81ef14dfcbc942dca396",
+        "git_blob": "fc9d35ad512558ad98fde279f2f11255b116534b"
+      },
+      {
+        "path": "gpt/ready/HelioArc/README.md",
+        "bytes": 2733,
+        "sha256": "67b80437db11d46ad7411518f6e05ad6f98df7be2f17c2d291bee9d70c75f21d",
+        "git_blob": "dc3bd748fcb5df28845adddbe510087786298675"
+      },
+      {
+        "path": "gpt/ready/HelioArc/far.glb",
+        "bytes": 2835720,
+        "sha256": "9a887ca2ab056933259e157834b6363e87082997ea24f9feb70351b83f845792",
+        "git_blob": "1e030a0cfadeba8567837b1c44a88ec0251b3080"
+      },
+      {
+        "path": "gpt/ready/HelioArc/mid.glb",
+        "bytes": 6143476,
+        "sha256": "630153ae3fd97d96d63ec1b178dcbe2a1ac22b1fa54df10e41da43dee3e3f982",
+        "git_blob": "540a463d6f811cb6ecf1b125e2a4f4914088a42c"
+      },
+      {
+        "path": "gpt/ready/HelioArc/near.glb",
+        "bytes": 14561856,
+        "sha256": "ce445134926852e0936d805bc70f529e1150239f41d8d097efd9302b9ca8af4b",
+        "storage": "original.zip member: gpt/ready/HelioArc/near.glb"
+      },
+      {
+        "path": "gpt/ready/HelioArc/sources/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/HelioArc/sources/LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/HelioArc/sources/anodized-bronze.jpg",
+        "bytes": 97053,
+        "sha256": "634733c4ca946f7e47d1b726aa830bfba1c443d0476f5adeda2c333bdc264cf7",
+        "git_blob": "d948340ad70d72ecc16471ffdc5d44174d6a4b09"
+      },
+      {
+        "path": "gpt/ready/HelioArc/sources/lime-stone.jpg",
+        "bytes": 229091,
+        "sha256": "eb2f04752d446d3168f3b06f059c8b6e18bf0d36607720a4adba53858e6ca2b8",
+        "git_blob": "5ace0bc942ca127c4452c6d342f50d1724c43f12"
+      },
+      {
+        "path": "gpt/ready/HelioArc/sources/porcelain.jpg",
+        "bytes": 93154,
+        "sha256": "b4363318acf24ccd1532995d2fd11110b874ce02ecee83e518a566fd10d67acb",
+        "git_blob": "3fca95f121a942242d7c96080568d5c57f2ff1d5"
+      },
+      {
+        "path": "gpt/ready/HelioArc/original.zip",
+        "bytes": 6135267,
+        "sha256": "11e4e873d7bfc524ffc70dbd55bbcb65e4ff27cb658df3061c9fa542f6b8f383",
+        "git_blob": "bb727e033367c131886d85c7c3c2118e01f3378e"
+      }
+    ],
+    "alpine-lane": [
+      {
+        "path": "gpt/ready/alpine-lane/LICENSE.txt",
+        "bytes": 2055,
+        "sha256": "ae8e99c7014a816c7d766590eef207ee9c3148b10f7c810ca7303064c1f2379a",
+        "git_blob": "b3c97f21d284b6daf2569b036b6ff2ae1e71a0e1"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/SHA256SUMS.txt",
+        "bytes": 511,
+        "sha256": "368c4fbabeb656a02491a62745dc4a50aaa4c6635a3f99c63abc89cee117817f",
+        "git_blob": "98cba20b147edaa0f4022a644295dc468524ebb2"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/far.glb",
+        "bytes": 5475548,
+        "sha256": "466c0317c5d4a1b76bf505c13fa9a8ab391fc4b316fbd8e8d2b6c9f31d1a2b0c",
+        "git_blob": "2214081c7072227df1616e1520a833c44ef9cff8"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/licenses/005-来源与检索.md",
+        "bytes": 3048,
+        "sha256": "faab6c38b1d63064efd274360d13cb0ed6d7657c7b0d263de2c34114c58aabf3",
+        "git_blob": "8daa3cc3e78ab504dcdee348505b1f9a1e6fcd7b"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/licenses/CITATION.cff",
+        "bytes": 1087,
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "git_blob": "58c0cb247d339a4d812c524d3c11fd0a9d12de72"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/licenses/kit-cidade-LICENSE.txt",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/near.glb",
+        "bytes": 15292280,
+        "sha256": "43f516e14bf9820bfcc5467b57e3e36be52a8edce915a87caf41647274c24639",
+        "storage": "original.zip member: gpt/ready/alpine-lane/near.glb"
+      },
+      {
+        "path": "gpt/ready/alpine-lane/original.zip",
+        "bytes": 8990241,
+        "sha256": "c3753f0aa55d722b43c4e2fbafba3d5b352df4ace6c18afe9e233f13c535b3ea",
+        "git_blob": "26edb3868acfdbd253180ff6173785c7a8bcb88b"
+      }
+    ]
+  },
+  "model_groups": 28,
+  "model_files": 59,
+  "total_bytes": 220360286,
+  "scope": "Independent static civilian art assets. No game integration or performance acceptance. Model source folders contain per-model licensing and texture details.",
+  "withheld": [
+    {
+      "name": "HelioArc",
+      "reason": "near.glb 14,561,856 bytes exceeds connector MCP request after base64; exact original accessible inside original.zip, far/mid direct."
+    },
+    {
+      "name": "alpine-lane",
+      "reason": "near.glb 15,292,280 bytes exceeds connector MCP request after base64; exact original accessible inside original.zip, far direct."
+    }
+  ],
+  "direct_model_files": 57,
+  "near_models_in_transport_zip": 2
+}

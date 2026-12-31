@@ -1,0 +1,13 @@
+松树 · Pine_large_1
+
+PA41 统一缩放、根部下移、遮罩及纹理适配。v2 远档略放大原作者 LOD2 的针叶簇。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+Pine trees pack (lowpoly, game ready, LODs) — LOLIPOP (@lolipop_1707)
+https://sketchfab.com/lolipop_1707
+https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2
+3D tree models by LOLIPOP (sketchfab.com/lolipop_1707), licensed under CC BY 4.0.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+可商用、改编及再分发。请保留作者、原作链接、许可链接和修改说明，注明后续修改，不暗示作者背书。

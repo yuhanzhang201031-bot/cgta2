@@ -1,0 +1,31 @@
+{
+  "scope":"Five previously existing fictional civilian architectural exterior identities, not new buildings. Prior specific comparison exists; first common three-tier read-only audit across these five, not first review of each. Original assets never changed.",
+  "buildings":[
+  {"id":"foldlight","name":"折光里 Foldlight","freshRender":true,"tiers":[
+   {"tier":"near","archive":"PA-1231-highrise.zip","member":"models/Foldlight-Court-LOD0.glb","local":"PA-1231-highrise/models/Foldlight-Court-LOD0.glb"},
+   {"tier":"mid","archive":"PA-1231-highrise.zip","member":"models/Foldlight-Court-LOD1.glb","local":"PA-1231-highrise/models/Foldlight-Court-LOD1.glb"},
+   {"tier":"far","archive":"PA-1231-Foldlight-v2/PA-7-v2-Foldlight.zip","member":"Foldlight-Far-v2.glb","local":"PA-1231-Foldlight-v2/Foldlight-Far-v2.glb"},
+   {"tier":"rejected-old-far","archive":"PA-1231-highrise.zip","member":"models/Foldlight-Court-LOD2.glb","local":"PA-1231-highrise/models/Foldlight-Court-LOD2.glb"}],
+   "historic":[["PA-1231-Foldlight-v2/PA-7-v2-Foldlight.zip","comparison-dusk.jpg","PA7-v2 prior near / rejected-old far / revised far; not middle."],["PA-1231-Foldlight-v2/PA-7-v2-Foldlight.zip","comparison-day-full.jpg","PA7-v2 prior near / rejected-old far / revised far; not middle."]]},
+  {"id":"helioarc","name":"日弧 Helio Arc","freshRender":true,"tiers":[
+   {"tier":"near","archive":"PA-1231-helioarc/PA-43-HelioArc.zip","member":"HelioArc-LOD0.glb","local":"PA-1231-helioarc/HelioArc-LOD0.glb"},
+   {"tier":"mid","archive":"PA-1231-helioarc/PA-43-HelioArc.zip","member":"HelioArc-LOD1.glb","local":"PA-1231-helioarc/HelioArc-LOD1.glb"},
+   {"tier":"far","archive":"PA-1231-crossheight/PA-46-CrossHeight.zip","member":"HelioArc-LOD2.glb","local":"PA-1231-crossheight/HelioArc-LOD2.glb"}],
+   "historic":[["PA-1231-crossheight/PA-46-CrossHeight.zip","08-Distant-detail-comparison.jpg","PA46 far-distance cropped comparison middle / far, legacy preview emission adjustment not used in new renders."]]},
+  {"id":"cascade","name":"级翠庭 Cascade Gardens","freshRender":false,"tiers":[
+   {"tier":"near","archive":"PA-1231-cascade-v2/PA-29-v2-级翠庭中远档修复.zip","member":"models/LOD0.glb","local":"PA-1231-cascade-v2/models/LOD0.glb"},
+   {"tier":"mid","archive":"PA-1231-cascade-v2/PA-29-v2-级翠庭中远档修复.zip","member":"models/LOD1.glb","local":"PA-1231-cascade-v2/models/LOD1.glb"},
+   {"tier":"far","archive":"PA-1231-cascade-v2/PA-29-v2-级翠庭中远档修复.zip","member":"models/LOD2.glb","local":"PA-1231-cascade-v2/models/LOD2.glb"}],
+   "historic":[["PA-1231-cascade-v2/PA-29-v2-级翠庭中远档修复.zip","matched-six.jpg","Full same-camera three tiers day/dusk from PA29-v2, not new rendering."]]},
+  {"id":"oriel","name":"锌窗庭 Oriel Court","freshRender":false,"tiers":[
+   {"tier":"near","archive":"PA-1231-orielcourt/PA-38-OrielCourt.zip","member":"OrielCourt-LOD0.glb","local":"PA-1231-orielcourt/OrielCourt-LOD0.glb"},
+   {"tier":"mid","archive":"PA-1231-orielcourt/PA-38-OrielCourt.zip","member":"OrielCourt-LOD1.glb","local":"PA-1231-orielcourt/OrielCourt-LOD1.glb"},
+   {"tier":"far","archive":"PA-1231-orielcourt-lod2/PA-1231-PA104-OrielCourt-LOD2补件.zip","member":"OrielCourt-LOD2.glb","local":"PA-1231-orielcourt-lod2/OrielCourt-LOD2.glb"}],
+   "historic":[["PA-1231-orielcourt/PA-38-OrielCourt.zip","05-Fixed-camera-comparison.jpg","PA38 old near/mid match."],["PA-1231-orielcourt-lod2/PA-1231-PA104-OrielCourt-LOD2补件.zip","matched-render-contact-sheet.jpg","PA104 old mid/far match; independent fixed camera set, not a single three-tier exposure."]]},
+  {"id":"verde","name":"青折角 Verde Corner","freshRender":false,"tiers":[
+    {"tier":"near","archive":"PA-122-VerdeCorner/PA122-青折角L形混合用途楼.zip","member":"VerdeCorner-Near.glb","local":"PA-122-VerdeCorner/VerdeCorner-Near.glb"},
+    {"tier":"mid","archive":"PA-122-VerdeCorner/PA122-青折角L形混合用途楼.zip","member":"VerdeCorner-Far.glb","local":"PA-122-VerdeCorner/VerdeCorner-Far.glb"},
+    {"tier":"far","archive":"PA-132-VerdeDistant/PA132-青折角更远档独立补件.zip","member":"VerdeCorner-Distant.glb","local":"PA-132-VerdeDistant/VerdeCorner-Distant.glb"}],
+    "historic":[["PA-122-VerdeCorner/PA122-青折角L形混合用途楼.zip","comparison-exterior.jpg","PA122 old near/mid match."],["PA-132-VerdeDistant/PA132-青折角更远档独立补件.zip","comparison-exterior.jpg","PA132 old mid/far match; uses source same camera for middle, but not new triple render."]]}
+  ]
+}

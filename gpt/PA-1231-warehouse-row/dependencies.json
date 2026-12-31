@@ -1,0 +1,92 @@
+[
+  {
+    "label": "NorthFold",
+    "archive": "PA-1231-warehouse/PA-1231-warehouse-NorthFold.zip",
+    "archive_sha": "dbe2b3dffa418a8b212160973661bfc891b8f26fef6bb9cbf19bc92efbc60e66",
+    "member": "NorthFold-LOD0.glb",
+    "member_sha": "0ab4cbf8450d46e3355be6c9fbdc4ed4e256f4cf3fc7762400f982c979afe34d",
+    "file": "PA-1231-warehouse/NorthFold-LOD0.glb",
+    "bytes": 1505888,
+    "used": true
+  },
+  {
+    "label": "RivetWorks",
+    "archive": "PA-1231-industrial/PA-1231-industrial-RivetWorks.zip",
+    "archive_sha": "56b3d3d7fd851e3224ac15dc0d5b6a67a0fddb354b9b003ae7682a7c922930ba",
+    "member": "art/Rivet-Works.glb",
+    "member_sha": "b74f2b1cebf268ddb77a561f798e69583764d02c84fc0794bc8f99af3144bb93",
+    "file": "PA-1231-industrial/art/Rivet-Works.glb",
+    "bytes": 1427648,
+    "used": true
+  },
+  {
+    "label": "SlateParcel",
+    "archive": "PA-1231-cargo-van/PA-1231-PA116-Slate-Parcel-民用厢式车.zip",
+    "archive_sha": "5ffc018a73ac119c3f5c9b3610f1763432d80d078469d2aefe0dbdc3199bcdd9",
+    "member": "Slate-Parcel-LOD0.glb",
+    "member_sha": "cee3ab40f10a311e33bea7628a8b33ea44bf5865c400614b6894826f26b98ba6",
+    "file": "PA-1231-cargo-van/Slate-Parcel-LOD0.glb",
+    "bytes": 2362492,
+    "used": true
+  },
+  {
+    "label": "lamp",
+    "archive": "PA-1231-wetstreet/PA-47-雨线街-干湿民用街景.zip",
+    "archive_sha": "8dd92cd326a57429c324f087d73d1339db80ba6adba7668b9f2bbfe8affeb43c",
+    "member": "source/assets/poste_luz.glb",
+    "member_sha": "6187c15c04bc8d4883bd1a27a1d9789d98aa7c2599531dca77b9b58e7bf3d61f",
+    "file": "PA-1231-wetstreet/source/assets/poste_luz.glb",
+    "bytes": 16072,
+    "used": true
+  },
+  {
+    "label": "road albedo",
+    "archive": "PA-1231-wetstreet/PA-47-雨线街-干湿民用街景.zip",
+    "archive_sha": "8dd92cd326a57429c324f087d73d1339db80ba6adba7668b9f2bbfe8affeb43c",
+    "member": "source/assets/road-albedo.jpg",
+    "member_sha": "9d84ea0fc841ea16d2317740204e479ce86e98d6962d6a0c237e133febf5ea54",
+    "file": "PA-1231-wetstreet/source/assets/road-albedo.jpg",
+    "bytes": 1726619,
+    "used": true
+  },
+  {
+    "label": "road roughness",
+    "archive": "PA-1231-wetstreet/PA-47-雨线街-干湿民用街景.zip",
+    "archive_sha": "8dd92cd326a57429c324f087d73d1339db80ba6adba7668b9f2bbfe8affeb43c",
+    "member": "source/assets/road-rough.jpg",
+    "member_sha": "fb1a2b1b2e2cb20e787def0150f8f043814ebf87651ec4c69008df12839d40df",
+    "file": "PA-1231-wetstreet/source/assets/road-rough.jpg",
+    "bytes": 117573,
+    "used": true
+  },
+  {
+    "label": "CreekGarden",
+    "archive": "PA-1231-greenery/PA-1231-Greenery-CreekGarden.zip",
+    "archive_sha": "c9f8bf327818ee500f7afe7f2ea4120ba5090923b827e3ce255e56d78ae8ceb2",
+    "member": "CreekGarden_LOD1.glb",
+    "member_sha": "35f377fefb885f9ccd40bc8354166eb75da91d53f7cfd262f7e11eebff7127af",
+    "file": "PA-1231-greenery/pack/CreekGarden_LOD1.glb",
+    "bytes": 2587416,
+    "used": true
+  },
+  {
+    "label": "NorthFold review only",
+    "archive": "PA-1231-warehouse/PA-1231-warehouse-NorthFold.zip",
+    "archive_sha": "dbe2b3dffa418a8b212160973661bfc891b8f26fef6bb9cbf19bc92efbc60e66",
+    "member": "NorthFold-LOD1.glb",
+    "member_sha": "ffeea8ba7d54f23593d0ea9e8739fb61fcdca542b20a22cf6a6030920d041fc9",
+    "file": "PA-1231-warehouse/NorthFold-LOD1.glb",
+    "bytes": 779524,
+    "used": false
+  },
+  {
+    "label": "RivetWorks review only",
+    "archive": "PA-1231-rivetworks-lod/PA-1231-PA98-RivetWorks-远景LOD1补件.zip",
+    "archive_sha": "5cfef04373965beee26b9336a0cfb7ff8613ea7141eb146223ce4022f6fbed3f",
+    "member": "Rivet-Works-LOD1.glb",
+    "member_sha": "1064cf46ad42e435b60733c822d61dce776da766cc44201bc79f2400876182f2",
+    "file": "PA-1231-rivetworks-lod/Rivet-Works-LOD1.glb",
+    "bytes": 683152,
+    "used": false
+  }
+]

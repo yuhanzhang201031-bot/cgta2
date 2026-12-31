@@ -1,0 +1,173 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA165-alpine-meadow/build.py",
+      "source_archive": "PA165-AlpineMeadow-LayerReference.zip",
+      "source_archive_sha256": "1b4114719ff8023f023ffb7b14b3cfdb4d60f738633bb93e5e74fdcad3bcb88b",
+      "sha256": "52846f8797a6cfe70a60748384ae743b3a30fcc4663941c782867512a7532e45",
+      "bytes": 24676
+    },
+    {
+      "path": "gpt/PA165-alpine-meadow/contact-fix.py",
+      "source_archive": "PA165-AlpineMeadow-LayerReference.zip",
+      "source_archive_sha256": "1b4114719ff8023f023ffb7b14b3cfdb4d60f738633bb93e5e74fdcad3bcb88b",
+      "sha256": "c104b7ac9fe48c22cf8fa0c7b95e3c86e2fffbd0f8774544cbc7178013e1f5f8",
+      "bytes": 1492
+    },
+    {
+      "path": "gpt/PA165-alpine-meadow/final-camera.py",
+      "source_archive": "PA165-AlpineMeadow-LayerReference.zip",
+      "source_archive_sha256": "1b4114719ff8023f023ffb7b14b3cfdb4d60f738633bb93e5e74fdcad3bcb88b",
+      "sha256": "efbe2ba86d1c625ec9fe5dd67f7e340137e98f860d1b42f8c1c4f5c64c86161b",
+      "bytes": 1493
+    },
+    {
+      "path": "gpt/PA165-alpine-meadow/verify_render.py",
+      "source_archive": "PA165-AlpineMeadow-LayerReference.zip",
+      "source_archive_sha256": "1b4114719ff8023f023ffb7b14b3cfdb4d60f738633bb93e5e74fdcad3bcb88b",
+      "sha256": "905d3dad8d2a039eec494c252cebe99f5cc7ee5d06af806d8ed64395ce9e2d75",
+      "bytes": 6120
+    },
+    {
+      "path": "gpt/PA-172-CourtLighting/build_for_light_study.py",
+      "source_archive": "PA172-晨榭庭四静态光色试样交接.zip",
+      "source_archive_sha256": "e6dade9b1c93b829c420d806bfbf8de17d66987603a706ad49d4d63f55b03ba4",
+      "sha256": "5b4a9ec36c82c35c1ecf93e23eab30952805a367b373db62493f68297317c73f",
+      "bytes": 18770
+    },
+    {
+      "path": "gpt/PA-172-CourtLighting/lighting_study.py",
+      "source_archive": "PA172-晨榭庭四静态光色试样交接.zip",
+      "source_archive_sha256": "e6dade9b1c93b829c420d806bfbf8de17d66987603a706ad49d4d63f55b03ba4",
+      "sha256": "e16a63307b53468f16efc6b9bb1966e874e8a8d0dc38fcb41a4b05dae49e97bf",
+      "bytes": 7793
+    },
+    {
+      "path": "gpt/PA-172-CourtLighting/backdrop.py",
+      "source_archive": "PA172-晨榭庭四静态光色试样交接.zip",
+      "source_archive_sha256": "e6dade9b1c93b829c420d806bfbf8de17d66987603a706ad49d4d63f55b03ba4",
+      "sha256": "0fb49e4ea7cecff6614277eb30a8b78e4f11f5f9c68b132f9232bdd920b2e3f8",
+      "bytes": 12910
+    },
+    {
+      "path": "gpt/PA-172-CourtLighting/details.py",
+      "source_archive": "PA172-晨榭庭四静态光色试样交接.zip",
+      "source_archive_sha256": "e6dade9b1c93b829c420d806bfbf8de17d66987603a706ad49d4d63f55b03ba4",
+      "sha256": "a622feda01287065e04bf38fccc33cd1173a6e2d8704cbe057d37b8ae00667bb",
+      "bytes": 11224
+    },
+    {
+      "path": "gpt/PA-172-CourtLighting/verify.py",
+      "source_archive": "PA172-晨榭庭四静态光色试样交接.zip",
+      "source_archive_sha256": "e6dade9b1c93b829c420d806bfbf8de17d66987603a706ad49d4d63f55b03ba4",
+      "sha256": "020078b07b1abd863659251526f12ad029e7d70e4621037dfab9693a3fb6bbc5",
+      "bytes": 8815
+    },
+    {
+      "path": "gpt/PA-1231-warehouse-row/dependencies.json",
+      "source_archive": "PA-167-NorthFold-Rivet-Art.zip",
+      "source_archive_sha256": "6109d264b269fa706c4ade1d439740701fe2a5a26ca581d22b5ba78556913681",
+      "sha256": "70fa48611a4badcf0d8aa2aec0ed32410657135062dfbb95be530b35444579b5",
+      "bytes": 3802
+    },
+    {
+      "path": "gpt/PA-1231-warehouse-row/prepare.py",
+      "source_archive": "PA-167-NorthFold-Rivet-Art.zip",
+      "source_archive_sha256": "6109d264b269fa706c4ade1d439740701fe2a5a26ca581d22b5ba78556913681",
+      "sha256": "6e6b428228c51dafd334dd7062ba6cfe5475b8943f02e4aa80ecceaf2d9e2bc5",
+      "bytes": 2020
+    },
+    {
+      "path": "gpt/PA-1231-warehouse-row/build.py",
+      "source_archive": "PA-167-NorthFold-Rivet-Art.zip",
+      "source_archive_sha256": "6109d264b269fa706c4ade1d439740701fe2a5a26ca581d22b5ba78556913681",
+      "sha256": "dc2c7a0f96ad46f7a8043b729bd31b254827308ddd30b479d6ebeb337014b124",
+      "bytes": 18958
+    },
+    {
+      "path": "gpt/PA-1231-warehouse-row/render_reopen.py",
+      "source_archive": "PA-167-NorthFold-Rivet-Art.zip",
+      "source_archive_sha256": "6109d264b269fa706c4ade1d439740701fe2a5a26ca581d22b5ba78556913681",
+      "sha256": "a1117e931a5aafefd107eb9c695c81b3312df1a81c13fa615676d1e529d27208",
+      "bytes": 5313
+    },
+    {
+      "path": "gpt/PA-1231-warehouse-row/contact_visual.py",
+      "source_archive": "PA-167-NorthFold-Rivet-Art.zip",
+      "source_archive_sha256": "6109d264b269fa706c4ade1d439740701fe2a5a26ca581d22b5ba78556913681",
+      "sha256": "496c56685ce5a384451cedc2e3783144a38581f3381c9db0465f19932bd8181d",
+      "bytes": 2236
+    },
+    {
+      "path": "gpt/PA-169-lod-chain-review/audit_blender.py",
+      "source_archive": "PA-169-民用高楼三档LOD取用复验.zip",
+      "source_archive_sha256": "e8d81cb7ca44285a52bbb49fa40e0a51ca08cb93ff0e42875fcf59569010c9a4",
+      "sha256": "1467e08830c677f2726b7c9a71aa3a62eecb5e43d0bb5910dcc1e6fa767cabf7",
+      "bytes": 7186
+    },
+    {
+      "path": "gpt/PA-169-lod-chain-review/config.json",
+      "source_archive": "PA-169-民用高楼三档LOD取用复验.zip",
+      "source_archive_sha256": "e8d81cb7ca44285a52bbb49fa40e0a51ca08cb93ff0e42875fcf59569010c9a4",
+      "sha256": "e284ea768ede188968462efa6a2d3a0af88d6e053c8e9ed4ec1ecc8f92f06ed6",
+      "bytes": 4541
+    },
+    {
+      "path": "gpt/PA-169-lod-chain-review/evaluate.py",
+      "source_archive": "PA-169-民用高楼三档LOD取用复验.zip",
+      "source_archive_sha256": "e8d81cb7ca44285a52bbb49fa40e0a51ca08cb93ff0e42875fcf59569010c9a4",
+      "sha256": "5eea1d260cd7161d8187597add671c99915c6e8282de358fc93324fb666f4848",
+      "bytes": 6895
+    },
+    {
+      "path": "gpt/PA-169-lod-chain-review/prepare.py",
+      "source_archive": "PA-169-民用高楼三档LOD取用复验.zip",
+      "source_archive_sha256": "e8d81cb7ca44285a52bbb49fa40e0a51ca08cb93ff0e42875fcf59569010c9a4",
+      "sha256": "6e0987cb8edfcefc47f128cc57b60aac99f38bc16a0fe3435b9d0008578bf8b4",
+      "bytes": 5309
+    },
+    {
+      "path": "gpt/PA-168-damp-rock-art/work/review.py",
+      "source_archive": "PA-168-Damp-Rock-Trial-REJECTED.zip",
+      "source_archive_sha256": "b831546db358a2def0bf133669e945e03185a2a0996cbdcee1ac44b2020289c1",
+      "sha256": "aa0449f741c4e68ece7dbf16fc18abbd849a98f41fe8f8d74e63b33a45824cd7",
+      "bytes": 3431
+    },
+    {
+      "path": "gpt/PA-170-shore-contact-art/work/diagnose.py",
+      "source_archive": "PA-170-Shore-Contact-Diagnosis-REJECTED.zip",
+      "source_archive_sha256": "565bccf358f231314740ce7db07d3dc24bce3193aa9a7e80e0c9ffa3b6439c5f",
+      "sha256": "dd318b24afe941fa83e891459517f72f43a2550609e4239467d02a2fc700059f",
+      "bytes": 2888
+    },
+    {
+      "path": "gpt/PA-170-shore-contact-art/work/review_sources.py",
+      "source_archive": "PA-170-Shore-Contact-Diagnosis-REJECTED.zip",
+      "source_archive_sha256": "565bccf358f231314740ce7db07d3dc24bce3193aa9a7e80e0c9ffa3b6439c5f",
+      "sha256": "1e1182586ef5422437dfa69967afe0643f1a2784c2122e945dd0d1b8e433ae01",
+      "bytes": 3548
+    },
+    {
+      "path": "gpt/PA-170-shore-contact-art/work/make_art_masks.py",
+      "source_archive": "PA-170-Shore-Contact-Diagnosis-REJECTED.zip",
+      "source_archive_sha256": "565bccf358f231314740ce7db07d3dc24bce3193aa9a7e80e0c9ffa3b6439c5f",
+      "sha256": "0fc840a029864b72d086e8224e535bb0af7d56ad6092ae09f5bdc1f7d704ee6b",
+      "bytes": 1866
+    },
+    {
+      "path": "gpt/PA-170-shore-contact-art/work/after.py",
+      "source_archive": "PA-170-Shore-Contact-Diagnosis-REJECTED.zip",
+      "source_archive_sha256": "565bccf358f231314740ce7db07d3dc24bce3193aa9a7e80e0c9ffa3b6439c5f",
+      "sha256": "3fd22f0222f2b801ca78dd49a09333e6d47c09da87e57e5077f8097238ec52a4",
+      "bytes": 2726
+    },
+    {
+      "path": "gpt/PA-170-shore-contact-art/work/finish.py",
+      "source_archive": "PA-170-Shore-Contact-Diagnosis-REJECTED.zip",
+      "source_archive_sha256": "565bccf358f231314740ce7db07d3dc24bce3193aa9a7e80e0c9ffa3b6439c5f",
+      "sha256": "e3684939c625b3f6a26d20f6c03f7003219da2387e33bfd0d11b0d4d829b64cd",
+      "bytes": 3734
+    }
+  ]
+}

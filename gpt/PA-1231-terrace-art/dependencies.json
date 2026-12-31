@@ -1,0 +1,102 @@
+[
+  {
+    "label": "Bridge near art",
+    "archive": "PA-1231-bridge/PA-1231-bridge-苇影步桥.zip",
+    "archive_sha256": "6f3d289a91c52eea7182776a598c8e80ef49476a640c9f4b108beb98555708a0",
+    "member": "Reedglass-Footbridge.glb",
+    "member_sha256": "c8878e17c62552335ce4cfceaf547a4a9fa2468f6cbce0750bad809e347e96a9",
+    "existing_source_path": "PA-1231-bridge/deliver/Reedglass-Footbridge.glb",
+    "bytes": 1402348,
+    "used_in_scene": true
+  },
+  {
+    "label": "PA55 corrected medium/far bridge reference",
+    "archive": "PA-55-Reedglass-audit/PA55-苇影步桥远档木件修订.zip",
+    "archive_sha256": "1baf82864eeef0dcdb925043ebdeb565800367a90b9761870ad5de77c8290b4c",
+    "member": "Reedglass-Footbridge-LOD1-trestles-v2.glb",
+    "member_sha256": "f6ee65ce26b43de161192371daf311d951f158a23158f82e67822d04661d2025",
+    "existing_source_path": "PA-55-Reedglass-audit/output/Reedglass-Footbridge-LOD1-trestles-v2.glb",
+    "bytes": 734248,
+    "used_in_scene": false
+  },
+  {
+    "label": "North shop Rill",
+    "archive": "PA-1231-RowShops-v2/PA39-v2-RowShops-LOD.zip",
+    "archive_sha256": "46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8",
+    "member": "near/Rill.glb",
+    "member_sha256": "777cc71bba013585a888c87e6e79441c2e0bda35645b879aef0c0ef1fa2686f0",
+    "existing_source_path": "PA-1231-RowShops-v2/near/Rill.glb",
+    "bytes": 608420,
+    "used_in_scene": true
+  },
+  {
+    "label": "North shop Harbor",
+    "archive": "PA-1231-RowShops-v2/PA39-v2-RowShops-LOD.zip",
+    "archive_sha256": "46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8",
+    "member": "near/Harbor.glb",
+    "member_sha256": "dcc7ca8adb64d1e27fada3748210a820b26bdf0b1914deaaba0096d214f54d16",
+    "existing_source_path": "PA-1231-RowShops-v2/near/Harbor.glb",
+    "bytes": 730024,
+    "used_in_scene": true
+  },
+  {
+    "label": "Lower shop Aster",
+    "archive": "PA-1231-RowShops-v2/PA39-v2-RowShops-LOD.zip",
+    "archive_sha256": "46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8",
+    "member": "near/Aster.glb",
+    "member_sha256": "c6bf0ccca4763e4f90165c8b6b0fd7c4c1220672813fe3794349049cdfbca766",
+    "existing_source_path": "PA-1231-RowShops-v2/near/Aster.glb",
+    "bytes": 709892,
+    "used_in_scene": true
+  },
+  {
+    "label": "Existing polygon stonework medium proxy",
+    "archive": "PA-1231-marigold-paving-proxy/PA-112-Flagstone-LOD1.zip",
+    "archive_sha256": "588caad1ff31ac860de7ac4c977274dc7d18f0c99fd2499fff802457e997b193",
+    "member": "FlagstoneCourtyard-PA112-LOD1.glb",
+    "member_sha256": "7b1006eb8266feec1c65c33d122d825e688b9647220fb2560a043303e1f704c7",
+    "existing_source_path": "PA-1231-marigold-paving-proxy/FlagstoneCourtyard-PA112-LOD1.glb",
+    "bytes": 2739148,
+    "used_in_scene": true
+  },
+  {
+    "label": "Existing tree visual accents",
+    "archive": "PA-1231-greenery/PA-1231-Greenery-CreekGarden.zip",
+    "archive_sha256": "c9f8bf327818ee500f7afe7f2ea4120ba5090923b827e3ce255e56d78ae8ceb2",
+    "member": "CreekGarden_LOD1.glb",
+    "member_sha256": "35f377fefb885f9ccd40bc8354166eb75da91d53f7cfd262f7e11eebff7127af",
+    "existing_source_path": "PA-1231-greenery/pack/CreekGarden_LOD1.glb",
+    "bytes": 2587416,
+    "used_in_scene": true
+  },
+  {
+    "label": "Existing upper terrace color scan",
+    "archive": "PA-1231-small-cobble/PA-117-Damp-Rounded-Cobbles.zip",
+    "archive_sha256": "63bbaf518ef9c3e441df3d6f08fa4ebc6e2447728af0737c27a380592d41df01",
+    "member": "sources/diffuse.jpg",
+    "member_sha256": "f94093b25b9512640c3fc82544975bdeaf47170d0fb494e2a30e78b7f011adcf",
+    "existing_source_path": "PA-1231-small-cobble/sources/diffuse.jpg",
+    "bytes": 816855,
+    "used_in_scene": true
+  },
+  {
+    "label": "Existing upper terrace normal scan",
+    "archive": "PA-1231-small-cobble/PA-117-Damp-Rounded-Cobbles.zip",
+    "archive_sha256": "63bbaf518ef9c3e441df3d6f08fa4ebc6e2447728af0737c27a380592d41df01",
+    "member": "sources/normal-gl.jpg",
+    "member_sha256": "8be67fdfdf42afabf8e35a44f2521db94fe2555d10e7bd48d5514529935338d3",
+    "existing_source_path": "PA-1231-small-cobble/sources/normal-gl.jpg",
+    "bytes": 1091575,
+    "used_in_scene": true
+  },
+  {
+    "label": "Existing upper terrace roughness scan",
+    "archive": "PA-1231-small-cobble/PA-117-Damp-Rounded-Cobbles.zip",
+    "archive_sha256": "63bbaf518ef9c3e441df3d6f08fa4ebc6e2447728af0737c27a380592d41df01",
+    "member": "sources/roughness.jpg",
+    "member_sha256": "a6f3a2ccf167afc130141c9d5436e07efc29c85fa622bdff95b09a6779edf475",
+    "existing_source_path": "PA-1231-small-cobble/sources/roughness.jpg",
+    "bytes": 622007,
+    "used_in_scene": true
+  }
+]

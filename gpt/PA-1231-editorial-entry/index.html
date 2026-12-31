@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>THE WING OF PEACE · 独立风景选集</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Microsoft Yahei",sans-serif;background:#091521;color:#F7F4EA}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#091521;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{position:relative;isolation:isolate;width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-width:0;min-height:0;overflow:hidden}
+#art{position:absolute;inset:0;pointer-events:none}#art svg{display:block;width:100%;height:100%}
+#stage button{visibility:hidden;position:absolute;z-index:2;cursor:pointer;background:transparent;color:transparent;border:0;border-radius:2px;padding:0;font:inherit;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage.ready button{visibility:visible}#stage button:focus-visible{outline:2px solid #F4C7AA;outline-offset:1px}
+#stage button:hover{box-shadow:inset 0 -1px 0 #F4C7AA}
+#announce{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+noscript{position:absolute;inset:1rem auto auto 1rem;color:#eee}
+noscript a{color:#F4C7AA}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="stage" aria-label="独立风景展示入口；可在两张静态风景间切换">
+<div id="art" aria-hidden="true"></div><button id="coast" type="button" aria-label="海岬暮光 Northglass Coast" aria-pressed="true"></button>
+<button id="city" type="button" aria-label="雨夜街景 Rainline Row" aria-pressed="false"></button><button type="button" aria-expanded="false" id="info" aria-label="作品说明 Notes"></button><output id="announce" aria-live="polite"></output>
+<noscript><p>这是独立普通静态美术展示。启用本地脚本可切换风景；也可以直接打开 <a href="views/coast-390x844.svg">海岬画板</a> 或 <a href="views/city-844x390.svg">城市画板</a>。</p></noscript>
+</main>
+<script src="data.js"></script><script src="layout.js"></script><script src="state.js"></script><script src="viewer.js"></script>
+<script>EntryViewer.mount(document,window,EntryLayout,EntryState);</script></body></html>

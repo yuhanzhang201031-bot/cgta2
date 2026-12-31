@@ -1,0 +1,44 @@
+/* Shrunken panels. body[data-hud]: 0 everything, 1 compact, 2 only the essentials. */
+.strike-hud { transition: opacity .25s, padding .25s; }
+.strike-hud.short { pointer-events: auto; cursor: pointer; padding: 1px 9px; font-size: 11px; line-height: 1.45; background: rgba(10, 16, 22, .32); opacity: .85; }
+.strike-hud.short b { font-weight: 600; }
+.strike-hud.short :is(span:not(.drop), .aside) { display: none; }
+.strike-hud.short br { display: none; }
+.strike-hud .aside { font-style: normal; }
+.strike-hud.short .drop { margin-left: 8px; }
+#hud .h-net { transition: opacity .6s; }
+#hud .h-net.calm { opacity: 0; }
+
+#hud .h-status { transition: opacity .25s; }
+#hud .h-status.calm { min-width: 0; padding: 4px 6px; opacity: .72; pointer-events: auto; cursor: pointer; background: rgba(0, 0, 0, .3); }
+#hud .h-status.calm .vname, #hud .h-status.calm .air-condition ul, #hud .h-status.calm .mods, #hud .h-status.calm .row { display: none; }
+#hud .h-status.calm .air-condition { display: block; }
+#hud .h-status.calm .air-condition svg { width: 30px; height: 34px; display: block; }
+#hud .h-status.calm .hp { width: 92px; }
+
+#hud .h-weapons.calm .w:not(.sel) { display: none; }
+#hud .h-weapons.calm .w:only-child, #hud .h-weapons.calm:not(:has(.sel)) .w.primary { display: grid; }
+#hud .h-weapons.calm { min-width: 0; }
+
+body:not([data-hud="0"]) #hud .h-manifest:not([open]) summary { min-height: 0; line-height: 26px; font-size: 11px; padding: 0 9px; opacity: .8; }
+body.touch:not([data-hud="0"]) #hud .h-manifest:not([open]) summary { line-height: 34px; }
+
+body[data-hud="2"] #hud :is(.h-manifest, .h-net, .h-mini:not(.big), .h-caps) { display: none; }
+body[data-hud="2"] .strike-hud.short { opacity: 0; }
+body[data-hud="2"] #hud .h-top .bar { display: none; }
+body[data-hud="2"] #hud .h-status.calm { opacity: .4; }
+
+#hud .h-status.calm { width: auto; min-width: 0 !important; max-width: none; }
+body.touch #hud .h-status.calm { background: none; padding: 0; }
+#hud .h-status.calm .air-condition { width: auto; min-width: 0; padding: 0; margin: 0; }
+/* phones: the buttons along the top come first; the line sits under them */
+body.touch:not([data-hud="0"]) .strike-hud { font-size: 11px; padding: 3px 9px; max-width: min(46vw, 330px); }
+body.touch:not([data-hud="0"]) .strike-hud.short { font-size: 10px; padding: 0 7px; }
+@media (max-height: 540px) and (min-width: 541px) {
+  body.touch:not([data-hud="0"]) .strike-hud { top: 76px; left: 54%; }
+  body.touch:not([data-hud="0"]) #hud .h-weapons { left: 44px; top: 91px; }
+}
+@media (max-width: 540px) {
+  body.touch:not([data-hud="0"]) .strike-hud { top: 84px; left: 50%; max-width: 46vw; }
+  body.touch:not([data-hud="0"]) .strike-hud.short { top: 80px; white-space: normal; }
+}

@@ -24,6 +24,7 @@ export const LOAD_ORDER: LoadName[] = ['clean', 'light', 'half', 'full'];
 const WORLD_Y = { x: 0, y: 1, z: 0 };
 
 /** One aircraft flown by the post-stall model. */
+const CALM = 1, CALM_TIME = 0.8;
 export class PhysicsFlight {
   readonly body: FlightBody;
   readonly watch = new ManeuverWatch();
@@ -47,6 +48,20 @@ export class PhysicsFlight {
     // rotation for take-off and the nose-high roll after touchdown belong to this model; the classic model takes
     // over once the nose wheel is down and the aircraft is slow
     return s.speed > st * 0.9 && (inp.pitch > 0.05 || s.pitch > 0.015);
+  }
+
+  /** Pitch rate averaged over the last second or so: a steady pull, as opposed to the nose hunting around the aim point. */
+  private steady = 0;
+  /**
+   * The mouse-aim instructor (airAutopilot) steers on the angle alone, and this model answers with a lag, so the nose
+   * kept nodding a degree or two around the aim point, most visibly right after take-off. Oppose the nodding; a
+   * steady turn or loop keeps its full rate.
+   */
+  calm(inp: Pick<Input, 'pitch'>, dt: number, gain = CALM, tau = CALM_TIME) {
+    if (!this.active) { this.steady = 0; return; }
+    const q = this.body.w.y;
+    this.steady += (q - this.steady) * (1 - Math.exp(-dt / tau));
+    inp.pitch = clamp(inp.pitch - gain * (q - this.steady), -1, 1);
   }
 
   /** Forget the state (checkpoint reset, aircraft change). */

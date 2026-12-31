@@ -253,7 +253,7 @@ export const EN: Record<string, string> = {
   'ct.touch2': 'Steering: hold ◀ or ▶ to turn; release to go straight (aircraft: ▲ ▼ pitch, ⟲ ⟳ roll). Lifting a finger or leaving the app releases them.',
   'ct.touch3': 'Aim: drag anywhere on the open screen with another finger. You can steer, aim, zoom and fire at the same time.',
   'ct.touch4': 'Ships: tap a weapon group along the bottom, then FIRE; SALVO fires every compatible group. ZOOM opens binoculars, + − change magnification. Play in landscape.',
-  'help.all.h': 'All vehicles', 'help.all': '<b>Mouse</b> aim / look · <b>LMB</b> fire · <b>Space</b> secondary weapon or salvo · <b>R</b> next weapon · <b>T</b> lock target · <b>V</b> camera · <b>C</b> free look · <b>Tab</b> scoreboard · <b>M</b> map · <b>Enter</b> chat · <b>Esc</b> menu · <b>H</b> this help',
+  'help.all.h': 'All vehicles', 'help.all': '<b>Mouse</b> aim / look · <b>LMB</b> fire · <b>Space</b> secondary weapon or salvo · <b>R</b> next weapon · <b>T</b> lock target · <b>V</b> camera · <b>C</b> free look · <b>Tab</b> scoreboard · <b>M</b> map · <b>Enter</b> chat · <b>Esc</b> menu · <b>H</b> this help · <b>N</b> display full / compact / minimal',
   'fp.flow': 'Freestyle [J]',
   'fp.flowOn': 'Freestyle: on [J]',
   'fp.model.physics': "Flight model: Physics",
@@ -428,6 +428,7 @@ export const EN: Record<string, string> = {
   // respawn / menus / results
   'rs.title': 'Select vehicle', 'rs.menu': 'Menu', 'rs.board': 'Scoreboard', 'rs.deploy': 'Deploy', 'rs.deploying': 'Deploying…', 'rs.readyIn': 'Ready in {s}s', 'rs.ready': 'Ready',
   'rs.start': 'Start', 'rs.inAir': 'In the air', 'rs.runway': 'On the runway',
+  'hud.full': 'Display: full', 'hud.compact': 'Display: compact', 'hud.minimal': 'Display: minimal',
   'gm.paused': 'Menu', 'gm.offline': 'The offline battle keeps running while this menu is open.', 'gm.online': 'The battle continues while this menu is open.',
   'gm.resume': 'Resume', 'gm.hangar': 'Return to hangar (respawn)', 'gm.leave': 'Leave battle',
   'ch.placeholder': 'Message everyone · Enter to send · Esc to cancel',

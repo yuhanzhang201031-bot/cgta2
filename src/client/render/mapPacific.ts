@@ -6,8 +6,13 @@ import { RNG } from '../../shared/noise';
 import { Surf } from '../../shared/world';
 import type { Terrain } from './terrain';
 import type { Water } from './water';
+import {
+  addBreakers, loadPacificPattern, paintReefContact, pacificEmission,
+  pacificHeader, pacificSlope, waveCutBasalt, wetBasalt,
+} from './pacificBreakers';
 
 const header = /* glsl */ `
+${pacificHeader}
 varying vec3 d3Point;
 varying float d3Up;
 uniform float d3Ready;
@@ -25,6 +30,8 @@ uniform sampler2D d3Caldera;
 const ground = /* glsl */ `
 vec2 d3Slope = vec2(0.0);
 float d3Glow = 0.0;
+vec2 b2Dx = dFdx(d3Point.xz);
+vec2 b2Dy = dFdy(d3Point.xz);
 if (d3Ready > 0.5) {
   vec2 p = d3Point.xz;
   float y = d3Point.y;
@@ -74,6 +81,7 @@ if (d3Ready > 0.5) {
   float fissures = dome.b + clamp(scoria * 0.39 + grain.b * 0.37, -0.38, 0.19);
   d3Glow = cone * land * chilled * smoothstep(0.27, 0.87, fissures) * smoothstep(0.04, 0.26, dome.b);
   basalt *= 1.0 - smoothstep(0.04, 0.34, dome.b) * 0.61;
+  ${pacificSlope}
   island = mix(island, basalt, crust);
   float strength = land * smoothstep(-3.5, -0.35, y);
   #ifdef D1_PACIFIC
@@ -101,7 +109,7 @@ function addGround(terrain: Terrain, water: Water, low: boolean, uniforms: Recor
   const mat = terrain.material;
   const previous = mat.onBeforeCompile;
   const key = mat.customProgramCacheKey.bind(mat);
-  mat.customProgramCacheKey = () => key() + (low ? '-pacific-d3-low' : '-pacific-d3');
+  mat.customProgramCacheKey = () => key() + (low ? '-pacific-d3-b2-low' : '-pacific-d3-b2');
   mat.onBeforeCompile = function(shader, renderer) {
     previous.call(this, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -112,7 +120,7 @@ function addGround(terrain: Terrain, water: Water, low: boolean, uniforms: Recor
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ground)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         normal = normalize(normal + mat3(viewMatrix) * vec3(d3Slope.x, 0.0, d3Slope.y));
-        totalEmissiveRadiance += vec3(1.37, 0.118, 0.005) * d3Glow * (0.37 + d3Glow);`);
+        ${pacificEmission}`);
   };
   mat.needsUpdate = true;
   const sea = water.material;
@@ -123,20 +131,17 @@ function addGround(terrain: Terrain, water: Water, low: boolean, uniforms: Recor
     sea.uniforms.d3Island = uniforms.d3Island;
     sea.fragmentShader = 'uniform float d3Ready; uniform sampler2D d3Island;\n' +
       sea.fragmentShader.replace(insertion, shoals + insertion);
+    addBreakers(sea, uniforms, low);
     sea.needsUpdate = true;
   }
 }
 
 // Island tree positions, geometry and distant impostors now share Forest.
-function reefs(terrain: Terrain, low: boolean) {
+function reefs(terrain: Terrain, low: boolean, uniforms: Record<string, THREE.IUniform>, water: Water) {
   const world = terrain.w;
   const scan = low ? coast['48'] : coast['126'];
-  const rocks = new THREE.BufferGeometry();
-  rocks.setAttribute('position', new THREE.Float32BufferAttribute(scan.verts, 3));
-  rocks.scale(0.01, 0.01, 0.01);
-  rocks.setIndex(scan.tris);
-  rocks.computeVertexNormals();
-  const stone = new THREE.MeshStandardMaterial({ roughness: 0.72, side: THREE.DoubleSide });
+  const rocks = waveCutBasalt(scan.verts, low);
+  const stone = wetBasalt(uniforms, water.material.uniforms.time);
   const rng = new RNG(world.def.seed + 3127);
   const mesh = new THREE.InstancedMesh(rocks, stone, low ? 142 : 284);
   mesh.name = 'D3 littoral outcrops';
@@ -215,11 +220,14 @@ export async function installPacificLandscape(terrain: Terrain, water: Water): P
       uniforms[layers[i]] = { value: texture };
     });
   });
+  pending.push(loadPacificPattern(loader, uniforms, loaded));
   addGround(terrain, water, low, uniforms);
   try {
     await Promise.all(pending);
     if (released) return;
-    scenery.push(reefs(terrain, low));
+    const outcrops = reefs(terrain, low, uniforms, water);
+    scenery.push(outcrops);
+    paintReefContact(water.material, outcrops, low, loaded);
     terrain.group.add(...scenery);
     ready.value = 1;
   } catch (error) {

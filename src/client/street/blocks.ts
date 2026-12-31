@@ -129,6 +129,9 @@ export class Blocks {
   this.dust=new Dust(group,low?20:42);
  }
  tag(g:T.BufferGeometry,b:Building){this.owners.set(g,b)}
+ /** Lots drawn as instanced models (render/metroTowers.ts) have no baked mesh here: `show` gets the part that stands. */
+ private models=new Map<Building,(part:number)=>void>();
+ standin(b:Building,show:(part:number)=>void){if(allowed.has(b.type)){this.spans.set(b,[]);this.models.set(b,show)}}
  tile(g:T.BufferGeometry,parts:T.BufferGeometry[]){
   let off=0;
   for(const p of parts){
@@ -169,7 +172,7 @@ export class Blocks {
  }
  /** Hide the lot's baked mesh: the physics pieces are drawn in its place. Restored by reset(). */
  hideOriginal(b:Building){
-  if(this.hidden.has(b))return;this.hidden.add(b);
+  if(this.hidden.has(b))return;this.hidden.add(b);this.models.get(b)?.(0);
   for(const span of this.spans.get(b)??[]){
    const {offset,size}=span,pos=span.geo.getAttribute('position') as T.BufferAttribute,a=pos.array as Float32Array;
    const col=span.geo.getAttribute('color') as T.BufferAttribute;
@@ -202,6 +205,7 @@ export class Blocks {
   // The existing scene height, collision and transition timing are unchanged.
   const relief=phase===1?crownArt(b,original).gap:0;
   st.phase=phase;st.last=this.clock;st.due=Infinity;st.chips=[];st.wear=[];
+  this.models.get(b)?.(phase===0?1:phase===1?Math.max(.05,(h-relief)/original):0);
   for(const span of this.spans.get(b)!){
    const {offset,size}=span,pos=span.geo.getAttribute('position') as T.BufferAttribute,col=span.geo.getAttribute('color')as T.BufferAttribute;
    const a=pos.array as Float32Array,c=col.array as Float32Array;
@@ -237,6 +241,7 @@ export class Blocks {
   const shift=h-b.h;
   if(b.h===high)this.dust.add(this.clock,b,true);
   if(this.room)this.room.buildings[n].h=h;b.h=h;
+  this.models.get(b)?.(Math.max(0,(h-relief)/original));
   for(const s of this.spans.get(b)!){
    const p=s.geo.getAttribute('position')as T.BufferAttribute,a=p.array as Float32Array;
    for(let j=1;j<s.size;j+=3)a[s.offset+j]=s.base![j]+h-original-relief;
@@ -299,6 +304,7 @@ export class Blocks {
   for(const st of this.states.values())if(st.phase)this.change(st,0);
   // lots the physics took over: put the baked mesh and the original height back
   for(const b of this.hidden){
+   this.models.get(b)?.(1);
    for(const span of this.spans.get(b)??[]){
     if(!span.base)continue;
     const pos=span.geo.getAttribute('position') as T.BufferAttribute,col=span.geo.getAttribute('color') as T.BufferAttribute;

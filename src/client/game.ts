@@ -193,6 +193,8 @@ export class Game {
   /** airfield strike: bombing runs each team's airfield has taken (undefined when the objective is off) */
   afHits?: number[];
   private strikeEl: HTMLElement | null = null;
+  /** The objective line, for the part of the display that decides how much of it to show. */
+  get strikePanel() { return this.strikeEl; }
   // match state
   code: string; opts: RoomOpts; pid: number; team: number;
   players: PlayerInfo[] = []; tickets = [0, 0]; maxTickets = 1; timeLeft = 0;
@@ -1054,6 +1056,7 @@ export class Game {
       if (settings.airControl === 'mouse' && !c.freeLook) {
         const ap = airAutopilot(s, this.aimDir);
         inp.pitch = ap.pitch; inp.roll = ap.roll; inp.yaw = ap.yaw;
+        if (this.pf && this.pfState === s && !s.onGround) this.pf.calm(inp, dt);
       }
       if (c.pitch) inp.pitch = c.pitch;
       if (c.roll && !(settings.airControl === 'mouse' && this.input.touchActive && false)) inp.roll = c.roll;
@@ -2166,8 +2169,8 @@ export class Game {
       lines.push(front ? `<b>${airFrontGoal(this.opts, this.team, this.afHits!)}</b>` : `<b>${t('sk.goal', { e: this.afHits![1 - this.team] ?? 0, o: this.afHits![this.team] ?? 0, n: AIRFIELD_HITS })}</b>`);
       if (!front) lines.push(`<span class="${ns.ok ? 'ok' : 'dim'}">${ns.ok ? t('sk.nukeOk', { lead: ns.lead }) : t('sk.nukeNo', { need: ns.need, lead: ns.lead })}</span>`);
     }
-    if (info) lines.push(`<span class="${info.onTarget ? 'ok' : 'warn'}">${t(slot?.kind === 'bomb' && slot.missile.nuke ? 'sk.dropNuke' : 'sk.drop', { s: info.t.toFixed(1), km: (info.dist / 1000).toFixed(1) })}${info.onTarget ? ' · ' + t('sk.onTarget') : ''}</span>`);
-    const html = lines.join('<br>');
+    if (info) lines.push(`<span class="drop ${info.onTarget ? 'ok' : 'warn'}">${t(slot?.kind === 'bomb' && slot.missile.nuke ? 'sk.dropNuke' : 'sk.drop', { s: info.t.toFixed(1), km: (info.dist / 1000).toFixed(1) })}${info.onTarget ? ' · ' + t('sk.onTarget') : ''}</span>`);
+    const html = lines.join('<br>').replace(/(（[^）]*）|\s\([^)]*\))(?=<\/b>)/, '<i class="aside">$1</i>');
     if (this.strikeEl.innerHTML !== html) this.strikeEl.innerHTML = html;
     this.strikeEl.style.display = lines.length && !document.querySelector('.respawn-screen, .gmenu-screen') ? 'block' : 'none';
   }

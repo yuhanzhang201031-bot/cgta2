@@ -10,8 +10,10 @@ import type { Graphics } from '../../settings';
 import { saplings, sprigAtlas } from '../grove';
 import { facadeTexture, roadTexture, roofTexture } from '../textures';
 
+import { G4Shelf, G4Slot, pickOffice } from './g4Slot';
+
 const CELL = 800, TREE = 400;
-interface Cell { x: number; z: number; group: THREE.Group; tile: LandTile; dispose(): void }
+interface Cell { office?: G4Slot; x: number; z: number; group: THREE.Group; tile: LandTile; dispose(): void }
 interface TreeCell extends Cell { sets: { mid: THREE.InstancedMesh; far: THREE.InstancedMesh }[]; near: boolean; radius: number; y: number }
 
 /** Walls, a flat or ridged roof and gables of any building, drawn from one 30-vertex block per instance. */
@@ -150,6 +152,7 @@ export class BigScenery {
   group = new THREE.Group();
   private cells = new Map<string, Cell>();
   private trees = new Map<string, TreeCell>();
+  private offices?: G4Shelf;
   private mats: { m: THREE.MeshStandardMaterial; depth: THREE.Material };
   private road: THREE.Material[]; private concrete: THREE.Material; private leaf: THREE.MeshStandardMaterial; private twig: THREE.MeshStandardMaterial;
   private geo: { mid: THREE.BufferGeometry[]; far: THREE.BufferGeometry[] };
@@ -164,6 +167,8 @@ export class BigScenery {
     this.range = q === 'low' ? { buildings: 2400, roads: 900, trees: 500, mid: 60 } : q === 'medium' ? { buildings: 4000, roads: 1300, trees: 700, mid: 110 } : { buildings: 6400, roads: 2000, trees: 900, mid: 170 };
     this.group.name = 'big-scenery';
     this.mats = buildingMaterials(night);
+    // Modelled office towers for the tallest block of each cell, near the camera only (the strait map is a present-day one).
+    if (q === 'high' && w.def.tiles === 'map200') this.offices = new G4Shelf(night);
     const ribbon = (kind: Parameters<typeof roadTexture>[0]) => new THREE.MeshStandardMaterial({ map: roadTexture(kind), roughness: 0.93, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
     this.road = [ribbon('highway'), ribbon('road'), ribbon('street'), ribbon('dirt')];
     this.concrete = new THREE.MeshStandardMaterial({ color: 0xa9a69d, roughness: 0.9 });
@@ -218,6 +223,7 @@ export class BigScenery {
     for (const [k, c] of this.cells) {
       const d = Math.hypot(cam.x - (c.x + .5) * CELL, cam.z - (c.z + .5) * CELL);
       if (d > rB * 1.15 + CELL || !this.w.store.land.has(c.tile.z * 128 + c.tile.x)) { this.group.remove(c.group); c.dispose(); this.cells.delete(k); continue; }
+      c.office?.update(cam);
       const near = d < this.range.roads + CELL && agl < 2500;
       for (const o of c.group.children) if (o.userData.road !== undefined) o.visible = near;
     }
@@ -236,7 +242,19 @@ export class BigScenery {
     group.position.set(ox, 0, oz); group.updateMatrixWorld(true);
     const list: Building[] = [];
     for (let i = 0; i < tile.own; i++) { const b = tile.buildings[i]; if (b.x >= ox && b.z >= oz && b.x < ox + CELL && b.z < oz + CELL) list.push(b); }
-    if (list.length) { const m = buildingMesh(list, ox, oz, this.mats, this.gfx.shadows > 0); group.add(m); own.push(m.geometry); this.stats.buildings += list.length; }
+    let office: G4Slot | undefined;
+    if (list.length) {
+      const site = this.offices && pickOffice(list);
+      const shadows = this.gfx.shadows > 0;
+      const m = buildingMesh(list, ox, oz, this.mats, shadows);
+      group.add(m);
+      own.push(m.geometry);
+      if (site && this.offices) {
+        office = new G4Slot(site, m.geometry, group, this.offices, shadows);
+        own.push(office);
+      }
+      this.stats.buildings += list.length;
+    }
     const h = (a: number, b: number) => this.w.heightAt(a, b);
     for (const [i, kinds] of [[0, [0]], [1, [1]], [2, [2, 3]], [3, [4]]] as [number, number[]][]) {
       const g = roadGeometry(tile.data, tile, ox, oz, kinds, h);
@@ -262,7 +280,7 @@ export class BigScenery {
       im.castShadow = this.gfx.shadows > 0; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); own.push(g, im);
     }
     this.group.add(group);
-    return { x, z, group, tile, dispose: () => { for (const o of own) o.dispose(); this.stats.buildings -= list.length; } };
+    return { x, z, group, tile, office, dispose: () => { for (const o of own) o.dispose(); this.stats.buildings -= list.length; } };
   }
 
   /** Trees where the lidar survey found canopy, as tall as it measured them. */
@@ -322,6 +340,7 @@ export class BigScenery {
   dispose() {
     for (const c of [...this.cells.values(), ...this.trees.values()]) c.dispose();
     this.cells.clear(); this.trees.clear();
+    this.offices?.dispose();
     for (const m of [this.mats.m, this.mats.depth, this.concrete, this.leaf, this.twig, ...this.road]) m.dispose();
     for (const g of [...this.geo.mid, ...this.geo.far]) g.dispose();
     for (const im of this.hero) { im.geometry.dispose(); im.dispose(); }

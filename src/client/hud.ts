@@ -1,6 +1,7 @@
 import { isDuelAir, isProp } from '../shared/duelair';
 import { duelKey } from './duelPlay';
 import {lookName,extraLook} from './formalAirLooks';
+import { HudFocus } from './hudFocus';
 import {confirmedManifest,manifestIdentity,snapshotCount} from './manifestView';
 import { aircraftStatus } from './air-status';
 import { EngineHud } from './engineHud';
@@ -63,6 +64,7 @@ export class Hud {
   /** Own radar screen; shows nothing where there is no radar. */
   readonly scope: RadarScope;
   private engine: EngineHud;
+  private focus: HudFocus;
 
   constructor(root: HTMLElement, public overlay: HTMLCanvasElement, public game: Game) {
     this.root = root;
@@ -81,6 +83,7 @@ export class Hud {
       own: () => this.ownAttitude() });
     this.engine = new EngineHud(() => game.input.actions.push('repair')); root.append(this.engine.el);
     this.manifest.addEventListener('pointerdown',e=>e.stopPropagation());
+    this.focus = new HudFocus(root, { status: this.status, weapons: this.weapons, net: this.net, manifest: this.manifest, mini: this.mini }, (s) => this.note(s));
     // weapon bar: selecting by tap/click; pointer events stop here so they never reach the aim surface
     this.wbar.addEventListener('pointerdown', (e) => {
       const b = (e.target as HTMLElement).closest('[data-i],[data-act]') as HTMLElement | null;
@@ -108,7 +111,7 @@ export class Hud {
     const look = extraLook(r.model.root?.userData?.formalAirId);
     return look ? lookName(look) : td(r.def.name);
   }
-  dispose() { this.scope.dispose(); }
+  dispose() { this.scope.dispose(); this.focus.dispose(); }
 
   /** Language switched: rebuild every cached text block on the next frame. */
   refreshLang() {
@@ -194,6 +197,7 @@ export class Hud {
     this.deck.update();
     this.updateStatus();
     this.updateRepair();
+    this.focus.update(g, dt, g.strikePanel);
     this.drawOverlay();
     this.drawMini();
     this.scope.update(g.inMatch && g.alive && g.kindKey === 'air' ? g.radar : null, dt, g.input.touchActive, g.radarExtra);

@@ -1,3 +1,4 @@
+import { hudLevel, hudLevelName, nextHudLevel } from './hudFocus';
 import { sensorsOf } from '../shared/radar/specs';
 import { engineRisk } from '../shared/engineOut';
 import { isDuelAir } from '../shared/duelair';
@@ -1187,7 +1188,7 @@ export class UI {
     this.set(`<div class="gmenu"><h2>${esc(t('gm.paused'))}</h2><p class="dim">${esc(t(this.host.connectionStatus() === 'local' ? 'gm.offline' : 'gm.online'))}</p>
       <button class="big primary" id="resume">${esc(t(fromRespawn ? 'ui.back' : 'gm.resume'))}</button>
       ${fromRespawn ? '' : `<button class="big" id="hangar">${esc(t('gm.hangar'))}</button>`}
-      <button class="big" id="settings">${esc(t('mm.settings'))}</button><button class="big" id="controls">${esc(t('mm.controls'))}</button><button class="big" id="fs">${esc(t('mm.fullscreen'))}</button>
+      <button class="big" id="settings">${esc(t('mm.settings'))}</button><button class="big" id="controls">${esc(t('mm.controls'))}</button><button class="big" id="fs">${esc(t('mm.fullscreen'))}</button><button class="big" id="hudlevel">${esc(hudLevelName(hudLevel()))}</button>
       <label class="field langpick"><span>🌐</span>${langSelect()}</label>
       <button class="big danger" id="leave">${esc(t('gm.leave'))}</button></div>`, 'gmenu-screen');
     this.bindLang(() => this.gameMenu(fromRespawn));
@@ -1196,6 +1197,7 @@ export class UI {
     this.on('#settings', 'click', () => this.settingsScreen(() => this.gameMenu(fromRespawn)));
     this.on('#controls', 'click', () => this.controls(() => this.gameMenu(fromRespawn)));
     this.on('#fs', 'click', () => import('./game').then((g) => g.toggleFullscreen()));
+    this.on('#hudlevel', 'click', () => { this.$('#hudlevel').textContent = hudLevelName(nextHudLevel()); });
     this.on('#leave', 'click', () => this.host.leaveBattle());
   }
 

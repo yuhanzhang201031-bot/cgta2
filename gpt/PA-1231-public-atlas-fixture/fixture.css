@@ -1,0 +1,9 @@
+/* Explicit developer test and missing-data UI. No substitute renders. */
+.fixture-banner{margin:16px 0 0;border-left:3px solid #edc4a5;background:#152630;padding:11px 14px;color:#e8d9ca;font-size:14px;line-height:1.6}
+.fixture-banner[data-mode="fixture"]{border-left-color:#f1b55c;color:#f1d6a4}
+.thumb-box{position:relative;width:88px;min-height:58px;display:grid;place-items:center;overflow:hidden;background:#09131b}
+.thumb-placeholder{color:#a6b7b7;text-align:center;font-size:11px;padding:3px}
+.missing{display:grid;place-items:center;min-height:170px;padding:18px;color:#becbd1;background:#09131b;border:1px dashed #465662;font-size:14px;line-height:1.6;text-align:center}
+[hidden]{display:none!important}
+.modes button:disabled{opacity:.4;cursor:not-allowed;border-bottom-color:transparent}
+@media(max-width:569px){.thumb-box{width:58px;min-height:47px}.thumb-placeholder{font-size:10px}.fixture-banner{font-size:13px;padding:9px 11px}}

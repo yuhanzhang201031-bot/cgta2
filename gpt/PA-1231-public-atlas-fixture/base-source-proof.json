@@ -1,0 +1,14 @@
+{
+  "scope": "prior independent civilian artwork directory source text only; original PA156/PA161 unchanged; no asset bytes",
+  "original_PA156_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+  "original_PA161_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+  "source_member_sha256": {
+    "model.js": "7d1bcea3714436e7180830af54da77bb25ad3de8ea6c7a5561c68467b0dd6826",
+    "style.css": "7af6e3a2557c74aeeaf11ab9b6d6e478218a646b15ce0b58cd84510e5d048148",
+    "viewer.js": "14bc52505b4346f127ab57d8562c806e983081a5f26f263f95df5983b57c836b",
+    "index.html": "9fb3b55b417516661c1ff3c4b084413bd4cc5b95b4a2f6bba7dc898d0219d45a",
+    "viewer-extension.js": "75a84abb021cd72454cb534026f9a5417ca674afecbf9e05e4e3e5fac5940a3e",
+    "model-extension.js": "3f531cc41425b1413aeaf78dbf94e0a21173928daf302f4bcb67c199d964b991",
+    "index-expanded.html": "dc7ab8f1364d2c415e8f6d46d6d54257b46ad7eedd6aadb41fe7264f57018dd7"
+  }
+}

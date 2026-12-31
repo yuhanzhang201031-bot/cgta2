@@ -1,0 +1,4 @@
+/* PA161 unavailable matched evidence is explicit, never display a duplicate/placeholder as render. */
+.missing-b{display:grid;place-items:center;min-height:170px;padding:18px;color:var(--muted);background:#09131b;border:1px dashed var(--brd);font-size:13px;text-align:center}
+.modes button:disabled{opacity:.42;cursor:not-allowed;border-bottom-color:transparent}
+.missing-b[hidden]{display:none!important}

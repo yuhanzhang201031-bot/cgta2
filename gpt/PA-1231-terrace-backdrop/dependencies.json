@@ -1,0 +1,35 @@
+{
+  "base_file": "PA-1231-terrace-art/Terrace-Courtyard-PA155-deliver.blend",
+  "base_sha": "c0e911f83d8d43301d1939b5048d36ba736623addc26062969bdea16efde3a65",
+  "base_zip": "PA-1231-terrace-art/PA-155-Terrace-Courtyard.zip",
+  "base_zip_sha": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+  "sources": [
+    {
+      "label": "meridian",
+      "archive": "PA-1231-department/PA-33-Meridian-Hall.zip",
+      "archive_sha256": "60983223ec20602e09ef28b6d978072e5cdae06e220919c8111d0caad84ec628",
+      "member": "Meridian-Far.glb",
+      "member_sha256": "60e89adf2afb3850245cd34e0de39da2c65d6a1c1e2758ce738d63dbfbb14d39",
+      "bytes": 735212,
+      "existing_file": "PA-1231-department/Meridian-Far.glb"
+    },
+    {
+      "label": "library",
+      "archive": "PA-1231-library/PA-1231-潮汐图书馆.zip",
+      "archive_sha256": "f6b8144e330dd801eb2b1b5becc14cbdb2320c8322cd6ed709c636c70e07e943",
+      "member": "models/LOD1.glb",
+      "member_sha256": "24797e08980b6e0c9537726042abc845335a08eb2de275316a86828bb2c8edcf",
+      "bytes": 364988,
+      "existing_file": "PA-1231-library/models/LOD1.glb"
+    },
+    {
+      "label": "marigold",
+      "archive": "PA-1231-marigoldclose/PA-97-MarigoldClose.zip",
+      "archive_sha256": "11a6fbe7994c4a59c48b61b3d0f7aee3afd43f7f2fe2a98bddd2b3909fe05069",
+      "member": "MarigoldClose-LOD1.glb",
+      "member_sha256": "9b34be2aadbd7ebd33ce4567b6d91aba31b78358fa83f700e9f265aeb82edbdb",
+      "bytes": 5608168,
+      "existing_file": "PA-1231-marigoldclose/MarigoldClose-LOD1.glb"
+    }
+  ]
+}

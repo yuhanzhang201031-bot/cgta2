@@ -5,8 +5,10 @@
 //       （src/shared/buildingShape.ts，按画面形状、整段都查）。
 // 外形：楼在画面里的样子，两种来源：
 //   默认：src/client/render/env.ts 的 building()（市区中心的高楼走 street/metroArt.ts），在 Node 里直接生成三角形，
-//         用 three 的射线去量。要装了 three（npm ci）才能跑。GPT 换了模型以后，改 visualMesh() 让它返回新模型
-//         在世界坐标里的几何体即可，脚本其余部分不用动。
+//         用 three 的射线去量。要装了 three（npm ci）才能跑。
+//         都市图的商业街和公寓楼从 V180 起画的是 GPT 的模型：由 metroBlocks.ts 自己认领地块、摆位置（和画面同一段代码），
+//         店铺用近处那一档模型（metroModels/*.bin），公寓楼用远处那一档（models.json）。办公楼群（metroTowers.ts）还没接进来，
+//         这里量的仍是换模型以前的样子。以后再换模型，改 modelled() 即可，脚本其余部分不用动。
 //   --shapes：用 buildingShape.ts 里照 env.ts 抄的盒子和圆柱当外形（不用 three）。拿它量“新碰撞”只能看出采样误差，
 //         量“原来的碰撞”能看出原来差在哪；这个来源是我照代码抄的，不是画面本身，结论要用默认来源再核一遍。
 //
@@ -15,10 +17,13 @@
 //       早了多少米（看不见的墙）、晚了多少米，或者根本没撞（穿模）。
 //   擦外：贴着这面、离外形 3 米平行飞过，不该撞。撞了 = 看不见的墙。
 //   擦内：离外形 3 米、在里面平行飞过，该撞。没撞 = 穿模。
+// 再加一种：
+//   掠顶：从楼顶上方 3 米平飞过去（这条线上看得见的最高处再高 3 米），不该撞。撞了 = 楼顶上看不见的墙。
 //
 // 用法：npx tsx scripts/mapplay/building-sweep.ts [地图,地图|all] [输出.json] [--shapes] [--old-only]
 // 新地图：在 maps.ts 里登记以后，把地图 id 写在第一个参数里即可。
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import * as nodeModule from 'node:module';
 import { Vector3 } from 'three';
 import { MAP_BY_ID, MAPS } from '../../src/shared/maps';
 import { FRONT_MAPS } from '../../src/shared/airfrontMaps';
@@ -26,6 +31,7 @@ import { buildWorld, type Building, type World } from '../../src/shared/world';
 import { VEHICLES } from '../../src/shared/vehicles';
 import { airContact, newState } from '../../src/shared/physics';
 import { shapeHit, shapedWorlds, solidsOf, type Solid } from '../../src/shared/buildingShape';
+import { isShopLot } from '../../src/shared/metroShops';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const useShapes = process.argv.includes('--shapes'), oldOnly = process.argv.includes('--old-only');
@@ -47,16 +53,49 @@ async function loadVisual() {
   try {
     const THREE: any = await import('three');
     if (!THREE.Raycaster) throw new Error('three 不全（可能是替身），用 --shapes');
+    // 画面代码会引用图片和 .bin，Node 不认识；这里只要几何体，给它们空地址
+    (nodeModule as any).registerHooks?.({ load(url: string, ctx: any, next: any) { return /\.(css|webp|png|jpg|svg|bin)(\?url)?$/.test(url) ? { format: 'module', source: 'export default "";', shortCircuit: true } : next(url, ctx); } });
     const env: any = await import('../../src/client/render/env');
     const noise: any = await import('../../src/shared/noise');
     const Cls = Object.values(env).find((v: any) => typeof v === 'function' && v.prototype && typeof v.prototype.building === 'function') as any;
     if (!Cls) throw new Error('env.ts 里找不到画楼的 building()');
+    const { MetroBlocks }: any = await import('../../src/client/render/metroBlocks');
+    const models = JSON.parse(readFileSync('src/client/render/metroModels/models.json', 'utf8'));
+    const shape = new Map<string, any>();
+    /** 一种模型的三角形（模型自己的坐标） */
+    const model = (id: string, close: boolean) => {
+      let g = shape.get(id); if (g) return g;
+      const pos: number[] = [], { head, far } = models[id];
+      if (close) {
+        const f = readFileSync(`src/client/render/metroModels/${id}.bin`), buf = f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength) as ArrayBuffer;
+        for (const m of head.meshes) {
+          const p = new Int16Array(buf, m.p, m.n * 4), ix = m.w === 4 ? new Uint32Array(buf, m.x, m.i) : new Uint16Array(buf, m.x, m.i);
+          for (let i = 0; i < m.i; i++) for (let k = 0; k < 3; k++) pos.push(p[ix[i] * 4 + k] * head.scale);
+        }
+      } else for (const j of far.i) pos.push(far.p[j * 3], far.p[j * 3 + 1], far.p[j * 3 + 2]);
+      g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); shape.set(id, g);
+      return g;
+    };
+    const blocks = new WeakMap<World, any>();
+    /** 这块地画的是模型：返回摆好的几何体。不是就返回 null */
+    const modelled = (w: World, b: Building): any[] | null => {
+      if (w.def.id !== 'metro') return null;
+      let mb = blocks.get(w); if (!mb) blocks.set(w, (mb = new MetroBlocks(w.buildings, false, true, true, false)));
+      const count = () => Object.entries(mb.sheets).map(([id, s]: any) => [id, s.list.length] as const), before = Object.fromEntries(count());
+      if (!mb.claim(b)) return null;
+      const out: any[] = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+      for (const [id, n] of count()) for (const t of mb.sheets[id].list.slice(before[id], n)) {
+        M.compose(new THREE.Vector3(t.x, t.y, t.z), Q.setFromAxisAngle(up, t.turn), new THREE.Vector3(t.sx, t.sy, t.sz));
+        out.push(model(id, isShopLot(w, b)).clone().applyMatrix4(M));
+      }
+      return out;
+    };
     const ray = new THREE.Raycaster();
     meshOf = (w, b) => {
-      const parts: any[] = [];
+      const parts: any[] = modelled(w, b) ?? [];
       const self = { w, gfx: { effects: 'high', shadows: 1 }, night: false };
       const add = (bb: Building, _mk: string, g: any) => { const c = g.index ? g.toNonIndexed() : g; c.rotateY(bb.rot); c.translate(bb.x, bb.y, bb.z); parts.push(c); };
-      try { Cls.prototype.building.call(self, b, add, new noise.RNG(w.def.seed + 17)); } catch { return null; }
+      if (!parts.length) try { Cls.prototype.building.call(self, b, add, new noise.RNG(w.def.seed + 17)); } catch { return null; }
       if (!parts.length) return null;
       const pos: number[] = [];
       for (const g of parts) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) pos.push(p.getX(i), p.getY(i), p.getZ(i)); }
@@ -114,9 +153,9 @@ function flyHit(w: World, b: Building, o: Vector3, d: Vector3, far: number) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-interface Tally { through: number; early: number; late: number; ghost: number; wall: number; ghostSkim: number; worstEarly: number; worstLate: number }
-const tally = (): Tally => ({ through: 0, early: 0, late: 0, ghost: 0, wall: 0, ghostSkim: 0, worstEarly: 0, worstLate: 0 });
-const bad = (t: Tally) => t.early + t.late + t.ghost + t.wall + t.ghostSkim > 0;
+interface Tally { through: number; early: number; late: number; ghost: number; wall: number; ghostSkim: number; roof: number; worstEarly: number; worstLate: number }
+const tally = (): Tally => ({ through: 0, early: 0, late: 0, ghost: 0, wall: 0, ghostSkim: 0, roof: 0, worstEarly: 0, worstLate: 0 });
+const bad = (t: Tally) => t.early + t.late + t.ghost + t.wall + t.ghostSkim + t.roof > 0;
 
 /** 一栋楼四面飞一遍，返回 [原来的碰撞, 新碰撞] 的统计 */
 function sweep(wOld: World, wNew: World | null, b: Building, vis: Hit, visTop: number): Tally[] {
@@ -169,6 +208,19 @@ function sweep(wOld: World, wNew: World | null, b: Building, vis: Hit, visTop: n
       }
     }
   }
+  // 掠顶：先从上往下量这条线上看得见的最高处
+  const down = new Vector3(0, -1, 0);
+  for (const [along, half, side, sideHalf] of [[ax, b.w / 2, az, b.d / 2], [az, b.d / 2, ax, b.w / 2]] as const) for (const lat of [-0.6, 0, 0.6]) {
+    const reach = half + 15, sky = visTop + 60;
+    let top = -Infinity;
+    for (let t = -reach; t <= reach; t += 1) for (const e of [-0.5, 0, 0.5]) {
+      const o = ctr.clone().addScaledVector(along, t).addScaledVector(side, lat * sideHalf + e); o.y = sky;
+      const v = vis(o, down, sky - b.y); if (isFinite(v)) top = Math.max(top, sky - v);
+    }
+    if (top < ground + 3) continue; // 这条线上没有楼
+    const o = ctr.clone().addScaledVector(along, -reach).addScaledVector(side, lat * sideHalf); o.y = top + TOL.skim;
+    [wOld, wNew].forEach((w, k) => { if (!w) return; const c = flyHit(w, b, o, along, reach * 2); if (c >= 0 && isFinite(c)) res[k].roof++; });
+  }
   return res;
 }
 
@@ -195,7 +247,7 @@ async function main() {
       const T = (byType[b.type] ??= { n: 0, old: { ...tally(), bad: 0 }, neu: { ...tally(), bad: 0 } });
       T.n++;
       for (const [src, dst] of [[o, T.old], [nw, T.neu]] as const) {
-        for (const k of ['through', 'early', 'late', 'ghost', 'wall', 'ghostSkim'] as const) dst[k] += src[k];
+        for (const k of ['through', 'early', 'late', 'ghost', 'wall', 'ghostSkim', 'roof'] as const) dst[k] += src[k];
         dst.worstEarly = Math.min(dst.worstEarly, src.worstEarly); dst.worstLate = Math.max(dst.worstLate, src.worstLate);
       }
       if (bad(o)) { badOld++; T.old.bad++; }
@@ -204,7 +256,7 @@ async function main() {
     if (badNew) anyBadNew = true;
     const sec = ((performance.now() - t0) / 1000).toFixed(0);
     console.log(`\n== ${id}：${n} 栋。对不上的：原来的碰撞 ${badOld} 栋${wNew ? `，新碰撞 ${badNew} 栋` : ''}（${sec} 秒）`);
-    const line = (t: Tally & { bad: number }) => `${t.bad} 栋（早撞 ${t.early}，最多早 ${-t.worstEarly} 米；晚撞 ${t.late}，最多晚 ${t.worstLate} 米；穿过去 ${t.ghost}；贴边看不见的墙 ${t.wall}；贴里面穿模 ${t.ghostSkim}）`;
+    const line = (t: Tally & { bad: number }) => `${t.bad} 栋（早撞 ${t.early}，最多早 ${-t.worstEarly} 米；晚撞 ${t.late}，最多晚 ${t.worstLate} 米；穿过去 ${t.ghost}；贴边看不见的墙 ${t.wall}；贴里面穿模 ${t.ghostSkim}；楼顶上看不见的墙 ${t.roof}）`;
     for (const [t, v] of Object.entries(byType).sort((a, b) => b[1].old.bad - a[1].old.bad)) {
       if (!v.old.bad && !v.neu.bad) continue;
       console.log(`  ${t.padEnd(11)} 共 ${v.n}：原来 ${line(v.old)}${wNew ? `\n  ${''.padEnd(11)}         改后 ${line(v.neu)}` : ''}`);

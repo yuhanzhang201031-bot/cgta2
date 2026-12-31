@@ -12,8 +12,10 @@
 //   烟囱、灯塔：上细下粗的圆柱，原来是方盒子，四角有看不见的墙。
 //   油罐：圆柱加圆顶，原来是方盒子。
 //   房子、山间小屋：坡屋顶在盒子上面，按屋顶一半高补上。
+//   商业街：都市图离市中心最近的 110 块房屋地画的是店铺（V180），比原来的坡屋顶低约 10 米，形状在 metroShops.ts。
 // 市区中心的高楼用 street/metroArt.ts 的 metroBuilding() 画（放样的外壳），这里没法照抄，还用原来的盒子；
 // GPT 换了模型以后，用 building-sweep.ts 量一遍，再按新模型改这张表。
+import { isShopLot, shopSolids } from './metroShops';
 import type { Building, World } from './world';
 
 /** 在这些世界里飞机按形状撞楼（离线房间） */
@@ -41,6 +43,8 @@ function make(world: World, b: Building): Solid[] {
   if (metro) return [box(0, 0, w, d, 0, h)];
   switch (b.type) {
     case 'house': case 'shed': case 'chalet': {
+      // 都市图市中心的商业街：这些房屋地画的是两排店铺，不是坡屋顶的房子（metroShops.ts，和画质无关）
+      if (isShopLot(world, b)) return shopSolids(b);
       const rh = Math.min(w, d) * (b.type === 'chalet' ? 0.55 : 0.45);
       return [box(0, 0, w, d, 0, h), box(0, 0, w < d ? w * 0.5 : w, w < d ? d : d * 0.5, h, h + rh * 0.75)];
     }

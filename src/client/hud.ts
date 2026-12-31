@@ -177,11 +177,12 @@ export class Hud {
     const g = this.game;
     const r = g.kindKey === 'air' && g.inMatch && g.alive && g.cameraMode === 1 ? g.remotes.get(g.myEnt) : undefined;
     this.flight.classList.toggle('in-cockpit', !!(r?.model.cockpit && g.local));
-    if (!r?.model.cockpit || !g.local || r.model.cockpit.userData.rigSeat) { this.instruments.hide(); return; }
+    if (!r?.model.cockpit || !g.local || r.model.cockpit.userData.rigSeat) { this.instruments.hide(); this.scope.dock(false); return; }
     this.instruments.interiorDetail=settings.gfx.effects==='low'?1:0;
     // Real-type cockpit (interior, instruments, HUD) in every match, online and offline: only the own seat, display only.
     this.instruments.show(r.model.root, panelStyle(r.model.cockpit.userData.seatAs||g.myVid,r.model.skin), g.local, g.t, this.reducedMotion?.matches,undefined,
-      {id:r.model.cockpit.userData.seatAs||r.model.root.userData.formalAirId||g.myVid,seat:r.model.cockpit,hinge:r.model.canopyHinge});
+      {id:r.model.cockpit.userData.seatAs||r.model.root.userData.formalAirId||g.myVid,seat:r.model.cockpit,hinge:r.model.canopyHinge},this.scope.paintBoard);
+    this.scope.dock(this.instruments.hasRadar&&!!g.radar?.fitted);
   }
 
   update(dt: number) {

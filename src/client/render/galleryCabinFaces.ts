@@ -53,6 +53,8 @@ export type Inst=
 export type Face={id:string;name:string;theme:Theme;plates:[number,number,number,number][];inst:Inst[]};
 
 export const W=864,H=288;
+/** Canvas pixels per face unit: the board fills the screen, so the dials need more than the 864 units they are laid out in. */
+export const RES=2;
 const tau=Math.PI*2;
 const MONO='"DejaVu Sans Mono", ui-monospace, Consolas, "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Zen Hei Mono", monospace';
 const WORDS:Record<Lang,Record<string,string>>={
@@ -868,18 +870,29 @@ export function box(i:Inst):[number,number,number,number]{
  }
 }
 
+/** The screen of this board that shows the radar picture in flight, in face units; undefined where the type has none. */
+export function radarSlot(face:Face):[number,number,number,number]|undefined{
+ let best:[number,number,number,number]|undefined,rank=99;
+ const order:Page[]=['scope','chart','sys','data','hsi','eng'];
+ const offer=(p:Page,x:number,y:number,w:number,h:number)=>{const r=order.indexOf(p);if(r>=0&&r<rank&&Math.min(w,h)>=70){rank=r;best=[x,y,w,h];}};
+ for(const i of face.inst){
+  if(i.k==='mfd')offer(i.page,i.x,i.y,i.w,i.h);
+  else if(i.k==='wide'){const n=i.panes.length,gap=4,pw=(i.w-gap*(n-1))/n,top=i.tabs?16:0;i.panes.forEach((p,k)=>offer(p,i.x+k*(pw+gap),i.y+top,pw,i.h-top));}
+ }
+ return best;
+}
 export type FacePainter={background:()=>HTMLCanvasElement;draw:(c:Pen,bg:HTMLCanvasElement,f:Values)=>void};
 /** Static art is baked once into `make()`'s canvas; draw() repaints only the live parts. */
 export function facePainter(face:Face,make:()=>HTMLCanvasElement):FacePainter{
  const t=face.theme,ps=face.inst.map(i=>painter(i,t));
  return{
   background(){
-   const cv=make();cv.width=W;cv.height=H;const c=cv.getContext('2d')!;
+   const cv=make();cv.width=W*RES;cv.height=H*RES;const c=cv.getContext('2d')!;c.scale(RES,RES);
    rect(c,0,0,W,H,grad(c,0,H,t.panel[0],t.panel[1]));grain(c,t);
    for(const p of face.plates)platePanel(c,p,t);
    face.inst.forEach((i,k)=>{shadowUnder(c,i,t);ps[k]!.bg(c);});
    return cv;
   },
-  draw(c,bg,f){c.drawImage(bg,0,0);for(const p of ps)p.fg(c,f);}
+  draw(c,bg,f){c.drawImage(bg,0,0,W,H);for(const p of ps)p.fg(c,f);}
  };
 }

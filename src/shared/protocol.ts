@@ -20,6 +20,8 @@ export interface RoomOpts {
   timeLimit: number;    // seconds
   /** sky and light: 'map' keeps the map's own (optional so older clients still parse) */
   tod?: TimeOfDay;
+  /** radar rules: 'real', 'simple' (always sees what is in range and in the open) or 'off'. Left out, a local room has the real ones and an online room none */
+  radar?: 'real' | 'simple' | 'off';
   /** a period battle with its own tanks; local rooms only (room.ts drops it anywhere else) */
   front?: Front;
   frontSide?: 0 | 1;

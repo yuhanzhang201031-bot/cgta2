@@ -122,8 +122,14 @@ const LOOK_NATION: Record<string, string> = {
   su27: 'russia', su27ub: 'russia', su30sm: 'russia', su33: 'russia', j11b: 'china', j15: 'china',
   meteorf8: 'uk', mirage3c: 'france', t4: 'russia', h6k: 'china', tu22m: 'russia', b1b: 'usa', b2: 'usa', b21: 'usa', h6n: 'china',
 };
+/** Older airframes: heat-seekers only (their radar missiles are not in the game), never another era's AIM-120. */
+const OLD_LOOK: Record<string, [string, Item[]]> = {};
+for (const id of ['mig21', 'su9', 'su11c', 'su15', 'su15tm', 'mig23', 'mig23ml', 'mig25', 'mig25p']) OLD_LOOK[id] = ['russia', [['r73', 2]]];
+for (const id of ['f104', 'f104c', 'f5e', 'f8', 'f8e', 'f101', 'f102', 'f102a', 'f106', 'f106a']) OLD_LOOK[id] = ['usa', [['aim9m', 2]]];
+OLD_LOOK.mig29 = ['russia', [['r73', 2], ['r77', 2]]];
 /** Nation and stores of an offline appearance, or null for an unknown id. */
 export function lookLoadout(look: unknown): { nation: string; items: Item[] } | null {
+  if (typeof look === 'string' && Object.prototype.hasOwnProperty.call(OLD_LOOK, look)) return { nation: OLD_LOOK[look]![0], items: OLD_LOOK[look]![1].map(([id, n]) => [id, n] as Item) };
   const nation = typeof look === 'string' && Object.prototype.hasOwnProperty.call(LOOK_NATION, look) ? LOOK_NATION[look] : '';
   return nation ? { nation, items: (PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
 }

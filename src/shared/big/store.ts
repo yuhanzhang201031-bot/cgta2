@@ -145,6 +145,35 @@ export class BigStore {
     cut(this.mid.h6, this.capacity * 2); cut(this.mid.h5, this.capacity * 2);
   }
 
+  // ------------------------------------------------------------------------------------------- server: near ground first
+  /**
+   * Server only (where tiles can be read on the spot). Full-detail tiles that units stand on or are about to reach,
+   * set by keepNear(). With it set, a question about ground outside it, such as a long sight line or an AI looking
+   * far ahead, is answered from the coarse levels and that tile is read in the background, instead of reading and
+   * unpacking about 1.5 MB from disk in the middle of a step. Null (never called): every tile is read on the spot.
+   */
+  private hot: Set<number> | null = null;
+  private midReads = 0;
+  /** coarse tiles a server may still read on the spot in one step; past that the base grid answers */
+  midBudget = 4;
+  /** counts since the match began: tiles read on the spot near units, coarse tiles read on the spot, questions answered coarse, background reads queued */
+  farStats = { nearReads: 0, midReads: 0, coarse: 0, queued: 0, hot: 0 };
+  /**
+   * `need`: ground that units stand on now; only these tiles may still be read on the spot. `want`: ground they are
+   * about to reach; read in the background (focus) so it is there when they arrive. Old tiles are dropped.
+   */
+  keepNear(need: { x: number; z: number; r: number }[], want: { x: number; z: number; r: number }[] = []) {
+    const hot = new Set<number>();
+    for (const p of need) this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z)) hot.add(z * LAND_SIDE + x); });
+    this.hot = hot; this.farStats.hot = hot.size;
+    // never drop what is needed now or about to be
+    let all = hot.size; for (const p of want) this.around(p, LAND_SIZE, LAND_SIDE, (x, z) => { if (this.exists('land', x, z) && !hot.has(z * LAND_SIDE + x)) all++; });
+    if (all + 8 > this.capacity) this.capacity = all + 8;
+    this.focus([...need, ...want]);
+  }
+  /** start of a server step */
+  stepStart() { this.midReads = 0; }
+
   /** Is the full-detail ground at a point ready (or known to be open sea)? */
   ready(x: number, z: number) {
     const tx = Math.floor((x + ROOT_HALF) / LAND_SIZE), tz = Math.floor((z + ROOT_HALF) / LAND_SIZE);
@@ -160,8 +189,16 @@ export class BigStore {
     const tx = Math.floor((x + ROOT_HALF) / LAND_SIZE), tz = Math.floor((z + ROOT_HALF) / LAND_SIZE);
     let t = this.land.get(tz * LAND_SIDE + tx);
     if (!t && this.source.sync && this.exists('land', tx, tz)) {
-      t = this.putLand(tx, tz, this.source.sync(`land/${tx}_${tz}.bin`));
-      this.trim(this.clock);
+      const k = tz * LAND_SIDE + tx;
+      if (!this.hot || this.hot.has(k)) {
+        t = this.putLand(tx, tz, this.source.sync(`land/${tx}_${tz}.bin`));
+        this.trim(this.clock);
+        if (this.hot) this.farStats.nearReads++;
+      } else {
+        // ground no unit is near: answer from the coarse levels and fetch the tile in the background (keepNear)
+        this.farStats.coarse++;
+        if (!this.busy.has(`land/${tx}_${tz}.bin`)) { this.farStats.queued++; this.wantTile(`land/${tx}_${tz}.bin`, 1e6, (raw) => this.putLand(tx, tz, raw)); this.pump(); }
+      }
     }
     if (t) { t.used = this.clock; this.last = t; }
     return t;
@@ -174,7 +211,10 @@ export class BigStore {
     for (const l of ['h6', 'h5'] as const) {
       const { size, n, side } = MID[l], tx = Math.floor((x + ROOT_HALF) / size), tz = Math.floor((z + ROOT_HALF) / size), k = tz * side + tx;
       let m = this.mid[l].get(k);
-      if (!m && this.source.sync && this.exists(l, tx, tz)) { m = { h: decodeHeights(this.source.sync(`${l}/${tx}_${tz}.bin`), 0, n + 1, n + 1), used: this.clock }; this.mid[l].set(k, m); }
+      if (!m && this.source.sync && this.exists(l, tx, tz)) {
+        if (!this.hot || this.midReads < this.midBudget) { this.midReads++; if (this.hot) this.farStats.midReads++; m = { h: decodeHeights(this.source.sync(`${l}/${tx}_${tz}.bin`), 0, n + 1, n + 1), used: this.clock }; this.mid[l].set(k, m); }
+        else this.wantMid(l, tx, tz, 1e6);
+      }
       if (m) { m.used = this.clock; return tri(m.h, n + 1, (x + ROOT_HALF - tx * size) / size * n, (z + ROOT_HALF - tz * size) / size * n); }
     }
     return tri(this.base, BASE_N + 1, (x + ROOT_HALF) / BASE_CELL, (z + ROOT_HALF) / BASE_CELL);

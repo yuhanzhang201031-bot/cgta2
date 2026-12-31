@@ -83,10 +83,12 @@ function raid(m: Match, e: Ent, b: Brain, d: Mind, i: DuelInfo, dt: number, skil
 
 // ---------------------------------------------------------------- fighting
 function hunt(m: Match, e: Ent, b: Brain, d: Mind, i: DuelInfo, skill: number, fwd: Vector3) {
-  const s = e.s, st = e.def.stall ?? 35, pos = e.pos(), vmax = vmaxOf(e);
+  const s = e.s, st = e.def.stall ?? 35, pos = e.pos(), vmax = vmaxOf(e), R = m.radar;
+  if (R && b.target >= 0 && R.pilots.arrived(e, b.target)) b.target = -1;
   if (d.look <= 0) {
     d.look = .8; let best = 1e9, id = -1; d.foe = -1; let near = 650;
-    for (const t of m.ents.values()) {
+    // with the radar rules on, only what this crew has seen
+    for (const t of R ? R.pilots.enemies(e, () => true, 9000).map((q) => q.t) : m.ents.values()) {
       if (!t.alive || t.team === e.team || !(isAir(t.def.cls) || t.kind === 'drone')) continue;
       const r = t.pos().sub(pos), dist = r.length(); if (dist > 9000) continue;
       const off = Math.acos(clamp(r.dot(fwd) / Math.max(1, dist), -1, 1)), bomber = t.striker || (duelInfo(t.def.id)?.role ?? 'fighter') === 'bomber';
@@ -97,7 +99,7 @@ function hunt(m: Match, e: Ent, b: Brain, d: Mind, i: DuelInfo, skill: number, f
     }
     b.target = id;
   }
-  const tgt = m.ents.get(b.target), foe = m.ents.get(d.foe);
+  const at = (id: number) => (R ? R.pilots.picture(e, id) : m.ents.get(id)), tgt = at(b.target), foe = at(d.foe);
   // which zone to fly for in a capture battle, else a patrol round the middle
   if (!tgt?.alive) { e.lockTarget = -1; d.mode = 'hunt'; fly(m, e, patrol(m, e, d), {}); return; }
   const g = e.wpn.find(w => w.slot.kind === 'gun' && !w.slot.auto)?.slot as Extract<Slot, { kind: 'gun' }> | undefined;
@@ -127,10 +129,10 @@ function hunt(m: Match, e: Ent, b: Brain, d: Mind, i: DuelInfo, skill: number, f
   // guns: all of them together, only when the rounds would pass close by
   e.lockTarget = tgt.id; const range = 320 + skill * 380, tol = Math.max(.014, (tgt.def.size * .42) / Math.max(60, dist)) * (1.45 - skill * .4);
   const miss = Math.acos(clamp(lead.clone().normalize().dot(fwd), -1, 1));
-  if (g && dist < range && miss < tol && m.t >= tgt.protectUntil) b.trig |= gunBits(e.wpn.map(w => w.slot));
+  if (g && dist < range && miss < tol && m.t >= tgt.protectUntil && (!R || R.pilots.fresh(e, tgt.id))) b.trig |= gunBits(e.wpn.map(w => w.slot));
   // rockets at close range at anything big
   const rk = e.wpn.findIndex(w => w.slot.kind === 'missile' && w.ammo > 0);
-  if (rk > 0 && tgt.def.size > 14 && dist < 450 && miss < .03 && b.fireCd[rk]! <= 0) { b.ws = rk; b.trig |= 1 << rk; b.fireCd[rk] = 2; }
+  if (rk > 0 && (!R || R.pilots.fresh(e, tgt.id)) && tgt.def.size > 14 && dist < 450 && miss < .03 && b.fireCd[rk]! <= 0) { b.ws = rk; b.trig |= 1 << rk; b.fireCd[rk] = 2; }
   fly(m, e, dir, { hard });
 }
 

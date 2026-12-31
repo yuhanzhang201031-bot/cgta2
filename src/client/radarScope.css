@@ -44,3 +44,7 @@
 .wop-rs .rs-small .rs-toggle::before { display: none; }
 .wop-rs .rs-small .rs-toggle:disabled { pointer-events: none; }
 .wop-rs .rs-dial { position: absolute; pointer-events: none; border-radius: 50%; }
+
+/* in the cockpit the board's own screen shows the picture */
+.wop-rs.rs-docked .rs-panel { visibility: hidden; }
+.wop-rs.rs-docked .rs-panel *, .wop-rs.rs-docked .rs-dial { pointer-events: none; visibility: hidden; }

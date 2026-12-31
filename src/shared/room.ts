@@ -9,6 +9,8 @@ import { storeOf } from './big/bigworld';
 import { MatchRadar } from './radar/matchRadar';
 import { RADAR_ROOMS } from './radar/switch';
 import { ENGINE_ROOMS } from './engineOut';
+import { MAPFIT_ROOMS, fitGroundNav, forgetOnNewTiles, warmGunnery } from './mapFit';
+import { shapedWorlds } from './buildingShape';
 
 export type Send = (msg: any) => void;
 
@@ -44,6 +46,7 @@ export function sanitizeOpts(o: any): RoomOpts {
     difficulty: diffs.includes(o?.difficulty) ? o.difficulty : 'normal',
     timeLimit: num(o?.timeLimit, 120, 3600, 900),
     tod: TIMES_OF_DAY.includes(o?.tod) ? o.tod : 'map',
+    ...(o?.radar === 'real' || o?.radar === 'simple' || o?.radar === 'off' ? { radar: o.radar as 'real' | 'simple' | 'off' } : {}),
     ...(o?.front === 'kursk' && o?.mode === 'ground' ? { front: 'kursk' as const, frontSide: side } : front ? { front, frontSide: side } : {}),
   };
 }
@@ -57,8 +60,17 @@ export class Room {
   constructor(public code: string, public opts: RoomOpts) {
     if (code !== 'LOCAL') { if (isFrontMap(opts.map)) opts.map = 'pacific'; delete opts.front; delete opts.frontSide; }
     this.match = new Match(opts, (pid, msg) => this.deliver(pid, msg));
-    if (code === 'LOCAL' ? RADAR_ROOMS.local : RADAR_ROOMS.online) this.match.radar = new MatchRadar(this.match);
+    // the host may switch the radar rules on for an online room; without that choice each kind of room keeps its default
+    const radar = opts.radar ?? ((code === 'LOCAL' ? RADAR_ROOMS.local : RADAR_ROOMS.online) ? 'real' : 'off');
+    if (radar !== 'off') this.match.radar = new MatchRadar(this.match, { simple: radar === 'simple' });
     this.match.engines = code === 'LOCAL' ? ENGINE_ROOMS.local : ENGINE_ROOMS.online;
+    this.match.mapFit = code === 'LOCAL' ? MAPFIT_ROOMS.local : MAPFIT_ROOMS.online;
+    // 离线房间：飞机按画面里楼的形状撞楼（buildingShape.ts）；客户端自己的世界在 game.ts 里登记
+    if (this.match.mapFit) shapedWorlds.add(this.match.w);
+    // 离线房间的大地图：细地块读进来后，找路重新算这块地（坦克不再直穿村里的房子）
+    if (this.match.mapFit) { forgetOnNewTiles(this.match.w); fitGroundNav(this.match.w); }
+    // 有军舰的离线对局：开局先把弹道表算好（只影响什么时候算，不影响结果；服务器在启动时算，见 server/index.ts）
+    if (code === 'LOCAL' && (opts.mode === 'naval' || opts.mode === 'combined')) warmGunnery();
   }
 
   private deliver(pid: number, msg: any) {

@@ -24,7 +24,7 @@ export function attach(room: Room, pid: number, steps: number, wantTrace = false
     core.chaff = (id) => { puffs.push(id); chaff(id); };
     core.env.blocked = (a, b) => { const v = blocked(a, b); los += v ? '1' : '0'; return v; };
     core.env.ground = (x, z) => { const v = ground(x, z); g.push(v); return v; };
-    core.step = (us: readonly RadarUnit[]) => { los = ''; g = []; const u = us.map((v) => [v.id, v.team, v.alive ? 1 : 0, v.onGround ? 1 : 0, v.x, v.y, v.z, v.qx, v.qy, v.qz, v.qw, v.vx, v.vy, v.vz, v.stealth, v.rwr ? 1 : 0, v.want, JSON.stringify([v.radar, v.jammer])]); run(us); rep.trace!.push({ u, chaff: puffs, los: los + '|' + g.join() }); puffs = []; };
+    core.step = (us: readonly RadarUnit[]) => { los = ''; g = []; const u = us.map((v) => [v.id, v.team, v.alive ? 1 : 0, v.onGround ? 1 : 0, v.x, v.y, v.z, v.qx, v.qy, v.qz, v.qw, v.vx, v.vy, v.vz, v.stealth, v.rwr ? 1 : 0, v.want, JSON.stringify([v.radar, v.jammer, v.bay, v.stores, v.width, v.tilt])]); run(us); rep.trace!.push({ u, chaff: puffs, los: los + '|' + g.join() }); puffs = []; };
   }
   m.step = (dt: number) => {
     if (rep.steps >= steps) return;

@@ -55,6 +55,8 @@ export interface Settings {
   flightTrail?: boolean;
   /** solo practice: realistic fuel load and burn, engines stop when empty (off by default; matches are unaffected) */
   practiceFuel?: boolean;
+  /** offline: the simple radar, which always sees what is in range and in the open (off by default) */
+  simpleRadar?: boolean;
   /**
    * aircraft armory per vehicle id: the custom loadout being flown (lineup loadout -1) and up to three saved presets,
    * each a list of [store id, count]. Validated again on load (client) and on spawn (server).

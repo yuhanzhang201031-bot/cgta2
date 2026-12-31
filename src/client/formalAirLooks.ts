@@ -13,9 +13,9 @@ const available=new Set<string>(extraAirLooks);
 export const extraLook=(id:unknown):string=>typeof id==='string'&&available.has(id)?id:'';
 export const formalAirframes:VehicleDef[]=[...AIRCRAFT,...extraAirLooks.map(id=>localAircraft[id])];
 export const lookWords=()=>({
-  'zh-CN':{extra:'独立机身 · 通用操控',note:'可在本场手动驾驶。新增机型各有机身模型，共用街机操控和对局规则。',count:'架可选飞机'},
-  en:{extra:'Distinct airframe · Arcade handling',note:'Fly this airframe yourself. Added models share the standard arcade handling and match rules.',count:'playable aircraft'},
-  ja:{extra:'専用機体モデル・共通操作',note:'この機体は自分で操縦できます。追加機の操縦と対戦ルールは共通です。',count:'機から選択'}
+  'zh-CN':{extra:'独立机身 · 各有飞行性能',note:'可在本场手动驾驶。每架飞机都有自己的机身、飞行性能和雷达。',count:'架可选飞机'},
+  en:{extra:'Own airframe and flight data',note:'Fly this aircraft yourself. Each one has its own airframe, performance and radar.',count:'playable aircraft'},
+  ja:{extra:'専用機体・固有の飛行性能',note:'この機体は自分で操縦できます。機体ごとに飛行性能とレーダーが違います。',count:'機から選択'}
 })[getLang()];
 export function lookName(id:string):string{
   const lang=getLang()==='zh-CN'?'zh':getLang()==='ja'?'ja':'en';

@@ -1,3 +1,5 @@
+import { shapedWorlds } from '../shared/buildingShape';
+import { MAPFIT_ROOMS } from '../shared/mapFit';
 import { sitIn } from './render/rigJets';
 import { DUEL_AIR, isDuelAir, isProp, muzzleOf } from '../shared/duelair';
 import { duelMeets, duelStores, duelTrig } from './duelPlay';
@@ -7,7 +9,8 @@ import { FRONT_AIRFIELD_HITS, isAirFront } from '../shared/airfront';
 import { airFrontGoal } from './airfrontWords';
 import { airFrontHangars, airFrontScenery } from './airfrontScenery';
 import {gearHeight} from "../shared/physics";
-import {lookName,readLook,renderLook} from './formalAirLooks';
+import {lookName, readLook, renderLook} from './formalAirLooks';
+import { lookDef } from '../shared/lookFlight';
 import {localAircraft as appearanceModels} from './flightRoster';
 import {weatherAt,visualWeatherSeed,type VisualWeatherPhase} from './render/weather';
 import {pacificCarrier} from './carrierPractice';
@@ -22,8 +25,8 @@ import { updateShipLod } from './render/shipLod';
 import * as THREE from 'three';
 import { F, MODE_CLASSES, PlayerInfo, RoomOpts } from '../shared/protocol';
 import { readEngines, type EngineScene, type EngineState } from './engineHud';
-import { decodeExtra, decodeRadar } from '../shared/radar';
-import type { RadarExtra, RadarView } from '../shared/radar';
+import { decodeExtra, decodeRadar, decodeScreen } from '../shared/radar';
+import type { RadarExtra, RadarScreen, RadarView, ScanWidth } from '../shared/radar';
 import { envForTime } from '../shared/daytime';
 import { MAP_BY_ID } from '../shared/maps';
 import { VID_LIST } from '../shared/match';
@@ -55,7 +58,7 @@ import { NukeFx } from './render/nukefx';
 import { DropBox } from './render/dropbox';
 import { AIRFIELD_HITS, nukeLeadNeeded } from '../shared/armory';
 import {CondensationFX,condensationMesh} from './render/condensation';
-import {cockpitEye,showPilotHead,trimAirCamera} from './airViewArt';
+import {cockpitEye,cockpitFov,showPilotHead,trimAirCamera} from './airViewArt';
 import { VModel, createModel, disposeModel } from './render/models';
 import { disposeHazeScreen } from './render/haze';
 import { placeLinks, trackPathOf } from './render/models_tank';
@@ -212,6 +215,12 @@ export class Game {
   lockTarget = -1; manualLock = false;
   /** Own radar, once per snapshot. Null where the room has no radar rules (online): everything then works as before. */
   radar: RadarView | null = null; radarExtra: RadarExtra | null = null;
+  /** Everything the radar screen may draw, once per snapshot (fields: src/shared/radar/radarScreen.ts). Null where the room has no radar rules. */
+  radarScreen: RadarScreen | null = null; private radarScreenAt = 0;
+  /** Scan width and antenna height the player chose; kept through a respawn. */
+  /** when each radar searching for me was last heard, for the sound */
+  private heardAt = new Map<number, number>();
+  private radarKnob: { w: ScanWidth; t: number | null } = { w: 2, t: null };
   /** Own engines, once per snapshot. Null where engines cannot stop (online rooms). */
   engines: EngineState | null = null;
   aimDir = new THREE.Vector3(0, 0, 1); aimPoint = new THREE.Vector3(); aimDist = -1;
@@ -291,6 +300,8 @@ export class Game {
     const def = MAP_BY_ID[this.opts.map];
     const gfx = settings.gfx;
     this.world = buildWorld(def, true);
+    // 离线：自己飞机的碰撞也按画面里楼的形状算，和本机房间里一样（shared/buildingShape.ts）
+    if (transport.local && MAPFIT_ROOMS.local) shapedWorlds.add(this.world);
     // air capture widens the zones on the server; draw the rings, beams and map circles at the size that counts
     if (this.opts.mode === 'air' && this.opts.objective === 'capture') for (const c of this.world.captures) c.r = zoneRadius(c.r, true);
     this.camera = new THREE.PerspectiveCamera(settings.fov, innerWidth / innerHeight, 1.5, this.world instanceof BigWorld ? 130000 : 90000);
@@ -543,7 +554,7 @@ export class Game {
     // smoke screens joining late
     // private state
     this.me = m.me;
-    this.radar = decodeRadar(m.me); this.radarExtra = decodeExtra(m.me); this.engines = readEngines(m.me);
+    this.radar = decodeRadar(m.me); this.radarExtra = decodeExtra(m.me); this.radarScreen = decodeScreen(m.me); this.radarScreenAt = this.t; this.engines = readEngines(m.me);
     this.handlePrivate(m.me,replacedLocal);
     for (const ev of m.ev as any[]) this.onEvent(ev);
   }
@@ -604,11 +615,13 @@ export class Game {
     if (Array.isArray(m.ad)) this.ad = m.ad;
     this.setupLocal(m.vid, this.loadout, m.x, m.y, m.z, m.h, m.onGround, m.speed, m.gear);
     this.alive = true; this.deathT = -1; this.respawnShown = false;
+    if (this.radarKnob.w !== 2 || this.radarKnob.t !== null) this.transport.send({ t: 'act', a: 'radar', v: this.radarKnob });
     this.hooks.onSpawned();
   }
 
   private setupLocal(vid: string, loadout: number, x: number, y: number, z: number, h: number, onGround: boolean, speed: number, gear: boolean) {
-    const def = VEHICLES[vid];
+    // an offline appearance flies on its own numbers, the same ones the simulation uses (lookFlight.ts)
+    const own = renderLook(this.playerAirframe, this.transport.local, this.opts.mode, true, vid), def = own === vid ? VEHICLES[vid] : lookDef(VEHICLES[vid], own);
     this.myVid = vid; this.myDef = def; this.loadout = loadout;
     const s = newState(def, x, y, z, h);
     s.onGround = !!onGround; s.speed = speed ?? 0; s.gear = gear ?? true;
@@ -668,8 +681,8 @@ export class Game {
   // ======================================================================= remotes
   private addRemote(e: any): Remote {
     const vid = VID_LIST[e[1]] ?? 'drone';
-    const def = VEHICLES[vid];
     const artId=renderLook(this.playerAirframe,this.transport.local,this.opts.mode,this.pid===e[23],vid);
+    const def = artId===vid ? VEHICLES[vid] : lookDef(VEHICLES[vid], artId);
     const baseSkin=skinFromIndex(def,e[26]);
     // the private skin (privateSkin.ts) is drawn only on this player's own aircraft, here; the server and the other
     // players keep the ordinary skin (baseSkin)
@@ -907,6 +920,9 @@ export class Game {
           this.hud.note(t(this.pf.pst ? 'n.pstOn' : 'n.pstOff'), this.pf.pst ? 'good' : 'info');
           break;
         case 'lock': this.pickLock(true); break;
+        case 'radarWidth': if (this.hasScan()) this.setRadar({ w: ((this.radarScreen!.pattern.width + 2) % 3) as ScanWidth }); break; // wide, mid, narrow
+        case 'radarUp': case 'radarDown': if (this.hasScan()) this.setRadar({ t: clamp(Math.round(this.radarScreen!.pattern.tiltDeg / 5) * 5 + (a === 'radarUp' ? 5 : -5), -60, 60) }); break;
+        case 'radarAuto': if (this.hasScan()) this.setRadar({ t: null }); break;
         case 'shell0': case 'shell1': case 'shell2': case 'shellCycle': {
           const ci = this.weapons.findIndex((w) => w.kind === 'cannon' || w.kind === 'battery');
           if (ci < 0) break;
@@ -1190,6 +1206,8 @@ export class Game {
     const trig = this.trigMask();
     if (s && this.alive && !this.paused && this.kindKey === 'ship') this.salvo = this.input.c.fire2;
     if (!s || !this.alive) { this.transport.send({ t: 'st', d: null, trig: 0, ws: this.ws }); return; }
+    // the missile button with nothing locked starts a radar lock, so a new player needs no other key
+    if (fresh & 2 && this.lockTarget < 0 && this.byRadar(this.lockSpec()) && this.radar!.contacts.length) this.pickRadar(true);
     let flags = 0;
     if (s.gear) flags |= F.gear; if (s.ab) flags |= F.ab; if (s.onGround) flags |= F.ground;
     if (s.crashed) flags |= 32768;
@@ -1464,13 +1482,25 @@ export class Game {
   private pickRadar(manual: boolean) {
     const v = this.radar!;
     if (!v.fitted) { if (manual) this.hud.note(t('rdr.none')); this.lockTarget = -1; this.manualLock = false; return; }
-    // the target already chosen is kept while the radar holds it: changing it would start the lock again
-    if (!manual && v.contacts.some((c) => c.id === this.lockTarget)) return;
-    const list = v.contacts.filter((c) => this.remotes.get(c.id)?.alive && !(manual && c.id === this.lockTarget));
+    // a radar lock is always asked for (lock key, a tap on the scope, or the missile button); it is never taken by itself
+    if (!manual) { if (!v.contacts.some((c) => c.id === this.lockTarget)) { this.lockTarget = -1; this.manualLock = false; } return; }
+    const list = v.contacts.filter((c) => this.remotes.get(c.id)?.alive && c.id !== this.lockTarget);
     list.sort((a, b) => Math.hypot(a.azDeg, a.elDeg) - Math.hypot(b.azDeg, b.elDeg));
-    if (list[0]) { this.lockTarget = list[0].id; this.manualLock = manual; if (manual) audio.click(); }
-    else if (!manual) { this.lockTarget = -1; this.manualLock = false; }
+    if (list[0]) { this.lockTarget = list[0].id; this.manualLock = true; audio.click(); }
+    else if (this.lockTarget >= 0) { this.lockTarget = -1; this.manualLock = false; audio.click(); this.hud.note(t('rdr.release')); }
     else this.hud.note(t('rdr.noContact'));
+  }
+  private hasScan() { const m = this.radarScreen?.mode; return !!m && m !== 'none'; }
+  /** Scan width (0 narrow, 1 mid, 2 wide) and antenna height in degrees above the horizon (null: by itself). Radar screen buttons call this too. */
+  setRadar(v: { w?: ScanWidth; t?: number | null }) {
+    if (!this.hasScan()) return;
+    Object.assign(this.radarKnob, v); this.transport.send({ t: 'act', a: 'radar', v: this.radarKnob }); audio.click();
+    this.hud.note(v.w !== undefined ? t('rdr.width.' + v.w) : v.t === null ? t('rdr.tiltAuto') : t('rdr.tilt', { n: (v.t! > 0 ? '+' : '') + v.t }));
+  }
+  /** Where the radar believes this aircraft is now: its last scanned place carried on at its last scanned speed. Null when it is not on the radar. */
+  radarMark(id: number, out = new THREE.Vector3()): THREE.Vector3 | null {
+    const q = this.radarScreen?.targets.find((c) => c.id === id); if (!q) return null;
+    const dt = Math.min(0.25, Math.max(0, this.t - this.radarScreenAt)); return out.set(q.x + q.vx * dt, q.y + q.vy * dt, q.z + q.vz * dt);
   }
   /** A contact was tapped on the radar screen. */
   lockContact(id: number) {
@@ -1995,7 +2025,7 @@ export class Game {
           // place the airframe first: its world matrix is otherwise a frame old, which leaves the eye metres behind the seat at speed
           r.model.root.position.copy(P); r.model.root.quaternion.copy(s.q); r.model.root.updateMatrixWorld(true);
           cockpitEye(cam.position,cam.quaternion,r.model.cockpit,s.q,this.freeYaw,this.freePitch);
-          near = 0.095;
+          near = 0.095; fov = cockpitFov(cam.aspect, settings.fov);
           this.camInit = true;
         } else {
           const D = (this.cameraMode === 2 ? 55 : 22 + def.size * 0.9) * settings.chaseDist;
@@ -2209,6 +2239,10 @@ export class Game {
     if (this.me?.mws && this.t - this.lastMws > 0.45) { this.lastMws = this.t; audio.warn(); }
     if (this.me?.tw && this.t - this.lastTw > 1.6) { this.lastTw = this.t; audio.torpWarn(); }
     if ((this.me?.rwr || this.me?.lw) && this.t - this.lastRwr > 2.5) { this.lastRwr = this.t; audio.rwr(); }
+    // somebody new is searching for me: one soft tick, once per source every eight seconds, never over a louder warning
+    if (this.alive) for (const w of this.radarScreen?.warnings ?? []) if (w.kind === 'search') {
+      const at = this.heardAt.get(w.id) ?? -99; if (this.t - at > 8 && !this.me?.rwr && !this.me?.mws) audio.radarSearch(); this.heardAt.set(w.id, this.t);
+    }
     // listener and ambience follow the camera
     const cam = this.camera, e = cam.matrixWorld.elements;
     audio.listen(cam.position.x, cam.position.y, cam.position.z, e[0], e[2]);
@@ -2595,7 +2629,7 @@ export class Game {
         else if (ev.a === 'fail') { this.hud.note(t('eng.n.fail.' + ev.why), 'warn'); audio.denied(); }
         else if (ev.a === 'no') { this.hud.note(t('eng.why.' + ev.why, { v: Math.round((this.engines?.startSpeed ?? 0) * 0.72) * 5 }), 'warn'); audio.denied(); }
       } break;
-      case 'nolock': if (ev.e === this.myEnt) { this.hud.note(t('n.nolock'), 'warn'); audio.warn(); } break;
+      case 'nolock': if (ev.e === this.myEnt) { this.hud.note(t(this.byRadar(this.lockSpec()) ? 'rdr.needLock' : 'n.nolock'), 'warn'); audio.warn(); } break;
       case 'afhit': {
         const mine = ev.team === this.team;
         this.hud.note(t(mine ? 'sk.ourHit' : 'sk.theirHit', { n: ev.n, max: isAirFront(this.opts.front) ? FRONT_AIRFIELD_HITS : AIRFIELD_HITS }), mine ? 'warn' : 'good');

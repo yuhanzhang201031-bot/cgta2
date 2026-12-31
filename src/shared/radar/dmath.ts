@@ -21,6 +21,14 @@ export function atan2Deg(y: number, x: number): number {
   return y < 0 ? -a : a;
 }
 
+/** 正弦、余弦，参数是度，用在正负 180 度以内。级数算到第 15、14 次，误差小于百万分之一 */
+export function sinDeg(a: number): number {
+  if (a > 90) a = 180 - a; else if (a < -90) a = -180 - a;
+  const x = a / DEG, s = x * x;
+  return x * (1 + s * (-1 / 6 + s * (1 / 120 + s * (-1 / 5040 + s * (1 / 362880 + s * (-1 / 39916800 + s / 6227020800))))));
+}
+export const cosDeg = (a: number) => sinDeg(a < 0 ? a + 90 : 90 - a);
+
 /** 由种子、时刻和两架飞机的编号直接算出 0 到 1 的数。不占用对局的随机数，也和计算先后无关。 */
 export function roll(seed: number, tick: number, a: number, b: number, salt: number): number {
   let h = seed | 0;

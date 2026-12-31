@@ -1,4 +1,5 @@
 import { KURSK, frontAllows } from './kursk';
+import { keepGroundNear } from './big/keepNear';
 import { FRONT_AIRFIELD_HITS, isAirFront, isRaider } from './airfront';
 import type { EncounterOpening } from './encounterOpening';
 import { DUEL_AIR, muzzleOf, type Theatre } from './duelair';
@@ -23,6 +24,7 @@ import { softKill } from './softKill';
 import { AD_SYSTEMS, AdSlot, adCode, sanitizeAd } from './naval';
 import { sanitizeSkin, skinIndex, skinsFor } from './skins';
 import { onAirfieldBox } from './bombfall';
+import { lookDef } from './lookFlight';
 import { AIRFIELD_HITS, ART_BASE, LOOK_BASE, NUKE_LOSS_KEEP, armedDef, hasNuke, lookLoadout, mixedLoadout, nukeLeadNeeded, sanitizeLoadout, strikeItems } from './armory';
 import { ALL_VEHICLES, DRONE, LASER_SITE, MissileSpec, ShellSpec, Slot, VEHICLES, VehicleDef, isAir, isGround, isNaval, penAids } from './vehicles';
 import type { MountRT, WeaponRT } from './entity';
@@ -91,6 +93,8 @@ export class Match {
   radar: MatchRadar | null = null;
   /** Engines can stop in flight and be restarted (engineOut.ts). Turned on per room by room.ts. */
   engines = false;
+  /** 地图配合（mapFit.ts）：电脑走隧道和桥、起降、飞机撞楼的修改。离线房间开，联机关 */
+  mapFit = false;
   /** Set by a local (in-page) game only: the offline-only airframes may then carry their own armory loadouts. */
   localAirframes = false;
   /** Local air battle (duelMatch.ts): the set of aircraft in use and the side team 0 flies for. */
@@ -257,7 +261,9 @@ export class Match {
       }
       y = 0;
     }
-    const e = this.addEnt(def, 'veh', p.team, p.id, x, y, z, heading, loadout, ad);
+    // an offline appearance flies on its own numbers (lookFlight.ts); the slot, weapons and hit points stay the F-16C's
+    const flown = this.localAirframes && this.opts.mode === 'air' && def.id === LOOK_BASE ? lookDef(def, rawLook) : def;
+    const e = this.addEnt(flown, 'veh', p.team, p.id, x, y, z, heading, loadout, ad);
     e.skin = sanitizeSkin(def, rawSkin);
     // aircraft custom armory loadouts are re-checked here (stations, bays, capacity, guidance); invalid ones fall back to the preset
     // an offline-only airframe on the shared F-16C slot: with the station-by-station armory it carries the loadout the
@@ -277,7 +283,7 @@ export class Match {
     }
     if (isGround(def.cls)) settleGround(e.s, def, this.w);
     if (isAir(def.cls)) {
-      if (air) { e.s.speed = (def.maxSpeed ?? 250) * 0.75; e.s.gear = false; e.s.thr = 0.85; e.s.onGround = false; }
+      if (air) { e.s.speed = Math.max((flown.maxSpeed ?? 250) * 0.75, flown === def ? 0 : (flown.stall ?? 50) * 1.7); e.s.gear = false; e.s.thr = 0.85; e.s.onGround = false; }
       else { e.s.onGround = true; e.s.gear = true; }
     }
     e.protectUntil = this.t + (isAir(def.cls) ? 4 : 8);
@@ -463,6 +469,7 @@ export class Match {
 
   entAction(e: Ent, a: string, v?: any) {
     if (this.localArcade?.press(e,a)) return;
+    if (a === 'radar') { this.radar?.control(e, v); return; }
     if (a === 'flare' && e.flares > 0 && isAir(e.def.cls)) {
       e.flares -= 2;
       this.event({ k: 'flare', e: e.id });
@@ -521,6 +528,7 @@ export class Match {
       return;
     }
     this.t += dt;
+    keepGroundNear(this); // 大地图（服务器）：只当场读单位身边的地块，见 big/keepNear.ts
     if (this.state === 'ended') {
       if (this.t > this.endAt) { this.reset(); this.out(-1, { t: 'restart' }); }
       this.flush(); return;
@@ -1700,7 +1708,7 @@ export class Match {
     if (!e) return { ent: -1, wait: r1(Math.max(0, p.respawnAt - this.t)) };
     const warner = !this.radar || this.radar.hasWarner(e), sense = this.radar?.me(e, p.ws);
     return {
-      ...(sense ? { rdr: sense.rdr, rdx: this.radar!.extra(e) } : {}), ...(e.eng ? { eng: e.eng.wire(e, this.t) } : {}),
+      ...(sense ? { rdr: sense.rdr, rdx: this.radar!.extra(e), rds: sense.rds } : {}), ...(e.eng ? { eng: e.eng.wire(e, this.t) } : {}),
       ent: e.id, hp: Math.round(e.hp), mh: e.maxHp, mods: e.mods, crew: e.crew, mc: e.maxCrew,
       am: e.wpn.map((w) => Math.floor(w.ammo)), rd: e.wpn.map((w) => w.ready), cd: e.wpn.map((w) => r1(Math.max(0, w.nextFire - this.t, w.reloadUntil ? w.reloadUntil - this.t : 0))),
       mn: e.wpn.map((w) => (w.mountNext.length ? w.mountNext.map((x) => r1(Math.max(0, x - this.t))) : 0)),

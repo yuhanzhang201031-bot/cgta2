@@ -414,6 +414,8 @@ export class Audio {
   /** Radar lock / laser warning: fast high double chirp. */
   rwr() { this.beep(1900, 0.05, 0.15, 'square', 0.7); setTimeout(() => this.beep(1900, 0.05, 0.15, 'square', 0.7), 70); }
   /** Short low double buzz: the weapon could not fire. */
+  /** Radar warning receiver: a new radar is searching. Quieter and lower than the lock tone. */
+  radarSearch() { this.beep(1150, 0.04, 0.07, 'sine', 0.5); }
   denied() { this.beep(220, 0.07, 0.12, 'square', 0.7); setTimeout(() => this.beep(180, 0.09, 0.12, 'square', 0.7), 80); }
 
   /** A tone that falls away over `dur` seconds, or (`hold`, a share of `dur`) stays at full level first: a warning

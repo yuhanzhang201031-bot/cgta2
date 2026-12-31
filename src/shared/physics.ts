@@ -1,5 +1,6 @@
 // Shared movement models for aircraft, ground vehicles and ships.
 // Used by the client for the locally controlled vehicle and by the server for bots.
+import { shapeHit, shapeSegHit, shapedWorlds } from './buildingShape';
 import { Euler, Quaternion, Vector3 } from 'three';
 import { approach, approachAngle, clamp, smoothstep, wrapAngle } from './noise';
 import { DUEL_AIR } from './duelair';
@@ -355,6 +356,7 @@ export function stepAir(s: PhysState, inp: Input, def: VehicleDef, dt: number, w
  * unchanged) and crash detection. Expects s.x/y/z, s.q, s.vy, s.speed already advanced.
  */
 export function airContact(s: PhysState, def: VehicleDef, world: World, dt: number, x0: number, y0: number, z0: number) {
+  const shaped = shapedWorlds.has(world);
   const GH = gearHeight(def);
   const stall = def.stall ?? 50;
   // ceiling
@@ -364,15 +366,22 @@ export function airContact(s: PhysState, def: VehicleDef, world: World, dt: numb
   const sea=seaFootprint(def,s.q);
   if (!s.onGround||Math.min(y0,s.y)<=sea) {
     const dist = Math.hypot(s.x - x0, s.y - y0, s.z - z0), n = Math.ceil(dist / SWEEP_STEP);
+    // 离线房间（buildingShape.ts）：这一步的整段路和楼的形状精确求交，第一次碰到的位置（0..1，没碰到 -1）
+    const segHit = shaped ? shapeSegHit(world, x0, y0, z0, s.x, s.y, s.z) : -1;
+    let stopped = false;
     for (let i = 1; i < n; i++) {
       const t = i / n, px = x0 + (s.x - x0) * t, py = y0 + (s.y - y0) * t, pz = z0 + (s.z - z0) * t;
       if(touchesSea(world,px,py,pz,sea)){
         s.x=px;s.y=py;s.z=pz;stopAtSea(world,s,def);return;
       }
       if(s.onGround)continue;
-      if (py < world.groundAt(px, pz, py) + GH) { s.x = px; s.y = py; s.z = pz; break; }
-      if (py < world.groundAt(px, pz, py) + 60 && world.pointInBuilding(px, py, pz)) { s.x = px; s.y = py; s.z = pz; s.crashed = true; break; }
+      // 离线房间：先碰到楼（按画面形状，整段都查；原来只在离地 60 米以内取点查，高楼上半截、烟囱、吊臂、天线能穿过去）
+      if (shaped && segHit >= 0 && segHit <= t) { s.x = x0 + (s.x - x0) * segHit; s.y = y0 + (s.y - y0) * segHit; s.z = z0 + (s.z - z0) * segHit; s.crashed = true; stopped = true; break; }
+      if (py < world.groundAt(px, pz, py) + GH) { s.x = px; s.y = py; s.z = pz; stopped = true; break; }
+      if (!shaped && py < world.groundAt(px, pz, py) + 60 && world.pointInBuilding(px, py, pz)) { s.x = px; s.y = py; s.z = pz; s.crashed = true; stopped = true; break; }
     }
+    // 碰楼的位置在最后一小段里（取样点之后、终点之前）
+    if (shaped && !stopped && segHit >= 0) { s.x = x0 + (s.x - x0) * segHit; s.y = y0 + (s.y - y0) * segHit; s.z = z0 + (s.z - z0) * segHit; s.crashed = true; }
   }
   if(stopAtSea(world,s,def))return;
   // ground interaction
@@ -414,8 +423,12 @@ export function airContact(s: PhysState, def: VehicleDef, world: World, dt: numb
   } else if (s.y > gh + GH + 0.6) {
     s.onGround = false;
   }
-  if (!s.crashed && !s.onGround && s.y < gh + 12 && world.pointInBuilding(s.x, s.y, s.z)) s.crashed = true;
-  if (!s.crashed && world.pointInBuilding(s.x, s.y + 1, s.z) && s.speed > 30) s.crashed = true;
+  if (shaped) {
+    if (!s.crashed && (shapeHit(world, s.x, s.y, s.z) || (s.speed > 30 && shapeHit(world, s.x, s.y + 1, s.z)))) s.crashed = true;
+  } else {
+    if (!s.crashed && !s.onGround && s.y < gh + 12 && world.pointInBuilding(s.x, s.y, s.z)) s.crashed = true;
+    if (!s.crashed && world.pointInBuilding(s.x, s.y + 1, s.z) && s.speed > 30) s.crashed = true;
+  }
 }
 
 // ------------------------------------------------------------------------------------ ground

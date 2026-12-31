@@ -7,7 +7,7 @@ import {ownershipPlate,sovietCabins} from './ownershipPlate';
  * read only game speed, height, attitude, heading, power, gear and hook. */
 import * as T from 'three';
 import {Part} from './kit';
-import {facePainter,osb,box,type Values,type Inst,W,H} from './galleryCabinFaces';
+import {radarSlot,facePainter,osb,box,type Values,type Inst,W,H} from './galleryCabinFaces';
 import {specOf,LEGACY,controlsOf,type Cab} from './galleryCabinSpecs';
 import {galleryControls} from './galleryControls';
 import {cockpitInterior,type Detail} from './cockpitInterior';
@@ -300,7 +300,7 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
  // Head-up display: conformal symbology on the interior's HUD glass, or above the glare shield (null for types without one).
  const shieldTopPx=cab.hood==='tall'?33:cab.hood==='split'?21:18;
  const hud=hudCombiner(id,seat,{glareTop:group.position.y+shieldTopPx*unit,panelDepth:depth-.03,make});
- const face=legacy?undefined:facePainter(spec,make);
+ const face=legacy?undefined:facePainter(spec,make),slot=legacy?undefined:radarSlot(spec);
  const bg=face?face.background():background(classic,make);
  // Converted open-source cockpit (fgCockpit.ts, GPL; credits in licenses/OPEN-SOURCE-MODELS.json) takes over the
  // panel, interior, grips and sight once its data and atlas have loaded; until then (or if loading fails) the
@@ -315,6 +315,8 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
  return {
   draw(c:Pen,f:Values){if(fg){fg.update(f);return;}if(face)face.draw(c,bg,f);else paintLegacy(c,bg,classic,f);controls?.update(f);hud?.update(f,0);},
   hud,
+  /** Where the radar picture goes on the board (face units); none on the converted cockpits, which draw their own. */
+  get radar(){return fg||legacy?undefined:slot;},
   dispose(){
    for(const o of hidden)o.visible=true;
    gone=true;fg?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();

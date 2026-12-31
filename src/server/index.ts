@@ -9,6 +9,7 @@ import { Room, makeCode, sanitizeOpts } from '../shared/room';
 import { PROTOCOL_VERSION } from '../shared/protocol';
 import { BIG_MAPS } from '../shared/maps';
 import { openBigMap } from './bigmaps';
+import { warmGunnery } from '../shared/mapFit';
 
 const PORT = Number(process.env.PORT ?? 8080);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -27,6 +28,8 @@ const sessions = new Map<string, Session>();
 let nextPid = 1;
 
 const log = (...a: unknown[]) => console.log(new Date().toISOString(), ...a);
+// 舰炮弹道表启动时先算好，免得第一局海战开打时卡一下（mapFit.ts warmGunnery）
+warmGunnery();
 
 const bigMaps = BIG_MAPS.filter((m) => {
   try { return openBigMap(m.tiles!, MAPS_DIR); } catch (e) { log('map', m.id, 'not loaded:', (e as Error).message); return false; }

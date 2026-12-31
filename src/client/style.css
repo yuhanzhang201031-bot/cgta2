@@ -914,3 +914,27 @@ body:not(.touch).flight-practice-open #flight-practice .fp-arcade{position:stati
     padding-block: 1px;
   }
 }
+
+/* Choosing an aircraft: list, a large view of the machine, its details. The right half used to stay empty. */
+.respawn-screen { display: flex; flex-direction: column; height: 100%; min-height: 0; box-sizing: border-box; background: linear-gradient(180deg, #0a1119 0%, #0f1a25 60%, #0a1119 100%); }
+.respawn { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.respawn .rbody { grid-template-columns: minmax(210px, 270px) minmax(0, 1fr); gap: 16px; }
+.respawn .vlist { max-height: none; min-height: 0; }
+.respawn .rside { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); grid-template-rows: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.respawn .rside .preview.small { grid-column: 1; grid-row: 1; height: 100%; min-height: 0; box-sizing: border-box; }
+.respawn .rside #rinfo { grid-column: 2; grid-row: 1; max-height: none; min-height: 0; box-sizing: border-box; }
+.respawn .rside #airframe-inspect { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; margin: 10px; z-index: 1; background: #0b141dcc; }
+.respawn .vitem { border-left: 3px solid transparent; }
+.respawn .vitem.on { border-left-color: var(--accent); }
+.respawn #rinfo h3 { font-size: 20px; }
+@media (max-width: 900px), (max-height: 520px) {
+  .respawn .rbody { grid-template-columns: minmax(150px, 180px) minmax(0, 1fr); gap: 8px; }
+  .respawn .rside { grid-template-columns: minmax(0, 1fr) minmax(210px, 38%); gap: 8px; }
+  .respawn .rhead h2 { margin: 0; } .respawn .tabs { margin: 4px 0; }
+  .respawn .vitem { padding: 6px 9px; } .respawn #rinfo { padding: 9px; }
+}
+@media (max-width: 580px) {
+  .respawn .rbody { grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr); }
+  .respawn .rside { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(150px, 32vh) minmax(0, 1fr); }
+  .respawn .rside #rinfo { grid-column: 1; grid-row: 2; }
+}

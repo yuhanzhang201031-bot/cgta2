@@ -1,6 +1,8 @@
 import { kurskPick } from './kursk';
 import { duelPilot } from './duelAi';
 import { glidePilot } from './engineAi';
+import { GENTLE_GRADE, inSpan, lanePoint, waitAtMouth } from './mapFit';
+import { landingPilot } from './landingAi';
 import { duelBotPick } from './duelMatch';
 import { airFrontPick, isAirFront } from './airfront';
 import { offlineHull } from './fleet';
@@ -15,6 +17,7 @@ import { segParam } from './world';
 import { findGroundPath, findShipPath } from './nav';
 import type { PhysicsFlight } from './flight/v165';
 import { airfieldAim, onAirfieldBox, predictFall } from './bombfall';
+import { PILOT } from './radar/pilot';
 
 interface Brain {
   /** airfield strike: the warning for the defenders has been sent */
@@ -32,6 +35,8 @@ interface Brain {
   capper: boolean; zonePass: boolean;
   /** Post-stall: seconds the limiter has been off this time, and the wait before it may go off again. */
   pstT: number; pstCd: number;
+  /** Radar rooms: seconds left looking around where a target was lost; beaming a radar that locked it, and the wait before it may again. */
+  lookT?: number; beamT?: number; beamCd?: number; beamTo?: number; beamSide?: number; lowT?: number; standT?: number; seekTo?: number; seekT?: number;
 }
 
 const newBrain = (kind: string): Brain => ({ kind, trig: 0, ws: 1, t: 0, target: -1, retarget: 0, wp: null, stuck: 0, reverse: 0, steerBias: 0, aimErr: new Vector3(), aimErrT: 0, fireCd: new Array(12).fill(0), flareCd: 0, smokeUsed: false, repairCd: 0, holdT: 0, bombCd: 0, path: null, pathI: 0, pathGoal: null, pathFrom: [0, 0], pathT: -99, replan: false, capper: false, zonePass: false, pstT: 0, pstCd: 0 });
@@ -148,7 +153,8 @@ function routeTo(m: Match, e: Ent, b: Brain, gx: number, gz: number, kind: 'grou
   const stale = !b.path || b.replan || off > R.stray || moved > Math.max(R.moved, dGoal * R.share) || b.t - b.pathT > R.age;
   if (stale && b.t - b.pathT > 1.5 && lastSearch.get(m) !== m.t) {
     lastSearch.set(m, m.t);
-    b.path = R.find(m.w, s.x, s.z, gx, gz);
+    // 离线房间：坦克的路线不走太陡的坡（mapFit.ts GENTLE_GRADE），没有这样的路再按原来的坡度找
+    b.path = (kind === 'ground' && m.mapFit ? findGroundPath(m.w, s.x, s.z, gx, gz, undefined, GENTLE_GRADE) : null) ?? R.find(m.w, s.x, s.z, gx, gz);
     b.pathI = 0; b.pathGoal = [gx, gz]; b.pathFrom = [s.x, s.z]; b.replan = false;
     b.pathT = b.path ? b.t : b.t + 6; // a failed search is costly: wait longer before the next try
   }
@@ -187,6 +193,7 @@ function objectivePoint(m: Match, e: Ent, kind: 'land' | 'sea'): [number, number
 function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   if (glidePilot(m, e, b, dt, skill)) return; // an engine has stopped (engineAi.ts)
   if (duelPilot(m, e, b, dt, skill)) return; // propeller aircraft and heavy bombers (duelAi.ts)
+  if (m.mapFit && landingPilot(m, e, b, dt)) return; // 离线房间：弹打光或重伤就回机场降落（landingAi.ts）
   const s = e.s, def = e.def, inp = e.inp;
   const pos = e.pos();
   const fwd = forwardOf(s.q, new Vector3());
@@ -200,6 +207,7 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   if (s.gear && agl > 40) s.gear = false;
   // target selection
   b.retarget -= dt;
+  const R = m.radar;
   const strike = e.wpn.some((w) => w.slot.kind === 'bomb' || (w.slot.kind === 'missile' && w.slot.missile.targets !== 'air'));
   // airfield strike aircraft: while it has bombs, it flies at the other side's airfield and bombs it from above the
   // reach of the airfield's laser air defence, releasing when the predicted fall lands inside the target box
@@ -220,14 +228,23 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
     b.retarget = 1.5;
     // aircraft inside the reach of enemy laser air defence are left alone (chasing them there was how most bot jets
     // lost to lasers); the nearest one outside it is the target
-    const air = enemies(m, e, (t) => (isAir(t.def.cls) || t.kind === 'drone') && !laserCover(m, e.team, t.s.x, t.s.y, t.s.z, 300), capper ? 1500 : 7500);
-    if (air.length) b.target = air[0].t.id;
+    // with the radar rules on, only aircraft this pilot's own radar or eyes have found
+    const near = R ? (ok: (t: Ent) => boolean, max: number) => R.pilots.enemies(e, ok, max) : (ok: (t: Ent) => boolean, max: number) => enemies(m, e, ok, max);
+    const held = R ? R.guiding(e) : -1; // a radar missile in the air still needs its target kept in the beam
+    const air = near((t) => (isAir(t.def.cls) || t.kind === 'drone') && !laserCover(m, e.team, t.s.x, t.s.y, t.s.z, 300), capper ? 1500 : 7500);
+    // one under its own base's laser defence comes second, but it is not ignored: a missile reaches in from outside
+    const guarded = R && !air.length && !capper ? near((t) => isAir(t.def.cls), 6500) : [];
+    if (held >= 0 && R!.pilots.picture(e, held)) b.target = held;
+    else if (air.length) b.target = air[0].t.id;
+    else if (guarded.length) b.target = guarded[0].t.id;
     else if (strike) {
-      const g = enemies(m, e, (t) => !isAir(t.def.cls) && t.kind !== 'drone', 9000);
+      const g = near((t) => !isAir(t.def.cls) && t.kind !== 'drone', 9000);
       b.target = g.length ? g[0].t.id : -1;
     } else b.target = -1;
   }
-  let tgt = m.ents.get(b.target);
+  let tgt = R ? R.pilots.picture(e, b.target) : m.ents.get(b.target);
+  // out of sight: it flies to where the target was last seen, looks around there, then gives it up
+  if (R) { b.lookT = Math.max(0, (b.lookT ?? 0) - dt); if (tgt && R.pilots.arrived(e, b.target)) { b.target = -1; tgt = undefined; b.lookT = 6; } }
   if (capper && tgt && tgt.alive) {
     // a zone worker lets go of an aircraft that is not close in front (no turning fights away from the zone)
     const rx = tgt.s.x - s.x, ry = tgt.s.y - s.y, rz = tgt.s.z - s.z, rd = Math.hypot(rx, ry, rz);
@@ -264,6 +281,8 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
       if (d > 3500) { dir = new Vector3(tp.x - s.x, 0, tp.z - s.z).normalize(); dir.y = clamp((m.w.heightAt(tp.x, tp.z) + 1300 - s.y) / 1500, -0.3, 0.4); }
       else dir = tp.sub(pos).normalize();
     }
+  } else if (R && (b.lookT ?? 0) > 0) {
+    const k = e.id % 2 ? 0.8 : -0.8; dir = new Vector3(fwd.x + fwd.z * k, 0, fwd.z - fwd.x * k).normalize(); // a level turn, looking around
   } else {
     const zone = m.opts.mode === 'air' ? objectiveCap(m, e, 'land', true) : null;
     if (zone && (zone.owner !== e.team || zone.contested)) {
@@ -295,7 +314,7 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   // within 600 m of it, turn away from the emitter, or climb out of reach when that is the shorter way
   if (!(capper && !(tgt && tgt.alive)) && !raid) {
     const cover = laserCover(m, e.team, s.x, s.y, s.z, 600);
-    if (cover && cover.t !== tgt) {
+    if (cover && cover.t.id !== tgt?.id) {
       const c = cover.t.s, dh = Math.hypot(s.x - c.x, s.z - c.z);
       const climbNeed = dh < cover.r + 600 ? Math.sqrt((cover.r + 600) ** 2 - dh * dh) - (s.y - c.y) : 0;
       const w = clamp((cover.r + 600 - cover.d) / 600, 0, 1);
@@ -305,12 +324,25 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
       else { dir = dir.clone().multiplyScalar(1 - w).addScaledVector(away, w); dir.y = Math.max(dir.y, 0); }
     }
   }
+  // radar rules, the better pilots: with the enemy on their own radar and a missile to send, they shoot back before
+  // they turn away, but only for a few seconds and never with a missile already close
+  let stand = false;
+  if (R && skill >= PILOT.skilled && !raid) {
+    const d = tgt && tgt.alive && isAir(tgt.def.cls) ? tgt.pos().distanceTo(pos) : 1e9;
+    const armed = e.wpn.some((w) => w.ammo > 0 && w.slot.kind === 'missile' && w.slot.missile.targets === 'air' && (w.slot.missile.guidance === 'radar' ? d > 2200 && d < w.slot.missile.range : d < 3600));
+    const by = R.core.locker(e.id), shot = m.miss.some((x) => x.target === e.id && !x.lost && R.hears(e, x));
+    b.standT = shot ? (b.standT ?? 0) + dt : by ? (b.standT ?? 0) + dt / 2 : // a lock alone presses half as hard as a missile
+      Math.max(0, (b.standT ?? 0) - dt);
+    stand = armed && d < PILOT.standFarM && b.standT < PILOT.standS && R.pilots.fresh(e, tgt!.id) && !m.miss.some((x) => x.shooter === e.id && x.target === tgt!.id && !x.lost);
+    // locked by somebody it has not found yet: turn to face where the receiver points
+    if (by && !(tgt && tgt.alive) && b.standT < PILOT.standS && e.wpn.some((w) => w.ammo > 0 && w.slot.kind === 'missile' && w.slot.missile.targets === 'air')) { stand = true; const face = Math.atan2(fwd.x, fwd.z) - by.azDeg * (Math.PI / 180); dir = new Vector3(Math.sin(face), clamp(dir.y, -0.05, 0.1), Math.cos(face)); }
+  }
   // evade incoming missiles: beam the threat and pop flares
   let threat = false;
   for (const ms of m.miss) {
     if (ms.target !== e.id || ms.lost) continue;
     const d = Math.hypot(ms.x - s.x, ms.y - s.y, ms.z - s.z);
-    if (d > 4500) continue;
+    if (d > 4500 || (R && !R.hears(e, ms)) || (stand && d > PILOT.standM)) continue;
     threat = true;
     const los = new Vector3(s.x - ms.x, 0, s.z - ms.z).normalize();
     dir = new Vector3(-los.z, -0.15, los.x);
@@ -318,6 +350,28 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
     b.flareCd -= dt;
     if (d < 2500 && b.flareCd <= 0 && m.rnd() < 0.4 + skill * 0.6) { m.entAction(e, 'flare'); b.flareCd = 1.1 - skill * 0.5; }
     break;
+  }
+  // radar rules, the better pilots: locked up from afar, turn side-on to that radar and go low until it loses the lock;
+  // being searched with nobody near, come in low
+  if (R) { b.beamCd = Math.max(0, (b.beamCd ?? 0) - dt); b.beamT = Math.max(0, (b.beamT ?? 0) - dt); }
+  if (R && !threat && !raid && skill >= PILOT.skilled) {
+    b.beamT ??= 0;
+    const by = R.core.locker(e.id), ground = Math.max(0, m.w.heightAt(s.x, s.z)), near = tgt && tgt.alive ? Math.hypot(tgt.s.x - s.x, tgt.s.y - s.y, tgt.s.z - s.z) : 1e9;
+    // the lock is broken: a moment more, then go looking for whoever it was, along the bearing the receiver gave
+    if (b.beamT > 0 && by) { b.seekTo = Math.atan2(fwd.x, fwd.z) - by.azDeg * (Math.PI / 180); b.seekT = PILOT.brokeS + PILOT.seekS; }
+    else if (b.beamT > PILOT.brokeS) b.beamT = PILOT.brokeS;
+    b.seekT = Math.max(0, (b.seekT ?? 0) - dt); b.lowT = (b.lowT ?? PILOT.lowS) - dt; if (b.lowT < -PILOT.lowGapS) b.lowT = PILOT.lowS;
+    if (b.beamT <= 0) b.beamTo = undefined;
+    if (b.beamT <= 0 && b.seekT > 0 && !(tgt && tgt.alive)) dir = new Vector3(Math.sin(b.seekTo!), clamp((ground + 1500 - s.y) / 2500, 0, 0.3), Math.cos(b.seekTo!));
+    const hide = b.seekT > PILOT.seekS - PILOT.stayS && near > PILOT.beamNearM; // stays low for a while after breaking the lock, then comes up
+
+    if (by && !stand && b.beamT <= 0 && !(b.beamCd! > 0) && near > PILOT.beamNearM && R.guiding(e) < 0 && !(e.lockProgress >= 1 && (e.wpn[b.ws]?.ammo ?? 0) > 0)) { b.beamT = PILOT.beamS; b.beamCd = PILOT.beamS + PILOT.beamGapS; b.beamSide = by.azDeg > 0 || (by.azDeg === 0 && e.id % 2 === 0) ? 90 : -90; }
+    if (b.beamT > 0 && (by || b.beamTo !== undefined)) {
+      // the radar goes on the wing tip it is nearer to; the heading is kept after the lock breaks, or it would turn straight back into it
+      if (by) b.beamTo = Math.atan2(fwd.x, fwd.z) - (by.azDeg - b.beamSide!) * (Math.PI / 180);
+      const a = b.beamTo!;
+      dir = new Vector3(Math.sin(a), clamp((ground + PILOT.lowM - 90 - s.y) / 700, -0.5, 0.1), Math.cos(a));
+    } else if (hide || (near > 4500 && near < 1e8 && b.lowT > 0 && R.core.warned(e.id) > 0 && !capper)) dir = dir.clone().setY(Math.min(dir.y, clamp((ground + PILOT.lowM - s.y) / 1100, -0.35, 0.1)));
   }
   // bounds, then terrain and sea avoidance last, so turning back from the map edge can never fly the jet into the
   // ground or the water (the edge turn used to replace the climb command and spiral bots into the sea)
@@ -452,6 +506,8 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   }
   // weapons
   if (!tgt || !tgt.alive || threat) { e.lockTarget = -1; return; }
+  // not seen just now: nothing to shoot at, though the radar may keep trying to hold it
+  if (R && !R.pilots.fresh(e, tgt.id)) { e.lockTarget = R.sees(e, tgt) ? tgt.id : -1; return; }
   const d = tgt.pos().distanceTo(pos);
   const tAir = isAir(tgt.def.cls) || tgt.kind === 'drone';
   const toT = tgt.pos().sub(pos).normalize();
@@ -506,11 +562,15 @@ function groundBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   }
   const [wx, wz] = b.wp;
   const dist = Math.hypot(wx - s.x, wz - s.z);
-  const [sx, sz] = routeTo(m, e, b, wx, wz);
+  const [rx, rz] = routeTo(m, e, b, wx, wz);
+  // 离线房间：要穿隧道、过桥时先对正中线（mapFit.ts）
+  const [sx, sz] = m.mapFit ? lanePoint(m.w, s.x, s.y, s.z, rx, rz) : [rx, rz];
   let { steer, diff } = steerTo(e, sx, sz);
   let throttle = Math.abs(diff) > 1.4 ? 0.25 : 1;
   const holdRadius = isLaser ? 120 : hunting ? 25 : 90;
   if (dist < holdRadius) throttle = 0;
+  // 离线房间：单车道隧道里有对面来的车，在洞口外等它出来
+  if (m.mapFit && m.w.tunnels.length && waitAtMouth(m.w, s.x, s.y, s.z, sx, sz, groundTraffic(m, e))) throttle = 0;
   if (tgt && tgt.alive && !isLaser) {
     const d = Math.hypot(tgt.s.x - s.x, tgt.s.z - s.z);
     if (d < 1600 && skill > 0.4) throttle = Math.min(throttle, def.cls === 'atgm' ? 0 : 0.35);
@@ -520,7 +580,7 @@ function groundBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   if (!b.path && m.w.groundAt(s.x + fx * 25, s.z + fz * 25, s.y) < -1) { steer = 1; throttle = 0.4; }
   // stuck recovery: back off, then plan the route again from where the bot ends up
   if (throttle > 0.2 && Math.abs(s.speed) < 0.25 + 0.5 * throttle) b.stuck += dt; else b.stuck = Math.max(0, b.stuck - dt);
-  if (b.stuck > 2.5) { b.reverse = 2.2; b.stuck = 0; b.steerBias = m.rnd() < 0.5 ? -1 : 1; b.replan = true; }
+  if (b.stuck > 2.5) { b.reverse = 2.2; b.stuck = 0; b.steerBias = m.rnd() < 0.5 ? -1 : 1; b.replan = true; if (m.mapFit && inSpan(m.w, s.x, s.y, s.z)) b.steerBias = 0; } // 隧道里、桥上倒车不打方向，免得横过来
   if (b.reverse > 0) { b.reverse -= dt; throttle = -1; steer = b.steerBias; }
   inp.throttle = throttle; inp.steer = steer; inp.brake = throttle === 0;
   // aim & fire
@@ -571,6 +631,11 @@ function groundBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   if (!b.smokeUsed && e.hp < e.maxHp * 0.5 && m.t - e.lastDamageTime < 1) { m.entAction(e, 'smoke'); b.smokeUsed = true; }
   b.repairCd -= dt;
   if (b.repairCd <= 0 && (e.mods.tracks <= 0 || e.mods.engine <= 0 || e.mods.gun <= 0)) { m.entAction(e, 'repair'); b.repairCd = 5; }
+}
+
+/** 别的地面车辆（给 waitAtMouth 用） */
+function* groundTraffic(m: Match, e: Ent) {
+  for (const o of m.ents.values()) if (o !== e && o.alive && o.kind === 'veh' && isGround(o.def.cls)) yield o.s;
 }
 
 function defensivePoint(m: Match, e: Ent): [number, number] {

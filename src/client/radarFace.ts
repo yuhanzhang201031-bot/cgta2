@@ -67,12 +67,13 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const speck = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 
 /** Draws one screen; returns where each target ended up, for taps. */
-export function drawFace(c: Ctx, p: FaceInput): { id: number; x: number; y: number }[] {
+/** `bare`: only the picture, for a screen that already has its frame (cockpit board). */
+export function drawFace(c: Ctx, p: FaceInput, bare = false): { id: number; x: number; y: number }[] {
   const { w, h, face } = p, tiny = w < 132;
   c.globalAlpha = 1; c.setLineDash([]); c.textBaseline = 'middle';
-  round(c, 0, 0, w, h, 9); c.fillStyle = face.bezel; c.fill();
-  c.strokeStyle = '#ffffff26'; c.lineWidth = 1; c.stroke();
-  const pad = face.kind === 'mfd' ? (tiny ? 8 : 14) : face.kind === 'wide' ? 4 : tiny ? 6 : 10;
+  if (!bare) { round(c, 0, 0, w, h, 9); c.fillStyle = face.bezel; c.fill();
+  c.strokeStyle = '#ffffff26'; c.lineWidth = 1; c.stroke(); }
+  const pad = bare ? 0 : face.kind === 'mfd' ? (tiny ? 8 : 14) : face.kind === 'wide' ? 4 : tiny ? 6 : 10;
   const x = pad, y = pad, gw = w - pad * 2, gh = h - pad * 2;
   return face.kind === 'early' ? early(c, p, x, y, gw, gh) : face.kind === 'us80' ? scopeB(c, p, x, y, gw, gh, false)
     : face.kind === 'ru80' ? scopeRu(c, p, x, y, gw, gh) : face.kind === 'mfd' ? mfd(c, p, x, y, gw, gh, pad) : wide(c, p, x, y, gw, gh);

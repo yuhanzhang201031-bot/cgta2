@@ -15,7 +15,7 @@ export interface Controls {
 
 export type Action = 'pst' | 'practiceFlow' | 'practiceTrick' | 'practiceArcade' | 'practiceRunway' | 'practiceApproach' | 'frontView' | 'showSpiral' | 'cycleWeapon' | 'flare' | 'smoke' | 'repair' | 'gear' | 'camera' | 'shell0' | 'shell1' | 'shell2' | 'shellCycle' | 'scoreboard' | 'map' | 'menu' | 'chat' | 'lock' | 'help' | 'abToggle'
   | 'wpn0' | 'wpn1' | 'wpn2' | 'wpn3' | 'wpn4' | 'wpn5' | 'wpn6' | 'wpn7' | 'wpn8' | 'telegraphUp' | 'telegraphDown' | 'fullscreen'
-  | 'spd0' | 'spd1' | 'spd2' | 'spd3' | 'zoomToggle' | 'zoomIn' | 'zoomOut' | 'adAuto' | 'adPri' | 'deckSurf' | 'deckSky';
+  | 'spd0' | 'spd1' | 'spd2' | 'spd3' | 'zoomToggle' | 'zoomIn' | 'zoomOut' | 'adAuto' | 'adPri' | 'deckSurf' | 'deckSky' | 'radarWidth' | 'radarUp' | 'radarDown' | 'radarAuto';
 
 /** One finger or pen currently pressing a touch control. */
 interface Press { pointerType: string; el: HTMLElement | null; id: string | null; hold: boolean; x: number; y: number; origin: HTMLElement }
@@ -358,6 +358,7 @@ export class Input {
       map.Home = 'frontView';
       if (k === 'Home') e.preventDefault();
       map.KeyK = 'showSpiral'; map.KeyP = 'pst';
+      map.KeyL = 'radarWidth'; map.BracketRight = 'radarUp'; map.BracketLeft = 'radarDown'; map.Backslash = 'radarAuto';
       for (let i = 0; i < 5; i++) map['Digit' + (i + 1)] = ('wpn' + i) as Action;
     } else {
       map.Digit1 = 'shell0'; map.Digit2 = 'shell1'; map.Digit3 = 'shell2'; map.Digit4 = 'wpn0'; map.Digit5 = 'wpn1'; // first three digits are reserved

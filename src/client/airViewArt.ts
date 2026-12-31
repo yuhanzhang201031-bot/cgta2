@@ -9,6 +9,11 @@ export function cockpitEye(out:Vector3,rot:Quaternion,seat:Object3D,body:Quatern
  slot.set(clamp(pitch,-.91,.99),Math.PI+clamp(yaw,-1.34,1.34),0,'YXZ');
  rot.copy(body).multiply(look.setFromEuler(slot)).normalize();
 }
+/** The board fills the lower half of the view, as it does from the seat. The wide outside angle left it hanging in the
+ * sky like a small sign. Narrow screens keep a wider angle so that both edges of the board stay in sight. */
+export function cockpitFov(aspect:number,base:number){
+ return clamp(Math.atan(1.02/Math.max(.3,aspect))*360/Math.PI,50,Math.max(62,base))*clamp(base/70,.8,1.25);
+}
 /** T-4 / Kestrel practice only. On a narrow phone, centre the pilot on the first
  * screen and move the eye slightly back within the seat. Keep a normal
  * perspective instead of stretching the world or squeezing the panel texture.

@@ -5,6 +5,8 @@ import type { RoomOpts } from '../../src/shared/protocol';
 import type { Ent } from '../../src/shared/entity';
 import type { MatchPlayer } from '../../src/shared/match';
 import { RADAR_ROOMS } from '../../src/shared/radar/switch';
+import { visible } from '../../src/shared/radar/core';
+import type { RadarUnit } from '../../src/shared/radar/core';
 import { AIR_SENSORS, sensorsOf } from '../../src/shared/radar/specs';
 import { decodeRadar } from '../../src/shared/radar/radarWire';
 import { VEHICLES, isAir } from '../../src/shared/vehicles';
@@ -26,6 +28,7 @@ console.log('开关');
   }
 }
 
+const unit = (e: Ent) => ({ qx: e.s.q.x, qy: e.s.q.y, qz: e.s.q.z, qw: e.s.q.w }) as RadarUnit;
 console.log('电脑飞机');
 /** 看每一枚电脑发射的雷达弹：发射那一刻，瞄的目标是不是隔着地形、是不是超出这部雷达看这架飞机的距离 */
 function bots(map: string, on: boolean, seed: number) {
@@ -41,7 +44,7 @@ function bots(map: string, on: boolean, seed: number) {
       // 雷达跟丢以后按规则还会记住目标一小会儿，所以看最近 2.5 秒里有没有真的看得见过
       if (!los(e, t) && m.t - (clear.get(e.id + ':' + t.id) ?? -9) > 2.5) out.hill++;
       const k = sensorsOf(e.look || e.def.id, e.def), s = sensorsOf(t.look || t.def.id, t.def).stealth, d = Math.hypot(e.s.x - t.s.x, e.s.y - t.s.y, e.s.z - t.s.z);
-      if (d > (k.radar?.rangeM ?? 0) * (1 - s) * 1.06 + 300) out.far++;
+      if (d > (k.radar?.rangeM ?? 0) * visible({ ...unit(t), stealth: s, bay: 2, stores: 10 }, t.s.x - e.s.x, t.s.y - e.s.y, t.s.z - e.s.z, d) * 1.08 * 1.1 + 300) out.far++; // 按最显眼的样子算：开着舱、挂满
     }
     if (i % 4 === 0) for (const e of m.ents.values()) if (e.alive && e.lockTarget > 0 && isAir(e.def.cls)) { const t = m.ents.get(e.lockTarget); if (t && los(e, t)) clear.set(e.id + ':' + t.id, m.t); }
   }

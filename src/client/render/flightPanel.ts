@@ -490,6 +490,9 @@ export function idleInstruments() {
 
 /** Reuse one canvas and one material across respawns. Never modify the
  * shared exterior material, which other aircraft and the hangar also use. */
+/** Same as galleryCabinFaces RES (that file loads later). */
+const SHARP=2;
+export type RadarPainter=(c:Pen,x:number,y:number,w:number,h:number)=>void;
 export class FlightPanel {
   private gallery?:ReturnType<CockpitModules['galleryCabin']>;
   /** Derived flight data (G, AoA, engines); updated every frame, drawn at 20 Hz. */
@@ -511,6 +514,8 @@ export class FlightPanel {
   private background?: HTMLCanvasElement;
   private style?: Style;
   private last=-Infinity;
+  /** True while the board has a screen for the radar picture. */
+  get hasRadar(){return !!this.gallery?.radar;}
   /** True while the real-type cockpit shows a head-up display combiner in 3D. */
   get hasHud(){return !!this.gallery?.hud;}
   hide() {
@@ -522,13 +527,13 @@ export class FlightPanel {
     this.gallery?.dispose();this.gallery=undefined;
     this.installed=undefined;
   }
-  show(root: T.Object3D, style: Style, f: Flight, time: number, quiet = false, course?:SoloCourseFace, seat?:GallerySeat) {
+  show(root: T.Object3D, style: Style, f: Flight, time: number, quiet = false, course?:SoloCourseFace, seat?:GallerySeat, radar?:RadarPainter) {
     if(root !== this.installed?.root) {
       this.hide();
       const mesh=root.getObjectByName(PANEL_ID);
       if(!(mesh instanceof T.Mesh)) return;
       if(!this.live) {
-        const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+        const canvas=document.createElement('canvas');canvas.width=W*SHARP;canvas.height=H*SHARP;
         this.live=surface(canvas);
         this.live.map!.generateMipmaps=false;this.live.map!.minFilter=T.LinearFilter;
       }
@@ -554,7 +559,10 @@ export class FlightPanel {
     this.last=time;
     const map=this.live!.map!;
     const pen=(map.image as HTMLCanvasElement).getContext('2d')!;
+    pen.setTransform(SHARP,0,0,SHARP,0,0);
     if(this.gallery)this.gallery.draw(pen,{speed:f.speed,y:f.y,pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
+    const slot=this.gallery?.radar;
+    if(slot&&radar){pen.save();radar(pen,...slot);pen.restore();}
     else paint(pen,this.background!,style,f,quiet ? .52 : time,course);
     map.needsUpdate=true;
   }

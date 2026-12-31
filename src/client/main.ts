@@ -371,7 +371,7 @@ class App implements UiHost, GameHooks {
     this.tutorial = tutorial;
     this.ui.loading(tx('ld.building'));
     const start=()=>this.withMap(opts.map,()=>{
-      const t = new LocalTransport(opts, settings.name, fleet, opening);
+      const t = new LocalTransport({ ...opts, radar: opts.radar ?? (settings.simpleRadar ? 'simple' : 'real') }, settings.name, fleet, opening);
       this.transport = t;
       t.onMessage = (m) => this.onMessage(t, m);
     });

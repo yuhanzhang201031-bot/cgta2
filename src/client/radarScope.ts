@@ -155,10 +155,23 @@ export class RadarScope {
       this.active = active; this.touch = touch; this.layer.hidden = !active;
       this.observe();
     }
+    if (active && this.docked && this.panel.hidden) this.book.update(view!, this.clock);
     if (!active || this.panel.hidden || (this.wait -= dt) > 0) return;
     this.wait = 1 / 30;
     this.draw();
   }
+
+  /** The cockpit board shows the picture itself: the floating window would only cover the instruments. */
+  private docked = false;
+  dock(on: boolean) { if (on !== this.docked) { this.docked = on; this.layer.classList.toggle('rs-docked', on); } }
+  /** The picture alone, on a cockpit screen. */
+  readonly paintBoard = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) => {
+    const v = this.view; if (!v) return;
+    const face = faceOf(this.hooks.aircraft?.() ?? '', v), own = this.hooks.own?.() ?? { bank: 0, pitch: 0, heading: 0, heightOf: () => 0 };
+    c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = '#020604'; c.fillRect(x, y, w, h); c.translate(x, y);
+    const k = Math.min(w, h) / 150; c.scale(k, k); // drawn at its usual size, then fitted
+    drawFace(c, { v, face, marks: [...this.book.marks.values()].sort((a, b) => a.state - b.state), now: this.clock, own, jamAz: this.extra?.jamAz ?? [], ownJam: !!this.extra?.ownJam, w: w / k, h: h / k, name: q => this.hooks.name?.(q) ?? '' }, true);
+  };
 
   // -------------------------------------------------------------------------------------------- drawing
   private draw() {

@@ -27,13 +27,16 @@ const H_WEIGHT = 1.6; // weighted A*: a little longer paths for far fewer cells 
  * it reaches a cell on one of them and follows it from there).
  */
 interface Route { cells: number[]; at: Map<number, number> }
-interface Layer { kind: NavKind; cell: number; ox: number; oz: number; grid: Uint8Array; hgt: Float32Array; routes: Map<number, Route[]> }
+interface Layer { kind: NavKind; cell: number; ox: number; oz: number; grid: Uint8Array; hgt: Float32Array; routes: Map<number, Route[]>; /** routes found with a gentler grade limit (mapFit.ts) */ gentle?: Map<number, Route[]> }
 const layers = new WeakMap<World, Partial<Record<NavKind, Layer>>>();
+/** 坦克格子的中心（mapFit.ts fitGroundNav 设置） */
+export const groundCentre = new WeakMap<World, [number, number]>();
 const ROUTES_PER_GOAL = 8, ROUTE_MIN_CELLS = 40;
 function layerOf(w: World, kind: NavKind): Layer {
   let all = layers.get(w);
   if (!all) layers.set(w, (all = {}));
-  const cell = w.half > HALF && kind === 'ship' ? NAV_CELL * 3 : NAV_CELL, [cx, cz] = w.navCentre;
+  // 坦克的格子可以另有中心（mapFit.ts fitGroundNav，离线房间的大地图），没有就用地图给的中心
+  const cell = w.half > HALF && kind === 'ship' ? NAV_CELL * 3 : NAV_CELL, [cx, cz] = (kind === 'ground' && groundCentre.get(w)) || w.navCentre;
   return (all[kind] ??= { kind, cell, ox: cx - N * cell / 2, oz: cz - N * cell / 2, grid: new Uint8Array(N * N), hgt: new Float32Array(N * N), routes: new Map() });
 }
 
@@ -171,8 +174,8 @@ export const navStats = { searches: 0, expanded: 0, failed: 0, ms: 0, worstMs: 0
  * Climbing costs time the way it does in stepGround (a tank's speed falls by 1.8 times the grade), so paths go
  * round hills a tank would crawl over.
  */
-export function findGroundPath(w: World, sx: number, sz: number, gx: number, gz: number, budget?: number): number[] | null {
-  return timed(w, 'ground', sx, sz, gx, gz, budget);
+export function findGroundPath(w: World, sx: number, sz: number, gx: number, gz: number, budget?: number, maxGrade = MAX_GRADE): number[] | null {
+  return timed(w, 'ground', sx, sz, gx, gz, budget, maxGrade);
 }
 
 /** A ship's route from (sx, sz) to (gx, gz) through water deep enough for any hull, kept off coasts where it can be. */
@@ -180,15 +183,15 @@ export function findShipPath(w: World, sx: number, sz: number, gx: number, gz: n
   return timed(w, 'ship', sx, sz, gx, gz, budget);
 }
 
-function timed(w: World, kind: NavKind, sx: number, sz: number, gx: number, gz: number, budget = 3000 + 120 * Math.hypot(gx - sx, gz - sz) / NAV_CELL) {
+function timed(w: World, kind: NavKind, sx: number, sz: number, gx: number, gz: number, budget = 3000 + 120 * Math.hypot(gx - sx, gz - sz) / NAV_CELL, maxGrade = MAX_GRADE) {
   const t0 = performance.now();
-  try { return search(w, layerOf(w, kind), sx, sz, gx, gz, Math.min(budget, 60000)); } finally {
+  try { return search(w, layerOf(w, kind), sx, sz, gx, gz, Math.min(budget, 60000), maxGrade); } finally {
     const ms = performance.now() - t0;
     navStats.ms += ms; navStats.worstMs = Math.max(navStats.worstMs, ms);
   }
 }
 
-function search(w: World, L: Layer, sx: number, sz: number, gx: number, gz: number, budget: number): number[] | null {
+function search(w: World, L: Layer, sx: number, sz: number, gx: number, gz: number, budget: number, maxGrade = MAX_GRADE): number[] | null {
   const hgt = L.hgt, ship = L.kind === 'ship';
   navStats.searches++;
   const start = nearestOpen(w, L, xCell(L, sx), zCell(L, sz), ship ? 12 : 3);
@@ -206,7 +209,7 @@ function search(w: World, L: Layer, sx: number, sz: number, gx: number, gz: numb
   heapN = 0;
   gScore[start] = 0; parent[start] = -1; stamp[start] = OPEN;
   push(h(start % N, (start / N) | 0), start);
-  const byGoal = L.routes;
+  const byGoal = maxGrade === MAX_GRADE ? L.routes : (L.gentle ??= new Map());
   const known = byGoal.get(goal);
   let found = false, expanded = 0, end = goal, join: Route | null = null, joinAt = 0;
   while (heapN > 0) {
@@ -232,7 +235,7 @@ function search(w: World, L: Layer, sx: number, sz: number, gx: number, gz: numb
       if (stamp[ni] === CLOSED) continue;
       const len = k >= 4 ? 1.4142 : 1;
       const grade = (hgt[ni] - cy) / (len * L.cell);
-      if (Math.abs(grade) > MAX_GRADE) continue;
+      if (Math.abs(grade) > maxGrade) continue;
       const ng = cg + len * COST[st] / Math.max(0.1, 1 - 1.8 * Math.max(0, grade));
       if (stamp[ni] === OPEN && gScore[ni] <= ng) continue;
       gScore[ni] = ng; parent[ni] = cur; stamp[ni] = OPEN;
@@ -268,4 +271,23 @@ function search(w: World, L: Layer, sx: number, sz: number, gx: number, gz: numb
   if (out.length) out.length -= 2;
   if (goalOpen) out.push(gx, gz); else out.push(px(goal), pz(goal));
   return out;
+}
+
+/**
+ * 大地图（mapFit.ts，离线房间）：一块细地块刚读进来时，里面的房子之前没算进格子，忘掉这块地上的格子和经过它的路线，
+ * 坦克下次找路就会绕开房子。联机房间不调用这个。
+ */
+export function forgetGroundArea(w: World, x0: number, z0: number, size: number) {
+  const L = layers.get(w)?.ground;
+  if (!L) return;
+  const ix0 = Math.floor((x0 - L.ox) / L.cell), iz0 = Math.floor((z0 - L.oz) / L.cell);
+  const ix1 = Math.floor((x0 + size - L.ox) / L.cell), iz1 = Math.floor((z0 + size - L.oz) / L.cell);
+  if (ix1 < 0 || iz1 < 0 || ix0 >= N || iz0 >= N) return;
+  const ax = Math.max(0, ix0), bx = Math.min(N - 1, ix1), az = Math.max(0, iz0), bz = Math.min(N - 1, iz1);
+  for (let iz = az; iz <= bz; iz++) L.grid.fill(0, iz * N + ax, iz * N + bx + 1);
+  const inside = (c: number) => { const x = c % N, z = (c / N) | 0; return x >= ax && x <= bx && z >= az && z <= bz; };
+  for (const byGoal of [L.routes, L.gentle]) if (byGoal) for (const [g, rs] of byGoal) {
+    const keep = rs.filter((r) => !r.cells.some(inside));
+    if (keep.length) byGoal.set(g, keep); else byGoal.delete(g);
+  }
 }

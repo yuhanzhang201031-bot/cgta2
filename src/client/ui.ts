@@ -270,7 +270,8 @@ export class Preview {
     // ships are long and low: frame them closer so turrets and superstructure read clearly
     const def=localAircraft[this.vid]??VEHICLES[this.vid];
     const naval=!!def&&isNaval(def.cls);
-    const D = S * (naval ? 1.28 : 1.75) * Math.max(1, 1.56 / this.camera.aspect) / this.zoom;
+    const air = this.vm?.kind === 'air';
+    const D = S * (naval ? 1.28 : air ? 1.38 : 1.75) * Math.max(1, (air ? 1.3 : 1.56) / this.camera.aspect) / this.zoom;
     const targetY = S * (naval ? .099 : .07);
     this.camera.position.set(Math.sin(.7)*D*Math.cos(this.tilt), targetY+D*Math.sin(this.tilt), Math.cos(.7)*D*Math.cos(this.tilt));
     this.camera.lookAt(0, targetY, 0);

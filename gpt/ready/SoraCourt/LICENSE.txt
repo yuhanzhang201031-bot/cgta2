@@ -1,0 +1,7 @@
+Original fictional Sora Court visual exterior and self-generated texture maps: original decorative art produced for this user's project. User may edit, reuse, distribute and commercialize it. No third-party architectural design or asset rights asserted. Original Blender/GLB construction is separate from the two upstream decor assets.
+
+Upstream original vaso_planta.glb and banco_praca.glb:
+Kayque Rotondo and Cláudia Dias Roxinol, kit-cidade-lowpoly
+https://github.com/kayquer/kit-cidade-lowpoly/tree/7936e2e069c0dee5804eff67b023a3f982af415d
+CC0 1.0 Universal (public domain dedication), verbatim LICENSE/CITATION.cff in sources/.
+No attribution is legally required by CC0, but credit retained as requested.

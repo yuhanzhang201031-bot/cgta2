@@ -1,0 +1,1 @@
+{"name":"wing-of-peace-static-art-tools","version":"0.1.0","private":true,"description":"Independent civilian artwork and static display verification tooling.","engines":{"node":">=20"},"scripts":{"test":"node PA-1231-ui/verify.cjs"},"dependencies":{"meshoptimizer":"1.1.1"}}

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>听汐 · 岬岸手记</title><link rel="stylesheet" href="style.css"></head>
+<body data-hour="0"><main aria-label="听汐，虚构海岬观景册"><svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="caption"><title id="caption">雾蓝色海岬、灯塔和层叠的白色浪线</title><defs>
+<linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop class="zenith"/><stop offset=".73" class="horizon"/><stop offset="1" class="glow"/></linearGradient>
+<linearGradient id="sea" x2=".18" y2="1"><stop class="surf"/><stop offset="1" class="depth"/></linearGradient>
+<linearGradient id="cliff" x2=".5" y2="1"><stop class="stone"/><stop offset="1" class="shade"/></linearGradient>
+<pattern id="paper" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M1 2h2m5 5h1" stroke="#fff" opacity=".2" stroke-width=".7"/></pattern>
+</defs><rect width="1600" height="920" fill="url(#sky)"/><circle class="sun" cx="982" cy="295" r="54"/><circle class="sunhalo" cx="982" cy="295" r="70"/>
+<g class="cloud"><path d="M-80 236q130-5 203-28t138-8q96 11 180-4-58 22-171 18t-224 23zM1090 160q132-27 206-19t110-2q-57 18-152 16t-164 5zM551 321q84-20 116-13t98-4q-84 19-214 17z"/></g>
+<path d="M0 468q132-51 258-45l110-21 66 5 102-21 80 6 74-27 93 14 36-7 155 33 109-10 53 6 98-9 53 14 313-8v128H0z" class="far"/>
+<path d="M0 488l165-49 120 6 96-14 60 11 76-20 85 14 39-1 143 32 151-8 115 7 87-4 85 7 378-19v78H0z" class="mid"/>
+<rect x="0" y="478" width="1600" height="442" fill="url(#sea)"/><g id="water" fill="none" stroke-linecap="round"/>
+<path d="M-10 487l254-10 116 3 119-11 25-15 165-18 25-16 111-18 107 14 74 3 31 9-24 18-93 8-34 17-127 9-50 14-160 6-115 20-414-3z" class="headland"/>
+<g class="lighthouse"><path d="M775 413l5-56h14l6 57z" fill="#f0ebcc"/><path d="M790 357h4l6 57h-8z" fill="#839d98"/><path d="M778 357v-5h18v5zM778 343l9-7 10 7z" fill="#364d54"/><path d="M782 344h11v8h-11z" fill="#d5c090"/><path d="M779 346h16m-12-3v10m9-10v10" fill="none" stroke="#43575a" stroke-width="1.5"/><path d="M784 413v-8q2-4 5 0v8z" fill="#31494c"/><path d="M756 412v-8l7-5 10 5v9z" fill="#b4b9a6"/></g>
+<path d="M780 420q-53 7-117 22t-130 20" fill="none" stroke="#d1c5a8" opacity=".7"/>
+<path d="M0 537l141-20 79-37 122-9 41 8 44 18 94 7 58 27 51 4 41 19 43 3 22 9-55 25-97 18-64 32-111 25-49 47-360 72z" fill="url(#cliff)"/>
+<path d="M0 536l152-28 36-22 95-22 57 1 62 24 98 9 80 27 48 5 40 18-98-11-72-20-132-9-48-16-121 17-81 32-116 16z" class="grass"/>
+<g id="strata" fill="none"/><g id="foam" fill="none" stroke-linecap="round"/><path d="M0 772l94-21 72 3 60-16 43 2 44-13 65-3 31-14 59-6 63-21 27 4-10 17-56 11-41 23-45 9-33 19-176 20-24 17L0 839z" class="shelf"/>
+<path d="M0 833q203-36 259-54l76-12 76-23-47 24-103 26-89 7-79 24z" fill="#e7e6cc" opacity=".52"/>
+<g id="birds" fill="none" stroke="#465e67" stroke-linecap="round"><path d="M584 297q5-4 9 1 5-7 11-7m24 16q4-4 7 0 4-5 8-5m-66 14q3-2 6 1 4-4 7-4"/></g>
+<rect width="1600" height="920" fill="url(#paper)" opacity=".42" pointer-events="none"/></svg>
+<section id="safe" aria-label="安全区"><div id="panel" role="region" aria-label="海岬手记"><div class="bar"><button id="fold" aria-controls="details" aria-expanded="false"><span class="badge">01</span><span>岬岸手记</span><span id="mark" aria-hidden="true">＋</span></button><button id="grip" aria-label="移动卡片，方向键移动，Home 恢复左下角" title="拖动或用方向键移动，Home 复位">⠿</button></div>
+<div id="details" hidden><div class="note"><span id="english">MORNING / 01</span><span id="note">潮水刚过石阶</span></div><button type="button" id="next" aria-label="切换观景时段" title="切换观景时段">换景</button></div></div></section>
+<output id="announce" class="sr" aria-live="polite"></output></main><script src="layout.js"></script><script src="viewer.js"></script></body></html>

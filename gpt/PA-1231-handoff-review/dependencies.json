@@ -1,0 +1,582 @@
+{
+  "schema": "PA137 static art source/archive member validation v1",
+  "archives": [
+    {
+      "archive_path": "PA-91-CivicQuarter/PA91-石木街角虚构民用街区组合.zip",
+      "archive_name": "PA91-石木街角虚构民用街区组合.zip",
+      "archive_sha256": "a77d2ae13aa0d29d392fba073ec071888b59ee5e26c448a8fd945fd1ba723fae",
+      "bytes": 1045573,
+      "roles": [
+        "city template"
+      ],
+      "members": {
+        "README.md": {
+          "sha256": "7edbd25fa0cb3c99818fba694c95873d8674b947d3692e2d90989048efcb07fe",
+          "bytes": 5658
+        },
+        "dependencies.json": {
+          "sha256": "282b90098d000f47c95b5e4b0f65c320cfebf3476034f21de219786799c0cb35",
+          "bytes": 11061
+        },
+        "build_quarter.py": {
+          "sha256": "945a6d046fb0b6e689ff97ff5cb86b1920265e6c0558062a9ce0c5af6e6d0164",
+          "bytes": 17259
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-RowShops-v2/PA39-v2-RowShops-LOD.zip",
+      "archive_name": "PA39-v2-RowShops-LOD.zip",
+      "archive_sha256": "46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8",
+      "bytes": 17009311,
+      "roles": [
+        "city source member shop-rill",
+        "city source member shop-harbor"
+      ],
+      "members": {
+        "models/Rill-Far.glb": {
+          "sha256": "ccb683ee45ae16dbd67937115e9c6ae48b9103a17f7831215d4929f0f0d4c50a",
+          "bytes": 309100
+        },
+        "来源与筛选.md": {
+          "sha256": "8fcc7ec5130b17c1d6b237a82ca4375ac9b9b3901a60951021d4705bdb841ffc",
+          "bytes": 2588
+        },
+        "修订说明.md": {
+          "sha256": "3408374ca4c4baca94ed64470683f3d72043b56def033730f57041a1957f7fcc",
+          "bytes": 3239
+        },
+        "geometry.json": {
+          "sha256": "4b64db4c7fe428ad1460061040c128d9280eb21a6f5b5a811cf53e2bc3f08916",
+          "bytes": 3487
+        },
+        "sources/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "models/Harbor-Far.glb": {
+          "sha256": "0565ec62ae90628df37f9a662409833c1a19706f68f2ffc21c26e6eff63f3606",
+          "bytes": 412036
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-warehouse/PA-1231-warehouse-NorthFold.zip",
+      "archive_name": "PA-1231-warehouse-NorthFold.zip",
+      "archive_sha256": "dbe2b3dffa418a8b212160973661bfc891b8f26fef6bb9cbf19bc92efbc60e66",
+      "bytes": 2963196,
+      "roles": [
+        "city source member northfold"
+      ],
+      "members": {
+        "NorthFold-LOD1.glb": {
+          "sha256": "ffeea8ba7d54f23593d0ea9e8739fb61fcdca542b20a22cf6a6030920d041fc9",
+          "bytes": 779524
+        },
+        "完成.txt": {
+          "sha256": "b921a3b5e4d744ce074a177e8f8765c954a48700d646809badd6617ef8f78229",
+          "bytes": 793
+        },
+        "来源与复现.md": {
+          "sha256": "dc0b0f03e0633befbbe5a3dcfca392b5e260d04c95fa2da25ec343758f4406fd",
+          "bytes": 3428
+        },
+        "sources/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "核验.json": {
+          "sha256": "bc92f82ecd1993b82fe2949b1729d56b08e6d25f82006c85f9d795f625d669fb",
+          "bytes": 844
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-auburnhouse/PA-50-AuburnHouse.zip",
+      "archive_name": "PA-50-AuburnHouse.zip",
+      "archive_sha256": "754598a162216f194e949f32cfbe6726c0a48401ba32b5a4e8564f8b0d91c8f7",
+      "bytes": 12324192,
+      "roles": [
+        "city source member auburn"
+      ],
+      "members": {
+        "AuburnHouse-LOD1.glb": {
+          "sha256": "fa6182ce4aef04ceb9dfabdf83b533c850a895315509febb3d1a19d833976e83",
+          "bytes": 4827920
+        },
+        "README.md": {
+          "sha256": "a30937b480ff88ba51f91ff7bbb389e790cd91c6e90a84d7dfeb3b840fbb95b0",
+          "bytes": 6227
+        },
+        "LICENSE.txt": {
+          "sha256": "82bd5f14a43b57ecad5736e2deca6a64bd7e033ed876af1e15ef1f3b7071a41d",
+          "bytes": 418
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "verify.json": {
+          "sha256": "ca52489608070895715c4c65ef2a00c53531974a8309795ef5aa26e9371ab886",
+          "bytes": 1730
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-department/PA-33-Meridian-Hall.zip",
+      "archive_name": "PA-33-Meridian-Hall.zip",
+      "archive_sha256": "60983223ec20602e09ef28b6d978072e5cdae06e220919c8111d0caad84ec628",
+      "bytes": 5925186,
+      "roles": [
+        "city source member meridian"
+      ],
+      "members": {
+        "Meridian-Far.glb": {
+          "sha256": "60e89adf2afb3850245cd34e0de39da2c65d6a1c1e2758ce738d63dbfbb14d39",
+          "bytes": 735212
+        },
+        "完成.txt": {
+          "sha256": "5371e0b03ef915c1feebae2930b6e7a4ee5ffbc07c0e34faf2a7267fd0d7ddea",
+          "bytes": 3129
+        },
+        "来源与筛选.md": {
+          "sha256": "6778571439652c0dc357d26a56f606205be4e524b38b9580bfc92d07225e3490",
+          "bytes": 2193
+        },
+        "sources/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "Meridian.json": {
+          "sha256": "4e4f2e8ef82643fb5e99c5175de357a77e52b633932bc8619034a8f012eb754a",
+          "bytes": 2710
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-junipermews/PA-67-JuniperMews.zip",
+      "archive_name": "PA-67-JuniperMews.zip",
+      "archive_sha256": "ec2808151de5e143101e8bd65ea36f50f1a9faeda20b942f555d9390ad973c19",
+      "bytes": 11741597,
+      "roles": [
+        "city source member juniper"
+      ],
+      "members": {
+        "JuniperMews-LOD1.glb": {
+          "sha256": "02efc41d6601bad38555e42a535af22b8b679290a3e590a5c2b13769db8e1c90",
+          "bytes": 4509008
+        },
+        "README.md": {
+          "sha256": "904bdc432afbcbcab58c8ddb288e7678d15b32b13e1d62617f01f848f7bb350e",
+          "bytes": 6805
+        },
+        "LICENSE.txt": {
+          "sha256": "ad8f85640c51832f21564e8ac03f6fed47f710a495f92f29a8c50396fd59560f",
+          "bytes": 623
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "verify.json": {
+          "sha256": "8930f9310751968adac52c263d312abca2a844cc0a746f6b1c339b8659613165",
+          "bytes": 1851
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-helioarc/PA-43-HelioArc.zip",
+      "archive_name": "PA-43-HelioArc.zip",
+      "archive_sha256": "411843aa6dfec1e2710da3f04ee4b0d558124378082bc2b9c8ea9bf88315a15e",
+      "bytes": 11536968,
+      "roles": [
+        "city source member helio"
+      ],
+      "members": {
+        "HelioArc-LOD1.glb": {
+          "sha256": "630153ae3fd97d96d63ec1b178dcbe2a1ac22b1fa54df10e41da43dee3e3f982",
+          "bytes": 6143476
+        },
+        "README.md": {
+          "sha256": "470d71bc1b145767aeb850e6026ca5e4a34e6f18ef0c29c8f240a1db20d7ff4d",
+          "bytes": 5919
+        },
+        "LICENSE.txt": {
+          "sha256": "d0aba743068bfcc0a1835ef99879d20c8ad5dd980cad81ef14dfcbc942dca396",
+          "bytes": 397
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "verify.json": {
+          "sha256": "9f0c9455501efd067d80b19024282dbf24e961141796ff9ca14d545bce0d3f34",
+          "bytes": 1529
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-treecanopy/PA-1231-treecanopy.zip",
+      "archive_name": "PA-1231-treecanopy.zip",
+      "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+      "bytes": 24854861,
+      "roles": [
+        "city source member maple-prop"
+      ],
+      "members": {
+        "Maple-LOD1.glb": {
+          "sha256": "5c28e6579e844861eb365732bf7c519cf97093bb8740215e40ba11b88d0bce33",
+          "bytes": 2459092
+        },
+        "README.md": {
+          "sha256": "50422804a70d3ce928b8b5a942a364ec3ee5ad332d228cf63d414337ffcea2ae",
+          "bytes": 4663
+        },
+        "licenses/来源与修改.md": {
+          "sha256": "93233d621072a4e599f8e7046b0a7031a2f32745e54e6d09cf11faa2579acd36",
+          "bytes": 3460
+        },
+        "licenses/author-license-confirmation.json": {
+          "sha256": "8a4d4c0289364691a55e6ea80f4b9d99582ba898ac34f0322dff68224e3ff825",
+          "bytes": 1491
+        },
+        "source-files.json": {
+          "sha256": "68c471e1a808110c5ad7d3d83704e889e74eb9f07cca9ecb938b73d9bb86d0f8",
+          "bytes": 6578
+        },
+        "verification.json": {
+          "sha256": "513a63415e8347d17fd80f253f175b7c073f9c190adbfaa3ebfa9e85c6ae7c4b",
+          "bytes": 9549
+        }
+      }
+    },
+    {
+      "archive_path": "PA-99-street-backdrop/PA99-石木街角近街远景补全.zip",
+      "archive_name": "PA99-石木街角近街远景补全.zip",
+      "archive_sha256": "42509f73fee9f7dddc9e5508ed1e3ff172a81ccb89478342459dd433522cc626",
+      "bytes": 980909,
+      "roles": [
+        "city template"
+      ],
+      "members": {
+        "README.md": {
+          "sha256": "8a11dc1e10daab9bf8dd879170ed85ad06cb664eaeb0619876c5155be3e5eb8b",
+          "bytes": 5094
+        },
+        "dependencies.json": {
+          "sha256": "de29c833cb54708e0b7de8f3743e7f9a3dca69061fa656b8f065d03ebec749d9",
+          "bytes": 4584
+        },
+        "revise_backdrop.py": {
+          "sha256": "435f0a8fc080c0a695027c92bbcb8b8d0440859444e3a8af31efa71f67d97b65",
+          "bytes": 12203
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-office-v2/PA-11-v2-Arcstep.zip",
+      "archive_name": "PA-11-v2-Arcstep.zip",
+      "archive_sha256": "a0e00968d33f58217a04d1fd276cdd7f7427dec90ddcc1b64a2aa4087a95ec2b",
+      "bytes": 5300811,
+      "roles": [
+        "city source member arcstep"
+      ],
+      "members": {
+        "Arcstep-Far-v2.glb": {
+          "sha256": "c308339997026b7fde4329a784c2ed4dcb249dc52fbdef256da3c85e53f5bebe",
+          "bytes": 728404
+        },
+        "来源与检索.md": {
+          "sha256": "c8f0f6ba9fa7785940e8b80de26030d759bdfa186041625b4c9f810a7806ed5e",
+          "bytes": 2401
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "sources/LICENSE-CC0.txt": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-Foldlight-v2/PA-7-v2-Foldlight.zip",
+      "archive_name": "PA-7-v2-Foldlight.zip",
+      "archive_sha256": "12c770a6d0b10c9e0c9267ae720f476061fe3e5302a9c708bfc6aa2a2ec52e76",
+      "bytes": 8989151,
+      "roles": [
+        "city source member foldlight"
+      ],
+      "members": {
+        "Foldlight-Far-v2.glb": {
+          "sha256": "be89379f7d9f88798a18af199c41a519772174f1ae403f615b4a83304f2e9389",
+          "bytes": 774236
+        },
+        "修订报告.md": {
+          "sha256": "91cfff9b11a7972a45e2e158381f0ccdb1f57101655261dfb9900b89115d436c",
+          "bytes": 2934
+        },
+        "搜索与授权.md": {
+          "sha256": "cf35bffaa74d72530c2af530cc0b7a3e5affc4db7afecea8ad527c0cc0bcc54c",
+          "bytes": 2477
+        },
+        "source/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "source/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-PrismTower/PA-30-PrismTower.zip",
+      "archive_name": "PA-30-PrismTower.zip",
+      "archive_sha256": "0949a7c1e6c1539c1a6fc4bba5ee2db6f2ed6af467226fb0898b54b2e0233059",
+      "bytes": 4780861,
+      "roles": [
+        "city source member prism"
+      ],
+      "members": {
+        "Prism-Far.glb": {
+          "sha256": "b73cf1da8a0e3155ec6d4ce2dd292237baad809112b1f732c69712eb6020d6da",
+          "bytes": 396560
+        },
+        "完成.txt": {
+          "sha256": "f7286fab31b69de8db12d2b7ff3d3feb6ac0f2b0037d1ff2e6766e38e579bb23",
+          "bytes": 2102
+        },
+        "来源与筛选.md": {
+          "sha256": "2682e48991c94b73637547d5981feb99c7c581f7a098c74c951209923657db29",
+          "bytes": 2288
+        },
+        "sources/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "sources/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-library/PA-1231-潮汐图书馆.zip",
+      "archive_name": "PA-1231-潮汐图书馆.zip",
+      "archive_sha256": "f6b8144e330dd801eb2b1b5becc14cbdb2320c8322cd6ed709c636c70e07e943",
+      "bytes": 802430,
+      "roles": [
+        "city source member library"
+      ],
+      "members": {
+        "models/LOD1.glb": {
+          "sha256": "24797e08980b6e0c9537726042abc845335a08eb2de275316a86828bb2c8edcf",
+          "bytes": 364988
+        },
+        "source/CITATION.cff": {
+          "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+          "bytes": 1087
+        },
+        "source/LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        },
+        "完成.txt": {
+          "sha256": "0d77005fd2b63ebc2383a1c2a0954fb39afa4611053a03022a5a24d4008196e1",
+          "bytes": 402
+        },
+        "说明.md": {
+          "sha256": "734ba9fd5de5df9c24f19f8dfc5f2775e28361dbd95978389387194cdd452ff7",
+          "bytes": 1606
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-marigold-courtyard/PA-106-Marigold-Courtyard.zip",
+      "archive_name": "PA-106-Marigold-Courtyard.zip",
+      "archive_sha256": "152344e3c6d77a1c9c5f10361068485ba308e41fe6112d2d211496758e5f3070",
+      "bytes": 8225179,
+      "roles": [
+        "paving near source and linked material dependency"
+      ],
+      "members": {
+        "Marigold-Courtyard-linked.blend": {
+          "sha256": "f91b56adf0003495eda0ad53d06f94b951d149f81ac90d7ed5719e128f9534f6",
+          "bytes": 2677693,
+          "extract_to": "PA-1231-marigold-courtyard/Marigold-Courtyard-linked.blend"
+        },
+        "FlagstoneCourtyard-ArtOnly.glb": {
+          "sha256": "9d771efa764945407e743bd0762a63145b17e2686dd9e50961f9596bbd1d7a88",
+          "bytes": 4206692
+        },
+        "LICENSE.txt": {
+          "sha256": "8154b4cbb4140cc2d0c24e70e41db225b1481b56d12baf8ce181e7a4417de8ed",
+          "bytes": 753
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-marigold-paving-proxy/PA-112-Flagstone-LOD1.zip",
+      "archive_name": "PA-112-Flagstone-LOD1.zip",
+      "archive_sha256": "588caad1ff31ac860de7ac4c977274dc7d18f0c99fd2499fff802457e997b193",
+      "bytes": 5615882,
+      "roles": [
+        "paving medium/far standalone source"
+      ],
+      "members": {
+        "FlagstoneCourtyard-PA112-LOD1.blend": {
+          "sha256": "547a5c0ef7f074f4f33c70f89e6b0096ad3db3bf7be70a8e8bf4a56e16ba8cba",
+          "bytes": 1953933,
+          "extract_to": "PA-1231-marigold-paving-proxy/FlagstoneCourtyard-PA112-LOD1.blend"
+        },
+        "FlagstoneCourtyard-PA112-LOD1.glb": {
+          "sha256": "7b1006eb8266feec1c65c33d122d825e688b9647220fb2560a043303e1f704c7",
+          "bytes": 2739148
+        },
+        "LICENSE.txt": {
+          "sha256": "02959a1120a4346df5acba6bb3da758b7418594622f28a9080e811055078d375",
+          "bytes": 788
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-small-cobble/PA-117-Damp-Rounded-Cobbles.zip",
+      "archive_name": "PA-117-Damp-Rounded-Cobbles.zip",
+      "archive_sha256": "63bbaf518ef9c3e441df3d6f08fa4ebc6e2447728af0737c27a380592d41df01",
+      "bytes": 15971224,
+      "roles": [
+        "small rounded cobble source and linked material dependency"
+      ],
+      "members": {
+        "PA117-WetCobble-editable.blend": {
+          "sha256": "22406fdc28e62a7e33f21cd7fd6fcb4181fb5970ee38e5af118ed9ce6ea4d31b",
+          "bytes": 3996237,
+          "extract_to": "PA-1231-small-cobble/PA117-WetCobble-editable.blend"
+        },
+        "PA117-WetCobble-SingleTile.glb": {
+          "sha256": "d3fc12eb83e28f77e3e7a52be74d8c29403ef49ee6d42e29157562964a3fd12b",
+          "bytes": 2913688
+        },
+        "LICENSE.txt": {
+          "sha256": "6dce04fd0cad0f0f8e09b0ccbe28bc100731bb1fd7006eb4f1887597256abdd5",
+          "bytes": 658
+        },
+        "source-manifest.json": {
+          "sha256": "c986472b4471da88819b768bd40b2cb63f84c46d6b5c69b4b7d428a49ad8af34",
+          "bytes": 3925
+        },
+        "sources/mirror-LICENSE": {
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-cobble-transition/PA-124-StoneEdge-Transition.zip",
+      "archive_name": "PA-124-StoneEdge-Transition.zip",
+      "archive_sha256": "a7d7c284bda02f860c8bced91d0f90912d725d35d07420e4c421432262a08f9c",
+      "bytes": 1906149,
+      "roles": [
+        "transition linked sample"
+      ],
+      "members": {
+        "PA124-StoneEdge-linked.blend": {
+          "sha256": "059bd55f376cff365726b0714846f2955206e3cef098ca17b602617f1cabee72",
+          "bytes": 547427,
+          "extract_to": "PA-1231-cobble-transition/PA124-StoneEdge-linked.blend"
+        },
+        "LICENSE.txt": {
+          "sha256": "b47e1d010a4b06792c167f3c50a58a57af22a1074b459f5ed5ca6f4c91e2cdbf",
+          "bytes": 643
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-flagstone-mineral/PA-130-Flagstone-Mineral-Materials.zip",
+      "archive_name": "PA-130-Flagstone-Mineral-Materials.zip",
+      "archive_sha256": "bf5b154c2e52425fa77adcd5f11368933243543678c8891d7e12e3b310b94cfd",
+      "bytes": 3833147,
+      "roles": [
+        "optional mineral micro-material linked library"
+      ],
+      "members": {
+        "PA130-Mineral-Grain-material-only.blend": {
+          "sha256": "d9802bccef8ecee2f2ee2033597a3bc5a8e83065b8cb8f5d0c8c8d94517b9e37",
+          "bytes": 1202984,
+          "extract_to": "PA-1231-flagstone-mineral/PA130-Mineral-Grain-material-only.blend"
+        },
+        "LICENSE.txt": {
+          "sha256": "2d19df32f157a4866d363bcfd588e08ec2010bbeeafaa5a601527379dd12cdc7",
+          "bytes": 696
+        },
+        "report.json": {
+          "sha256": "b22a8dc003342424701341f73bd7376fb23b9b1ddd609decafe997856eeb1178",
+          "bytes": 7405
+        },
+        "attribution/prior-source-manifest.tsv": {
+          "sha256": "f66c861826e99a1d7fce95299c74b921d7b090664c7abbc530f74ae622082d17",
+          "bytes": 1017
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-marigoldclose-v2/PA-101-MarigoldClose-v2.zip",
+      "archive_name": "PA-101-MarigoldClose-v2.zip",
+      "archive_sha256": "692c8b9eb9aebb2a0d327d4cf985e8fbf046a174602cc562b1cc8b07c672c4f0",
+      "bytes": 7575847,
+      "roles": [
+        "PA106 linked house"
+      ],
+      "members": {
+        "MarigoldClose-PA101.blend": {
+          "sha256": "0241c2a19ba7da7b9e3636399253850e6458ed5a8f72b6891d320d7d422db0da",
+          "bytes": 3540092,
+          "extract_to": "PA-1231-marigoldclose-v2/MarigoldClose-PA101.blend"
+        },
+        "LICENSE.txt": {
+          "sha256": "d3ab49628307f0fe203652c8dc49b300cba4ac26aa9c3ffdd9acede1aea79081",
+          "bytes": 561
+        }
+      }
+    },
+    {
+      "archive_path": "PA-1231-greenery/PA-1231-Greenery-CreekGarden.zip",
+      "archive_name": "PA-1231-Greenery-CreekGarden.zip",
+      "archive_sha256": "c9f8bf327818ee500f7afe7f2ea4120ba5090923b827e3ce255e56d78ae8ceb2",
+      "bytes": 10771672,
+      "roles": [
+        "PA106 linked trees"
+      ],
+      "members": {
+        "CreekGarden-editable.blend": {
+          "sha256": "5388213ddbeeb4ba02b95a699ad812e887f5cdad701367fadc1c2d6042a8d15b",
+          "bytes": 3183154,
+          "extract_to": "PA-1231-greenery/pack/CreekGarden-editable.blend"
+        },
+        "licenses/EZ-Tree-MIT.txt": {
+          "sha256": "20e4afadfb10c67952b3d73cd2982d21d165ab4ae82b0dd9e4d6f2166ee349b6",
+          "bytes": 1073
+        },
+        "licenses/来源.md": {
+          "sha256": "e7ea5ba96ae8814978f2017f8b1ce8f280b2011aad97dce925a19e474a91cc09",
+          "bytes": 2732
+        }
+      }
+    }
+  ],
+  "note": "Only existing authorized source zips; current refs in individual original archive paths. No source copies included."
+}

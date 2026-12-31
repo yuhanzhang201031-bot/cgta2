@@ -1,0 +1,22 @@
+[
+  {
+    "object": "PA124 existing complete stone cells 0",
+    "original_data_material": "PA124 damp interface-only slab / PA106 old limestone flagstone ",
+    "variant_material": "PA130 Mineral-grain slab 1"
+  },
+  {
+    "object": "PA124 existing complete stone cells 1",
+    "original_data_material": "PA124 damp interface-only slab / PA106 old limestone flagst",
+    "variant_material": "PA130 Mineral-grain slab 2"
+  },
+  {
+    "object": "PA124 existing complete stone cells 2",
+    "original_data_material": "PA124 damp interface-only slab / PA106 old limestone flagst.001",
+    "variant_material": "PA130 Mineral-grain slab 3"
+  },
+  {
+    "object": "PA124 existing complete stone cells 3",
+    "original_data_material": "PA124 damp interface-only slab / PA106 old limestone flagst.002",
+    "variant_material": "PA130 Mineral-grain slab 4"
+  }
+]

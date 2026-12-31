@@ -1,0 +1,42 @@
+折页 · V15 / 来源、创作与许可
+
+图标及文件
+本次委托由 OpenAI ChatGPT（Codex）生成。24 个通用 SVG 图标、折页字标旁的
+几何图形、界面控制图形、文字样例、HTML、CSS 与测试代码均为本次自行编写。
+矢量路径按 24 单位网格绘制，未复制第三方图标文件、游戏资源或外部界面。
+独立 SVG 与页面内的图形逐个比对。下列 MIT 许可适用于本次原创交付中
+可许可的部分，允许商用和修改。分发时请保留许可及署名。
+
+字体
+typography.css 使用操作系统已有字体，不含字体二进制或网络字体。
+系统字体列表为 system-ui、PingFang SC、Microsoft YaHei、Noto Sans CJK SC
+和通用 sans-serif，各字体遵循其自身许可。
+proof.png 的文字由本机 Noto Sans CJK SC Regular、Bold 2.004 栅格化。
+据两份系统字体的 OpenType name 表（编号 0、5、8、9、13、14）
+© 2014–2021 Adobe. SIL Open Font License 1.1 — http://scripts.sil.org/OFL
+设计人员为 Ryoko NISHIZUKA（西塚涼子）、Paul D. Hunt、Sandoll Communications、
+Soo-young JANG 及 Joo-yeon KANG。
+渲染依赖 librsvg、GdkPixbuf、Pillow、FreeType 与 Fontconfig 均调用本机安装版本。
+本包未分发上述程序或字体。
+
+MIT License
+
+Copyright (c) 2026 V15 contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

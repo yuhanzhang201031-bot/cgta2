@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>纸间 · 版画集</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="39" height="39" fill="currentColor" aria-hidden="true">
+        <circle cx="27" cy="11" r="9"/>
+        <path d="M3 21Q17 6 30 21Q17 14 3 26ZM3 29Q14 18 25 23Q32 26 37 22V27Q32 31 23 28Q14 24 3 34ZM9 35Q15 29 23 31Q32 34 37 30V35Q31 39 22 36Q16 34 9 37Z"/>
+      </svg>
+      <span>纸间</span><span class="collection">版画集</span>
+    </div>
+    <div class="paging">
+      <span class="counter"><strong id="position"></strong> / <span id="total"></span></span>
+      <button id="previous" aria-label="上一幅">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 7 7M5 12h15"/></svg>
+      </button>
+      <button id="next" aria-label="下一幅">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-7 7M19 12H4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <article aria-labelledby="title">
+      <div id="frame">
+        <div id="notice">
+          <span id="symbol" aria-hidden="true"></span>
+          <strong id="message">正在加载图片</strong>
+          <span id="reason"></span>
+        </div>
+        <div id="picture"></div>
+      </div>
+      <section class="details">
+        <div id="medium"></div>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+        <div class="inks">
+          <span>版色</span>
+          <ul id="palette"></ul>
+        </div>
+        <button id="action" aria-disabled="true" aria-describedby="title">
+          <svg viewBox="0 0 24 24" id="expand" aria-hidden="true">
+            <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>
+          </svg>
+          <svg viewBox="0 0 24 24" id="retry" aria-hidden="true" hidden>
+            <path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/>
+          </svg>
+          <span id="actionText">加载中</span>
+        </button>
+      </section>
+    </article>
+    <div class="catalogue">
+      <div class="catalogueTitle">
+        <h2 id="listTitle">作品目录</h2>
+        <span>选中目录后用 <kbd>←</kbd> <kbd>→</kbd> 切换</span>
+      </div>
+      <nav id="works" aria-labelledby="listTitle"></nav>
+    </div>
+    <span class="sr" role="status" id="announcement" aria-atomic="true"></span>
+    <noscript>请启用 JavaScript 以加载图片和切换作品。</noscript>
+  </main>
+  <dialog aria-labelledby="zoomTitle">
+    <div class="bar">
+      <strong id="zoomTitle"></strong>
+      <button id="close" aria-label="关闭大图" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
+      </button>
+    </div>
+    <div id="large"></div>
+  </dialog>
+</body>
+</html>

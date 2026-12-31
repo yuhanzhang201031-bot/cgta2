@@ -1,0 +1,362 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-158-HorizonPatch/backdrop.py",
+      "source_archive": "PA158-晨榭庭远处城市山色地平线补件.zip",
+      "source_archive_sha256": "a0f7f577b355a4b4607b11d77bf4308bcc5a7d388d3e0528ecdaebed4d68d44c",
+      "sha256": "0fb49e4ea7cecff6614277eb30a8b78e4f11f5f9c68b132f9232bdd920b2e3f8",
+      "bytes": 12910
+    },
+    {
+      "path": "gpt/PA-158-HorizonPatch/build_with_overlay.py",
+      "source_archive": "PA158-晨榭庭远处城市山色地平线补件.zip",
+      "source_archive_sha256": "a0f7f577b355a4b4607b11d77bf4308bcc5a7d388d3e0528ecdaebed4d68d44c",
+      "sha256": "d40ffa8212f66c2de0d69dcbeecc34dfc347b9ec30749ee60b4c43275701e62b",
+      "bytes": 18699
+    },
+    {
+      "path": "gpt/PA-158-HorizonPatch/verify.py",
+      "source_archive": "PA158-晨榭庭远处城市山色地平线补件.zip",
+      "source_archive_sha256": "a0f7f577b355a4b4607b11d77bf4308bcc5a7d388d3e0528ecdaebed4d68d44c",
+      "sha256": "ed2914dc341a7f8a3c444d4fb0a8198f1fdcaf82a259a8c782618bb13b95898a",
+      "bytes": 8076
+    },
+    {
+      "path": "gpt/PA159-leaf-ground-layer/build-additive-layer-recipe.py",
+      "source_archive": "PA159-ReversibleLeafUnderstory.zip",
+      "source_archive_sha256": "b55bf5edc20c22b8d515b2d66127e039d86725e363bbc746c0ccf0169ba4403a",
+      "sha256": "97474662ed64381740c481381ffc6783432d65dd35411dcfdc67b2e190e37484",
+      "bytes": 15466
+    },
+    {
+      "path": "gpt/PA159-leaf-ground-layer/image-evidence-recipe.py",
+      "source_archive": "PA159-ReversibleLeafUnderstory.zip",
+      "source_archive_sha256": "b55bf5edc20c22b8d515b2d66127e039d86725e363bbc746c0ccf0169ba4403a",
+      "sha256": "3f2317ea866cb4ef02deeaf024335214a45283acfbf4354165136d8d0b50acf3",
+      "bytes": 2955
+    },
+    {
+      "path": "gpt/PA159-leaf-ground-layer/reopen-and-render-recipe.py",
+      "source_archive": "PA159-ReversibleLeafUnderstory.zip",
+      "source_archive_sha256": "b55bf5edc20c22b8d515b2d66127e039d86725e363bbc746c0ccf0169ba4403a",
+      "sha256": "489156521fb87203c1152d5e8be8d5358d8cafb3e06b93c07f78e48244c7674c",
+      "bytes": 5904
+    },
+    {
+      "path": "gpt/PA-160-water-art-pattern/work/make_static_texture.py",
+      "source_archive": "PA-160-Farwater-Reflection-Art-Patch.zip",
+      "source_archive_sha256": "c99d0f76e542305c2241b22f7b3bc22f19865473d1f4b732c18bb25214d80e59",
+      "sha256": "e70537bc62d9c0d76ca945ae9c344da29d727530972871f845e0e06bfcb9ba80",
+      "bytes": 4449
+    },
+    {
+      "path": "gpt/PA-160-water-art-pattern/work/apply_static_texture.py",
+      "source_archive": "PA-160-Farwater-Reflection-Art-Patch.zip",
+      "source_archive_sha256": "c99d0f76e542305c2241b22f7b3bc22f19865473d1f4b732c18bb25214d80e59",
+      "sha256": "02e00645f67845bca3bdaa7806886510771c3684e38d7640deb884ffeea91bf8",
+      "bytes": 10901
+    },
+    {
+      "path": "gpt/PA-160-water-art-pattern/work/reopen_mist_render.py",
+      "source_archive": "PA-160-Farwater-Reflection-Art-Patch.zip",
+      "source_archive_sha256": "c99d0f76e542305c2241b22f7b3bc22f19865473d1f4b732c18bb25214d80e59",
+      "sha256": "4b3ac88f4005586513813787cd984b95bfb846091778500e196e33d848a3f47a",
+      "bytes": 3142
+    },
+    {
+      "path": "gpt/PA-160-water-art-pattern/work/finish_review.py",
+      "source_archive": "PA-160-Farwater-Reflection-Art-Patch.zip",
+      "source_archive_sha256": "c99d0f76e542305c2241b22f7b3bc22f19865473d1f4b732c18bb25214d80e59",
+      "sha256": "9f544e9c5368a10993a738843d13c41e4997a9b47d6bcfb543fc0b1a226c811a",
+      "bytes": 8654
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/extension.css",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "e34a2e75b7cbeaa5f896ee3d261042d15306411ff21cedb7062d05058c93bec0",
+      "bytes": 407
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/index-expanded.html",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "dc7ab8f1364d2c415e8f6d46d6d54257b46ad7eedd6aadb41fe7264f57018dd7",
+      "bytes": 5352
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/make_overlay.py",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "5f4beac54225cdb2d1a1950729e3725a723bf25adb2945146a797203e277e0ec",
+      "bytes": 5260
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/model-extension.js",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "3f531cc41425b1413aeaf78dbf94e0a21173928daf302f4bcb67c199d964b991",
+      "bytes": 984
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/prepare_extension.py",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "fa08cd0a19838292f4aeb6f2b798d99d518addee02ec7334cf65d23f9351d20e",
+      "bytes": 20536
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/verify-extension.cjs",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "483b0e1bec055b70583aab417dba8de3d61fdfa0daad7040f87e08e1a4854ee4",
+      "bytes": 8784
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/verify_extension.py",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "f0ceb98787682d143dc6581c20c5aa11fa4b4fa5782734c72938795bcd9e4590",
+      "bytes": 3828
+    },
+    {
+      "path": "gpt/PA-1231-atlas-extension/viewer-extension.js",
+      "source_archive": "PA-161-图鉴扩展18件原图及证据补件.zip",
+      "source_archive_sha256": "cb561fbb9640812958658a33d0a457bb6eaa6cdf1b0f5661e9a070f149161c15",
+      "sha256": "75a84abb021cd72454cb534026f9a5417ca674afecbf9e05e4e3e5fac5940a3e",
+      "bytes": 7698
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/dependencies.json",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "ee32eff8f810ecc633b7c23a8642c4584246c2c0c960076030901e6d2baeaf98",
+      "bytes": 1564
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/build.py",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "2cba7caf9cacd23baa6125b8f3f4cafb4a9d45ce3724cdcf1bd456d73360ba4c",
+      "bytes": 8755
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/render_reopen.py",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "a45e20600bd23366801cad142d53ea4c83db68f129c3a9632d16fda8fb69d38d",
+      "bytes": 7527
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/visibility.py",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "4fa0457ee92ebcf8430e5e8e4b6f3c56954d0913f67d8ef0066a20d179a87863",
+      "bytes": 1349
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/visual_proxy.py",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "d6570eaee00a332e9d9891bb748a0d7a32dcfe40052a14d654ed01d2b5b2379b",
+      "bytes": 2490
+    },
+    {
+      "path": "gpt/PA-1231-terrace-backdrop/contact.py",
+      "source_archive": "PA-162-Terrace-Distant-Art-Layer.zip",
+      "source_archive_sha256": "0b8f4af360277882dbf8b76d439d4459ae2fbcd26a2baca88dadc46ddb7c7d49",
+      "sha256": "b51db76304695537b2bd07dbdfb35ba85851874ecc56fb2bbdf6bc0e79d85135",
+      "bytes": 1311
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/apply_art_patch.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "cc6b4e0476868e1f815e6aabeddb4128f7e147c1d6edddcb7c007f9bd10afab2",
+      "bytes": 13860
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/inspect_components.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "f874fecc492220c2418bb4bdde67b189d49306bc26105e0468cd915a16c70067",
+      "bytes": 2129
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/inspect_view.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "5671f947a8846fb8fb91fea3b970736f28870e589eddb2baa3c280b64384f2e8",
+      "bytes": 2275
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/inspect_kiln.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "d7b952a861fe82faa5917a5d69a0374d5673615f4f5eddb91becf8c07f0c122e",
+      "bytes": 859
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/render.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "1c2f4a34db13f6cbc650e96f1bc254615aab6196a1d96dda0bdcb93e8b4192bd",
+      "bytes": 1377
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/visual_masks.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "c89d1b20bd4aa6a888e062b4efb7b30650e74182cbce558656c91cb4133baed3",
+      "bytes": 3915
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/check_visual_intersections.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "643a22a187f3f729a5623bfb0f3594a87565e2771c173452cbf90f458c0fc5c4",
+      "bytes": 3404
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/verify_reopen.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "435c636093ac0318c13d395a6257d565e141942d436c2f3ff4ecf734e9a309b2",
+      "bytes": 5184
+    },
+    {
+      "path": "gpt/PA-1231-parking-facade-rework/compare_images.py",
+      "source_archive": "PA-1231-PA163-停车街景低楼侧墙返修-相对链接.zip",
+      "source_archive_sha256": "6ac6e17dbe352617c0b5b3a51ce4e2a30fca66f115691ad13194d2d9d7a86fb5",
+      "sha256": "79437f712f0f803d444777cc297f2607f42820f522513bb5eee4f269659ade14",
+      "bytes": 2903
+    },
+    {
+      "path": "gpt/PA-164-CourtDetails/build_with_details.py",
+      "source_archive": "PA164-晨榭庭共享广场民用美术细节补件.zip",
+      "source_archive_sha256": "927dc14c0dbecf4c683addc84167ec11ea02f9ebcaaeba6ac81272366bf90a48",
+      "sha256": "bdce89a829db96c894316c13aaf981b766d75706a3f84de21eaf83776fa1c91f",
+      "bytes": 18889
+    },
+    {
+      "path": "gpt/PA-164-CourtDetails/backdrop.py",
+      "source_archive": "PA164-晨榭庭共享广场民用美术细节补件.zip",
+      "source_archive_sha256": "927dc14c0dbecf4c683addc84167ec11ea02f9ebcaaeba6ac81272366bf90a48",
+      "sha256": "0fb49e4ea7cecff6614277eb30a8b78e4f11f5f9c68b132f9232bdd920b2e3f8",
+      "bytes": 12910
+    },
+    {
+      "path": "gpt/PA-164-CourtDetails/details.py",
+      "source_archive": "PA164-晨榭庭共享广场民用美术细节补件.zip",
+      "source_archive_sha256": "927dc14c0dbecf4c683addc84167ec11ea02f9ebcaaeba6ac81272366bf90a48",
+      "sha256": "a622feda01287065e04bf38fccc33cd1173a6e2d8704cbe057d37b8ae00667bb",
+      "bytes": 11224
+    },
+    {
+      "path": "gpt/PA-164-CourtDetails/verify.py",
+      "source_archive": "PA164-晨榭庭共享广场民用美术细节补件.zip",
+      "source_archive_sha256": "927dc14c0dbecf4c683addc84167ec11ea02f9ebcaaeba6ac81272366bf90a48",
+      "sha256": "738a850602091d85b398303b92c06cd924cdd2a10df3b8bcdc3e957e201832cd",
+      "bytes": 8470
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/README.md",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "fa592359436b049b3246bde3f7a5e7f569697f8e88871ccecfc642fbb286b3ea",
+      "bytes": 6827
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/package.json",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "4b42ea49f42a6870919970dc27b8255a74fe023dac86b02f3fb1bec68e2b86ad",
+      "bytes": 314
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/index.html",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "aa47b4e97f5ef20095fa31e37453f3cdf7975444e77239019c7d961a561edb8c",
+      "bytes": 5498
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/style.css",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "7af6e3a2557c74aeeaf11ab9b6d6e478218a646b15ce0b58cd84510e5d048148",
+      "bytes": 8399
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/fixture.css",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "5eabe2948bf8c4f1c53dbc5d315c86a27c950f88df3a331dc9c1cdf26ab83faa",
+      "bytes": 945
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/model.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "7d1bcea3714436e7180830af54da77bb25ad3de8ea6c7a5561c68467b0dd6826",
+      "bytes": 2548
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/fixture.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "7bbcdd7c263d2a7793d4d911b08d6b3ce6489d954509b7d232583e7eebccb6c4",
+      "bytes": 2403
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/catalogue-input.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "402fbe16234cff38f153fbe794f3c6c8dfa760347381a4f1d7e23a15b92f04a8",
+      "bytes": 3795
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/model-fixture.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "9a42e7361bd6c07632370a488e89c0cd147ddf5603858f2c0af128828901fb2c",
+      "bytes": 1984
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/viewer-fixture.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "400c0e6973abe8ce99677e95d79998237aaabab7bbb7f33ab52ac1941cfce295",
+      "bytes": 9956
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/viewer-fixture.diff",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "4014ee4d09ec8ae249afe2f14282624e82707411d810b4ff6efa0181793458d0",
+      "bytes": 9185
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/bootstrap.js",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "cc9f8d640e0b9a6d8b7aea411f9d5bc0d91e3eb620fa37ce67e506e32d6658e7",
+      "bytes": 985
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/test.cjs",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "5baffc41604edf74670fb17225afaa0c8054e7812976e27cfabb3f5bc6f65783",
+      "bytes": 13716
+    },
+    {
+      "path": "gpt/PA-1231-public-atlas-fixture/base-source-proof.json",
+      "source_archive": "PA-166-公开源码无资产夹具与缺图降级.zip",
+      "source_archive_sha256": "9e790d7b7ff1c07a03f3325415853bfa026bcef37bc5fcd8ea9aa798712d684b",
+      "sha256": "099eeff920c0c5a66d0b8e9c9256dd653d2b0909bf3de679b78afa327ac3aa64",
+      "bytes": 972
+    }
+  ]
+}

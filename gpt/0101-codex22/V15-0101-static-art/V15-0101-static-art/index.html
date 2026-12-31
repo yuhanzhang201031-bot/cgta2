@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>折页 · 通用图标与字体层级</title>
+<style id="typography">
+/* 折页 · V15 / original typography styles / MIT · see LICENSE.txt */
+.v15-type {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.v15-display { font-size: 2.25rem; line-height: 1.33334; font-weight: 700; }
+.v15-section { font-size: 1.5rem; line-height: 1.41667; font-weight: 700; }
+.v15-title   { font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
+.v15-body    { font-size: 1rem; line-height: 1.625; font-weight: 400; }
+.v15-label   { font-size: .9375rem; line-height: 1.46667; font-weight: 600; }
+.v15-note    { font-size: .875rem; line-height: 1.57143; font-weight: 400; }
+@media (max-width: 40rem) {
+  .v15-display { font-size: 1.75rem; line-height: 1.42858; }
+  .v15-section { font-size: 1.375rem; line-height: 1.45455; }
+}
+</style>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --page: #f5f6fa;
+  --paper: #fff;
+  --ink: #181e32;
+  --muted: #55607a;
+  --edge: #dee2ec;
+  --control: #818ca3;
+  --accent: #304dce;
+  --tint: #e9eeff;
+  --hero: #354fd6;
+  --shadow: 0 5px 16px rgb(23 35 77 / 5%);
+}
+:root[data-dark] {
+  color-scheme: dark;
+  --page: #121521;
+  --paper: #1d2232;
+  --ink: #f4f6ff;
+  --muted: #b5bfd8;
+  --edge: #394056;
+  --control: #8591ad;
+  --accent: #b1c2ff;
+  --tint: #283761;
+  --hero: #364fc5;
+  --shadow: none;
+}
+:root[data-mono] {
+  --page: #f6f6f6; --paper: #fff; --ink: #161616; --muted: #535353;
+  --edge: #dadada; --control: #797979; --accent: #161616;
+  --tint: #e9e9e9; --hero: #242424; --shadow: none;
+}
+:root[data-dark][data-mono] {
+  --page: #101010; --paper: #1d1d1d; --ink: #fff; --muted: #c0c0c0;
+  --edge: #393939; --control: #939393; --accent: #fff;
+  --tint: #373737; --hero: #303030;
+}
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+body { color: var(--ink); background: var(--page) }
+button, input, textarea { color: inherit; font: inherit; min-width: 0 }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { background: none; border: 0; cursor: pointer; padding: 0; min-height: 44px }
+a { color: inherit; text-decoration: none }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.container { max-width: 1184px; width: 92%; margin-inline: auto }
+.row, .action, .toggle, nav, .segment, .head, .brand, .field {
+  display: flex; align-items: center; gap: .55rem;
+}
+header { background: var(--paper); border-bottom: 1px solid var(--edge) }
+.head { min-height: 76px; gap: clamp(1.25rem, 5vw, 5rem) }
+.brand { font-size: 1.375rem; font-weight: 750; letter-spacing: .04em; gap: .65rem }
+.brand svg { width: 36px; height: 36px; color: var(--accent) }
+nav { gap: 2rem; align-self: stretch }
+nav a { display: grid; align-items: center; color: var(--muted); border-block: 3px solid transparent }
+nav a[aria-current], nav a:hover { color: var(--accent); border-bottom-color: currentColor }
+.modes { margin-left: auto; gap: .5rem }
+.toggle, .action { border-radius: 10px; justify-content: center; padding: 0 .94rem }
+.toggle { padding-inline: .75rem; border: 1px solid transparent; color: var(--muted) }
+.toggle[aria-pressed=true], .toggle:hover { background: var(--tint); color: var(--accent) }
+.toggle[aria-pressed=true] { border-color: currentColor }
+.toolbar { display: flex; justify-content: space-between; flex-wrap: wrap;
+  align-items: center; gap: 1.25rem; margin-bottom: 1.625rem }
+.caption { display: flex; align-items: baseline; gap: 1rem }
+.caption span, .field, dt, .spec, footer, .muted { color: var(--muted) }
+section { padding-top: 2.75rem; scroll-margin-top: 1rem }
+.tools { gap: 1rem }
+.field { padding-inline: .875rem; background: var(--paper); border-radius: 10px;
+  border: 1px solid var(--control); width: 16rem; gap: .65rem }
+.field input { width: 100%; height: 2.75rem; background: transparent; border: none; padding: 0;
+  color: var(--ink); font-size: 1rem; outline: none }
+.field:focus-within { outline: 2px solid var(--accent); outline-offset: 1px }
+input::placeholder { opacity: 1; color: var(--muted) }
+#clear { min-width: 30px; margin-inline-end: -.5rem; font-size: 1.3rem }
+.segment { gap: 0; padding: 3px; background: var(--paper); border: 1px solid var(--edge); border-radius: 10px }
+.segment button { min-width: 3.65rem; min-height: 40px; border-radius: 7px; color: var(--muted) }
+.segment button[aria-pressed=true] { background: var(--ink); color: var(--paper); font-weight: 700 }
+.segment button[aria-pressed=false]:hover { background: var(--page) }
+.gallery { display: grid; grid-template-columns: 1fr 20.5rem; gap: 1.5rem; align-items: start }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem }
+.tile { position: relative; display: grid; justify-items: center; align-content: center;
+  grid-template-rows: 36px auto; align-items: center; gap: .625rem; min-height: 7rem;
+  border: 1px solid var(--edge); background: var(--paper); border-radius: 14px; padding: .75rem .125rem }
+.tile .icon { width: var(--size, 24px); height: var(--size, 24px) }
+.tile span { color: var(--muted) }
+.tile:hover { border-color: var(--accent); box-shadow: var(--shadow) }
+.tile[aria-pressed=true] { background: var(--tint); border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent) }
+.tile[aria-pressed=true] span { color: inherit; font-weight: 700 }
+.tile[aria-pressed=true]::after { content: ""; width: 9px; height: 5px; border: solid currentColor;
+  border-width: 0 0 2px 2px; transform: rotate(-45deg); position: absolute; right: 10px; top: 10px }
+.panel { background: var(--paper); border: 1px solid var(--edge); border-radius: 18px;
+  overflow: hidden; box-shadow: var(--shadow) }
+#inspector { position: sticky; top: 1rem }
+.swatch { height: 12rem; display: grid; place-items: center; color: #fff; background-color: var(--hero);
+  background-image: radial-gradient(circle, rgb(255 255 255 / 26%) 1px, transparent 1.3px);
+  background-position: center; background-size: 16px 16px }
+.swatch .icon { width: 96px; height: 96px }
+.details { padding: 1.25rem 1.375rem 1.375rem }
+.details .row { justify-content: space-between }
+code { font: .875rem/1.5 ui-monospace, monospace }
+dl { margin-block: 1rem 1.125rem; border-top: 1px solid var(--edge); padding-top: .75rem }
+dl div { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.875rem }
+.actions { display: grid; gap: .625rem; grid-template-columns: 1fr 1fr }
+.action { background: var(--paper); border: 1px solid var(--control); min-height: 46px; padding: .5rem .65rem }
+.action:hover { background: var(--tint); border-color: var(--accent) }
+.primary { color: var(--paper); background: var(--accent); border-color: transparent }
+.primary:hover { background: var(--ink); border-color: transparent }
+#empty { display: grid; justify-items: center; text-align: center; padding: 4rem 1rem; gap: 1rem }
+#type { margin-top: .45rem }
+#type .action { padding-inline: 1.2rem }
+.scale > div { display: grid; align-items: center; grid-template-columns: 10rem 1fr 9rem 6rem;
+  gap: 1.5rem; padding: 1.25rem 1.875rem }
+.scale > div + div { border-top: 1px solid var(--edge) }
+.scale .labels { padding-block: .875rem; color: var(--muted); background: var(--tint) }
+.scale .spec, .labels .metric { text-align: right }
+.scale .example { white-space: pre-wrap }
+footer { display: flex; gap: 1rem; justify-content: space-between; padding-block: 2rem 3rem }
+footer a:hover { text-decoration: underline }
+dialog { border: 0; background: var(--paper); color: var(--ink); border-radius: 18px;
+  padding: 0; width: 92%; max-width: 22rem; max-height: 93dvh }
+dialog::backdrop { background: rgb(9 17 37 / 60%) }
+body.modal-open { overflow: hidden }
+#popup #inspector { position: static; border: 0 }
+.close { background: var(--paper); color: var(--ink); border-radius: 50%; width: 44px;
+  position: absolute; top: 10px; right: 10px; font-size: 1.5rem }
+#manual { padding: 1.25rem }
+textarea { display: block; width: 100%; margin: 1rem 0; padding: .6rem;
+  background: var(--page); border: 1px solid var(--control); border-radius: 8px }
+#feedback:empty { display: none }
+#feedback { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  padding: .7rem 1.1rem; border-radius: 10px; background: var(--ink); color: var(--paper); text-align: center }
+@media (max-width: 64rem) {
+  .gallery { grid-template-columns: 1fr 19rem; gap: 1rem }
+  .tile { min-height: 6rem }
+  .grid { grid-template-columns: repeat(4, minmax(0,1fr)) }
+  .details { padding-inline: 1rem }
+  .scale > div { grid-template-columns: 6rem 1fr 7rem 4rem; gap: 1rem; padding-inline: 1.25rem }
+}
+@media (max-width: 52rem) {
+  .gallery { display: block }
+  .gallery #inspector { display: none }
+  .grid { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .toolbar { gap: 1rem; margin-bottom: 1.25rem }
+  .tools { width: 100% }
+  .field { flex: 1; width: 0; min-width: 0 }
+  nav { gap: 1.25rem }
+  .head { gap: 1.5rem }
+}
+@media (max-width: 40rem) {
+  section { padding-top: 1.625rem }
+  .head { flex-wrap: wrap; column-gap: .5rem; row-gap: .35rem; padding-top: .5rem }
+  nav { order: 3; width: 100%; gap: 1.75rem }
+  nav a { min-height: 44px }
+  .brand svg { width: 30px; height: 30px }
+  .toggle { gap: .375rem; padding-inline: .5rem }
+  .modes, .tools { gap: .5rem }
+  .field { padding-inline: .625rem; gap: .375rem }
+  .segment button { min-width: 44px; min-height: 44px }
+  .grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .55rem }
+  .tile { border-radius: 12px; gap: .35rem }
+  .scale > div { grid-template-columns: 1fr auto auto; row-gap: .5rem; padding: 1rem }
+  .scale .labels { display: none }
+  .scale .example { grid-column: 1 / -1; grid-row: 2 }
+  .weight:before { content: "字重 " }
+  .swatch { height: 10.5rem }
+  footer { flex-wrap: wrap }
+}
+@media (max-width: 25rem) {
+  .container { width: auto; margin-inline: 1rem }
+}
+@media (max-width: 23rem) {
+  .tools { flex-wrap: wrap }
+  .field { flex-basis: 100% }
+  .toggle { padding-inline: .25rem }
+  .actions { grid-template-columns: 1fr }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .scale > div { gap: .5rem }
+}
+@media (forced-colors: active) {
+  .tile, .primary, .segment button, .toggle { border: 1px solid ButtonText }
+  [aria-pressed=true], nav [aria-current] { outline: 3px solid Highlight; outline-offset: -4px }
+  [aria-pressed=true]:focus-visible { outline-offset: 3px }
+  .swatch { color: CanvasText; background: Canvas }
+}
+</style>
+<noscript><style>
+  .tools, .modes, #inspector, .spec, .labels { display: none !important }
+  .gallery { display: block }
+  .tile { pointer-events: none }
+</style></noscript>
+</head>
+<body class="v15-type">
+
+<header id="top">
+  <div class="container head">
+    <a href="#top" class="brand" aria-label="折页，返回顶部">
+      <svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M3 9Q3 5 7 5H33L25 13H12V26L3 34Z"/>
+        <path d="M16 17H30L22 25H16Z" opacity=".72"/>
+      </svg>折页
+    </a>
+    <nav class="v15-label" aria-label="素材分类">
+      <a href="#icons" aria-current="location">图标库</a>
+      <a href="#type">字体层级</a>
+    </nav>
+    <div class="row modes v15-label">
+      <button class="toggle" id="mono" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>单色
+      </button>
+      <button class="toggle" id="dark" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>深色
+      </button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <noscript>当前为静态预览。开启 JavaScript 可搜索、试排和导出文件。</noscript>
+  <section id="icons" aria-labelledby="icon-heading">
+    <div class="toolbar">
+      <div class="caption">
+        <h1 class="v15-display" id="icon-heading">通用图标</h1>
+        <span class="v15-body" id="count" role="status">24 枚</span>
+      </div>
+      <div class="row tools">
+        <div class="field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#search"/></svg>
+          <input type="text" inputmode="search" id="query" placeholder="搜索图标" aria-label="搜索图标，支持中文或英文名称" autocomplete="off" maxlength="64">
+          <button id="clear" aria-label="清空搜索" hidden>×</button>
+        </div>
+        <div class="segment v15-note" role="group" aria-label="图标预览尺寸，单位像素">
+          <button aria-pressed="false" data-px="16">16 px</button>
+          <button aria-pressed="true" data-px="24">24 px</button>
+          <button aria-pressed="false" data-px="32">32 px</button>
+        </div>
+      </div>
+    </div>
+    <div class="gallery">
+      <div>
+        <div id="tiles" class="grid v15-note" role="group" aria-label="选择图标">
+          <button class="tile" data-icon="folder" aria-pressed="true">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="folder" data-name="文件夹" data-tags="目录 打开 文件管理">
+                <path d="M2.5 16.5V6a2 2 0 0 1 2-2h4l3 3h6A2.5 2.5 0 0 1 20 9.5V11"/>
+                <path d="M5 20a2.5 2.5 0 0 1-2.44-3.05l1.07-4.44A2 2 0 0 1 5.57 11H20.5a1.5 1.5 0 0 1 1.46 1.85l-1.31 5.4A2.3 2.3 0 0 1 18.4 20Z"/>
+              </g>
+            </svg>
+            <span>文件夹</span>
+          </button>
+          <button class="tile" data-icon="document" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="document" data-name="文档" data-tags="文件 文本 文字 file text">
+                <path d="M13 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9L13 2.5Z M13 3v4.5A1.5 1.5 0 0 0 14.5 9H19M8.5 13h7m-7 4H13"/>
+              </g>
+            </svg>
+            <span>文档</span>
+          </button>
+          <button class="tile" data-icon="copy" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="copy" data-name="复制" data-tags="拷贝 副本 duplicate">
+                <rect x="8" y="8" width="13.5" height="13.5" rx="2.5"/>
+                <path d="M3 16a3 3 0 0 1-.5-1.7V5a2.5 2.5 0 0 1 2.5-2.5h9.3A3 3 0 0 1 16 3"/>
+              </g>
+            </svg>
+            <span>复制</span>
+          </button>
+          <button class="tile" data-icon="clipboard" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="clipboard" data-name="剪贴板" data-tags="粘贴 paste">
+                <path d="M8 5H6.5A2.5 2.5 0 0 0 4 7.5V19a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 19V7.5A2.5 2.5 0 0 0 17.5 5H16M8.5 12h7m-7 4h5"/>
+                <rect x="8" y="2.5" width="8" height="5" rx="1.8"/>
+              </g>
+            </svg>
+            <span>剪贴板</span>
+          </button>
+          <button class="tile" data-icon="bookmark" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="bookmark" data-name="书签" data-tags="标记 保存 收藏 save">
+                <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V21l-7-4.5L5 21V5.5Z M9.5 7.5h5"/>
+              </g>
+            </svg>
+            <span>书签</span>
+          </button>
+          <button class="tile" data-icon="archive" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="archive" data-name="归档" data-tags="储存 收纳 箱 box">
+                <rect x="2.5" y="3.5" width="19" height="5" rx="1.5"/>
+                <path d="M4 8.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18V8.5M10 13h4"/>
+              </g>
+            </svg>
+            <span>归档</span>
+          </button>
+          <button class="tile" data-icon="home" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="home" data-name="首页" data-tags="主页 房子 house">
+                <path d="M3.5 11c0-1 .3-1.7 1.2-2.4L12 2.8l7.3 5.8c.9.7 1.2 1.4 1.2 2.4v7.5A2.5 2.5 0 0 1 18 21h-3.5v-5.5a2.5 2.5 0 0 0-5 0V21H6a2.5 2.5 0 0 1-2.5-2.5Z"/>
+              </g>
+            </svg>
+            <span>首页</span>
+          </button>
+          <button class="tile" data-icon="layout" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="layout" data-name="布局" data-tags="面板 窗口 分栏 panels grid">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="3"/>
+                <path d="M9.5 4v16m0-9H21"/>
+              </g>
+            </svg>
+            <span>布局</span>
+          </button>
+          <button class="tile" data-icon="list" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="list" data-name="列表" data-tags="菜单 条目 menu">
+                <path d="M3 5.5h1m5 0h12M3 12h1m5 0h12M3 18.5h1m5 0h12"/>
+              </g>
+            </svg>
+            <span>列表</span>
+          </button>
+          <button class="tile" data-icon="calendar" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="calendar" data-name="日历" data-tags="日期 日程 date schedule">
+                <rect x="3" y="5" width="18" height="16" rx="3"/>
+                <path d="M8 2.5v5m8-5v5M3 11h18m-13 5h1m4 0h1"/>
+              </g>
+            </svg>
+            <span>日历</span>
+          </button>
+          <button class="tile" data-icon="clock" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="clock" data-name="时间" data-tags="时钟 历史 time history">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="M12 6.5V12l3.5 2"/>
+              </g>
+            </svg>
+            <span>时间</span>
+          </button>
+          <button class="tile" data-icon="sliders" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="sliders" data-name="调节" data-tags="设置 滑块 偏好 settings filter">
+                <path d="M3 7h9m5 0h4M3 17h4m5 0h9"/>
+                <rect x="12" y="4" width="5" height="6" rx="1.8"/>
+                <rect x="7" y="14" width="5" height="6" rx="1.8"/>
+              </g>
+            </svg>
+            <span>调节</span>
+          </button>
+          <button class="tile" data-icon="user" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="user" data-name="用户" data-tags="个人 头像 账户 账号 profile person">
+                <circle cx="12" cy="7" r="4.3"/>
+                <path d="M4 21c.3-4.3 3.4-6 8-6s7.7 1.7 8 6"/>
+              </g>
+            </svg>
+            <span>用户</span>
+          </button>
+          <button class="tile" data-icon="message" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="message" data-name="对话" data-tags="消息 聊天 评论 chat comment">
+                <path d="M6.5 3.5h11a4 4 0 0 1 4 4V14a4 4 0 0 1-4 4H11l-5.5 3.5v-3.7A4 4 0 0 1 2.5 14V7.5a4 4 0 0 1 4-4ZM7.5 9h9m-9 4h5"/>
+              </g>
+            </svg>
+            <span>对话</span>
+          </button>
+          <button class="tile" data-icon="mail" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="mail" data-name="邮件" data-tags="信封 邮箱 email">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+                <path d="m3.5 6 7 6a2.3 2.3 0 0 0 3 0l7-6"/>
+              </g>
+            </svg>
+            <span>邮件</span>
+          </button>
+          <button class="tile" data-icon="link" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="link" data-name="链接" data-tags="网址 连接 共享 url">
+                <path d="m9.5 7 3-3a5.3 5.3 0 0 1 7.5 7.5l-3 3M14.5 17l-3 3A5.3 5.3 0 0 1 4 12.5l3-3M8.5 15.5l7-7"/>
+              </g>
+            </svg>
+            <span>链接</span>
+          </button>
+          <button class="tile" data-icon="image" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="image" data-name="图片" data-tags="照片 图像 相册 photo">
+                <rect x="2.5" y="3" width="19" height="18" rx="3"/>
+                <circle cx="8" cy="8.5" r="1.6"/>
+                <path d="m3 17 4-3.5 4.5 4 5.5-6 4.5 4.5"/>
+              </g>
+            </svg>
+            <span>图片</span>
+          </button>
+          <button class="tile" data-icon="edit" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="edit" data-name="编辑" data-tags="修改 书写 铅笔 write pencil">
+                <path d="m3 21 1-5.5L16.2 3.3a2.5 2.5 0 0 1 3.5 0l1 1a2.5 2.5 0 0 1 0 3.5L8.5 20 3 21ZM13.5 6l4.5 4.5"/>
+              </g>
+            </svg>
+            <span>编辑</span>
+          </button>
+          <button class="tile" data-icon="book" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="book" data-name="阅读" data-tags="书本 帮助 手册 read help">
+                <path d="M12 6.5C9 4.5 5.5 4 2.5 4.5v14c3-.5 6.5 0 9.5 2 3-2 6.5-2.5 9.5-2v-14C18.5 4 15 4.5 12 6.5v14"/>
+              </g>
+            </svg>
+            <span>阅读</span>
+          </button>
+          <button class="tile" data-icon="heart" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="heart" data-name="喜欢" data-tags="收藏 爱心 like favorite">
+                <path d="M12 20.8C9.5 18.7 2.5 14 2.5 8.8A5.1 5.1 0 0 1 12 6a5.1 5.1 0 0 1 9.5 2.8c0 5.2-7 9.9-9.5 12Z"/>
+              </g>
+            </svg>
+            <span>喜欢</span>
+          </button>
+          <button class="tile" data-icon="trash" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="trash" data-name="删除" data-tags="垃圾桶 移除 回收站 delete remove">
+                <path d="M2.5 6h19M8 6V4.5A2 2 0 0 1 10 2.5h4a2 2 0 0 1 2 2V6M5 6l.9 13a2.6 2.6 0 0 0 2.6 2.5h7a2.6 2.6 0 0 0 2.6-2.5L19 6M10 10.5v6m4-6v6"/>
+              </g>
+            </svg>
+            <span>删除</span>
+          </button>
+          <button class="tile" data-icon="search" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="search" data-name="搜索" data-tags="查找 放大镜 find">
+                <circle cx="10.3" cy="10.3" r="7.5"/>
+                <path d="m16 16 5.5 5.5"/>
+              </g>
+            </svg>
+            <span>搜索</span>
+          </button>
+          <button class="tile" data-icon="download" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="download" data-name="下载" data-tags="导出 保存 export">
+                <path d="M12 2.5v12m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/>
+              </g>
+            </svg>
+            <span>下载</span>
+          </button>
+          <button class="tile" data-icon="upload" aria-pressed="false">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <g id="upload" data-name="上传" data-tags="导入 import">
+                <path d="M12 14.5v-12m-5 5 5-5 5 5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/>
+              </g>
+            </svg>
+            <span>上传</span>
+          </button>
+        </div>
+        <div class="panel" id="empty" hidden>
+          <p class="v15-body">没有找到匹配的图标</p>
+          <button class="action v15-label" id="reset">显示全部图标</button>
+        </div>
+      </div>
+      <aside class="panel" id="inspector" aria-label="所选图标">
+        <div class="swatch">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use id="large" href="#folder"/></svg>
+        </div>
+        <div class="details">
+          <div class="row">
+            <h2 class="v15-section" id="selectedName">文件夹</h2>
+            <code id="slug" class="muted">folder</code>
+          </div>
+          <dl class="v15-note">
+            <div><dt>原始画布</dt><dd>24 × 24 px</dd></div>
+            <div><dt>描边宽度</dt><dd>2 px</dd></div>
+            <div><dt>端点与连接</dt><dd>圆头 · 圆角</dd></div>
+          </dl>
+          <div class="actions v15-label">
+            <button id="saveIcon" class="action primary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>下载 SVG
+            </button>
+            <button id="copyIcon" class="action">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg>复制代码
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="type" aria-labelledby="type-heading">
+    <div class="toolbar">
+      <div class="caption">
+        <h2 class="v15-display" id="type-heading">字体层级</h2>
+        <span class="v15-body">系统字体</span>
+      </div>
+      <div class="row tools">
+        <div class="field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#edit"/></svg>
+          <input id="sample" type="text" placeholder="输入文字试排" aria-label="输入文字试排，清空后恢复示例" maxlength="80">
+        </div>
+        <button id="saveType" class="action v15-label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>下载 CSS
+        </button>
+      </div>
+    </div>
+    <div class="panel scale">
+      <div class="labels v15-note" aria-hidden="true">
+        <span>用途</span><span>文字示例</span><span class="metric">字号 / 行高 (px)</span><span class="metric">字重</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">页面标题</span>
+        <span class="example v15-display">我的工作空间</span>
+        <span class="spec size v15-note">36 / 48 px</span>
+        <span class="spec weight v15-note">700</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">章节标题</span>
+        <span class="example v15-section">最近打开的文档</span>
+        <span class="spec size v15-note">24 / 34 px</span>
+        <span class="spec weight v15-note">700</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">内容标题</span>
+        <span class="example v15-title">周末读书会笔记</span>
+        <span class="spec size v15-note">20 / 30 px</span>
+        <span class="spec weight v15-note">600</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">正文</span>
+        <span class="example v15-body">把喜欢的段落存进书签，下次阅读时就能快速找到。</span>
+        <span class="spec size v15-note">16 / 26 px</span>
+        <span class="spec weight v15-note">400</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">操作标签</span>
+        <span class="example v15-label">新建文件夹</span>
+        <span class="spec size v15-note">15 / 22 px</span>
+        <span class="spec weight v15-note">600</span>
+      </div>
+      <div class="level">
+        <span class="v15-label muted">辅助说明</span>
+        <span class="example v15-note">今天 10:24 更新 · 共 12 项</span>
+        <span class="spec size v15-note">14 / 22 px</span>
+        <span class="spec weight v15-note">400</span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="container v15-note">
+  <span>折页 · V15　原创图标与排版样式 · MIT</span>
+  <a href="#top">返回顶部 ↑</a>
+</footer>
+<dialog id="popup" aria-labelledby="selectedName"><button class="close" aria-label="关闭预览">×</button></dialog>
+<dialog id="manual" aria-label="手动复制 SVG">
+  <p class="v15-body">请复制下方的 SVG 代码。</p>
+  <textarea readonly rows="6" aria-label="SVG 代码"></textarea>
+  <button class="action v15-label">关闭</button>
+</dialog>
+<div id="feedback" class="v15-note" role="status"></div>
+<script>
+'use strict';
+const get = selector => document.querySelector(selector);
+const symbols = [...document.querySelectorAll('.tile g')];
+const compact = matchMedia('(max-width: 52rem)');
+const popup = get('#popup');
+const panel = get('#inspector');
+const feedback = get('#feedback');
+let selected;
+let timer;
+
+function showDialog(dialog) {
+  dialog.showModal();
+  document.body.classList.add('modal-open');
+}
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('close', () => {
+    if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+  });
+}
+
+function report(text) {
+  clearTimeout(timer);
+  (popup.open ? popup : document.body).append(feedback);
+  feedback.textContent = text;
+  timer = setTimeout(() => feedback.textContent = '', 2200);
+}
+
+function selectIcon(symbol) {
+  selected = symbol;
+  for (const tile of get('#tiles').children) {
+    tile.setAttribute('aria-pressed', tile.dataset.icon === symbol.id);
+  }
+  get('#large').setAttribute('href', '#' + symbol.id);
+  get('#selectedName').textContent = symbol.dataset.name;
+  get('#slug').textContent = symbol.id;
+}
+
+for (const symbol of symbols) {
+  const tile = symbol.closest('button');
+  tile.addEventListener('click', () => {
+    selectIcon(symbol);
+    if (compact.matches) {
+      popup.append(panel);
+      showDialog(popup);
+    }
+  });
+}
+selectIcon(symbols[0]);
+
+get('#popup .close').onclick = () => popup.close();
+popup.onclose = () => {
+  get('.gallery').append(panel);
+  feedback.textContent = '';
+  document.body.append(feedback);
+};
+compact.addEventListener('change', () => {
+  if (!compact.matches && popup.open) popup.close();
+});
+
+const query = get('#query');
+function filterIcons() {
+  const term = query.value.trim().toLowerCase();
+  const matches = symbols.filter((symbol, index) => {
+    const show = [symbol.id, symbol.dataset.name, symbol.dataset.tags].join(' ').includes(term);
+    get('#tiles').children[index].hidden = !show;
+    return show;
+  });
+  get('#count').textContent = matches.length + ' 枚';
+  get('#clear').hidden = !query.value;
+  get('#empty').hidden = Boolean(matches.length);
+  panel.hidden = !matches.length;
+  if (matches.length && !matches.includes(selected)) selectIcon(matches[0]);
+}
+function resetSearch() {
+  query.value = '';
+  filterIcons();
+  query.focus();
+}
+query.oninput = filterIcons;
+query.onkeydown = event => {
+  if (event.key === 'Escape' && !event.isComposing) resetSearch();
+};
+get('#reset').onclick = get('#clear').onclick = resetSearch;
+filterIcons();
+
+const sizes = document.querySelectorAll('[data-px]');
+for (const size of sizes) {
+  size.onclick = () => {
+    get('#tiles').style.setProperty('--size', size.dataset.px + 'px');
+    for (const option of sizes) option.setAttribute('aria-pressed', option === size);
+  };
+}
+for (const toggle of document.querySelectorAll('.toggle')) {
+  toggle.onclick = () => {
+    const active = document.documentElement.toggleAttribute('data-' + toggle.id);
+    toggle.setAttribute('aria-pressed', active);
+  };
+}
+
+function svgSource() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const settings = {
+    width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+    'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    role: 'img', 'aria-label': selected.dataset.name
+  };
+  for (const [attr, value] of Object.entries(settings)) svg.setAttribute(attr, value);
+  svg.append(document.createComment(' V15 / MIT / see LICENSE.txt '));
+  for (const child of selected.children) svg.append(child.cloneNode(true));
+  return new XMLSerializer().serializeToString(svg) + '\n';
+}
+
+function saveFile(filename, mime, content) {
+  const url = URL.createObjectURL(new Blob([content], {type: mime + ';charset=utf-8'}));
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  (popup.open ? popup : document.body).append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+get('#saveIcon').onclick = () => saveFile(selected.id + '.svg', 'image/svg+xml', svgSource());
+get('#saveType').onclick = () => saveFile('typography.css', 'text/css', get('#typography').textContent.trim() + '\n');
+get('#manual button').onclick = () => get('#manual').close();
+get('#copyIcon').onclick = async () => {
+  const source = svgSource();
+  try {
+    await navigator.clipboard.writeText(source);
+    report('已复制 SVG 代码');
+  } catch {
+    const field = get('#manual textarea');
+    field.value = source;
+    showDialog(get('#manual'));
+    field.focus();
+    field.select();
+  }
+};
+
+const rows = [...document.querySelectorAll('.level')].map(row => {
+  const sample = row.querySelector('.example');
+  return {row, sample, example: sample.textContent};
+});
+function updateMetrics() {
+  for (const {row, sample} of rows) {
+    const style = getComputedStyle(sample);
+    const size = parseFloat(style.fontSize);
+    const height = Math.round(parseFloat(style.lineHeight) * 10) / 10;
+    const metrics = row.querySelector('.size');
+    metrics.textContent = size + ' / ' + height + ' px';
+    metrics.setAttribute('aria-label', '字号 ' + size + ' 像素，行高 ' + height + ' 像素');
+    row.querySelector('.weight').textContent = style.fontWeight;
+  }
+}
+get('#sample').oninput = event => {
+  for (const {sample, example} of rows) sample.textContent = event.target.value.trim() || example;
+};
+function updateNav() {
+  const nearEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const showingType = get('#type').getBoundingClientRect().top < window.innerHeight * .4 ||
+    (window.scrollY > 0 && nearEnd);
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === (showingType ? '#type' : '#icons')) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+updateMetrics();
+updateNav();
+window.addEventListener('scroll', updateNav, {passive: true});
+window.addEventListener('resize', () => {
+  updateMetrics();
+  updateNav();
+});
+</script>
+</body>
+</html>

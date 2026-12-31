@@ -1,0 +1,16 @@
+/* 折页 · V15 / original typography styles / MIT · see LICENSE.txt */
+.v15-type {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.v15-display { font-size: 2.25rem; line-height: 1.33334; font-weight: 700; }
+.v15-section { font-size: 1.5rem; line-height: 1.41667; font-weight: 700; }
+.v15-title   { font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
+.v15-body    { font-size: 1rem; line-height: 1.625; font-weight: 400; }
+.v15-label   { font-size: .9375rem; line-height: 1.46667; font-weight: 600; }
+.v15-note    { font-size: .875rem; line-height: 1.57143; font-weight: 400; }
+@media (max-width: 40rem) {
+  .v15-display { font-size: 1.75rem; line-height: 1.42858; }
+  .v15-section { font-size: 1.375rem; line-height: 1.45455; }
+}

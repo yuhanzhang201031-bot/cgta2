@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>飞行相册 · 信息条小样</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body data-scene="coast">
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="clouds" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <g id="cloud">
+          <path fill="var(--cloud)" d="M-20 230V43Q42 23 84 54C102 68 111 86 112 98Q142 78 167 97C174 64 213 56 227 73C238-32 388-12 378 91Q416 82 430 117C466 114 475 132 477 152Q528 144 580 176L741 189 615 194 643 200 278 220Z"/>
+          <path fill="var(--ice)" d="M-15 112Q36 73 76 117Q109 97 138 142Q167 105 200 120C228 53 308 93 308 125Q347 101 387 146Q435 121 458 164L558 181 496 185 561 191 94 230H-15Z"/>
+          <path fill="var(--mist)" d="M-20 145C26 108 102 140 103 167Q158 145 183 170Q200 122 251 150Q282 133 310 172Q360 161 377 187L490 201 280 223H-20Z"/>
+        </g>
+        <path id="wisps" d="M0 20 156 9 140 15 372 0 280 11 317 13 75 25 120 17Z"/>
+      </defs>
+      <g fill="var(--cloud)" opacity=".55">
+        <use href="#wisps" transform="translate(145 154) scale(1.2 .6)"/>
+        <use href="#wisps" transform="translate(230 176) scale(.4 .22)"/>
+        <use href="#wisps" transform="translate(664 229) scale(.98 .58)"/>
+        <use href="#wisps" transform="translate(824 198) scale(.74 .32)"/>
+      </g>
+      <use href="#cloud" transform="translate(-112 233) scale(.93 .91)"/>
+      <use href="#cloud" transform="translate(1290 150) scale(-1.15 1.2)"/>
+      <use href="#cloud" transform="translate(215 392) scale(.83 .65)"/>
+      <use href="#cloud" transform="translate(1210 303) scale(-1.37 1.26)"/>
+      <use href="#cloud" transform="translate(-106 299) scale(1.16 1.15)"/>
+    </svg>
+    <svg class="sea" viewBox="0 0 1200 345" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="var(--tide)"/>
+          <stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <g id="ripples" fill="var(--foam)">
+          <path d="M0 0 107 1 85 3ZM137 4 218 3 161 6ZM45 14 198 11 162 15ZM262 16 411 13 330 17ZM214 28 300 29 248 31ZM48 38 216 39 100 41ZM150 56 338 52 263 56Z"/>
+        </g>
+      </defs>
+      <path fill="var(--mist)" d="M0 69V19L115 10 206 22 294 8 359 17 469 10 608 24 710 19 860 7 989 18 1118 9 1200 15V69Z"/>
+      <path fill="var(--distant)" d="M0 87V32L132 23 246 42 334 37 428 64 545 54 591 58 720 32 803 38 874 19 929 22 1090 8 1200 18V87Z"/>
+      <path fill="var(--shore)" d="M0 80V33L220 52 292 46 344 58 428 68 474 80ZM690 80 802 66 904 58 1020 32 1090 40 1200 13V80Z"/>
+      <path fill="url(#water)" d="M0 78H1200V345H0Z"/>
+      <g opacity=".64">
+        <use href="#ripples" x="200" y="84"/>
+        <use href="#ripples" x="679" y="94"/>
+        <use href="#ripples" x="356" y="157"/>
+        <use href="#ripples" x="420" y="226"/>
+        <use href="#ripples" transform="translate(845 145) scale(.5 .6)"/>
+      </g>
+      <path fill="var(--foam)" d="M50 97 342 94 453 106 583 110 511 116 235 122ZM636 154 756 143 851 144 1034 129 1056 157 760 158Z"/>
+      <path fill="var(--shore)" d="M0 111V28L216 54 303 86 354 90 408 105 536 110 497 113Z M660 154 742 144 842 142 886 122 985 114 1056 80 1200 67V150Z"/>
+      <path fill="var(--deep)" d="M842 170 957 163 1018 124 1051 128 1106 100 1200 94V176Z"/>
+      <path fill="var(--foam)" d="M0 135Q412 160 466 192L382 201 212 208 144 223 0 229Z"/>
+      <path fill="var(--deep)" d="M0 226V48L89 88 138 87 256 147 331 146 388 177 452 191 386 196 212 204 136 220Z"/>
+      <path fill="var(--rock)" d="M0 345V124L108 157 171 195 321 212 349 230 284 257 446 251 524 280 627 295 690 345ZM1200 345V141L1088 172 974 244 929 244 892 253 946 259 832 275 822 301 707 345Z"/>
+    </svg>
+  </div>
+  <main>
+    <div class="stage">
+      <img id="subject" src="plane.svg" alt="橙白色单翼小飞机飞过晴日海湾" draggable="false">
+    </div>
+    <section class="strip" aria-label="飞行相册信息">
+      <div id="details" role="region" aria-labelledby="headline" tabindex="0" hidden>
+        <h1 id="headline"></h1>
+        <p id="caption"></p>
+      </div>
+      <div class="row">
+        <button id="toggle" aria-controls="details" aria-expanded="false">
+          <svg class="album" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <g stroke="#132f3e" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <rect x="8" y="9" width="20" height="18" rx="3"/>
+              <path d="M8 23 14 17 19 22 22 19 28 25"/>
+              <circle cx="22" cy="14.5" r="1.7" fill="#132f3e" stroke="none"/>
+            </g>
+          </svg>
+          <span class="summary">
+            <span class="label"><span class="name">飞行相册</span><span id="count"></span></span>
+            <span id="title"></span>
+          </span>
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+        <div class="navigation">
+          <button id="prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <span id="announcement" class="sr" role="status"></span>
+    </section>
+  </main>
+</body>
+</html>

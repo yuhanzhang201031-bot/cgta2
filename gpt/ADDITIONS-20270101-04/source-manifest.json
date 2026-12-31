@@ -1,0 +1,222 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-0101-mistseam/build.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "7a5d186b4802c5840939ee660b64eb94317fc52bc843333d7bc65f4c846146a0",
+      "bytes": 23082
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/texture.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "ea7144da5faaaabe3286bcc8cd750bc2f29e9c68cbf5289bf2e71470b5ac4dc3",
+      "bytes": 1710
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/verify.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "4ed413f31f28b49589d1cf73de4c685256f940ce451e1ee4bf6eae46b17481c0",
+      "bytes": 4759
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/render.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "9deb26a375191d40d04b926106c42eef840768c018f86509378534822273a805",
+      "bytes": 6015
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/portability.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "cd57f8a2e2e01015c22899469fcfc3a30fe0b43880f6cd153f21e271ba5a70ca",
+      "bytes": 1080
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/compare.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "83d549e625a0ee35bd88d0b2124534d4ee32963a5459c097e84c75431667df49",
+      "bytes": 2970
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/warm_window_proof.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "703013c768b7534fdd58ed402094a3215ddf40c4ddaa1a16889eb02a6d7fb43b",
+      "bytes": 3328
+    },
+    {
+      "path": "gpt/PA-0101-mistseam/warm_compare.py",
+      "source_archive": "PA-190-MistSeam.zip",
+      "source_archive_sha256": "0b196b479807b5c13db8236c0ce05fd3a522168859c4fe8b0e5ebd3abb924c4d",
+      "sha256": "ff1499e87c9a81e70b75e2f8348543325ac6191296a6c45f43aee6b2d425f429",
+      "bytes": 955
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/build.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "ba59cc7ca77066c9464fab760aadfa35df40daebf72616202e165038f7db8c9e",
+      "bytes": 18746
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/glb_audit.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "174af15e4317c040b9883723897b1bb6da2a7fb5dc285c7d7423c290abd33d18",
+      "bytes": 3392
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/render.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "5cd435217887a45601a0cff9fb19fb4c9b78fecf6c210cb7457ccb802020a82a",
+      "bytes": 6946
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/review.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "37d837cd7375a6c054c24f4adfd0f56b0e83e28423ec48e6a83a8266c65d30f5",
+      "bytes": 3401
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/textures.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "5d951801892568fca574ca3bb126aa3fa3232a205441bccadc3cacca41334d6d",
+      "bytes": 1294
+    },
+    {
+      "path": "gpt/PA191-celandine-bay/verify_editable.py",
+      "source_archive": "PA191-CelandineBay-IndependentArt.zip",
+      "source_archive_sha256": "194c4d42418ec8bbfb38dd7297eb67e435e6438c7652ef51817f24b6b5de4b98",
+      "sha256": "bf6363789e3d63402334b989118d4552b463511e9b9dcbcf640c0f0ec0791ab7",
+      "bytes": 1488
+    },
+    {
+      "path": "gpt/PA-192-CeruleanWave/build.py",
+      "source_archive": "PA192-澄曲幕宽S形陶瓷民用单体候选.zip",
+      "source_archive_sha256": "abadb568e975143d281f7eba48091a5522289a5fe631d53c1407f4458768e2f1",
+      "sha256": "b9c7a4a999020feccb38738381b56494379460f6b8df3f71abca6975d6002d05",
+      "bytes": 11879
+    },
+    {
+      "path": "gpt/PA-192-CeruleanWave/render.py",
+      "source_archive": "PA192-澄曲幕宽S形陶瓷民用单体候选.zip",
+      "source_archive_sha256": "abadb568e975143d281f7eba48091a5522289a5fe631d53c1407f4458768e2f1",
+      "sha256": "cf721961824cf958ee0d150a998a5a9f71c59b2e9db46d9781675cd8806f9468",
+      "bytes": 5742
+    },
+    {
+      "path": "gpt/PA-192-CeruleanWave/check_editable.py",
+      "source_archive": "PA192-澄曲幕宽S形陶瓷民用单体候选.zip",
+      "source_archive_sha256": "abadb568e975143d281f7eba48091a5522289a5fe631d53c1407f4458768e2f1",
+      "sha256": "c39dd1bd94d3b3c2778ca3ea582f8c0748036aa7135e71549a1052c78d304fdb",
+      "bytes": 848
+    },
+    {
+      "path": "gpt/PA-192-CeruleanWave/verify.py",
+      "source_archive": "PA192-澄曲幕宽S形陶瓷民用单体候选.zip",
+      "source_archive_sha256": "abadb568e975143d281f7eba48091a5522289a5fe631d53c1407f4458768e2f1",
+      "sha256": "57b95eaf457d54235a072aaeb478732af53a38a0a31b0caccaaaec9f8a0ce38d",
+      "bytes": 6405
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/build.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "f03ff889e8afa447164f7b7c95ed7aa4196ebadfdeab1543031d0a680446c16c",
+      "bytes": 22454
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/texture.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "59842d46ab9f0025bcd7d85fc06318f80b2f136718796b2dbf2363a337dc7cf6",
+      "bytes": 2175
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/verify.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "3a1a97093f8b11b9dc3cf637ca9977213c5125a2043b042420f7b3e01f8d0c40",
+      "bytes": 5442
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/render.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "729bffcbdc57a37560b8a7c9296403d511a8524824c938f33ecaf3562781fc77",
+      "bytes": 6800
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/portability.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "5dfc543f59a0621f9ed0be43f9df962e253ea8bc76b0f764810a635294cd3835",
+      "bytes": 1083
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/compare.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "3cc4528b93aeaf09e95ec6898e060e0433a82009fbf84dad252237379ff4124b",
+      "bytes": 2973
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/warm_window_proof.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "e1227d35cdd8f7fbf6d934240455d6ca921568d821b281deb97ffed8016e91d9",
+      "bytes": 3439
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/warm_compare.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "ff1499e87c9a81e70b75e2f8348543325ac6191296a6c45f43aee6b2d425f429",
+      "bytes": 955
+    },
+    {
+      "path": "gpt/PA-0101-linenbridge/provenance.py",
+      "source_archive": "PA-193-LinenBridge.zip",
+      "source_archive_sha256": "d321dda6edca607a0d877c37f83fc5ce5b820d6ce815f34ed7d1713d19ce32c9",
+      "sha256": "d973a4e280ed357112a2f29a290bb3a6aaf0beb2791c797efbe268489c1a5eec",
+      "bytes": 4038
+    },
+    {
+      "path": "gpt/PA-194-SandstoneWedge/build.py",
+      "source_archive": "PA194-金砂楔切角收窄原创民用办公楼候选.zip",
+      "source_archive_sha256": "93f12006b290050db5aa48396c115e976d7ed04260ab89b32e6d463f9b87f261",
+      "sha256": "e91bb936dfcccee03511a0c2ff345502a32814f20b81a30df1eb1a90213b98c1",
+      "bytes": 11280
+    },
+    {
+      "path": "gpt/PA-194-SandstoneWedge/render.py",
+      "source_archive": "PA194-金砂楔切角收窄原创民用办公楼候选.zip",
+      "source_archive_sha256": "93f12006b290050db5aa48396c115e976d7ed04260ab89b32e6d463f9b87f261",
+      "sha256": "e09f4ed55be0eca32077fca996c86ffc10a3e9d39bea39c5ca2a1b88fc7d6f70",
+      "bytes": 5743
+    },
+    {
+      "path": "gpt/PA-194-SandstoneWedge/check_editable.py",
+      "source_archive": "PA194-金砂楔切角收窄原创民用办公楼候选.zip",
+      "source_archive_sha256": "93f12006b290050db5aa48396c115e976d7ed04260ab89b32e6d463f9b87f261",
+      "sha256": "c39dd1bd94d3b3c2778ca3ea582f8c0748036aa7135e71549a1052c78d304fdb",
+      "bytes": 848
+    },
+    {
+      "path": "gpt/PA-194-SandstoneWedge/verify.py",
+      "source_archive": "PA194-金砂楔切角收窄原创民用办公楼候选.zip",
+      "source_archive_sha256": "93f12006b290050db5aa48396c115e976d7ed04260ab89b32e6d463f9b87f261",
+      "sha256": "23d85a2fe4fb58a147132d30682d70553f5c071b6ee019d850153461a803778d",
+      "bytes": 6303
+    }
+  ]
+}

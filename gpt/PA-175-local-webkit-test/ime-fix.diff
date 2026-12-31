@@ -1,0 +1,34 @@
+--- PA166/viewer-fixture.js
++++ PA175/viewer-fixture.js
+@@ -5,7 +5,7 @@
+  function mount(doc,win,data,M,I){
+   const $=id=>doc.getElementById(id),ui={query:$('query'),clear:$('clear'),reset:$('reset'),results:$('results'),count:$('count'),empty:$('empty'),detail:$('detail'),group:$('group'),title:$('detail-title'),english:$('english'),status:$('status'),variant:$('variant'),pair:$('pair'),note:$('note'),citation:$('citation'),copy:$('copy'),copyResult:$('copy-result'),docs:$('docs')};
+   const filters=Array.from(doc.querySelectorAll('[data-category]')),modes=Array.from(doc.querySelectorAll('[data-mode]')).filter(x=>x.tagName==='BUTTON');
+-  let state=M.initial(data),resultButtons=new Map(),paintEpoch=0;const unavailableFiles=new Set();
++  let state=M.initial(data),resultButtons=new Map(),paintEpoch=0,composingQuery=false;const unavailableFiles=new Set();
+   const element=(name,text,cls)=>{let e=doc.createElement(name);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+   const getRow=()=>data.find(x=>x.id===state.selected);
+   function paint(){
+@@ -80,7 +80,11 @@
+   }
+   function act(a){state=M.reduce(data,state,a);paint();}
+   function focusSearch(){ui.query.focus();}
+-  ui.query.addEventListener('input',()=>act({type:'query',value:ui.query.value}));
++  // IME composition text is provisional. Only commit a completed search, without rebuilding the result rail mid-composition.
++  function commitQuery(){if(ui.query.value!==state.query)act({type:'query',value:ui.query.value});}
++  ui.query.addEventListener('compositionstart',()=>{composingQuery=true;});
++  ui.query.addEventListener('compositionend',()=>{composingQuery=false;commitQuery();});
++  ui.query.addEventListener('input',e=>{if(composingQuery||(e&&e.isComposing))return;commitQuery();});
+   ui.clear.addEventListener('click',()=>{act({type:'query',value:''});focusSearch();});
+   ui.reset.addEventListener('click',()=>{act({type:'reset'});focusSearch();});
+   for(const b of filters)b.addEventListener('click',()=>act({type:'category',value:b.dataset.category}));
+@@ -100,7 +104,8 @@
+   });
+   const editable=e=>!!e&&(/^(INPUT|TEXTAREA|SELECT)$/i.test(e.tagName||'')||e.isContentEditable);
+   win.addEventListener('keydown',e=>{
+-   if(e.ctrlKey||e.metaKey||e.altKey)return;
++   // Escape/arrow/key events may belong to the OS input method, not this catalogue.
++   if(composingQuery||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='Escape'&&e.target===ui.query&&state.query){e.preventDefault();act({type:'query',value:''});return}
+    if(editable(e.target))return;
+    if(e.key==='/'){e.preventDefault();focusSearch();return;}

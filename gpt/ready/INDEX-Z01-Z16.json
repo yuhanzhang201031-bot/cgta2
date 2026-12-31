@@ -1,0 +1,4308 @@
+{
+  "collection": "Z01–Z16 · 独立民用静态美术",
+  "summary": {
+    "workflows": 16,
+    "ready_workflows": 15,
+    "model_workflows": 12,
+    "pending_workflows": [
+      "Z14"
+    ],
+    "model_pairs": 15,
+    "texture_only_sets": 3,
+    "directories": 18,
+    "archives_crc_passed": 16,
+    "members_compared": 316,
+    "verified_manifest_rows": 269,
+    "source_zip_bytes": 19961392,
+    "glb": 30,
+    "embedded_image_instances": 74,
+    "texture_files": 77,
+    "unique_texture_hashes": 74,
+    "files_including_index": 144,
+    "largest_file_bytes": 1449380,
+    "glb_bytes": 11193176,
+    "texture_bytes": 6362248,
+    "group_bytes": 17695386,
+    "total_bytes_including_index": 17837296
+  },
+  "verification": [
+    "ZIP 完整 CRC 和外部 SHA-256 对照。逐文件与解压目录比对。存在包内 SHA-256 清单的组逐项核对。",
+    "source_member 相对 zip_prefix。若指定 embedded_image_index，source_sha256 对应该 GLB 内指定图像的原始字节。其余条目对应原成员字节。",
+    "GLB 2.0 头、JSON 和 BIN 边界、缓冲区、索引、有效浮点、场景节点、材质纹理索引和资源自包含检查。Blender 4.3.2 实际导入，场景三角面数与嵌图数核对。",
+    "图像逐张解码并核对格式、尺寸和元数据。检查内部路径、联系方式和凭据模式。公开署名与 CC0、MIT 原文保留。",
+    "第三方证据以各组来源记录为准。github_files_rehashed 和 upstream_rehashed 按上游字节计算。后缀 as_recorded 的值沿用来源记录。",
+    "文件明细覆盖除 INDEX.json 自身以外的各文件。总字节数包含本索引。"
+  ],
+  "archives": [
+    {
+      "id": "Z01",
+      "zip": "Z01-static-clouds.zip",
+      "sha256": "273ce83f88338dbae7d855fbce373bac7e1cdf09e04c9ac32d507984bb8da4a0",
+      "bytes": 1809648,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 26,
+      "member_sha256_checks": 25,
+      "zip_prefix": "Z01/",
+      "status": "textures",
+      "source_record": {
+        "member": "SOURCE.md",
+        "sha256": "d3a24784bd8dff6d8ff11b37d605aae245133dd85d567eaf63c8e054c89530b4",
+        "bytes": 3332
+      },
+      "github_files_rehashed": [],
+      "source_credit": "OpenAI Codex · V01 Windward 和 Z01 原创云层。项目自制，无外部图片或模型。",
+      "source_links": [],
+      "upstream_licenses": [],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "每套可用 clouds 合成图，或由后向前叠加 high、middle、low 三层。直通 Alpha，sRGB，边缘钳制。",
+      "previous_project_archive": {
+        "label": "V01",
+        "sha256_as_recorded": "e68259bec9331845c209e726b2309729886a67fedea4f0987d34c1226ccabd2f"
+      }
+    },
+    {
+      "id": "Z02",
+      "zip": "Z02-ground-webp.zip",
+      "sha256": "35cd0095a6f43b52d026df2937ba693ff5a8aa4639e515ed481116593319882f",
+      "bytes": 1849782,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 22,
+      "member_sha256_checks": 0,
+      "zip_prefix": "Z02/",
+      "status": "textures",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "b78fb53fbb980cbd5606b57a7428b6fd66b0372576aa47ee3d8dc8ca814b9a29",
+        "bytes": 2711
+      },
+      "github_files_rehashed": [],
+      "source_credit": "Poly Haven · Rob Tuytel 的 Dry Ground 01、Amal Kumar 的 Gravel Stones、Charlotte Baglioni 的 Leafy Grass。项目重新采样并制作过渡层。",
+      "source_links": [
+        "https://polyhaven.com/a/dry_ground_01",
+        "https://polyhaven.com/a/gravel_stones",
+        "https://polyhaven.com/a/leafy_grass",
+        "https://polyhaven.com/license"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "每种地表三张 WebP。color 按 sRGB 采样，normal-gl 为 OpenGL 切线法线，roughness 为线性灰度。",
+      "source_members_rehashed": [
+        {
+          "member": "sources.tsv",
+          "sha256": "1d485a4ef4980091e4b5b064ea760a36505b4f5ef8c5511c26d7a042c3b743ad",
+          "bytes": 2790
+        }
+      ],
+      "upstream_rehashed": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_diff_1k.jpg",
+          "bytes": 604799,
+          "sha256": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_nor_gl_1k.jpg",
+          "bytes": 243523,
+          "sha256": "8faf30f0656721f861dba573006c3f90e38fcda8dad481d2369145b114c6b45e"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_rough_1k.jpg",
+          "bytes": 336234,
+          "sha256": "1e2587819279786a45b3a6b766cd75cd571e7e524b787ebd7e534bc7f9bd143e"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_diff_1k.jpg",
+          "bytes": 802344,
+          "sha256": "b77a4c0824f4c860b9230949baca764fdb0651fa0016b2644cd07490f82fac43"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_nor_gl_1k.jpg",
+          "bytes": 1485214,
+          "sha256": "49b4a592f021e7eb44f1638be5309ef6f0c3c8a51e7c857ffb54dc4836a8a070"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_stones/gravel_stones_rough_1k.jpg",
+          "bytes": 643561,
+          "sha256": "874b326f617f4ce59b3522871482dfc569d37624d1948f521a46d7668bdef950"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+          "bytes": 1195394,
+          "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+          "bytes": 1466049,
+          "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+          "bytes": 511385,
+          "sha256": "0c2a1d91aacb8e54a496051b59854e51e456fe858abeade778e308359ef16463"
+        }
+      ]
+    },
+    {
+      "id": "Z03",
+      "zip": "Z03-Alpine-Rock.zip",
+      "sha256": "b3fab4c36d2e02d08725d7445ab16c20b65ffae57c38f43c1b4fc1876d58aa39",
+      "bytes": 1389066,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 20,
+      "member_sha256_checks": 19,
+      "zip_prefix": "",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "097082f8d769479c4337e49961886dd592ee981852ab9c6c9232cc67d2173d3f",
+        "bytes": 3248
+      },
+      "github_files_rehashed": [],
+      "source_credit": "Poly Haven · Kless Gyzen 的 Rock Moss Set 01 第四块岩石网格，Rob Tuytel 的 Aerial Rocks 02 与 Snow 02 摄影材质。项目重新简化网格，混合岩面与积雪并烘焙。",
+      "source_links": [
+        "https://polyhaven.com/a/rock_moss_set_01",
+        "https://polyhaven.com/a/aerial_rocks_02",
+        "https://polyhaven.com/a/snow_02",
+        "https://polyhaven.com/license"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "法线为切线空间，粗糙度在 G 通道。",
+      "source_members_rehashed": [
+        {
+          "member": "provenance.json",
+          "sha256": "a1deebf90710bacfd6cb4ac75f15b0ada80b19c9a100d0311418b549c8d135b5",
+          "bytes": 9990
+        }
+      ],
+      "upstream_rehashed": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+          "bytes": 9987,
+          "sha256": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_01/rock_moss_set_01.bin",
+          "bytes": 1466380,
+          "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e"
+        }
+      ],
+      "previous_texture_records": [
+        {
+          "asset": "snow_02",
+          "map": "Diffuse",
+          "upstream_sha256_as_recorded": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98",
+          "resampled_sha256_as_recorded": "ade782fc66dc66bb2b03fcd7ab7d59d6edc4a9a4c5b7f12395072eb287adf2f5"
+        },
+        {
+          "asset": "snow_02",
+          "map": "nor_gl",
+          "upstream_sha256_as_recorded": "288539ee33387e91035be4dc8d10da574bf6a95c8374d33b6b1dc465c6949e8f",
+          "resampled_sha256_as_recorded": "2a93a40f5163281d7f95f285b370965a2b15eb2bcb040f54c1ac0bcc06d03570"
+        },
+        {
+          "asset": "snow_02",
+          "map": "Rough",
+          "upstream_sha256_as_recorded": "9cfa994318ef190d4540875a166c7c745184c1a166e82271bca7c0a628f8820f",
+          "resampled_sha256_as_recorded": "88b9cc137673bf9764c3163dbfb2cbdfa02f01796527a775e35205109faf19bf"
+        },
+        {
+          "asset": "aerial_rocks_02",
+          "map": "Diffuse",
+          "upstream_sha256_as_recorded": "f759d2471cb6a4b3b37d0a5a249adbad1d4d48d67825f37622a603dac8d9bb22",
+          "resampled_sha256_as_recorded": "64dd65f924cf78b7737e5917af0f4f2569a02b68ca21b5e5d3433e1a29a97d4b"
+        },
+        {
+          "asset": "aerial_rocks_02",
+          "map": "nor_gl",
+          "upstream_sha256_as_recorded": "e7ad2a65b446ef70c3eb8b32267bee74d91d9759ed52c349c38e34cfd62d079e",
+          "resampled_sha256_as_recorded": "9aac6366c32fcc64c017cd32fa5ec7bae769e93931263f78f9759557edb58cbc"
+        },
+        {
+          "asset": "aerial_rocks_02",
+          "map": "Rough",
+          "upstream_sha256_as_recorded": "f1808dec1ad6dd77881baa41813d9718bb93e9aa1dabdcd9d6dc9b7f45dd90da",
+          "resampled_sha256_as_recorded": "099fdc6ab6f1b68b28d4d60606994e624a902217618eecf3c178322b6ad3250e"
+        }
+      ],
+      "pose_reference_sha256_as_recorded": "056b86d3b061ef3e151f82cdddc99400955f7843eee5ae720d243ca79b7f9652"
+    },
+    {
+      "id": "Z04",
+      "zip": "Z04-water-dusk.zip",
+      "sha256": "334a8f2b5c1f58d33dfcd139a716913e4b244a885ecf6dddc57dd27b3646b0de",
+      "bytes": 1702971,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 12,
+      "member_sha256_checks": 11,
+      "zip_prefix": "Z04/",
+      "status": "textures",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "9fd681e5a8eb43c5b4ccf9d2282147d9394e119587408445c8aa5b26a367c012",
+        "bytes": 2696
+      },
+      "github_files_rehashed": [],
+      "source_credit": "OpenAI Codex · 基于项目 V04 的自主美术工作，Z04 两张水面材质程序生成。无外部素材。",
+      "source_links": [],
+      "upstream_licenses": [],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "两张图共用可循环 UV。water_color 使用 sRGB，water_roughness 线性采样 R 通道。倒影与环境光由展示端决定。",
+      "previous_project_archive": {
+        "label": "V04",
+        "sha256_as_recorded": "6c83cb8bcdc39a48458231bd5e3f1073fd6a69e359465c0c6527238974648f53"
+      }
+    },
+    {
+      "id": "Z05",
+      "zip": "Z05-Solana.zip",
+      "sha256": "6ed4bbe1b95776caf60d47bd2acaef1a41fd924d44285b268f071df9e97ba08d",
+      "bytes": 539570,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 13,
+      "member_sha256_checks": 12,
+      "zip_prefix": "Z05/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "7c52e6c7c80181daaf61290f5f778fc32b497e2647cec02b9696754b4ca80dbc",
+        "bytes": 3370
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/arkarjun/TraWellerMap/blob/84785fcc1ee4e8b959e27745bf089c336378d798/assets/icons/CREDITS.md",
+          "git_blob": "60fd50a027025785d9d5bef71b5b3267c6bf6e2a",
+          "sha256": "1ef17f0b82fddf9539967c9afb03b10a456e9428100cf2d90d9ef7270ffb6d2e",
+          "bytes": 819
+        },
+        {
+          "url": "https://github.com/arkarjun/TraWellerMap/blob/84785fcc1ee4e8b959e27745bf089c336378d798/assets/icons/Ferry.glb",
+          "git_blob": "161260ae41973d0cf77c03dbe464519d321ebab8",
+          "sha256": "53bfff86431f1b85d5ab1879cc65b1c6cf59732ae7814e7642d0547431799526",
+          "bytes": 121960,
+          "matches_member": "Kenney-Ferry.glb"
+        }
+      ],
+      "source_credit": "Kenney · Watercraft Kit 的 ship-ocean-liner-small，arkarjun 整理为 Ferry.glb。项目保留船体部分并重做上层结构和图集。",
+      "source_links": [
+        "https://kenney-assets.itch.io/watercraft-kit"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "Solana_512.png 由两档共用。"
+    },
+    {
+      "id": "Z06",
+      "zip": "Z06-static-crawler.zip",
+      "sha256": "66e73d4275d3217072e949a184a1a5882abd927f953c46fbd177092694cf8d0f",
+      "bytes": 906277,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 11,
+      "member_sha256_checks": 0,
+      "zip_prefix": "Z06/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "db7468053f77526572a04b89b6a9bfdd294ab6749a8f813b1a0f2c914acc5b58",
+        "bytes": 4748
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/hutuleac/micul-inginer/blob/c4a441dbd2ab9454dbeeb0fcc00d04aeb9f7bb83/modele/SURSE.md",
+          "git_blob": "d11f2b954de67f88eb5096a3e0426343ae88298f",
+          "sha256": "dbf17197eb02708312262456e95ab9d5766f6b275e00fbb14eca44d3b6ac6852",
+          "bytes": 7163
+        },
+        {
+          "url": "https://github.com/hutuleac/micul-inginer/blob/c4a441dbd2ab9454dbeeb0fcc00d04aeb9f7bb83/modele/excavator.glb",
+          "git_blob": "6d025c904dba257d8d70887cff8f16da9cafc941",
+          "sha256": "17549c114e2197d828512540075b664e1ca74d69f45efe7c7b323029ceb97ebb",
+          "bytes": 294728,
+          "matches_local_input": true
+        }
+      ],
+      "source_credit": "Grab3D · Cozy Vehicles Kit 的 Excavator。hutuleac 的加工文件在固定提交 c4a441dbd2ab9454dbeeb0fcc00d04aeb9f7bb83 的 SURSE.md 第 32–38 行列为 CC0 1.0。工程车辆单独成节。原作页、该节的具体文件名、模型元数据和下载字节均已复核。项目合并为静态网格并重排图集。",
+      "source_links": [
+        "https://grab3d.com/models/vehicles/excavator/"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "底色图按 sRGB 采样。金属粗糙度图按线性采样，G 为粗糙度，B 为金属度。",
+      "upstream_check": "Grab3D 原作页标明 CC0。固定版本 SURSE.md 工程车辆节第 32–38 行明确列出 excavator.glb 和 CC0 1.0。该版本模型与本地输入的 SHA-256、Git blob、字节数一致，模型自带 Grab3D、excavator 和 CC0-1.0 记录。"
+    },
+    {
+      "id": "Z07",
+      "zip": "Z07-Winter-vegetation.zip",
+      "sha256": "5a30a460fe6aee99b4cb9b6f29c540ca313bb91997a0faf1be093555ffb4c618",
+      "bytes": 1556768,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 19,
+      "member_sha256_checks": 18,
+      "zip_prefix": "Z07/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "4478b9f7e0118077af0c34e33b352a915f42b1e1fc8c022a25db6ff05071d558",
+        "bytes": 4192
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/LICENSE",
+          "git_blob": "84ca7cdb4e6a62e25ca45403fa45d2139ceb3968",
+          "sha256": "884e82d8dd5b92abd65bb52b0bd576a159a0f40cf1c6d570986f18d88e1cfa3d",
+          "bytes": 1076,
+          "matches_member": "LICENSE-MIT.txt"
+        },
+        {
+          "url": "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/ultimate-stylized-nature/sources/FBX/DeadTree_1.fbx",
+          "git_blob": "b10f297f287ff6bde948bf637c7c4c0e62b683bd",
+          "sha256": "39e73389396607b38e943bba70d5299fefd5822db52b62dccc298e78cd3b1751",
+          "bytes": 166124,
+          "matches_member": "DeadTree_1.fbx"
+        },
+        {
+          "url": "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/ultimate-stylized-nature/sources/FBX/DeadTree_3.fbx",
+          "git_blob": "403cb76c2c2d4b72b2f9b61bfa227af9db43df92",
+          "sha256": "a4909161bd58b9c132491f1a890401462bdabfa067302f6748b8458f4d8bbc0d",
+          "bytes": 166812,
+          "matches_member": "DeadTree_3.fbx"
+        },
+        {
+          "url": "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/ultimate-stylized-nature/sources/FBX/DeadTree_7.fbx",
+          "git_blob": "d096f2100d4a47b5db175f3cbc6aa420e636d226",
+          "sha256": "186520cb992ea911592ea9368211f6b26857e7ef7f02de2aaf0fe13faac15731",
+          "bytes": 123852,
+          "matches_member": "DeadTree_7.fbx"
+        }
+      ],
+      "source_credit": "Quaternius · Ultimate Stylized Nature Pack 的枯树枝干和树皮。Walter H. Palladino 整理的仓库另附 MIT 通知，保留全文。项目重建冬枝并添加冬季细节。",
+      "source_links": [
+        "https://quaternius.com/packs/ultimatestylizednature.html",
+        "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/ultimate-stylized-nature/sources/Textures/NormalTree_Bark.png"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0",
+        "MIT (repository notice)"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "两档共用 WinterBark.jpg。",
+      "upstream_rehashed": [
+        {
+          "url": "https://github.com/walterpalladino/godot-quaternius-ultimate-stylized-nature/blob/main/ultimate-stylized-nature/sources/Textures/NormalTree_Bark.png",
+          "git_blob": "fc92f8ce941c28c332334785f8af7bd02701dc2a",
+          "bytes": 20875728,
+          "sha256": "17d8836b4eb3462c486bc0ca596d8d4dcde918c0ce0dd37eec9111b2e175be69"
+        }
+      ]
+    },
+    {
+      "id": "Z08",
+      "zip": "Z08-Clock-Shop.zip",
+      "sha256": "ed6c95ca9b7c27fb6fefe0728278e545753980bc496039d57b498f6e4042f674",
+      "bytes": 1124722,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 19,
+      "member_sha256_checks": 18,
+      "zip_prefix": "Z08-Clock-Shop/",
+      "status": "static_models",
+      "source_record": {
+        "member": "LICENSE.txt",
+        "sha256": "9fe5637636f4760a2398e68594a3850d6b35cac78f86aae58441d9c10ac8cf02",
+        "bytes": 2069
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE",
+          "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048,
+          "matches_member": "sources/LICENSE"
+        },
+        {
+          "url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/vaso_planta.glb",
+          "git_blob": "2db2611e89cf834df569573bcab9d1b42ca2ecab",
+          "sha256": "6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56",
+          "bytes": 26736,
+          "matches_member": "sources/vaso_planta.glb"
+        }
+      ],
+      "source_credit": "Kayque Rotondo 与 Cláudia Dias Roxinol · Kit Cidade Low Poly 的 vaso_planta.glb。仅门口两盆花使用该上游素材。店体、钟表及贴图均为项目原创。",
+      "source_links": [],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "钟表店是独立外观模型。"
+    },
+    {
+      "id": "Z09",
+      "zip": "Z09-curb-and-flags.zip",
+      "sha256": "d65e8ad774d2b1f6804ff141e3ddaf48aebd625adb8314196780315a8c57aed3",
+      "bytes": 1791104,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 14,
+      "member_sha256_checks": 13,
+      "zip_prefix": "Z09/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCE.md",
+        "sha256": "7d4dd2cbdbf48274518b5ce20a610932d1f41f36b05e17a265620fd89703e52b",
+        "bytes": 2818
+      },
+      "github_files_rehashed": [],
+      "source_credit": "OpenAI Codex · 沿用项目 V09 的原创程序材质与铺装尺度。Z09 新建两档静态模型和烘焙纹理，无第三方素材。",
+      "source_links": [],
+      "upstream_licenses": [],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "JPEG 保留 Blender 渲染时间等注释。文件名字段为未命名，无设备路径。",
+      "previous_project_archive": {
+        "label": "V09",
+        "sha256_as_recorded": "76c7259420116236c1ff1fd7dcf62ea179a107c39bde6de83b84f396cd113642"
+      },
+      "source_members_rehashed": [
+        {
+          "member": "V09-source/README.md",
+          "sha256": "44f13975cadfd336b02cea1ad97463125a22fdc89f48ce05dd4d877ceb9fb09c",
+          "bytes": 2180
+        },
+        {
+          "member": "V09-source/paving.py",
+          "sha256": "655f6c95dbd122a663ed96503671663152a5e963301d77099b7a146f8bc6e7c9",
+          "bytes": 27323
+        }
+      ]
+    },
+    {
+      "id": "Z10",
+      "zip": "Z10-warehouse-facade.zip",
+      "sha256": "599d3dba97365476b157994a1df7b9703a49cccd534ec4f0f3d2f1d592a6c776",
+      "bytes": 1220975,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 14,
+      "member_sha256_checks": 13,
+      "zip_prefix": "Z10/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "2b714b2362df56d97fe85d351b05efa4fa3d062ca23c150474843471dda51848",
+        "bytes": 3375
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/shorepine/kenney/blob/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-industrial/building-a.glb",
+          "git_blob": "717c269f0ef87d616e58babfe6b9d4322aa97de9",
+          "sha256": "62b0b9ffbcea8dd914a899cacd10b54629bf7013db7bd221f2708c7ba8b054ea",
+          "bytes": 176884
+        }
+      ],
+      "source_credit": "Kenney · City Kit (Industrial) 的 building-a 正立面切片，由 shorepine 镜像提供。许可依据为作者的工业套件页。项目补建门窗细节，重做贴图与 UV。",
+      "source_links": [
+        "https://kenney.nl/assets/city-kit-industrial"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "LOD0 对应 near，LOD1 对应 far。仅交付立面。",
+      "source_members_rehashed": [
+        {
+          "member": "kenney-front.json",
+          "sha256": "c863ff9e7eb278e40ed4e9b83be1b1770fc5794bda0673cf2d24ee98d68b4437",
+          "bytes": 14251
+        }
+      ]
+    },
+    {
+      "id": "Z11",
+      "zip": "Z11-Recessed-Window.zip",
+      "sha256": "75097f5c008be3f20bea5af83dabe8b025119009c976253de5adea4af6746ff2",
+      "bytes": 744120,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 19,
+      "member_sha256_checks": 18,
+      "zip_prefix": "Z11/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "eb016776d42a3019127d779b8d85250365a4298705409473fd6598a187955efc",
+        "bytes": 3298
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/JaronKBragg7337/asset-pack-ue-threejs-blender-unity/blob/ad01d0606fc292267ef2d997b07b6e594caf0ca0/LICENSE",
+          "git_blob": "1147e26eaa42c54cfeace27b891ee876e2d740eb",
+          "sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0",
+          "bytes": 7133,
+          "matches_member": "source/ModKit-LICENSE.txt"
+        },
+        {
+          "url": "https://github.com/JaronKBragg7337/asset-pack-ue-threejs-blender-unity/blob/ad01d0606fc292267ef2d997b07b6e594caf0ca0/exports/GLTF/SM_Wall_Window_4m.glb",
+          "git_blob": "f67defd11f370b09bf8f2ee236021648d371bd94",
+          "sha256": "5968f4c61be6d0eee5418f9e33d163a00700a3820a0f9a92a356298bebd25ffc",
+          "bytes": 40780,
+          "matches_member": "source/SM_Wall_Window_4m.glb"
+        }
+      ],
+      "source_credit": "Heartbeat Observatory（Jaron Bragg）· ModKit 的 SM_Wall_Window_4m.glb 墙板。V11 玻璃、云影及帘纹由 OpenAI Codex 按项目委托制作，项目团队可复制、修改、商用并随项目分发，请保留本记录。Z11 补制窗格、百叶和材质。",
+      "source_links": [
+        "https://github.com/JaronKBragg7337/asset-pack-ue-threejs-blender-unity/blob/ad01d0606fc292267ef2d997b07b6e594caf0ca0/README.md"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "日景和夜景分目录，各自配有两档网格。",
+      "previous_project_archive": {
+        "label": "V11",
+        "sha256_as_recorded": "a9a5833c9198500fc2163609cb86c0d28204b1c792e5d430be1340455c7261ef"
+      },
+      "source_members_rehashed": [
+        {
+          "member": "source/day.svg",
+          "sha256": "60ea098218d2862866a913dcc10f12296c7d826e484364ea8bd9ae857a393f59",
+          "bytes": 10975
+        },
+        {
+          "member": "source/dusk.svg",
+          "sha256": "f0ebb0483840deb2af10fd31e4a8a08d9914aeca829b22eae44959291caa5dfc",
+          "bytes": 11901
+        }
+      ]
+    },
+    {
+      "id": "Z12",
+      "zip": "Z12-AELU.zip",
+      "sha256": "323540909b6e04103808276c7033e1f752341528693e14ba93fc0c82e9508bab",
+      "bytes": 1826594,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 22,
+      "member_sha256_checks": 21,
+      "zip_prefix": "Z12/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "2e6fe72801202ebb7f368fd65f7af949e5958d63c0b9344deaa9e5e98cc18d24",
+        "bytes": 2787
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/mintdotgg/free-3d-models/blob/7cca6ba1f2889b80b63b6d11b65406ee185d8dae/LICENSE",
+          "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048,
+          "matches_member": "CC0-1.0.txt"
+        }
+      ],
+      "source_credit": "Mint · White Glider Sailplane 的外壳几何。原作页和固定提交许可均为 CC0。项目修改外形、重建 UV，自绘两套涂装，未取用原贴图。",
+      "source_links": [
+        "https://mint.gg/free-3d-models/white-glider-sailplane"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "Tide 和 Sorbet 使用同一外形，各有两档。GLB 元数据中的作者及许可链接仅用于署名。",
+      "source_members_rehashed": [
+        {
+          "member": "mint_geometry.npz",
+          "sha256": "9e30f01aee4835984476137a30ccca48a3efdda3bdd8cffc5a248c44588040b0",
+          "bytes": 170074
+        }
+      ],
+      "upstream_original": {
+        "url": "https://mint.gg/free-3d-models/download/white-glider-sailplane.glb",
+        "bytes_as_recorded": 1447852,
+        "sha256_as_recorded": "ea2c0130ec69e351f7baabdd26923b8ffac0daefc7fa544fc5732647eecea9ad",
+        "verification": "原始 GLB 请求返回 HTTP 403。已核实原作页与固定 CC0 许可，复算包内几何数据并核对 13,175 条位置、18,940 个三角面和索引范围。"
+      }
+    },
+    {
+      "id": "Z13",
+      "zip": "Z13-Sora-Sedan.zip",
+      "sha256": "926a2711fc477893b1cd6cef0607d63e8877d7657ef2bb920e6a48ef26591016",
+      "bytes": 1074134,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 22,
+      "member_sha256_checks": 21,
+      "zip_prefix": "Z13/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "93b64097fc067c39a88d39ea182e84095c657cf5368c11b268a350438aa23ad2",
+        "bytes": 2839
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/Papyszoo/CC0-Public-Domain-Models/blob/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/sedan/sedan.glb",
+          "git_blob": "acf4d083d5f4cd2f016e5b7d86e5dd624e9f4b36",
+          "sha256": "00049bc36f86a7ddf2ee392bd439dd6fcf2c0f326a9c75eda96ccc2661270d4a",
+          "bytes": 184548,
+          "matches_member": "kenney-sedan.glb"
+        }
+      ],
+      "source_credit": "Kenney · Car Kit 的 Sedan，Papyszoo 提供固定版本镜像。项目重塑轮胎、重建车身，制作车窗和饰件材质。",
+      "source_links": [
+        "https://kenney.nl/assets/car-kit"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "两档共用 trim.png 和 rubber.png。",
+      "source_members_rehashed": [
+        {
+          "member": "source-record.json",
+          "sha256": "1a70aaf3f02f4b9162d8e1736bd18c367f7af660cb2d2f0ad6511c7dd8f403f1",
+          "bytes": 1330
+        }
+      ]
+    },
+    {
+      "id": "Z14",
+      "zip": "Z14-V16-narrow.zip",
+      "sha256": "c78ffad33f1128d24ef877c501fcc2afb58e467bcc730e3654b0738db2f24d20",
+      "bytes": 920658,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 48,
+      "member_sha256_checks": 47,
+      "zip_prefix": "",
+      "status": "pending_ui",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "8c3e1b938365bfadb43a89ed4fe90c897c7ad8fa4bcbe66a03203f0ac87ec653",
+        "bytes": 994
+      },
+      "github_files_rehashed": []
+    },
+    {
+      "id": "Z15",
+      "zip": "Z15-city-ebus.zip",
+      "sha256": "c71c72e2871dbaec759685f7ec5347c846c2dce911735f4f7d703d569e42fa22",
+      "bytes": 746932,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 16,
+      "member_sha256_checks": 15,
+      "zip_prefix": "Z15/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "4d10989709de156479d9771fdccb58b2c71755ba48f9b3ed6a492fb7199cd2d5",
+        "bytes": 3594
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/LICENSE",
+          "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "bytes": 7048,
+          "matches_member": "source/CC0.txt"
+        },
+        {
+          "url": "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/models/veiculos/onibus.glb",
+          "git_blob": "b0f28cb897d7e833ef5208e473bdd8de5fe4d55d",
+          "sha256": "68e48d3d9a555033a0713ee2ce024ab55f66ddb88c672f7e56f84732c05a980e",
+          "bytes": 39956,
+          "matches_member": "source/onibus.glb"
+        }
+      ],
+      "source_credit": "Kayque Rotondo 与 Cláudia Dias Roxinol · Kit Cidade Low Poly 的 onibus.glb。项目改造车身并重建轮组、门窗和外观纹理。",
+      "source_links": [
+        "https://github.com/kayquer/kit-cidade-lowpoly/blob/main/CITATION.cff"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "车窗使用 KHR_materials_ior 和 KHR_materials_transmission。查看器支持程度会影响外观。"
+    },
+    {
+      "id": "Z16",
+      "zip": "Z16-civil-crawler.zip",
+      "sha256": "0c064393dbd1aea2f2a3546ee1a3e3502797e5c65ee4c72f2020865ba4b59108",
+      "bytes": 758071,
+      "crc_ok": true,
+      "sha256_matches_sidecar": true,
+      "exact_local_members": 19,
+      "member_sha256_checks": 18,
+      "zip_prefix": "Z16/",
+      "status": "static_models",
+      "source_record": {
+        "member": "SOURCES.md",
+        "sha256": "e3581a9f25dac58f21233defd72bd60365c4596f588f6548bc90af42f2d104b9",
+        "bytes": 4004
+      },
+      "github_files_rehashed": [
+        {
+          "url": "https://github.com/kayquer/agribusiness-agriculture-3d-props/blob/main/LICENSE",
+          "git_blob": "6ca207ef004cb69d03041e7e5c288a2be4968045",
+          "sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+          "bytes": 7049,
+          "matches_member": "CC0-1.0.txt"
+        },
+        {
+          "url": "https://github.com/kayquer/agribusiness-agriculture-3d-props/blob/main/models/tractor_with_planter.glb",
+          "git_blob": "2589c77733c3f414385fc0458e11c803c1b31010",
+          "sha256": "8b6769f53c70995e94fb6f0b3296fc4a324027eb534743878d10aaf6113cc2ca",
+          "bytes": 407680
+        },
+        {
+          "url": "https://github.com/kayquer/agribusiness-agriculture-3d-props/blob/main/models/sugarcane_harvester.glb",
+          "git_blob": "7661d56b141e3489dd5ff3a5cf2a15073c72dbc2",
+          "sha256": "f29631f98cc986e3517d0604ebc9b768d081bb17c66ed193ce5ecc46057035ee",
+          "bytes": 148036
+        }
+      ],
+      "source_credit": "Kayque Rotondo · Agribusiness & Agriculture 3D Props 的 tractor_with_planter 与 sugarcane_harvester 局部几何。四张 PNG 均直接来自前者。项目调整造型、重建 UV 及涂装。",
+      "source_links": [
+        "https://github.com/kayquer/agribusiness-agriculture-3d-props"
+      ],
+      "upstream_licenses": [
+        "CC0-1.0"
+      ],
+      "project_art": "委托方授权随本项目交接。项目新增部分没有另授公共许可。",
+      "usage": "三张 PNG 数据末尾保留上游的 1–3 字节零填充。四张图均与上游嵌图逐字节相同。",
+      "source_members_rehashed": [
+        {
+          "member": "source/parts.json",
+          "sha256": "3757bb9ace0d936e9a01e252031e82f78f4892df1bc60fd371375b8dbc4ecafb",
+          "bytes": 18794
+        }
+      ],
+      "tractor_png_sha256": [
+        "0c83cfb68d35af1306ae45b70cf15bf9eec4e18ccd03ce9d5a8d9001dec16158",
+        "e7f2057ec51c62b5af5434bdba49017bf1fbf5fd876fd55d509ea0c1b4e6ce83",
+        "813dc948e872fe61d0bf69a04f72601046317e6a13a7f0f417dd4562dd2a43af",
+        "319c98e856da97dc8cef2ac9a0b037f689270a351056fc9c20f467be92475a2b"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "Z01",
+      "directory": "Z01-clouds",
+      "title": "青岚与余烬云层",
+      "kind": "textures",
+      "textures": [
+        "Z01-clouds/textures/ember-clouds.webp",
+        "Z01-clouds/textures/ember-high.webp",
+        "Z01-clouds/textures/ember-low.webp",
+        "Z01-clouds/textures/ember-middle.webp",
+        "Z01-clouds/textures/jade-clouds.webp",
+        "Z01-clouds/textures/jade-high.webp",
+        "Z01-clouds/textures/jade-low.webp",
+        "Z01-clouds/textures/jade-middle.webp"
+      ],
+      "credit_file": "Z01-clouds/SOURCES.md",
+      "bytes": 1308503
+    },
+    {
+      "id": "Z02",
+      "directory": "Z02-ground",
+      "title": "干土、砾石、草地与过渡",
+      "kind": "textures",
+      "textures": [
+        "Z02-ground/textures/earth-color.webp",
+        "Z02-ground/textures/earth-normal-gl.webp",
+        "Z02-ground/textures/earth-roughness.webp",
+        "Z02-ground/textures/grass-color.webp",
+        "Z02-ground/textures/grass-normal-gl.webp",
+        "Z02-ground/textures/grass-roughness.webp",
+        "Z02-ground/textures/gravel-color.webp",
+        "Z02-ground/textures/gravel-normal-gl.webp",
+        "Z02-ground/textures/gravel-roughness.webp",
+        "Z02-ground/textures/transition-color.webp",
+        "Z02-ground/textures/transition-normal-gl.webp",
+        "Z02-ground/textures/transition-roughness.webp"
+      ],
+      "credit_file": "Z02-ground/SOURCES.md",
+      "bytes": 1584050
+    },
+    {
+      "id": "Z03",
+      "directory": "Z03-snowline-rock",
+      "title": "雪线岩块",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z03-snowline-rock/near.glb",
+          "triangles": 10580,
+          "embedded_images": 3
+        },
+        "far": {
+          "path": "Z03-snowline-rock/far.glb",
+          "triangles": 1950,
+          "embedded_images": 3
+        }
+      },
+      "credit_file": "Z03-snowline-rock/SOURCES.md",
+      "bytes": 1897167
+    },
+    {
+      "id": "Z04",
+      "directory": "Z04-water",
+      "title": "水面底色与粗糙度",
+      "kind": "textures",
+      "textures": [
+        "Z04-water/textures/water_color.webp",
+        "Z04-water/textures/water_roughness.webp"
+      ],
+      "credit_file": "Z04-water/SOURCES.md",
+      "bytes": 202688
+    },
+    {
+      "id": "Z05",
+      "directory": "Z05-solana-ferry",
+      "title": "Solana 观光客船",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z05-solana-ferry/near.glb",
+          "triangles": 5975,
+          "embedded_images": 1
+        },
+        "far": {
+          "path": "Z05-solana-ferry/far.glb",
+          "triangles": 1931,
+          "embedded_images": 1
+        }
+      },
+      "credit_file": "Z05-solana-ferry/SOURCES.md",
+      "bytes": 541313
+    },
+    {
+      "id": "Z06",
+      "directory": "Z06-civil-excavator",
+      "title": "民用履带式挖掘机",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z06-civil-excavator/near.glb",
+          "triangles": 12690,
+          "embedded_images": 2
+        },
+        "far": {
+          "path": "Z06-civil-excavator/far.glb",
+          "triangles": 4729,
+          "embedded_images": 2
+        }
+      },
+      "credit_file": "Z06-civil-excavator/SOURCES.md",
+      "bytes": 1158407
+    },
+    {
+      "id": "Z07",
+      "directory": "Z07-winter-crown",
+      "title": "冬季落叶树",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z07-winter-crown/near.glb",
+          "triangles": 9208,
+          "embedded_images": 1
+        },
+        "far": {
+          "path": "Z07-winter-crown/far.glb",
+          "triangles": 2504,
+          "embedded_images": 1
+        }
+      },
+      "credit_file": "Z07-winter-crown/SOURCES.md",
+      "bytes": 410325
+    },
+    {
+      "id": "Z07",
+      "directory": "Z07-winter-shrub",
+      "title": "冬季灌木",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z07-winter-shrub/near.glb",
+          "triangles": 11172,
+          "embedded_images": 1
+        },
+        "far": {
+          "path": "Z07-winter-shrub/far.glb",
+          "triangles": 4096,
+          "embedded_images": 1
+        }
+      },
+      "credit_file": "Z07-winter-shrub/SOURCES.md",
+      "bytes": 513555
+    },
+    {
+      "id": "Z08",
+      "directory": "Z08-clock-shop",
+      "title": "沿街钟表店",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z08-clock-shop/near.glb",
+          "triangles": 14688,
+          "embedded_images": 4
+        },
+        "far": {
+          "path": "Z08-clock-shop/far.glb",
+          "triangles": 8380,
+          "embedded_images": 4
+        }
+      },
+      "credit_file": "Z08-clock-shop/LICENSE.txt",
+      "bytes": 1503649
+    },
+    {
+      "id": "Z09",
+      "directory": "Z09-curb-and-flags",
+      "title": "缘石与铺装",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z09-curb-and-flags/near.glb",
+          "triangles": 10917,
+          "embedded_images": 2
+        },
+        "far": {
+          "path": "Z09-curb-and-flags/far.glb",
+          "triangles": 890,
+          "embedded_images": 2
+        }
+      },
+      "credit_file": "Z09-curb-and-flags/SOURCE.md",
+      "bytes": 2623588
+    },
+    {
+      "id": "Z10",
+      "directory": "Z10-warehouse-facade",
+      "title": "仓库立面",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z10-warehouse-facade/near.glb",
+          "triangles": 3775,
+          "embedded_images": 3
+        },
+        "far": {
+          "path": "Z10-warehouse-facade/far.glb",
+          "triangles": 1207,
+          "embedded_images": 3
+        }
+      },
+      "credit_file": "Z10-warehouse-facade/SOURCES.md",
+      "bytes": 1892138
+    },
+    {
+      "id": "Z11",
+      "directory": "Z11-window-day",
+      "title": "凹窗日景",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z11-window-day/near.glb",
+          "triangles": 1686,
+          "embedded_images": 3
+        },
+        "far": {
+          "path": "Z11-window-day/far.glb",
+          "triangles": 318,
+          "embedded_images": 3
+        }
+      },
+      "credit_file": "Z11-window-day/SOURCES.md",
+      "bytes": 267687
+    },
+    {
+      "id": "Z11",
+      "directory": "Z11-window-night",
+      "title": "凹窗夜景",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z11-window-night/near.glb",
+          "triangles": 1686,
+          "embedded_images": 3
+        },
+        "far": {
+          "path": "Z11-window-night/far.glb",
+          "triangles": 318,
+          "embedded_images": 3
+        }
+      },
+      "credit_file": "Z11-window-night/SOURCES.md",
+      "bytes": 260968
+    },
+    {
+      "id": "Z12",
+      "directory": "Z12-aelu-sorbet",
+      "title": "AELU 日出涂装民用滑翔机",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z12-aelu-sorbet/near.glb",
+          "triangles": 12878,
+          "embedded_images": 2
+        },
+        "far": {
+          "path": "Z12-aelu-sorbet/far.glb",
+          "triangles": 2214,
+          "embedded_images": 2
+        }
+      },
+      "credit_file": "Z12-aelu-sorbet/SOURCES.md",
+      "bytes": 601684
+    },
+    {
+      "id": "Z12",
+      "directory": "Z12-aelu-tide",
+      "title": "AELU 海潮涂装民用滑翔机",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z12-aelu-tide/near.glb",
+          "triangles": 12878,
+          "embedded_images": 2
+        },
+        "far": {
+          "path": "Z12-aelu-tide/far.glb",
+          "triangles": 2214,
+          "embedded_images": 2
+        }
+      },
+      "credit_file": "Z12-aelu-tide/SOURCES.md",
+      "bytes": 585202
+    },
+    {
+      "id": "Z13",
+      "directory": "Z13-sora-sedan",
+      "title": "Sora 三厢轿车",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z13-sora-sedan/near.glb",
+          "triangles": 5532,
+          "embedded_images": 2
+        },
+        "far": {
+          "path": "Z13-sora-sedan/far.glb",
+          "triangles": 1484,
+          "embedded_images": 2
+        }
+      },
+      "credit_file": "Z13-sora-sedan/SOURCES.md",
+      "bytes": 454492
+    },
+    {
+      "id": "Z15",
+      "directory": "Z15-city-ebus",
+      "title": "E7 双门电动公交",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z15-city-ebus/near.glb",
+          "triangles": 17058,
+          "embedded_images": 4
+        },
+        "far": {
+          "path": "Z15-city-ebus/far.glb",
+          "triangles": 7498,
+          "embedded_images": 4
+        }
+      },
+      "credit_file": "Z15-city-ebus/SOURCES.md",
+      "bytes": 989818
+    },
+    {
+      "id": "Z16",
+      "directory": "Z16-farm-crawler",
+      "title": "农用履带拖拉机",
+      "kind": "model",
+      "lod": {
+        "near": {
+          "path": "Z16-farm-crawler/near.glb",
+          "triangles": 11232,
+          "embedded_images": 4
+        },
+        "far": {
+          "path": "Z16-farm-crawler/far.glb",
+          "triangles": 1723,
+          "embedded_images": 4
+        }
+      },
+      "credit_file": "Z16-farm-crawler/SOURCES.md",
+      "bytes": 900152
+    }
+  ],
+  "files": [
+    {
+      "path": "PENDING.md",
+      "kind": "pending",
+      "sha256": "a6990e679dba92072aa22cfc8615db6054b42070958c1e64eff47a5896a0522a",
+      "bytes": 1561
+    },
+    {
+      "path": "Z01-clouds/SOURCES.md",
+      "kind": "credit",
+      "sha256": "a7100627d0959c8d13aee4933c99af92fb4c3a32a79f2e88f0d55109601888ed",
+      "bytes": 1025
+    },
+    {
+      "path": "Z01-clouds/textures/ember-clouds.webp",
+      "kind": "texture",
+      "sha256": "9dd2cb0290da09f92d9bee493f278bd1d19451a12ccdb07454c9b7daccfcf305",
+      "bytes": 297072,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "ember-clouds.webp",
+      "source_sha256": "9dd2cb0290da09f92d9bee493f278bd1d19451a12ccdb07454c9b7daccfcf305"
+    },
+    {
+      "path": "Z01-clouds/textures/ember-high.webp",
+      "kind": "texture",
+      "sha256": "9248bd79bab785927358220a2da38eabd05181448bf4fec8e8451a5c8f816960",
+      "bytes": 176106,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "ember-high.webp",
+      "source_sha256": "9248bd79bab785927358220a2da38eabd05181448bf4fec8e8451a5c8f816960"
+    },
+    {
+      "path": "Z01-clouds/textures/ember-low.webp",
+      "kind": "texture",
+      "sha256": "cb12633f80df50a6cfad9743f177f904909d7b22d44b856b95a9891c719af4cd",
+      "bytes": 102728,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "ember-low.webp",
+      "source_sha256": "cb12633f80df50a6cfad9743f177f904909d7b22d44b856b95a9891c719af4cd"
+    },
+    {
+      "path": "Z01-clouds/textures/ember-middle.webp",
+      "kind": "texture",
+      "sha256": "c8dff2d9ab77fff5eb5004ef3bce47ed09250436f43aaed5d0a6f6762a73de5c",
+      "bytes": 90038,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "ember-middle.webp",
+      "source_sha256": "c8dff2d9ab77fff5eb5004ef3bce47ed09250436f43aaed5d0a6f6762a73de5c"
+    },
+    {
+      "path": "Z01-clouds/textures/jade-clouds.webp",
+      "kind": "texture",
+      "sha256": "4e0711ffc03c087ddec7d5e34e6d46c18081b4963e31cc700e136736fbb56605",
+      "bytes": 311180,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "jade-clouds.webp",
+      "source_sha256": "4e0711ffc03c087ddec7d5e34e6d46c18081b4963e31cc700e136736fbb56605"
+    },
+    {
+      "path": "Z01-clouds/textures/jade-high.webp",
+      "kind": "texture",
+      "sha256": "3691d32b9078ef6d8ea3d3baed10f6f2f8e46728f2fcf3e1b4f6a04733575704",
+      "bytes": 156250,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "jade-high.webp",
+      "source_sha256": "3691d32b9078ef6d8ea3d3baed10f6f2f8e46728f2fcf3e1b4f6a04733575704"
+    },
+    {
+      "path": "Z01-clouds/textures/jade-low.webp",
+      "kind": "texture",
+      "sha256": "e976b7b17c93ce9eb3b350ad62eb62c3332a1cbdff2819c20c3e95d53a5635bc",
+      "bytes": 104802,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "jade-low.webp",
+      "source_sha256": "e976b7b17c93ce9eb3b350ad62eb62c3332a1cbdff2819c20c3e95d53a5635bc"
+    },
+    {
+      "path": "Z01-clouds/textures/jade-middle.webp",
+      "kind": "texture",
+      "sha256": "2f410b2c62de98b50c10c21f0e365160111b8d68869c258ae35840d3be3fbc74",
+      "bytes": 69302,
+      "source_archive": "Z01",
+      "format": "WEBP",
+      "px": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "source_member": "jade-middle.webp",
+      "source_sha256": "2f410b2c62de98b50c10c21f0e365160111b8d68869c258ae35840d3be3fbc74"
+    },
+    {
+      "path": "Z02-ground/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z02-ground/SOURCES.md",
+      "kind": "credit",
+      "sha256": "54897353c7d8ba27d96bd37f7d500476d095a45872f0285a5a7810aad85a7729",
+      "bytes": 1522
+    },
+    {
+      "path": "Z02-ground/textures/earth-color.webp",
+      "kind": "texture",
+      "sha256": "cd36f3ea4843d9dbc92e48071159ebf9d1912ebc57c2f52ba8d88555fcdc3763",
+      "bytes": 83200,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "earth-color.webp",
+      "source_sha256": "cd36f3ea4843d9dbc92e48071159ebf9d1912ebc57c2f52ba8d88555fcdc3763"
+    },
+    {
+      "path": "Z02-ground/textures/earth-normal-gl.webp",
+      "kind": "texture",
+      "sha256": "8ceb2373dd78a4113f0fac846c4381b0b861a54144571a156ea2ec6fa3058a8f",
+      "bytes": 149794,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "earth-normal-gl.webp",
+      "source_sha256": "8ceb2373dd78a4113f0fac846c4381b0b861a54144571a156ea2ec6fa3058a8f"
+    },
+    {
+      "path": "Z02-ground/textures/earth-roughness.webp",
+      "kind": "texture",
+      "sha256": "17493f1d85ff0d12f2cd14afd80e64910341838af209b3608d2295494643e202",
+      "bytes": 36082,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "earth-roughness.webp",
+      "source_sha256": "17493f1d85ff0d12f2cd14afd80e64910341838af209b3608d2295494643e202"
+    },
+    {
+      "path": "Z02-ground/textures/grass-color.webp",
+      "kind": "texture",
+      "sha256": "f240155e6ddc9eb226487d9471e7a8693c6f83be9f31cc1e76f97c8cb6e5380e",
+      "bytes": 114404,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "grass-color.webp",
+      "source_sha256": "f240155e6ddc9eb226487d9471e7a8693c6f83be9f31cc1e76f97c8cb6e5380e"
+    },
+    {
+      "path": "Z02-ground/textures/grass-normal-gl.webp",
+      "kind": "texture",
+      "sha256": "d179ff207ed727018a9ff14ff3a6e1a823b782d60fcdd6efab9fcf6d749ff003",
+      "bytes": 282822,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "grass-normal-gl.webp",
+      "source_sha256": "d179ff207ed727018a9ff14ff3a6e1a823b782d60fcdd6efab9fcf6d749ff003"
+    },
+    {
+      "path": "Z02-ground/textures/grass-roughness.webp",
+      "kind": "texture",
+      "sha256": "4bc2254f4f8436263a9048283ac5145fc4373ab0c21242099a7d8d80b062e8e5",
+      "bytes": 25558,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "grass-roughness.webp",
+      "source_sha256": "4bc2254f4f8436263a9048283ac5145fc4373ab0c21242099a7d8d80b062e8e5"
+    },
+    {
+      "path": "Z02-ground/textures/gravel-color.webp",
+      "kind": "texture",
+      "sha256": "30e10886d40d23bce3e2cf2ab15e336e08af662d5cb1e015c5c118bed260e9e9",
+      "bytes": 67046,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "gravel-color.webp",
+      "source_sha256": "30e10886d40d23bce3e2cf2ab15e336e08af662d5cb1e015c5c118bed260e9e9"
+    },
+    {
+      "path": "Z02-ground/textures/gravel-normal-gl.webp",
+      "kind": "texture",
+      "sha256": "310e1d816025408344c13bcd11d1f8e67f54295c0fe46910e1c5b3aaf1e1a094",
+      "bytes": 368090,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "gravel-normal-gl.webp",
+      "source_sha256": "310e1d816025408344c13bcd11d1f8e67f54295c0fe46910e1c5b3aaf1e1a094"
+    },
+    {
+      "path": "Z02-ground/textures/gravel-roughness.webp",
+      "kind": "texture",
+      "sha256": "a5b5b7752ac9e0dee7027b29525008bf4a3225976bcb481b92f5990d9e338861",
+      "bytes": 40770,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "gravel-roughness.webp",
+      "source_sha256": "a5b5b7752ac9e0dee7027b29525008bf4a3225976bcb481b92f5990d9e338861"
+    },
+    {
+      "path": "Z02-ground/textures/transition-color.webp",
+      "kind": "texture",
+      "sha256": "9fa5407bbc0045547cbccfe2b63e7db17fbc5f5cc165b347f951184c7ad83a02",
+      "bytes": 96244,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "transition-color.webp",
+      "source_sha256": "9fa5407bbc0045547cbccfe2b63e7db17fbc5f5cc165b347f951184c7ad83a02"
+    },
+    {
+      "path": "Z02-ground/textures/transition-normal-gl.webp",
+      "kind": "texture",
+      "sha256": "ba35a1667624dd6af449038f5208225f331ce69e90ecd5491fb7878cb1f60bd9",
+      "bytes": 274884,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "transition-normal-gl.webp",
+      "source_sha256": "ba35a1667624dd6af449038f5208225f331ce69e90ecd5491fb7878cb1f60bd9"
+    },
+    {
+      "path": "Z02-ground/textures/transition-roughness.webp",
+      "kind": "texture",
+      "sha256": "46ad01f33a5f47698dea74a505298eec8f21ee141f4167f879686fa1554a6f25",
+      "bytes": 36586,
+      "source_archive": "Z02",
+      "format": "WEBP",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "transition-roughness.webp",
+      "source_sha256": "46ad01f33a5f47698dea74a505298eec8f21ee141f4167f879686fa1554a6f25"
+    },
+    {
+      "path": "Z03-snowline-rock/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z03-snowline-rock/SOURCES.md",
+      "kind": "credit",
+      "sha256": "9c0ec574f89b319094ef9b1a8651434df913d05d9e41adf80a53d974d4912c27",
+      "bytes": 1630
+    },
+    {
+      "path": "Z03-snowline-rock/far.glb",
+      "kind": "glb",
+      "sha256": "17ab919b2afd60e620aa024c5d0bfea6f005afdcf7fc0abfe54930f7e0f8a807",
+      "bytes": 130452,
+      "source_archive": "Z03",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1950,
+      "mesh_triangles": 1950,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "f4abffac2caf686a95fbc8c3965fde44eba71f9ffd95f939c76a39f2788ab486",
+          "bytes": 29443,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/far-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "8742eca6d97483f4ad40f5c5c3db4c95640923fa79a24765b3bb12e0611429a3",
+          "bytes": 10848,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/far-01-normal.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "539692d3bb48413f1e142ad44cddec0f4f4491b43a0d277c7da7d4ef9590fc94",
+          "bytes": 11748,
+          "format": "PNG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/far-02-metallicRoughness.png"
+        }
+      ],
+      "source_member": "far.glb",
+      "source_sha256": "17ab919b2afd60e620aa024c5d0bfea6f005afdcf7fc0abfe54930f7e0f8a807"
+    },
+    {
+      "path": "Z03-snowline-rock/near.glb",
+      "kind": "glb",
+      "sha256": "bc1a5b879beb89ed0765d8a8931791c91d285a344bd439db401d4b63bc9fef0b",
+      "bytes": 1021664,
+      "source_archive": "Z03",
+      "blender_import": "4.3.2",
+      "scene_triangles": 10580,
+      "mesh_triangles": 10580,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "49849da8b6038417f00109690e59eb823e3053521a712ade488ecbe074162a11",
+          "bytes": 388419,
+          "format": "JPEG",
+          "px": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "5706222e123cfdf2e13cabb6b46904644521b3b64e5c4d7dc99c72ba8300a713",
+          "bytes": 155910,
+          "format": "JPEG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/near-01-normal.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "ed28ff60afc12b1ae989078b9dbb705d55ce22663d9ed4949856c1e8b8a3b26a",
+          "bytes": 140005,
+          "format": "PNG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z03-snowline-rock/textures/near-02-metallicRoughness.png"
+        }
+      ],
+      "source_member": "near.glb",
+      "source_sha256": "bc1a5b879beb89ed0765d8a8931791c91d285a344bd439db401d4b63bc9fef0b"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/far-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "f4abffac2caf686a95fbc8c3965fde44eba71f9ffd95f939c76a39f2788ab486",
+      "bytes": 29443,
+      "source_archive": "Z03",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "far.glb",
+      "source_sha256": "f4abffac2caf686a95fbc8c3965fde44eba71f9ffd95f939c76a39f2788ab486"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/far-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "8742eca6d97483f4ad40f5c5c3db4c95640923fa79a24765b3bb12e0611429a3",
+      "bytes": 10848,
+      "source_archive": "Z03",
+      "format": "JPEG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "far.glb",
+      "source_sha256": "8742eca6d97483f4ad40f5c5c3db4c95640923fa79a24765b3bb12e0611429a3"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/far-02-metallicRoughness.png",
+      "kind": "texture",
+      "sha256": "539692d3bb48413f1e142ad44cddec0f4f4491b43a0d277c7da7d4ef9590fc94",
+      "bytes": 11748,
+      "source_archive": "Z03",
+      "format": "PNG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "far.glb",
+      "source_sha256": "539692d3bb48413f1e142ad44cddec0f4f4491b43a0d277c7da7d4ef9590fc94"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "49849da8b6038417f00109690e59eb823e3053521a712ade488ecbe074162a11",
+      "bytes": 388419,
+      "source_archive": "Z03",
+      "format": "JPEG",
+      "px": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "near.glb",
+      "source_sha256": "49849da8b6038417f00109690e59eb823e3053521a712ade488ecbe074162a11"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/near-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "5706222e123cfdf2e13cabb6b46904644521b3b64e5c4d7dc99c72ba8300a713",
+      "bytes": 155910,
+      "source_archive": "Z03",
+      "format": "JPEG",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "near.glb",
+      "source_sha256": "5706222e123cfdf2e13cabb6b46904644521b3b64e5c4d7dc99c72ba8300a713"
+    },
+    {
+      "path": "Z03-snowline-rock/textures/near-02-metallicRoughness.png",
+      "kind": "texture",
+      "sha256": "ed28ff60afc12b1ae989078b9dbb705d55ce22663d9ed4949856c1e8b8a3b26a",
+      "bytes": 140005,
+      "source_archive": "Z03",
+      "format": "PNG",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "near.glb",
+      "source_sha256": "ed28ff60afc12b1ae989078b9dbb705d55ce22663d9ed4949856c1e8b8a3b26a"
+    },
+    {
+      "path": "Z04-water/SOURCES.md",
+      "kind": "credit",
+      "sha256": "a5ac40121df2ab2bc4a405d5909ea73dbb1ef9668e6febdbfc138773883af519",
+      "bytes": 820
+    },
+    {
+      "path": "Z04-water/textures/water_color.webp",
+      "kind": "texture",
+      "sha256": "8eaa2349b1c7e37d59068bdf081f7dccc3d4795cd8a0c6f74108fa0091e438c3",
+      "bytes": 134702,
+      "source_archive": "Z04",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "water_color.webp",
+      "source_sha256": "8eaa2349b1c7e37d59068bdf081f7dccc3d4795cd8a0c6f74108fa0091e438c3"
+    },
+    {
+      "path": "Z04-water/textures/water_roughness.webp",
+      "kind": "texture",
+      "sha256": "4bc4fdd4718cfb8d937b40a6f4ae5333b3a1cc051016b561fa1b04c81575604a",
+      "bytes": 67166,
+      "source_archive": "Z04",
+      "format": "WEBP",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "water_roughness.webp",
+      "source_sha256": "4bc4fdd4718cfb8d937b40a6f4ae5333b3a1cc051016b561fa1b04c81575604a"
+    },
+    {
+      "path": "Z05-solana-ferry/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z05-solana-ferry/SOURCES.md",
+      "kind": "credit",
+      "sha256": "00476e34d2e2963779296d807e7d4162f0e7481da0d3600e131911a045ec33bd",
+      "bytes": 1555
+    },
+    {
+      "path": "Z05-solana-ferry/far.glb",
+      "kind": "glb",
+      "sha256": "fc598a6a07e50cf9cd1eb087d854cd6a7b5e6ff0e872127bc0f813f125d5e8f3",
+      "bytes": 134044,
+      "source_archive": "Z05",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1931,
+      "mesh_triangles": 1931,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "57f4bf2d76f27f65799eb6a2eac3d7a5a0d10c3ab6f618b04193178714f067fd",
+          "bytes": 6362,
+          "format": "PNG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z05-solana-ferry/textures/Solana_512.png"
+        }
+      ],
+      "source_member": "Solana_far.glb",
+      "source_sha256": "fc598a6a07e50cf9cd1eb087d854cd6a7b5e6ff0e872127bc0f813f125d5e8f3"
+    },
+    {
+      "path": "Z05-solana-ferry/near.glb",
+      "kind": "glb",
+      "sha256": "42212848d7d2f15b072a4c4a6e342cc97d0e9be484751ba3212b505b5e429183",
+      "bytes": 392304,
+      "source_archive": "Z05",
+      "blender_import": "4.3.2",
+      "scene_triangles": 5975,
+      "mesh_triangles": 5975,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "57f4bf2d76f27f65799eb6a2eac3d7a5a0d10c3ab6f618b04193178714f067fd",
+          "bytes": 6362,
+          "format": "PNG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z05-solana-ferry/textures/Solana_512.png"
+        }
+      ],
+      "source_member": "Solana_near.glb",
+      "source_sha256": "42212848d7d2f15b072a4c4a6e342cc97d0e9be484751ba3212b505b5e429183"
+    },
+    {
+      "path": "Z05-solana-ferry/textures/Solana_512.png",
+      "kind": "texture",
+      "sha256": "57f4bf2d76f27f65799eb6a2eac3d7a5a0d10c3ab6f618b04193178714f067fd",
+      "bytes": 6362,
+      "source_archive": "Z05",
+      "format": "PNG",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "Solana_512.png",
+      "source_sha256": "57f4bf2d76f27f65799eb6a2eac3d7a5a0d10c3ab6f618b04193178714f067fd"
+    },
+    {
+      "path": "Z06-civil-excavator/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z06-civil-excavator/SOURCES.md",
+      "kind": "credit",
+      "sha256": "02395fdbc3ead512cde49d873523df6431ae6891c621f120a6284fa34b8b82f1",
+      "bytes": 1958
+    },
+    {
+      "path": "Z06-civil-excavator/far.glb",
+      "kind": "glb",
+      "sha256": "0a3649ab99e5f1212d760e969df8291eda79098ab737309ec2d09f8fa0eac11b",
+      "bytes": 292148,
+      "source_archive": "Z06",
+      "blender_import": "4.3.2",
+      "scene_triangles": 4729,
+      "mesh_triangles": 4729,
+      "meshes": 1,
+      "materials": 9,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "c23b7deb114a6dc27ae030acfcc1cba6b3d17971432040fe9662972d2e6ae5f1",
+          "bytes": 8347,
+          "format": "JPEG",
+          "px": [
+            256,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z06-civil-excavator/textures/far-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "fe442c5e93e5403bb6f996b1ecd754d5dfbc0adbc8c8255ec588f476fb36edc7",
+          "bytes": 9647,
+          "format": "JPEG",
+          "px": [
+            256,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z06-civil-excavator/textures/far-01-metallicRoughness.jpg"
+        }
+      ],
+      "source_member": "Z06-far.glb",
+      "source_sha256": "0a3649ab99e5f1212d760e969df8291eda79098ab737309ec2d09f8fa0eac11b"
+    },
+    {
+      "path": "Z06-civil-excavator/near.glb",
+      "kind": "glb",
+      "sha256": "2165278cf5dab38a701b90ecc17eef605f4ff93c0bfb1aba7707e27ededeef48",
+      "bytes": 671296,
+      "source_archive": "Z06",
+      "blender_import": "4.3.2",
+      "scene_triangles": 12690,
+      "mesh_triangles": 12690,
+      "meshes": 1,
+      "materials": 9,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "bb7ac27a7ce169b092e78522bc1aeb96ce2aaf64ebd8bd2755cecbaddd38c099",
+          "bytes": 103663,
+          "format": "JPEG",
+          "px": [
+            1024,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z06-civil-excavator/textures/Z06-paint.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "13d2fac815f568e5420864add7c220d580bd189be28e1f9074cbdadc68cc44a2",
+          "bytes": 64300,
+          "format": "JPEG",
+          "px": [
+            512,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z06-civil-excavator/textures/Z06-finish.jpg"
+        }
+      ],
+      "source_member": "Z06-near.glb",
+      "source_sha256": "2165278cf5dab38a701b90ecc17eef605f4ff93c0bfb1aba7707e27ededeef48"
+    },
+    {
+      "path": "Z06-civil-excavator/textures/Z06-finish.jpg",
+      "kind": "texture",
+      "sha256": "13d2fac815f568e5420864add7c220d580bd189be28e1f9074cbdadc68cc44a2",
+      "bytes": 64300,
+      "source_archive": "Z06",
+      "format": "JPEG",
+      "px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "Z06-finish.jpg",
+      "source_sha256": "13d2fac815f568e5420864add7c220d580bd189be28e1f9074cbdadc68cc44a2"
+    },
+    {
+      "path": "Z06-civil-excavator/textures/Z06-paint.jpg",
+      "kind": "texture",
+      "sha256": "bb7ac27a7ce169b092e78522bc1aeb96ce2aaf64ebd8bd2755cecbaddd38c099",
+      "bytes": 103663,
+      "source_archive": "Z06",
+      "format": "JPEG",
+      "px": [
+        1024,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "Z06-paint.jpg",
+      "source_sha256": "bb7ac27a7ce169b092e78522bc1aeb96ce2aaf64ebd8bd2755cecbaddd38c099"
+    },
+    {
+      "path": "Z06-civil-excavator/textures/far-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "c23b7deb114a6dc27ae030acfcc1cba6b3d17971432040fe9662972d2e6ae5f1",
+      "bytes": 8347,
+      "source_archive": "Z06",
+      "format": "JPEG",
+      "px": [
+        256,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z06-far.glb",
+      "source_sha256": "c23b7deb114a6dc27ae030acfcc1cba6b3d17971432040fe9662972d2e6ae5f1"
+    },
+    {
+      "path": "Z06-civil-excavator/textures/far-01-metallicRoughness.jpg",
+      "kind": "texture",
+      "sha256": "fe442c5e93e5403bb6f996b1ecd754d5dfbc0adbc8c8255ec588f476fb36edc7",
+      "bytes": 9647,
+      "source_archive": "Z06",
+      "format": "JPEG",
+      "px": [
+        256,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z06-far.glb",
+      "source_sha256": "fe442c5e93e5403bb6f996b1ecd754d5dfbc0adbc8c8255ec588f476fb36edc7"
+    },
+    {
+      "path": "Z07-winter-crown/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z07-winter-crown/LICENSE-MIT.txt",
+      "kind": "license",
+      "sha256": "884e82d8dd5b92abd65bb52b0bd576a159a0f40cf1c6d570986f18d88e1cfa3d",
+      "bytes": 1076,
+      "source_archive": "Z07",
+      "scope": "repository_notice",
+      "source_member": "LICENSE-MIT.txt",
+      "source_sha256": "884e82d8dd5b92abd65bb52b0bd576a159a0f40cf1c6d570986f18d88e1cfa3d"
+    },
+    {
+      "path": "Z07-winter-crown/SOURCES.md",
+      "kind": "credit",
+      "sha256": "8c5511b66459bb0efff5d8b19babd2cea3bb73b3780b6e991b4db0c823bf095e",
+      "bytes": 2256
+    },
+    {
+      "path": "Z07-winter-crown/far.glb",
+      "kind": "glb",
+      "sha256": "d837e5653af31247487c0a45f26531a80ccb38147aa6ccd8ad5ea5d238ba029a",
+      "bytes": 96748,
+      "source_archive": "Z07",
+      "blender_import": "4.3.2",
+      "scene_triangles": 2504,
+      "mesh_triangles": 2504,
+      "meshes": 1,
+      "materials": 3,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+          "bytes": 12837,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z07-winter-crown/textures/WinterBark.jpg"
+        }
+      ],
+      "source_member": "Z07-WinterCrown-far.glb",
+      "source_sha256": "d837e5653af31247487c0a45f26531a80ccb38147aa6ccd8ad5ea5d238ba029a"
+    },
+    {
+      "path": "Z07-winter-crown/near.glb",
+      "kind": "glb",
+      "sha256": "0b601847f0bafec200617022b08abc9cef63b4d57266def315eac17b882537cb",
+      "bytes": 290360,
+      "source_archive": "Z07",
+      "blender_import": "4.3.2",
+      "scene_triangles": 9208,
+      "mesh_triangles": 9208,
+      "meshes": 1,
+      "materials": 3,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+          "bytes": 12837,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z07-winter-crown/textures/WinterBark.jpg"
+        }
+      ],
+      "source_member": "Z07-WinterCrown-near.glb",
+      "source_sha256": "0b601847f0bafec200617022b08abc9cef63b4d57266def315eac17b882537cb"
+    },
+    {
+      "path": "Z07-winter-crown/textures/WinterBark.jpg",
+      "kind": "texture",
+      "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+      "bytes": 12837,
+      "source_archive": "Z07",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "WinterBark.jpg",
+      "source_sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b"
+    },
+    {
+      "path": "Z07-winter-shrub/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z07-winter-shrub/LICENSE-MIT.txt",
+      "kind": "license",
+      "sha256": "884e82d8dd5b92abd65bb52b0bd576a159a0f40cf1c6d570986f18d88e1cfa3d",
+      "bytes": 1076,
+      "source_archive": "Z07",
+      "scope": "repository_notice",
+      "source_member": "LICENSE-MIT.txt",
+      "source_sha256": "884e82d8dd5b92abd65bb52b0bd576a159a0f40cf1c6d570986f18d88e1cfa3d"
+    },
+    {
+      "path": "Z07-winter-shrub/SOURCES.md",
+      "kind": "credit",
+      "sha256": "eb73adaad532393fe33cb94e3fb3e54d66780c3246d84d4d550dc484e3c70ef7",
+      "bytes": 2254
+    },
+    {
+      "path": "Z07-winter-shrub/far.glb",
+      "kind": "glb",
+      "sha256": "4dd8c2147d3d38523e46bbb91509cf76137b8898ecf326b881acfcfa3c870ef3",
+      "bytes": 148928,
+      "source_archive": "Z07",
+      "blender_import": "4.3.2",
+      "scene_triangles": 4096,
+      "mesh_triangles": 4096,
+      "meshes": 1,
+      "materials": 3,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+          "bytes": 12837,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z07-winter-shrub/textures/WinterBark.jpg"
+        }
+      ],
+      "source_member": "Z07-WinterShrub-far.glb",
+      "source_sha256": "4dd8c2147d3d38523e46bbb91509cf76137b8898ecf326b881acfcfa3c870ef3"
+    },
+    {
+      "path": "Z07-winter-shrub/near.glb",
+      "kind": "glb",
+      "sha256": "49f5371e40fc6576b21a4653233cc84b4886514b4ced341df1787be0a41a6461",
+      "bytes": 341412,
+      "source_archive": "Z07",
+      "blender_import": "4.3.2",
+      "scene_triangles": 11172,
+      "mesh_triangles": 11172,
+      "meshes": 1,
+      "materials": 4,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+          "bytes": 12837,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z07-winter-shrub/textures/WinterBark.jpg"
+        }
+      ],
+      "source_member": "Z07-WinterShrub-near.glb",
+      "source_sha256": "49f5371e40fc6576b21a4653233cc84b4886514b4ced341df1787be0a41a6461"
+    },
+    {
+      "path": "Z07-winter-shrub/textures/WinterBark.jpg",
+      "kind": "texture",
+      "sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b",
+      "bytes": 12837,
+      "source_archive": "Z07",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "WinterBark.jpg",
+      "source_sha256": "6cfb33aea07406fa0a080ec53308ab2846316fc6c3b5fffbbf154974333a292b"
+    },
+    {
+      "path": "Z08-clock-shop/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z08",
+      "scope": "upstream_only",
+      "source_member": "sources/LICENSE",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z08-clock-shop/LICENSE.txt",
+      "kind": "credit",
+      "sha256": "f6b399f9b0344828567bb09c4363e408592219962f33b2d3e21329501a64a450",
+      "bytes": 1935
+    },
+    {
+      "path": "Z08-clock-shop/far.glb",
+      "kind": "glb",
+      "sha256": "d9ca850990e387a3890cc04960a7ec1d17c29281f50b014d9b4857b320203b8b",
+      "bytes": 510528,
+      "source_archive": "Z08",
+      "blender_import": "4.3.2",
+      "scene_triangles": 8380,
+      "mesh_triangles": 8052,
+      "meshes": 13,
+      "materials": 24,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "e3607a898cf74714e11dc790baf868e7aa162ec16503e639f012b6b05c5bbf38",
+          "bytes": 3023,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/far-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "717f235db33a893b749b7e1e83e7641ac49181b2ec2057bd81f9eb3416ffebca",
+          "bytes": 3540,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/far-01-baseColor.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "509e9c47c6dc8081e0097640ff083bc8c939d0b89754a54812eb48f9ad1879e2",
+          "bytes": 7802,
+          "format": "JPEG",
+          "px": [
+            192,
+            192
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/far-02-baseColor.jpg"
+        },
+        {
+          "index": 3,
+          "sha256": "03f7814c97132c3584e2dea876bcbd455aa7cb5fb2b8c398878c30d33a479bba",
+          "bytes": 12876,
+          "format": "JPEG",
+          "px": [
+            192,
+            192
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/far-03-baseColor.jpg"
+        }
+      ],
+      "source_member": "far.glb",
+      "source_sha256": "d9ca850990e387a3890cc04960a7ec1d17c29281f50b014d9b4857b320203b8b"
+    },
+    {
+      "path": "Z08-clock-shop/near.glb",
+      "kind": "glb",
+      "sha256": "04e11abff4785acb7be319d97b68a8ee7567b0908e9b64830759d097abfce69b",
+      "bytes": 870592,
+      "source_archive": "Z08",
+      "blender_import": "4.3.2",
+      "scene_triangles": 14688,
+      "mesh_triangles": 14360,
+      "meshes": 13,
+      "materials": 24,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "863350d6071a9070badb7d64c98e9e9bd379f3128e462965b6eb7555d9e56f41",
+          "bytes": 11042,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "ec932bc0c32fa677da6d67e9c503dc7cf172845d8f3ea0aefdec84d0871874cb",
+          "bytes": 12476,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/near-01-baseColor.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "19add6a0ba3f1c64f5229a7a74c6e744382ebf5d02a1fde2a6ddfe98f23cacb8",
+          "bytes": 24453,
+          "format": "JPEG",
+          "px": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/near-02-baseColor.jpg"
+        },
+        {
+          "index": 3,
+          "sha256": "454cd919303034551360229bfff9202dfa53756da2050e0cccc57b155bf43513",
+          "bytes": 38334,
+          "format": "JPEG",
+          "px": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z08-clock-shop/textures/near-03-baseColor.jpg"
+        }
+      ],
+      "source_member": "near.glb",
+      "source_sha256": "04e11abff4785acb7be319d97b68a8ee7567b0908e9b64830759d097abfce69b"
+    },
+    {
+      "path": "Z08-clock-shop/textures/far-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "e3607a898cf74714e11dc790baf868e7aa162ec16503e639f012b6b05c5bbf38",
+      "bytes": 3023,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "far.glb",
+      "source_sha256": "e3607a898cf74714e11dc790baf868e7aa162ec16503e639f012b6b05c5bbf38"
+    },
+    {
+      "path": "Z08-clock-shop/textures/far-01-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "717f235db33a893b749b7e1e83e7641ac49181b2ec2057bd81f9eb3416ffebca",
+      "bytes": 3540,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "far.glb",
+      "source_sha256": "717f235db33a893b749b7e1e83e7641ac49181b2ec2057bd81f9eb3416ffebca"
+    },
+    {
+      "path": "Z08-clock-shop/textures/far-02-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "509e9c47c6dc8081e0097640ff083bc8c939d0b89754a54812eb48f9ad1879e2",
+      "bytes": 7802,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        192,
+        192
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "far.glb",
+      "source_sha256": "509e9c47c6dc8081e0097640ff083bc8c939d0b89754a54812eb48f9ad1879e2"
+    },
+    {
+      "path": "Z08-clock-shop/textures/far-03-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "03f7814c97132c3584e2dea876bcbd455aa7cb5fb2b8c398878c30d33a479bba",
+      "bytes": 12876,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        192,
+        192
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 3,
+      "source_member": "far.glb",
+      "source_sha256": "03f7814c97132c3584e2dea876bcbd455aa7cb5fb2b8c398878c30d33a479bba"
+    },
+    {
+      "path": "Z08-clock-shop/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "863350d6071a9070badb7d64c98e9e9bd379f3128e462965b6eb7555d9e56f41",
+      "bytes": 11042,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "near.glb",
+      "source_sha256": "863350d6071a9070badb7d64c98e9e9bd379f3128e462965b6eb7555d9e56f41"
+    },
+    {
+      "path": "Z08-clock-shop/textures/near-01-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "ec932bc0c32fa677da6d67e9c503dc7cf172845d8f3ea0aefdec84d0871874cb",
+      "bytes": 12476,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "near.glb",
+      "source_sha256": "ec932bc0c32fa677da6d67e9c503dc7cf172845d8f3ea0aefdec84d0871874cb"
+    },
+    {
+      "path": "Z08-clock-shop/textures/near-02-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "19add6a0ba3f1c64f5229a7a74c6e744382ebf5d02a1fde2a6ddfe98f23cacb8",
+      "bytes": 24453,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "near.glb",
+      "source_sha256": "19add6a0ba3f1c64f5229a7a74c6e744382ebf5d02a1fde2a6ddfe98f23cacb8"
+    },
+    {
+      "path": "Z08-clock-shop/textures/near-03-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "454cd919303034551360229bfff9202dfa53756da2050e0cccc57b155bf43513",
+      "bytes": 38334,
+      "source_archive": "Z08",
+      "format": "JPEG",
+      "px": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 3,
+      "source_member": "near.glb",
+      "source_sha256": "454cd919303034551360229bfff9202dfa53756da2050e0cccc57b155bf43513"
+    },
+    {
+      "path": "Z09-curb-and-flags/SOURCE.md",
+      "kind": "credit",
+      "sha256": "5e9792134cb098f68b3b456c6f0e9e7ed05678ca05e759803988c9a762f5be15",
+      "bytes": 1245
+    },
+    {
+      "path": "Z09-curb-and-flags/far.glb",
+      "kind": "glb",
+      "sha256": "a78c29ea9222600ee0c2538cf23c36c1e2da6f2ad14e14814445e668c3f1dc87",
+      "bytes": 104260,
+      "source_archive": "Z09",
+      "blender_import": "4.3.2",
+      "scene_triangles": 890,
+      "mesh_triangles": 890,
+      "meshes": 1,
+      "materials": 3,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "3cc7a40d0912def25599e9557e90ce260eacd67644a1d94430940d235e3687d9",
+          "bytes": 47310,
+          "format": "JPEG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z09-curb-and-flags/textures/far-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "4d1091c164de461fdb668a0bd9f028825002165d8252fa44838cab2cc032a0e4",
+          "bytes": 4121,
+          "format": "JPEG",
+          "px": [
+            256,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z09-curb-and-flags/textures/far-01-normal.jpg"
+        }
+      ],
+      "source_member": "Z09_far.glb",
+      "source_sha256": "a78c29ea9222600ee0c2538cf23c36c1e2da6f2ad14e14814445e668c3f1dc87"
+    },
+    {
+      "path": "Z09-curb-and-flags/near.glb",
+      "kind": "glb",
+      "sha256": "33e4c65e9a53ea455adff843cf4c64ffe951cee6c74713530400f0331c92e297",
+      "bytes": 1449380,
+      "source_archive": "Z09",
+      "blender_import": "4.3.2",
+      "scene_triangles": 10917,
+      "mesh_triangles": 10917,
+      "meshes": 1,
+      "materials": 3,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "5356758f42c5965a743e4bf661f6abc2fdba47bc8dca8edeacbde89feec8e236",
+          "bytes": 754378,
+          "format": "JPEG",
+          "px": [
+            1536,
+            1536
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z09-curb-and-flags/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "08fab3195892de9425a38d8a0be2ceac55d0d505b4040f021368178ef15117eb",
+          "bytes": 262894,
+          "format": "JPEG",
+          "px": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z09-curb-and-flags/textures/near-01-normal.jpg"
+        }
+      ],
+      "source_member": "Z09_near.glb",
+      "source_sha256": "33e4c65e9a53ea455adff843cf4c64ffe951cee6c74713530400f0331c92e297"
+    },
+    {
+      "path": "Z09-curb-and-flags/textures/far-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "3cc7a40d0912def25599e9557e90ce260eacd67644a1d94430940d235e3687d9",
+      "bytes": 47310,
+      "source_archive": "Z09",
+      "format": "JPEG",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z09_far.glb",
+      "source_sha256": "3cc7a40d0912def25599e9557e90ce260eacd67644a1d94430940d235e3687d9"
+    },
+    {
+      "path": "Z09-curb-and-flags/textures/far-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "4d1091c164de461fdb668a0bd9f028825002165d8252fa44838cab2cc032a0e4",
+      "bytes": 4121,
+      "source_archive": "Z09",
+      "format": "JPEG",
+      "px": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z09_far.glb",
+      "source_sha256": "4d1091c164de461fdb668a0bd9f028825002165d8252fa44838cab2cc032a0e4"
+    },
+    {
+      "path": "Z09-curb-and-flags/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "5356758f42c5965a743e4bf661f6abc2fdba47bc8dca8edeacbde89feec8e236",
+      "bytes": 754378,
+      "source_archive": "Z09",
+      "format": "JPEG",
+      "px": [
+        1536,
+        1536
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z09_near.glb",
+      "source_sha256": "5356758f42c5965a743e4bf661f6abc2fdba47bc8dca8edeacbde89feec8e236"
+    },
+    {
+      "path": "Z09-curb-and-flags/textures/near-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "08fab3195892de9425a38d8a0be2ceac55d0d505b4040f021368178ef15117eb",
+      "bytes": 262894,
+      "source_archive": "Z09",
+      "format": "JPEG",
+      "px": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z09_near.glb",
+      "source_sha256": "08fab3195892de9425a38d8a0be2ceac55d0d505b4040f021368178ef15117eb"
+    },
+    {
+      "path": "Z10-warehouse-facade/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z03",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z10-warehouse-facade/SOURCES.md",
+      "kind": "credit",
+      "sha256": "181319b2c174e78e9b1b50b1187a3812da1a1a14acfc4f61e81cb87363837e9a",
+      "bytes": 1785
+    },
+    {
+      "path": "Z10-warehouse-facade/far.glb",
+      "kind": "glb",
+      "sha256": "5c13071e7b039f9aa81fa1548311bfe65903e86ce55a12c3453ddb1c4fbb5735",
+      "bytes": 184888,
+      "source_archive": "Z10",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1207,
+      "mesh_triangles": 1207,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "7060d1eebb7e1672f027b50646cced09cfebc0c15adfe5fdd12417e4bc5bc2f3",
+          "bytes": 38717,
+          "format": "JPEG",
+          "px": [
+            512,
+            240
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/far-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "30107bde1295314e2d8a55a4e3905b782cd612e58d3cb4dae32226cd254ce45e",
+          "bytes": 26340,
+          "format": "JPEG",
+          "px": [
+            512,
+            240
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/far-01-normal.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "fcbe0f2120d473dc3a61123d93f5180efcf27a7abcce272dfc0f2d840711142b",
+          "bytes": 40940,
+          "format": "JPEG",
+          "px": [
+            512,
+            240
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture",
+            "occlusionTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/far-02-metallicRoughness-occlusion.jpg"
+        }
+      ],
+      "source_member": "Z10-LOD1.glb",
+      "source_sha256": "5c13071e7b039f9aa81fa1548311bfe65903e86ce55a12c3453ddb1c4fbb5735"
+    },
+    {
+      "path": "Z10-warehouse-facade/near.glb",
+      "kind": "glb",
+      "sha256": "7bc6daf12207e3aa7d802a64aa931477c61f637ed3ac05079ec9ce5149403d6e",
+      "bytes": 926308,
+      "source_archive": "Z10",
+      "blender_import": "4.3.2",
+      "scene_triangles": 3775,
+      "mesh_triangles": 3775,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "a09d920c6d03c43560de5c27e920110f7980d0ae1cad0351c6866a3bbefa2a7f",
+          "bytes": 372510,
+          "format": "JPEG",
+          "px": [
+            2048,
+            960
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "ee4cb8bc8490a2c5df29ff3ed2bcebc8f6835faaf0f072f277e48402460565cf",
+          "bytes": 219942,
+          "format": "JPEG",
+          "px": [
+            2048,
+            960
+          ],
+          "mode": "RGB",
+          "channels": [
+            "normalTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/near-01-normal.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "0d81c0a0ddadc127252079e4ad969328440acd9de16e287bcc2a97b0ff3f96c9",
+          "bytes": 73660,
+          "format": "JPEG",
+          "px": [
+            1024,
+            480
+          ],
+          "mode": "RGB",
+          "channels": [
+            "metallicRoughnessTexture",
+            "occlusionTexture"
+          ],
+          "texture_path": "Z10-warehouse-facade/textures/near-02-metallicRoughness-occlusion.jpg"
+        }
+      ],
+      "source_member": "Z10-LOD0.glb",
+      "source_sha256": "7bc6daf12207e3aa7d802a64aa931477c61f637ed3ac05079ec9ce5149403d6e"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/far-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "7060d1eebb7e1672f027b50646cced09cfebc0c15adfe5fdd12417e4bc5bc2f3",
+      "bytes": 38717,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        512,
+        240
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z10-LOD1.glb",
+      "source_sha256": "7060d1eebb7e1672f027b50646cced09cfebc0c15adfe5fdd12417e4bc5bc2f3"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/far-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "30107bde1295314e2d8a55a4e3905b782cd612e58d3cb4dae32226cd254ce45e",
+      "bytes": 26340,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        512,
+        240
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z10-LOD1.glb",
+      "source_sha256": "30107bde1295314e2d8a55a4e3905b782cd612e58d3cb4dae32226cd254ce45e"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/far-02-metallicRoughness-occlusion.jpg",
+      "kind": "texture",
+      "sha256": "fcbe0f2120d473dc3a61123d93f5180efcf27a7abcce272dfc0f2d840711142b",
+      "bytes": 40940,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        512,
+        240
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z10-LOD1.glb",
+      "source_sha256": "fcbe0f2120d473dc3a61123d93f5180efcf27a7abcce272dfc0f2d840711142b"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "a09d920c6d03c43560de5c27e920110f7980d0ae1cad0351c6866a3bbefa2a7f",
+      "bytes": 372510,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        2048,
+        960
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z10-LOD0.glb",
+      "source_sha256": "a09d920c6d03c43560de5c27e920110f7980d0ae1cad0351c6866a3bbefa2a7f"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/near-01-normal.jpg",
+      "kind": "texture",
+      "sha256": "ee4cb8bc8490a2c5df29ff3ed2bcebc8f6835faaf0f072f277e48402460565cf",
+      "bytes": 219942,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        2048,
+        960
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z10-LOD0.glb",
+      "source_sha256": "ee4cb8bc8490a2c5df29ff3ed2bcebc8f6835faaf0f072f277e48402460565cf"
+    },
+    {
+      "path": "Z10-warehouse-facade/textures/near-02-metallicRoughness-occlusion.jpg",
+      "kind": "texture",
+      "sha256": "0d81c0a0ddadc127252079e4ad969328440acd9de16e287bcc2a97b0ff3f96c9",
+      "bytes": 73660,
+      "source_archive": "Z10",
+      "format": "JPEG",
+      "px": [
+        1024,
+        480
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z10-LOD0.glb",
+      "source_sha256": "0d81c0a0ddadc127252079e4ad969328440acd9de16e287bcc2a97b0ff3f96c9"
+    },
+    {
+      "path": "Z11-window-day/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0",
+      "bytes": 7133,
+      "source_archive": "Z11",
+      "scope": "upstream_only",
+      "source_member": "source/ModKit-LICENSE.txt",
+      "source_sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0"
+    },
+    {
+      "path": "Z11-window-day/SOURCES.md",
+      "kind": "credit",
+      "sha256": "bb0806a8fae04c227f703f4594bad8090e9c3819a277e0221bda3eeaf9e1d3ec",
+      "bytes": 2342
+    },
+    {
+      "path": "Z11-window-day/far.glb",
+      "kind": "glb",
+      "sha256": "81956ef9b22bc06a52924eb89db6970f46ad1deb8e59f162fa9e2be5a24b0bb1",
+      "bytes": 45580,
+      "source_archive": "Z11",
+      "blender_import": "4.3.2",
+      "scene_triangles": 318,
+      "mesh_triangles": 318,
+      "meshes": 7,
+      "materials": 6,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+          "bytes": 6533,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "adc627289715efbfddb5ace28a651058bf731802e2b21f255fee10244205274b",
+          "bytes": 7343,
+          "format": "JPEG",
+          "px": [
+            96,
+            144
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/far-01-baseColor-emissive.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "03e2be93c5076a952cdf77862ce7f8c559810dc9af75a4c81d522b5fdbc98005",
+          "bytes": 5644,
+          "format": "JPEG",
+          "px": [
+            96,
+            144
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/far-02-baseColor-emissive.jpg"
+        }
+      ],
+      "source_member": "Z11_far_day.glb",
+      "source_sha256": "81956ef9b22bc06a52924eb89db6970f46ad1deb8e59f162fa9e2be5a24b0bb1"
+    },
+    {
+      "path": "Z11-window-day/near.glb",
+      "kind": "glb",
+      "sha256": "9daa11046bac4cbe3dbe47516d0037f309ced8e68f5d1af5e6eeb54b71d5864b",
+      "bytes": 143708,
+      "source_archive": "Z11",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1686,
+      "mesh_triangles": 1686,
+      "meshes": 11,
+      "materials": 8,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+          "bytes": 6533,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "f382296d6fc0dff1c86da841518f716bcd27160d183489be77bce05e41f7194b",
+          "bytes": 23993,
+          "format": "JPEG",
+          "px": [
+            256,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/near-01-baseColor-emissive.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "3e397d506fd662b24074ebabb7a7b9b17f3437efd0a50356079bd239e2b4caba",
+          "bytes": 25411,
+          "format": "JPEG",
+          "px": [
+            256,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-day/textures/near-02-baseColor-emissive.jpg"
+        }
+      ],
+      "source_member": "Z11_near_day.glb",
+      "source_sha256": "9daa11046bac4cbe3dbe47516d0037f309ced8e68f5d1af5e6eeb54b71d5864b"
+    },
+    {
+      "path": "Z11-window-day/textures/far-01-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "adc627289715efbfddb5ace28a651058bf731802e2b21f255fee10244205274b",
+      "bytes": 7343,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        96,
+        144
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z11_far_day.glb",
+      "source_sha256": "adc627289715efbfddb5ace28a651058bf731802e2b21f255fee10244205274b"
+    },
+    {
+      "path": "Z11-window-day/textures/far-02-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "03e2be93c5076a952cdf77862ce7f8c559810dc9af75a4c81d522b5fdbc98005",
+      "bytes": 5644,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        96,
+        144
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z11_far_day.glb",
+      "source_sha256": "03e2be93c5076a952cdf77862ce7f8c559810dc9af75a4c81d522b5fdbc98005"
+    },
+    {
+      "path": "Z11-window-day/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+      "bytes": 6533,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z11_near_day.glb",
+      "source_sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78"
+    },
+    {
+      "path": "Z11-window-day/textures/near-01-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "f382296d6fc0dff1c86da841518f716bcd27160d183489be77bce05e41f7194b",
+      "bytes": 23993,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        256,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z11_near_day.glb",
+      "source_sha256": "f382296d6fc0dff1c86da841518f716bcd27160d183489be77bce05e41f7194b"
+    },
+    {
+      "path": "Z11-window-day/textures/near-02-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "3e397d506fd662b24074ebabb7a7b9b17f3437efd0a50356079bd239e2b4caba",
+      "bytes": 25411,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        256,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z11_near_day.glb",
+      "source_sha256": "3e397d506fd662b24074ebabb7a7b9b17f3437efd0a50356079bd239e2b4caba"
+    },
+    {
+      "path": "Z11-window-night/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0",
+      "bytes": 7133,
+      "source_archive": "Z11",
+      "scope": "upstream_only",
+      "source_member": "source/ModKit-LICENSE.txt",
+      "source_sha256": "645290fbe623e74da82dae25734e8e6d5123f40f85343ad11cf0d990f8b3e4e0"
+    },
+    {
+      "path": "Z11-window-night/SOURCES.md",
+      "kind": "credit",
+      "sha256": "15c8367c16228b56c6cdad79ab79484b1b8b2aa72cbc411dcbcf36cb8522df13",
+      "bytes": 2342
+    },
+    {
+      "path": "Z11-window-night/far.glb",
+      "kind": "glb",
+      "sha256": "04b7c62d1c7ffd88d51d57662bdfa5ebfa3eb857b2e06b067ca8903c24596a78",
+      "bytes": 44668,
+      "source_archive": "Z11",
+      "blender_import": "4.3.2",
+      "scene_triangles": 318,
+      "mesh_triangles": 318,
+      "meshes": 7,
+      "materials": 6,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+          "bytes": 6533,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "04c56abb0da574fa3bfc0c35914c927420402b88ce646a0f0bdaa088f76f2a65",
+          "bytes": 6820,
+          "format": "JPEG",
+          "px": [
+            96,
+            144
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/far-01-baseColor-emissive.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "752315b0dfa61b494871c55e79b2599c80e7610d525a9f4f844c729f13ab04f2",
+          "bytes": 5252,
+          "format": "JPEG",
+          "px": [
+            96,
+            144
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/far-02-baseColor-emissive.jpg"
+        }
+      ],
+      "source_member": "Z11_far_night.glb",
+      "source_sha256": "04b7c62d1c7ffd88d51d57662bdfa5ebfa3eb857b2e06b067ca8903c24596a78"
+    },
+    {
+      "path": "Z11-window-night/near.glb",
+      "kind": "glb",
+      "sha256": "df1ed6408c36b109eb17f718f316cb9cec02d09b37b4075b60e397dbcfbca280",
+      "bytes": 141260,
+      "source_archive": "Z11",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1686,
+      "mesh_triangles": 1686,
+      "meshes": 11,
+      "materials": 8,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+          "bytes": 6533,
+          "format": "JPEG",
+          "px": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/near-00-baseColor.jpg"
+        },
+        {
+          "index": 1,
+          "sha256": "abe4625fa9604c243bee08c0f2dbc79829b5b4a8bb52f8267ec940aa00de2daf",
+          "bytes": 23486,
+          "format": "JPEG",
+          "px": [
+            256,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/near-01-baseColor-emissive.jpg"
+        },
+        {
+          "index": 2,
+          "sha256": "e09d2a30414826d021e9660eba0d1762d6e32fb4b0641a8caa83bb877e511784",
+          "bytes": 23474,
+          "format": "JPEG",
+          "px": [
+            256,
+            384
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z11-window-night/textures/near-02-baseColor-emissive.jpg"
+        }
+      ],
+      "source_member": "Z11_near_night.glb",
+      "source_sha256": "df1ed6408c36b109eb17f718f316cb9cec02d09b37b4075b60e397dbcfbca280"
+    },
+    {
+      "path": "Z11-window-night/textures/far-01-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "04c56abb0da574fa3bfc0c35914c927420402b88ce646a0f0bdaa088f76f2a65",
+      "bytes": 6820,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        96,
+        144
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z11_far_night.glb",
+      "source_sha256": "04c56abb0da574fa3bfc0c35914c927420402b88ce646a0f0bdaa088f76f2a65"
+    },
+    {
+      "path": "Z11-window-night/textures/far-02-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "752315b0dfa61b494871c55e79b2599c80e7610d525a9f4f844c729f13ab04f2",
+      "bytes": 5252,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        96,
+        144
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z11_far_night.glb",
+      "source_sha256": "752315b0dfa61b494871c55e79b2599c80e7610d525a9f4f844c729f13ab04f2"
+    },
+    {
+      "path": "Z11-window-night/textures/near-00-baseColor.jpg",
+      "kind": "texture",
+      "sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78",
+      "bytes": 6533,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z11_near_night.glb",
+      "source_sha256": "17980ebabc3b5cc3eb91b9a1c413300110d8f830ebaeb9fd7db0d8961791cd78"
+    },
+    {
+      "path": "Z11-window-night/textures/near-01-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "abe4625fa9604c243bee08c0f2dbc79829b5b4a8bb52f8267ec940aa00de2daf",
+      "bytes": 23486,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        256,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z11_near_night.glb",
+      "source_sha256": "abe4625fa9604c243bee08c0f2dbc79829b5b4a8bb52f8267ec940aa00de2daf"
+    },
+    {
+      "path": "Z11-window-night/textures/near-02-baseColor-emissive.jpg",
+      "kind": "texture",
+      "sha256": "e09d2a30414826d021e9660eba0d1762d6e32fb4b0641a8caa83bb877e511784",
+      "bytes": 23474,
+      "source_archive": "Z11",
+      "format": "JPEG",
+      "px": [
+        256,
+        384
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z11_near_night.glb",
+      "source_sha256": "e09d2a30414826d021e9660eba0d1762d6e32fb4b0641a8caa83bb877e511784"
+    },
+    {
+      "path": "Z12-aelu-sorbet/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z12",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z12-aelu-sorbet/SOURCES.md",
+      "kind": "credit",
+      "sha256": "a685fb0a720ccb4a2c60f3d96c897252f367ef336e93a4342a8b76e40c68db29",
+      "bytes": 1769
+    },
+    {
+      "path": "Z12-aelu-sorbet/far.glb",
+      "kind": "glb",
+      "sha256": "28fa99a219a30b8baecc5e619df54551b5cf26a4ba34e4c70ed2fdc318928857",
+      "bytes": 135092,
+      "source_archive": "Z12",
+      "blender_import": "4.3.2",
+      "scene_triangles": 2214,
+      "mesh_triangles": 2214,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "089432fef81bd21f56a747ad65c6cef802d5f4e2951fc9e1f4a6ea3133e69de1",
+          "bytes": 73414,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z12-aelu-sorbet/textures/sorbet.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+          "bytes": 5917,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z12-aelu-sorbet/textures/finish.png"
+        }
+      ],
+      "source_member": "aelu-sorbet-far.glb",
+      "source_sha256": "28fa99a219a30b8baecc5e619df54551b5cf26a4ba34e4c70ed2fdc318928857"
+    },
+    {
+      "path": "Z12-aelu-sorbet/near.glb",
+      "kind": "glb",
+      "sha256": "5f5620debe3d8a62ddbb60f90f846ec962bb07e085643a4ff83345861ee15280",
+      "bytes": 378444,
+      "source_archive": "Z12",
+      "blender_import": "4.3.2",
+      "scene_triangles": 12878,
+      "mesh_triangles": 12878,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "089432fef81bd21f56a747ad65c6cef802d5f4e2951fc9e1f4a6ea3133e69de1",
+          "bytes": 73414,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z12-aelu-sorbet/textures/sorbet.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+          "bytes": 5917,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z12-aelu-sorbet/textures/finish.png"
+        }
+      ],
+      "source_member": "aelu-sorbet-near.glb",
+      "source_sha256": "5f5620debe3d8a62ddbb60f90f846ec962bb07e085643a4ff83345861ee15280"
+    },
+    {
+      "path": "Z12-aelu-sorbet/textures/finish.png",
+      "kind": "texture",
+      "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+      "bytes": 5917,
+      "source_archive": "Z12",
+      "format": "PNG",
+      "px": [
+        2048,
+        1024
+      ],
+      "mode": "P",
+      "source_member": "finish.png",
+      "source_sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac"
+    },
+    {
+      "path": "Z12-aelu-sorbet/textures/sorbet.png",
+      "kind": "texture",
+      "sha256": "089432fef81bd21f56a747ad65c6cef802d5f4e2951fc9e1f4a6ea3133e69de1",
+      "bytes": 73414,
+      "source_archive": "Z12",
+      "format": "PNG",
+      "px": [
+        2048,
+        1024
+      ],
+      "mode": "P",
+      "source_member": "sorbet.png",
+      "source_sha256": "089432fef81bd21f56a747ad65c6cef802d5f4e2951fc9e1f4a6ea3133e69de1"
+    },
+    {
+      "path": "Z12-aelu-tide/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z12",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z12-aelu-tide/SOURCES.md",
+      "kind": "credit",
+      "sha256": "860e19c065d653240758438c944a007326af7de09b11d1dc9c98cb5afefece78",
+      "bytes": 1765
+    },
+    {
+      "path": "Z12-aelu-tide/far.glb",
+      "kind": "glb",
+      "sha256": "33a2bb92ff400be7aa857c2369e4088de21669fb652b56112f00bf99fc3f8e79",
+      "bytes": 129596,
+      "source_archive": "Z12",
+      "blender_import": "4.3.2",
+      "scene_triangles": 2214,
+      "mesh_triangles": 2214,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "c29081a1c3b28caca1de43eedea1425476f42f245fa70676dc5e07a173205ab5",
+          "bytes": 67928,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z12-aelu-tide/textures/tide.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+          "bytes": 5917,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z12-aelu-tide/textures/finish.png"
+        }
+      ],
+      "source_member": "aelu-tide-far.glb",
+      "source_sha256": "33a2bb92ff400be7aa857c2369e4088de21669fb652b56112f00bf99fc3f8e79"
+    },
+    {
+      "path": "Z12-aelu-tide/near.glb",
+      "kind": "glb",
+      "sha256": "b1e6a0e67460d9320638fa16b4a30de898f03ebe67f7cdf20dc7343bd7a20168",
+      "bytes": 372948,
+      "source_archive": "Z12",
+      "blender_import": "4.3.2",
+      "scene_triangles": 12878,
+      "mesh_triangles": 12878,
+      "meshes": 1,
+      "materials": 1,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "c29081a1c3b28caca1de43eedea1425476f42f245fa70676dc5e07a173205ab5",
+          "bytes": 67928,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z12-aelu-tide/textures/tide.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+          "bytes": 5917,
+          "format": "PNG",
+          "px": [
+            2048,
+            1024
+          ],
+          "mode": "P",
+          "channels": [
+            "metallicRoughnessTexture"
+          ],
+          "texture_path": "Z12-aelu-tide/textures/finish.png"
+        }
+      ],
+      "source_member": "aelu-tide-near.glb",
+      "source_sha256": "b1e6a0e67460d9320638fa16b4a30de898f03ebe67f7cdf20dc7343bd7a20168"
+    },
+    {
+      "path": "Z12-aelu-tide/textures/finish.png",
+      "kind": "texture",
+      "sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac",
+      "bytes": 5917,
+      "source_archive": "Z12",
+      "format": "PNG",
+      "px": [
+        2048,
+        1024
+      ],
+      "mode": "P",
+      "source_member": "finish.png",
+      "source_sha256": "e5ed2b8996c887e5c68b1911003fb80cb88a60c0cc892d7f1ff98c2438f1d8ac"
+    },
+    {
+      "path": "Z12-aelu-tide/textures/tide.png",
+      "kind": "texture",
+      "sha256": "c29081a1c3b28caca1de43eedea1425476f42f245fa70676dc5e07a173205ab5",
+      "bytes": 67928,
+      "source_archive": "Z12",
+      "format": "PNG",
+      "px": [
+        2048,
+        1024
+      ],
+      "mode": "P",
+      "source_member": "tide.png",
+      "source_sha256": "c29081a1c3b28caca1de43eedea1425476f42f245fa70676dc5e07a173205ab5"
+    },
+    {
+      "path": "Z13-sora-sedan/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z13",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z13-sora-sedan/SOURCES.md",
+      "kind": "credit",
+      "sha256": "a034d6b7ab23d8110c79838c4c015866a45048b8eba2206a099f5bbf9e42deaa",
+      "bytes": 1515
+    },
+    {
+      "path": "Z13-sora-sedan/far.glb",
+      "kind": "glb",
+      "sha256": "91f3680a879a48fd9a2821e41db3cc3612f091c808839cc60f280c9c4cc4eb94",
+      "bytes": 112780,
+      "source_archive": "Z13",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1484,
+      "mesh_triangles": 1484,
+      "meshes": 1,
+      "materials": 6,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "7c2124ea766fb7a797319d0f390bce31322e6b7f8eab6e0acc05a899023e4210",
+          "bytes": 21631,
+          "format": "PNG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z13-sora-sedan/textures/trim.png"
+        },
+        {
+          "index": 1,
+          "sha256": "4c1dcebc55a96681e477cd86ef83d923a561a75d92db46092cd67238652122ab",
+          "bytes": 14458,
+          "format": "PNG",
+          "px": [
+            512,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z13-sora-sedan/textures/rubber.png"
+        }
+      ],
+      "source_member": "Sora-far.glb",
+      "source_sha256": "91f3680a879a48fd9a2821e41db3cc3612f091c808839cc60f280c9c4cc4eb94"
+    },
+    {
+      "path": "Z13-sora-sedan/near.glb",
+      "kind": "glb",
+      "sha256": "32227c0c909b42331c91e15a1e6246d17a5aef2259df0f8adb04011e1ce9b1e0",
+      "bytes": 297060,
+      "source_archive": "Z13",
+      "blender_import": "4.3.2",
+      "scene_triangles": 5532,
+      "mesh_triangles": 5532,
+      "meshes": 1,
+      "materials": 6,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "7c2124ea766fb7a797319d0f390bce31322e6b7f8eab6e0acc05a899023e4210",
+          "bytes": 21631,
+          "format": "PNG",
+          "px": [
+            512,
+            512
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z13-sora-sedan/textures/trim.png"
+        },
+        {
+          "index": 1,
+          "sha256": "4c1dcebc55a96681e477cd86ef83d923a561a75d92db46092cd67238652122ab",
+          "bytes": 14458,
+          "format": "PNG",
+          "px": [
+            512,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z13-sora-sedan/textures/rubber.png"
+        }
+      ],
+      "source_member": "Sora-near.glb",
+      "source_sha256": "32227c0c909b42331c91e15a1e6246d17a5aef2259df0f8adb04011e1ce9b1e0"
+    },
+    {
+      "path": "Z13-sora-sedan/textures/rubber.png",
+      "kind": "texture",
+      "sha256": "4c1dcebc55a96681e477cd86ef83d923a561a75d92db46092cd67238652122ab",
+      "bytes": 14458,
+      "source_archive": "Z13",
+      "format": "PNG",
+      "px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "source_member": "rubber.png",
+      "source_sha256": "4c1dcebc55a96681e477cd86ef83d923a561a75d92db46092cd67238652122ab"
+    },
+    {
+      "path": "Z13-sora-sedan/textures/trim.png",
+      "kind": "texture",
+      "sha256": "7c2124ea766fb7a797319d0f390bce31322e6b7f8eab6e0acc05a899023e4210",
+      "bytes": 21631,
+      "source_archive": "Z13",
+      "format": "PNG",
+      "px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "source_member": "trim.png",
+      "source_sha256": "7c2124ea766fb7a797319d0f390bce31322e6b7f8eab6e0acc05a899023e4210"
+    },
+    {
+      "path": "Z15-city-ebus/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "source_archive": "Z15",
+      "scope": "upstream_only",
+      "source_member": "source/CC0.txt",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "Z15-city-ebus/SOURCES.md",
+      "kind": "credit",
+      "sha256": "f70e53d1800cb2c6df282784d39e6668294975b4106e9d45207daaa90b4081a5",
+      "bytes": 2074
+    },
+    {
+      "path": "Z15-city-ebus/far.glb",
+      "kind": "glb",
+      "sha256": "d6ad6a719e02dde16c8a1d0dc3acaf5e3335c6d94273907efa777db3249650f0",
+      "bytes": 319432,
+      "source_archive": "Z15",
+      "blender_import": "4.3.2",
+      "scene_triangles": 7498,
+      "mesh_triangles": 7498,
+      "meshes": 2,
+      "materials": 21,
+      "external_resources": 0,
+      "extensions": [
+        "KHR_materials_ior",
+        "KHR_materials_transmission"
+      ],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "a0ac266d6b2b6f30d772eed654f7e86eeffe446a0fb5bb64ef3f6205f65b2473",
+          "bytes": 6626,
+          "format": "PNG",
+          "px": [
+            2560,
+            320
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-00-baseColor.png"
+        },
+        {
+          "index": 1,
+          "sha256": "a9a4382a915bd2110bbcff211a5bcee449785b42dd184650027c6c316eca9477",
+          "bytes": 32706,
+          "format": "PNG",
+          "px": [
+            512,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-01-baseColor.png"
+        },
+        {
+          "index": 2,
+          "sha256": "3645d0ff0e16f301b5f65406ed2f6bf01d43bff9df14d975bd571a80fe8f536e",
+          "bytes": 1251,
+          "format": "PNG",
+          "px": [
+            584,
+            72
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-02-baseColor-emissive.png"
+        },
+        {
+          "index": 3,
+          "sha256": "c7c07eed21dbb19434fa61881c05d383c2310a82211dd3cb71408c8b28a7ac5e",
+          "bytes": 425,
+          "format": "PNG",
+          "px": [
+            104,
+            72
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-03-baseColor-emissive.png"
+        }
+      ],
+      "source_member": "Z15-far.glb",
+      "source_sha256": "d6ad6a719e02dde16c8a1d0dc3acaf5e3335c6d94273907efa777db3249650f0"
+    },
+    {
+      "path": "Z15-city-ebus/near.glb",
+      "kind": "glb",
+      "sha256": "5ede85465f54fb79da9403e504a9d4d7bc3d2debcc01ddf2a41827bda97d8622",
+      "bytes": 620256,
+      "source_archive": "Z15",
+      "blender_import": "4.3.2",
+      "scene_triangles": 17058,
+      "mesh_triangles": 17058,
+      "meshes": 2,
+      "materials": 21,
+      "external_resources": 0,
+      "extensions": [
+        "KHR_materials_ior",
+        "KHR_materials_transmission"
+      ],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "a0ac266d6b2b6f30d772eed654f7e86eeffe446a0fb5bb64ef3f6205f65b2473",
+          "bytes": 6626,
+          "format": "PNG",
+          "px": [
+            2560,
+            320
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-00-baseColor.png"
+        },
+        {
+          "index": 1,
+          "sha256": "a9a4382a915bd2110bbcff211a5bcee449785b42dd184650027c6c316eca9477",
+          "bytes": 32706,
+          "format": "PNG",
+          "px": [
+            512,
+            256
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-01-baseColor.png"
+        },
+        {
+          "index": 2,
+          "sha256": "3645d0ff0e16f301b5f65406ed2f6bf01d43bff9df14d975bd571a80fe8f536e",
+          "bytes": 1251,
+          "format": "PNG",
+          "px": [
+            584,
+            72
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-02-baseColor-emissive.png"
+        },
+        {
+          "index": 3,
+          "sha256": "c7c07eed21dbb19434fa61881c05d383c2310a82211dd3cb71408c8b28a7ac5e",
+          "bytes": 425,
+          "format": "PNG",
+          "px": [
+            104,
+            72
+          ],
+          "mode": "RGB",
+          "channels": [
+            "baseColorTexture",
+            "emissiveTexture"
+          ],
+          "texture_path": "Z15-city-ebus/textures/near-03-baseColor-emissive.png"
+        }
+      ],
+      "source_member": "Z15-near.glb",
+      "source_sha256": "5ede85465f54fb79da9403e504a9d4d7bc3d2debcc01ddf2a41827bda97d8622"
+    },
+    {
+      "path": "Z15-city-ebus/textures/near-00-baseColor.png",
+      "kind": "texture",
+      "sha256": "a0ac266d6b2b6f30d772eed654f7e86eeffe446a0fb5bb64ef3f6205f65b2473",
+      "bytes": 6626,
+      "source_archive": "Z15",
+      "format": "PNG",
+      "px": [
+        2560,
+        320
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 0,
+      "source_member": "Z15-near.glb",
+      "source_sha256": "a0ac266d6b2b6f30d772eed654f7e86eeffe446a0fb5bb64ef3f6205f65b2473"
+    },
+    {
+      "path": "Z15-city-ebus/textures/near-01-baseColor.png",
+      "kind": "texture",
+      "sha256": "a9a4382a915bd2110bbcff211a5bcee449785b42dd184650027c6c316eca9477",
+      "bytes": 32706,
+      "source_archive": "Z15",
+      "format": "PNG",
+      "px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 1,
+      "source_member": "Z15-near.glb",
+      "source_sha256": "a9a4382a915bd2110bbcff211a5bcee449785b42dd184650027c6c316eca9477"
+    },
+    {
+      "path": "Z15-city-ebus/textures/near-02-baseColor-emissive.png",
+      "kind": "texture",
+      "sha256": "3645d0ff0e16f301b5f65406ed2f6bf01d43bff9df14d975bd571a80fe8f536e",
+      "bytes": 1251,
+      "source_archive": "Z15",
+      "format": "PNG",
+      "px": [
+        584,
+        72
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 2,
+      "source_member": "Z15-near.glb",
+      "source_sha256": "3645d0ff0e16f301b5f65406ed2f6bf01d43bff9df14d975bd571a80fe8f536e"
+    },
+    {
+      "path": "Z15-city-ebus/textures/near-03-baseColor-emissive.png",
+      "kind": "texture",
+      "sha256": "c7c07eed21dbb19434fa61881c05d383c2310a82211dd3cb71408c8b28a7ac5e",
+      "bytes": 425,
+      "source_archive": "Z15",
+      "format": "PNG",
+      "px": [
+        104,
+        72
+      ],
+      "mode": "RGB",
+      "embedded_image_index": 3,
+      "source_member": "Z15-near.glb",
+      "source_sha256": "c7c07eed21dbb19434fa61881c05d383c2310a82211dd3cb71408c8b28a7ac5e"
+    },
+    {
+      "path": "Z16-farm-crawler/CC0-1.0.txt",
+      "kind": "license",
+      "sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+      "bytes": 7049,
+      "source_archive": "Z16",
+      "scope": "upstream_only",
+      "source_member": "CC0-1.0.txt",
+      "source_sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309"
+    },
+    {
+      "path": "Z16-farm-crawler/SOURCES.md",
+      "kind": "credit",
+      "sha256": "f55889b551dc02c7270fec74bc6c0bd53127ee8757906c995053eabd8a951ce4",
+      "bytes": 2127
+    },
+    {
+      "path": "Z16-farm-crawler/far.glb",
+      "kind": "glb",
+      "sha256": "1e9db08f5726b137fa78c7b96d622210ccb2e60e4c22956bdf6c84b82f61cfef",
+      "bytes": 134512,
+      "source_archive": "Z16",
+      "blender_import": "4.3.2",
+      "scene_triangles": 1723,
+      "mesh_triangles": 1723,
+      "meshes": 4,
+      "materials": 16,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "0c83cfb68d35af1306ae45b70cf15bf9eec4e18ccd03ce9d5a8d9001dec16158",
+          "bytes": 440,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/rubber.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e7f2057ec51c62b5af5434bdba49017bf1fbf5fd876fd55d509ea0c1b4e6ce83",
+          "bytes": 688,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/metal.png"
+        },
+        {
+          "index": 2,
+          "sha256": "813dc948e872fe61d0bf69a04f72601046317e6a13a7f0f417dd4562dd2a43af",
+          "bytes": 1048,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/mesh.png"
+        },
+        {
+          "index": 3,
+          "sha256": "319c98e856da97dc8cef2ac9a0b037f689270a351056fc9c20f467be92475a2b",
+          "bytes": 1760,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/glass.png"
+        }
+      ],
+      "source_member": "Z16-far.glb",
+      "source_sha256": "1e9db08f5726b137fa78c7b96d622210ccb2e60e4c22956bdf6c84b82f61cfef"
+    },
+    {
+      "path": "Z16-farm-crawler/near.glb",
+      "kind": "glb",
+      "sha256": "4e34a53f77144d65f04016d4147290c186c3b18d015151428896f0af8a45ee0d",
+      "bytes": 752528,
+      "source_archive": "Z16",
+      "blender_import": "4.3.2",
+      "scene_triangles": 11232,
+      "mesh_triangles": 11232,
+      "meshes": 4,
+      "materials": 16,
+      "external_resources": 0,
+      "extensions": [],
+      "embedded_images": [
+        {
+          "index": 0,
+          "sha256": "0c83cfb68d35af1306ae45b70cf15bf9eec4e18ccd03ce9d5a8d9001dec16158",
+          "bytes": 440,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/rubber.png"
+        },
+        {
+          "index": 1,
+          "sha256": "e7f2057ec51c62b5af5434bdba49017bf1fbf5fd876fd55d509ea0c1b4e6ce83",
+          "bytes": 688,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/metal.png"
+        },
+        {
+          "index": 2,
+          "sha256": "813dc948e872fe61d0bf69a04f72601046317e6a13a7f0f417dd4562dd2a43af",
+          "bytes": 1048,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/mesh.png"
+        },
+        {
+          "index": 3,
+          "sha256": "319c98e856da97dc8cef2ac9a0b037f689270a351056fc9c20f467be92475a2b",
+          "bytes": 1760,
+          "format": "PNG",
+          "px": [
+            64,
+            64
+          ],
+          "mode": "RGBA",
+          "channels": [
+            "baseColorTexture"
+          ],
+          "texture_path": "Z16-farm-crawler/textures/glass.png"
+        }
+      ],
+      "source_member": "Z16-near.glb",
+      "source_sha256": "4e34a53f77144d65f04016d4147290c186c3b18d015151428896f0af8a45ee0d"
+    },
+    {
+      "path": "Z16-farm-crawler/textures/glass.png",
+      "kind": "texture",
+      "sha256": "319c98e856da97dc8cef2ac9a0b037f689270a351056fc9c20f467be92475a2b",
+      "bytes": 1760,
+      "source_archive": "Z16",
+      "format": "PNG",
+      "px": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "source_member": "textures/glass.png",
+      "source_sha256": "319c98e856da97dc8cef2ac9a0b037f689270a351056fc9c20f467be92475a2b"
+    },
+    {
+      "path": "Z16-farm-crawler/textures/mesh.png",
+      "kind": "texture",
+      "sha256": "813dc948e872fe61d0bf69a04f72601046317e6a13a7f0f417dd4562dd2a43af",
+      "bytes": 1048,
+      "source_archive": "Z16",
+      "format": "PNG",
+      "px": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "source_member": "textures/mesh.png",
+      "source_sha256": "813dc948e872fe61d0bf69a04f72601046317e6a13a7f0f417dd4562dd2a43af"
+    },
+    {
+      "path": "Z16-farm-crawler/textures/metal.png",
+      "kind": "texture",
+      "sha256": "e7f2057ec51c62b5af5434bdba49017bf1fbf5fd876fd55d509ea0c1b4e6ce83",
+      "bytes": 688,
+      "source_archive": "Z16",
+      "format": "PNG",
+      "px": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "source_member": "textures/metal.png",
+      "source_sha256": "e7f2057ec51c62b5af5434bdba49017bf1fbf5fd876fd55d509ea0c1b4e6ce83"
+    },
+    {
+      "path": "Z16-farm-crawler/textures/rubber.png",
+      "kind": "texture",
+      "sha256": "0c83cfb68d35af1306ae45b70cf15bf9eec4e18ccd03ce9d5a8d9001dec16158",
+      "bytes": 440,
+      "source_archive": "Z16",
+      "format": "PNG",
+      "px": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "source_member": "textures/rubber.png",
+      "source_sha256": "0c83cfb68d35af1306ae45b70cf15bf9eec4e18ccd03ce9d5a8d9001dec16158"
+    }
+  ]
+}

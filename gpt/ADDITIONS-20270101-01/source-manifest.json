@@ -1,0 +1,124 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-174-CourtNight/backdrop.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "0fb49e4ea7cecff6614277eb30a8b78e4f11f5f9c68b132f9232bdd920b2e3f8",
+      "bytes": 12910
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/build_night_comparison.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "79c5c15e227efe94a682b0d15a1a8c1ae10e20c8d5a34f9286e9205652c1d388",
+      "bytes": 18767
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/court_art_light.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "3d19a994eab967ff8263e9760578536e1f679d728c3ff47c7b31429c41d5335b",
+      "bytes": 3170
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/details.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "a622feda01287065e04bf38fccc33cd1173a6e2d8704cbe057d37b8ae00667bb",
+      "bytes": 11224
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/night_study.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "afda895b4b276be44cd79471d5e1f7518aa01e7913e93a6af56f67e1388dea8b",
+      "bytes": 8604
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/prepare.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "aeb7ed71dfee153b56784224e0924449ee25a20d8f24958a54f049070665e65a",
+      "bytes": 2843
+    },
+    {
+      "path": "gpt/PA-174-CourtNight/verify.py",
+      "source_archive": "PA174-晨榭庭夜景可撤回柔光候选.zip",
+      "source_archive_sha256": "060e58c994b625e552b703ba2e746468f6a49d5d1b85fb06be82be1087c8674d",
+      "sha256": "32ffcf007dd8fe058a67a8b97b38a7e57bfc91e1932e23d5adf5ad883a60b5dc",
+      "bytes": 8311
+    },
+    {
+      "path": "gpt/PA-175-local-webkit-test/README.md",
+      "source_archive": "PA-175-本地浏览器环境阻塞及中文输入补件.zip",
+      "source_archive_sha256": "76bd1e18e51d7ad3a0dbe144a986063659ce951b24f001c36b21aad6adec422a",
+      "sha256": "c08ac9475dd44dc3061547cbc5e83a95c8cea181a528564a0c376cfb8dfb1f86",
+      "bytes": 4643
+    },
+    {
+      "path": "gpt/PA-175-local-webkit-test/ime-fix.diff",
+      "source_archive": "PA-175-本地浏览器环境阻塞及中文输入补件.zip",
+      "source_archive_sha256": "76bd1e18e51d7ad3a0dbe144a986063659ce951b24f001c36b21aad6adec422a",
+      "sha256": "466c63f52918fe2b908eb87a632a0de877733392e3b6b95384083a11b4b3f5d6",
+      "bytes": 2659
+    },
+    {
+      "path": "gpt/PA-175-local-webkit-test/test-ime.cjs",
+      "source_archive": "PA-175-本地浏览器环境阻塞及中文输入补件.zip",
+      "source_archive_sha256": "76bd1e18e51d7ad3a0dbe144a986063659ce951b24f001c36b21aad6adec422a",
+      "sha256": "1e8ba97e4137d7b96e92e2e4198eace527715f98dac2ecc8a5aa235916ce1965",
+      "bytes": 6896
+    },
+    {
+      "path": "gpt/PA-175-local-webkit-test/viewer-fixture.js",
+      "source_archive": "PA-175-本地浏览器环境阻塞及中文输入补件.zip",
+      "source_archive_sha256": "76bd1e18e51d7ad3a0dbe144a986063659ce951b24f001c36b21aad6adec422a",
+      "sha256": "568858796254cc6e23748ef2828341c0d38f53cfed03aeb2e5eb9c6303b5aba6",
+      "bytes": 10521
+    },
+    {
+      "path": "gpt/PA176-meadow-ground/build.py",
+      "source_archive": "PA176-NearGroundOptionalArt.zip",
+      "source_archive_sha256": "c31a6e5762677b2a42a5ca0448364c7bcb8eccb45848a29dd151e8d1d35d066f",
+      "sha256": "53f53dbff99639e20cbfdebdf44899879f8af48d700b3a906a0b15111a257bd4",
+      "bytes": 11850
+    },
+    {
+      "path": "gpt/PA176-meadow-ground/evidence.py",
+      "source_archive": "PA176-NearGroundOptionalArt.zip",
+      "source_archive_sha256": "c31a6e5762677b2a42a5ca0448364c7bcb8eccb45848a29dd151e8d1d35d066f",
+      "sha256": "51c6114bcca9ca1056787d082cca20578b21c06a3c491259114e0235e076f22e",
+      "bytes": 1920
+    },
+    {
+      "path": "gpt/PA176-meadow-ground/verify.py",
+      "source_archive": "PA176-NearGroundOptionalArt.zip",
+      "source_archive_sha256": "c31a6e5762677b2a42a5ca0448364c7bcb8eccb45848a29dd151e8d1d35d066f",
+      "sha256": "bc339df03bfa5e7278022a9134de6342b10180d2d7095428d1297cdfa70407fb",
+      "bytes": 2429
+    },
+    {
+      "path": "gpt/PA-177-VerdeWindow/check_editable.py",
+      "source_archive": "PA177-青折角两窗静态玻璃层次可选试样.zip",
+      "source_archive_sha256": "b0160727e3f20196119fec7735995fa32b1906d8d970a536b4e2710a8d6d42be",
+      "sha256": "d41f9fc8003d0920c960cf0b0ebc5d7e08a84f138e82002c078371312acb71bb",
+      "bytes": 1146
+    },
+    {
+      "path": "gpt/PA-177-VerdeWindow/verify.py",
+      "source_archive": "PA177-青折角两窗静态玻璃层次可选试样.zip",
+      "source_archive_sha256": "b0160727e3f20196119fec7735995fa32b1906d8d970a536b4e2710a8d6d42be",
+      "sha256": "269776d7cfb9c73a3c289698f747d62b6784568c981f018f640e51be9b4882ca",
+      "bytes": 5789
+    },
+    {
+      "path": "gpt/PA-177-VerdeWindow/window_trial.py",
+      "source_archive": "PA177-青折角两窗静态玻璃层次可选试样.zip",
+      "source_archive_sha256": "b0160727e3f20196119fec7735995fa32b1906d8d970a536b4e2710a8d6d42be",
+      "sha256": "861b230c16b18c11c74f0266714bd6becc28bae4eff5b03a57da1a3a0f504290",
+      "bytes": 11343
+    }
+  ]
+}

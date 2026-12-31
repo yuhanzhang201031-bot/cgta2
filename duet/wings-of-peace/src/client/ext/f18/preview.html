@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · F18 德国活塞机</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edece6;color:#223945;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;--accent:#aa502c}button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;white-space:nowrap}button:focus-visible{outline:3px solid #007480;outline-offset:-2px}
+main{height:100dvh;min-height:570px;display:flex;flex-direction:column;max-width:2200px;margin:auto;padding:0 3.4vw}
+header,.row,footer,nav,.selector{display:flex;align-items:center}
+header{height:73px;justify-content:space-between;border-bottom:1px solid #c8c9bf}
+header strong{letter-spacing:.23em;font-size:18px;margin-right:1.5em}
+header svg{margin-right:14px}header small,.number,footer,.tag,.maker,.idx,.label{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.145em}
+header small,footer{color:#54666a}
+.stage{flex:1;display:flex;min-height:0;position:relative}
+article{width:20%;padding-top:4.2%;z-index:2;pointer-events:none}
+.number{letter-spacing:.22em;color:#a64d31;display:flex;align-items:center;gap:11px}
+.number:before{content:"";background:currentColor;width:32px;height:2px}
+h1{font:normal clamp(40px,5.4vw,97px)/1.1 Georgia,"Noto Serif",serif;margin:.12em 0 .19em;white-space:nowrap;letter-spacing:-.07em}
+.maker{letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.tag{color:#516267;margin-top:2.2em;font:600 14px/1.6 system-ui;letter-spacing:.14em}
+p{font-size:14px;color:#506267;max-width:15em;margin:.8em 0;line-height:1.95}
+#view{position:absolute;inset:0 0 0 20%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 52% 46%,#fafaf5 4%,transparent 71%)}
+#ground{position:absolute;inset:69% 15% 5% 16%;background:radial-gradient(ellipse at center,#404c5140 0%,#404c5119 36%,transparent 69%);transform:rotate(4deg)}
+canvas{display:block;width:100%;height:100%;position:relative;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#stats{position:absolute;bottom:5%;left:0;display:flex;flex-direction:column;font:500 12px/2.1 ui-monospace,monospace;color:#40565d;letter-spacing:.05em}
+#swatches{display:flex;margin-bottom:8px;gap:3px}#swatches i{width:27px;height:7px}
+.row{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #cacdc3}
+.selector{gap:2px}.selector button{padding:6px 13px;font-size:13px;border-radius:3px}
+.selector button:hover,nav button:hover{background:#dcded5}.selector button[aria-pressed=true]{background:#26434d;color:white}
+.label{margin-right:17px;color:#50696c}#before{background:#f9f7f1;text-align:center;border:1px dashed #a5aeaa;padding:5%;position:absolute;width:75%;max-width:580px}#before span{font:32px/1.6 Georgia;display:block}#before small{display:block;margin-top:.9em;letter-spacing:.12em}
+nav{border-top:1px solid #bdc3ba;border-bottom:1px solid #bdc3ba;display:grid;grid-template-columns:repeat(8,1fr)}
+nav button{padding:14px 8px 15px;text-align:left;border-right:1px solid #c4c7bd;position:relative;font:500 clamp(15px,1.55vw,24px)/1.1 Georgia,serif;letter-spacing:-.04em}
+nav button:last-child{border-right:0}nav button[aria-pressed=true]{background:#213f49;color:#fcfbf6}
+.idx{display:block;font-size:10px;opacity:.8;margin-bottom:7px}
+nav button:before{content:"";height:4px;width:23px;position:absolute;right:12px;top:18px;background:var(--sw)}
+footer{padding:12px 0;justify-content:space-between;font-size:10px;letter-spacing:.09em}
+@media(max-width:830px){
+ main{min-height:710px}header{height:55px}header small{font-size:10px;letter-spacing:.05em}header strong{font-size:15px;margin-right:0}
+ header .hidem,.label,p,footer .hidem{display:none}
+ article{width:100%;padding-top:14px}.maker{font-size:11px}.number{font-size:10px}
+ h1{font-size:42px}.tag{position:absolute;right:0;top:29px;font-size:12px}
+ #view{inset:119px 0 37px}#stats{bottom:5px;flex-direction:row;gap:12px;font-size:10px;align-items:center}#swatches{margin:0}#swatches i{width:16px;height:6px}
+ .row{padding:8px 0;gap:3px;justify-content:space-evenly}.selector button{font-size:12px;padding:5px 7px}
+ nav{grid-template-columns:repeat(4,1fr)}nav button{padding:7px;font-size:17px}nav button:before{top:11px;width:14px}.idx{margin-bottom:2px}
+ footer{font-size:9px;padding:9px 0}
+}
+</style>
+<script type="importmap">{"imports":{"three":"../../../../node_modules/three/build/three.module.js"}}</script>
+<main>
+<header><div class="selector"><svg viewBox="0 0 52 28" width="43" aria-hidden="true"><path fill="#ad5534" d="M0 1 19 7 26 17 33 7 52 1 36 13 26 27 16 13Z"/></svg><strong>和平之翼</strong><small class="hidem">WINGS OF PEACE &nbsp; / &nbsp; F18</small></div><small>德国活塞机 &nbsp; 1940 – 1955</small></header>
+<div class="stage">
+<article aria-live="polite"><div class="number" id="num">F18</div><h1 id="model">展品载入中</h1><div class="maker" id="maker"></div><div id="tag" class="tag"></div><p id="caption">请从隔离预览入口打开本页。</p></article>
+<div id="view"><div id="ground"></div><canvas id="canvas" aria-label="静态外观，可拖动旋转"></canvas><div id="before" hidden><span id="empty"></span>v0 未找到对应的完整外观<small>查重记录示意 · 无原版模型画面</small></div></div>
+<div id="stats"><div id="swatches"></div><span id="tris"></span><span id="level"></span></div>
+</div>
+<div class="row">
+<div class="selector" id="angles"><span class="label">视角</span></div>
+<div class="selector" id="lod"><span class="label">LOD</span></div>
+<div class="selector" id="version"></div>
+</div>
+<nav id="list" aria-label="选择机型"></nav>
+<footer><span>拖动旋转 · 滚轮缩放 · 方向键切换展品 · 双击复位</span><span class="hidem">静态美术预览 &nbsp;/&nbsp; 非实物比例 &nbsp;/&nbsp; 原创展览涂装</span></footer>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</html>

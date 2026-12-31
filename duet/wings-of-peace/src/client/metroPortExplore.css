@@ -1,0 +1,34 @@
+.metro-port-open #rotate,.metro-port-open #touch{display:none!important}
+.metro-port{position:fixed;z-index:35;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:min(390px,calc(100vw - 20px));padding:12px 14px;background:#11242ce9;border:1px solid #628480;border-radius:8px;color:#f4ead4;pointer-events:auto}
+.metro-port h2{font-size:1.22rem;margin:0 0 4px}.metro-port p{margin:0 0 10px;font-size:.80rem;color:#bfd4cb}
+.metro-port-controls{display:flex;gap:4px;flex-wrap:wrap}.metro-port button{min-height:44px;font:inherit;font-size:.80rem;padding:5px 10px}
+.metro-port button[aria-pressed=true]{border-color:#8ad6bb;background:#294d44;color:#e1f2dc}.metro-port button:focus-visible,.metro-port input:focus-visible{outline:2px solid #f9e7a0;outline-offset:2px}
+.metro-port-angle{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.8rem}.metro-port input{flex:1;margin:0;accent-color:#8cd5c5}
+.metro-port-status{display:block;margin-bottom:6px;font-size:.85rem;color:#aae6d5}.metro-port-exit{margin-left:5px}
+@media(max-width:580px){.metro-port{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 10px}.metro-port p{display:none}.metro-port h2{font-size:1rem}.metro-port-angle{margin:3px 0}.metro-port-controls button{flex:1 1 auto;white-space:nowrap}.metro-port-status{display:inline-block;min-width:33%;margin:0 4px 0 0}}
+.metro-port[hidden],.port-visit[hidden],.port-visit [hidden]{display:none!important}
+.port-visit{position:fixed;inset:0;z-index:36;pointer-events:none;color:#f4ead4;font:600 13px/1.35 system-ui;outline:0}
+.port-visit-head,.port-visit-map{padding:10px 12px;background:#11242cf0;border:1px solid #628480;border-radius:8px;margin:0}
+.port-visit-head{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:min(336px,calc(100% - 150px))}
+.port-visit h2{font-size:clamp(15px,2vw,21px);margin:0 0 4px}.port-visit p{margin:4px 0}.port-visit-score{color:#9ce3c9}
+.port-visit-map{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:121px;font-size:9px;color:#c3d4c9}
+.port-visit-map svg{display:block;background:#163439;border:1px solid #6e9890;width:100%;height:100px}
+.port-visit-map small,.port-visit-map figcaption{display:block}
+.port-visit-dir{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));display:grid;grid-template:repeat(2,46px)/repeat(3,46px);gap:3px}
+.port-visit-dir button:nth-child(1){grid-column:2}.port-visit-dir button:nth-child(2){grid-area:2/1}.port-visit-dir button:nth-child(3){grid-area:2/3}.port-visit-dir button:nth-child(4){grid-area:2/2}
+.port-visit-actions{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:min(191px,calc(100vw - 166px));display:grid;gap:5px}
+.port-visit button{pointer-events:auto;touch-action:none;min-height:44px;background:#1d3d47;color:#eef5e8;border:1px solid #88b6a9;border-radius:5px;font:inherit;padding:5px}
+.port-visit button:disabled{color:#aebeb9;background:#243338}.port-visit button:focus-visible{outline:3px solid #ffd889;outline-offset:2px}.port-visit-use:not(:disabled){background:#80b99d;color:#132d2c}
+.port-visit-keys{color:#f4ead4;text-shadow:0 1px 2px #07191d;text-align:right}
+@media(max-width:475px){.port-visit-blurb{font-size:10px}.port-visit-head{width:calc(100% - 129px)}.port-visit-map{width:108px;padding:4px}.port-visit-map svg{height:73px}.port-visit-keys{display:none}}
+@media (max-height:420px){.port-visit-map{width:102px;padding:4px}.port-visit-map svg{height:58px}.port-visit-head{padding:5px 8px}}
+.quay-walk .port-visit-head{width:min(420px,calc(100% - 18px));box-sizing:border-box}
+.quay-log{display:flex;gap:12px;color:#f0ce8e;font-size:12px}
+.quay-note{color:#b6dad3}.quay-note:empty{display:none}
+@media(max-height:420px){.quay-walk .port-visit-head{max-width:46vw}.quay-walk .port-visit-blurb{display:none}}
+
+.quay-walk .quay-atlas-toggle{min-height:44px;padding:4px 10px;margin-top:3px;font-size:12px;line-height:1.1}
+.quay-atlas{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));margin:0;padding:5px;width:clamp(112px,30vw,152px);box-sizing:border-box;border:1px solid #627e7e;border-radius:7px;background:#102b32ef;font-size:11px;line-height:1.25;color:#e3f1df}
+.quay-atlas svg{display:block;width:100%;height:min(22vh,175px);background:#18373f}.quay-atlas small{display:block;font-size:10px}.quay-atlas figcaption{margin:3px 0;font-weight:700}
+@media(max-width:610px){.quay-walk[data-atlas=open] .port-visit-head{width:calc(100% - clamp(112px,30vw,152px) - 24px)}.quay-walk[data-atlas=open] .port-visit-blurb{display:none}}
+@media(max-height:450px){.quay-atlas svg{height:min(22vh,95px)}}

@@ -1,0 +1,58 @@
+diff --git a/scripts/radar/bigmap.ts b/scripts/radar/bigmap.ts
+new file mode 100644
+index 0000000..f6f7673
+--- /dev/null
++++ b/scripts/radar/bigmap.ts
+@@ -0,0 +1,17 @@
++// 200 千米宽的假地图（平地加丘陵），只看大图上的距离换算、步耗时和导弹能不能打到。真地图的瓦片不在源码包里。
++// 用法：npx tsx scripts/radar/bigmap.ts [秒数=120]
++import { Match, TICK_HZ } from '../../src/shared/match';
++import { MAPS } from '../../src/shared/maps';
++import { World } from '../../src/shared/world';
++import { BigWorld } from '../../src/shared/big/bigworld';
++class Hills extends World { override heightAt(x: number, z: number) { return 60 + 120 * Math.sin(x / 2300) * Math.cos(z / 3100); } override surfAt() { return 0 as any; } override groundAt(x: number, z: number) { return this.heightAt(x, z); } }
++void BigWorld;
++const w = new Hills(MAPS[0]); w.half = 100000;
++for (const t of [0, 1]) w.spawns[t].air = [-6000, 0, 6000].map((x) => ({ x, z: t ? 30000 : -30000, y: 5000, heading: t ? Math.PI : 0 })) as any;
++const secs = Number(process.argv[2] ?? 120), shot: Record<string, number> = {}, kill: Record<string, number> = {}; let far = 0;
++const m = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', isPublic: true, maxPlayers: 12, teamSize: 12, bots: true, difficulty: 'normal', timeLimit: 3600 } as any, (_p, msg: any) => { if (msg.t === 'snap') for (const e of msg.ev) { if (e.k === 'msl') shot[e.sp] = (shot[e.sp] ?? 0) + 1; if (e.k === 'kill') kill[e.c] = (kill[e.c] ?? 0) + 1; } }, w);
++m.addPlayer(1, 'Observer');
++const launch = m.launchMissile.bind(m); m.launchMissile = (e, sp, t, d, s) => { const o = m.ents.get(t); if (o) far = Math.max(far, Math.hypot(o.s.x - e.s.x, o.s.z - e.s.z)); launch(e, sp, t, d, s); };
++const t0 = performance.now(); let worst = 0; for (let i = 0; i < secs * TICK_HZ; i++) { const a = performance.now(); m.step(1 / TICK_HZ); worst = Math.max(worst, performance.now() - a); }
++console.log(`大图 ${secs} 秒：每步 ${((performance.now() - t0) / secs / TICK_HZ).toFixed(2)} ms，最慢 ${worst.toFixed(1)}，最远一次发射 ${(far / 1000).toFixed(1)} 千米`);
++console.log('发射', JSON.stringify(shot), '击落', JSON.stringify(kill));
+diff --git a/src/shared/aam.ts b/src/shared/aam.ts
+index dc13eb5..e29eee0 100644
+--- a/src/shared/aam.ts
++++ b/src/shared/aam.ts
+@@ -36,7 +36,7 @@ function search(m: Match, ms: Missile, cone: number): Ent | null {
+     const c = (dx * ms.dx + dy * ms.dy + dz * ms.dz) / d;
+     if (c < Math.cos(cone) || d > info.seeker) continue;
+     if (info.kind === 'ir') { if (!irSees(m, info, info.seeker, ms.x, ms.y, ms.z, ms.dx, ms.dy, ms.dz, o, cone)) continue; }
+-    else if (d > info.seeker * Math.max(0.5, rcsFactor(rcsNow(o))) || m.w.raycast(ms.x, ms.y, ms.z, o.s.x, o.s.y + 1, o.s.z, 18) >= 0) continue;
++    else if (d > info.seeker * Math.max(0.5, rcsFactor(rcsNow(o))) || m.w.raycast(ms.x, ms.y, ms.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, d / 250)) >= 0) continue;
+     const k = o.id === ms.target ? -1 : d * (1 + 3 * Math.acos(clamp(c, -1, 1)));
+     if (k < score) { score = k; best = o; }
+   }
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+index 12aae37..3502050 100644
+--- a/src/shared/airRadar.ts
++++ b/src/shared/airRadar.ts
+@@ -148,7 +148,7 @@ export function stepRadar(m: Match, e: Ent) {
+     if (ok && single && o.id !== s.lockId) ok = false;
+     if (ok) {
+       if (!c) s.contacts.set(o.id, (c = { id: o.id, seen: -9, next: m.t + r.frame * ((o.id * 7 + e.id * 3) % 10) / 10, hits: 0, state: 0, az, el, dist, closing: 0, blocked: false, rayAt: -9 }));
+-      if (m.t - c.rayAt > 0.35) { c.rayAt = m.t; c.blocked = m.w.raycast(e.s.x, e.s.y + 2, e.s.z, o.s.x, o.s.y + 1, o.s.z, 18) >= 0; }
++      if (m.t - c.rayAt > 0.35) { c.rayAt = m.t; c.blocked = m.w.raycast(e.s.x, e.s.y + 2, e.s.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, dist / 250)) >= 0; } // 远了步子放大，省时间
+       ok = !c.blocked;
+     }
+     if (!c) continue;
+@@ -189,7 +189,7 @@ export function irSees(m: Match, info: AamInfo, range: number, ax: number, ay: n
+   if (d > range || (dx * fx + dy * fy + dz * fz) / d < Math.cos(cone)) return false;
+   const tail = tailOn(o, dx / d, dy / d, dz / d);
+   if (info.rear ? tail < (o.s.ab ? 0 : 0.35) : tail < 0 && d > range * 0.6 && !o.s.ab) return false;
+-  return m.w.raycast(ax, ay, az, o.s.x, o.s.y + 1, o.s.z, 18) < 0;
++  return m.w.raycast(ax, ay, az, o.s.x, o.s.y + 1, o.s.z, Math.max(18, d / 250)) < 0;
+ }
+ /** 1 是正对它的尾巴，-1 是迎头 */
+ export function tailOn(o: Ent, ux: number, uy: number, uz: number) { const f = _t.set(0, 0, 1).applyQuaternion(o.s.q); return f.x * ux + f.y * uy + f.z * uz; }

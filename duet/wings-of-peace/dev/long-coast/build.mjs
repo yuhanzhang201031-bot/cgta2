@@ -1,0 +1,17 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {Script} from 'node:vm';
+const here=dirname(fileURLToPath(import.meta.url)), root=resolve(here,'../..');
+const out=resolve(process.argv[2]??'Two-Islands-Offline.html');
+const r=await build({entryPoints:[resolve(here,'view.ts')],bundle:true,format:'iife',platform:'browser',target:'es2020',minify:true,write:false,legalComments:'inline',metafile:true});
+if(r.outputFiles.length!==1||Object.values(r.metafile.outputs).some(v=>v.imports.length))throw Error('Scene is not self-contained.');
+const script=r.outputFiles[0].text.replace(/<\/script/ig,'<\\/script');
+new Script(script);
+const html=await readFile(resolve(here,'template.html'),'utf8');
+const license=await readFile(resolve(root,'node_modules/three/LICENSE'),'utf8');
+const payload=html.replace('/*BUNDLE*/',()=>script).replace('<!--THREE_LICENSE-->',()=>'<template id="three-license">'+license.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</template>');
+if(!payload.includes("connect-src 'none'"))throw Error('The standalone prototype must not access the network.');
+await mkdir(dirname(out),{recursive:true});await writeFile(out,out.endsWith('.ts')?'// Rebuild with dev/long-coast/build.mjs.\nexport default '+JSON.stringify(payload)+';\n':payload,'utf8');
+console.log(JSON.stringify({out,bytes:Buffer.byteLength(payload),externalImports:0}));

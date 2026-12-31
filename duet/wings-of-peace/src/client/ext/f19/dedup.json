@@ -1,0 +1,206 @@
+{
+  "targets": [
+    "src/shared/skins.ts",
+    "src/shared/liveries.ts",
+    "src/client/heavyCatalog.ts",
+    "src/client/heritageCatalog.ts",
+    "src/client/deck/catalog.ts",
+    "src/client/render/practiceExterior.ts",
+    "src/client/render/models_air.ts",
+    "src/client/render/models.ts",
+    "src/client/render/airFinish.ts",
+    "src/client/render/t4Art.ts",
+    "src/client/render/models_modern.ts",
+    "src/client/render/skins.ts",
+    "src/client/render/heritageArt.ts",
+    "src/client/render/standins.ts",
+    "src/client/render/airframeSkin.ts",
+    "src/client/render/airStudyMesh.ts",
+    "src/client/ext/coldwar/kit.js",
+    "src/client/ext/coldwar/shape.js",
+    "src/client/ext/coldwar/specs.js",
+    "src/client/ext/airframe/detailChunk.js",
+    "src/client/ext/airframe/airframeDetail.js",
+    "src/client/ext/newjets/ussr22.js",
+    "src/client/ext/newjets/gear11.js",
+    "src/client/ext/newjets/world.js",
+    "src/client/ext/newjets/profiles25.js",
+    "src/client/ext/newjets/studies.js",
+    "src/client/ext/newjets/ussr.js",
+    "src/client/ext/newjets/ussr21.js",
+    "src/client/ext/newjets/us22.js",
+    "src/client/ext/newjets/contours.js",
+    "src/client/ext/newjets/us.js",
+    "src/client/ext/newjets/world22.js",
+    "src/client/ext/newjets/finish.js",
+    "src/client/ext/newjets/buildJet.js",
+    "src/client/ext/newjets/specs.js",
+    "src/client/ext/newjets/profiles24.js",
+    "src/client/ext/newjets/world21.js",
+    "src/client/ext/newjets/panel10.js",
+    "src/client/ext/newjets/bay12.js",
+    "src/client/ext/newjets/us21.js",
+    "public/exhibits/f4c.html",
+    "public/exhibits/models/britannia.html",
+    "public/exhibits/models/j5.html",
+    "public/exhibits/models/f117.html",
+    "public/exhibits/models/mig15bis.html",
+    "public/exhibits/models/f104c.html",
+    "public/exhibits/archive.html",
+    "public/exhibits/me262.html",
+    "dev/scenery-counter/island-su-aircraft.ts",
+    "dev/scenery-counter/scenic-aircraft.ts",
+    "dev/scenery-counter/northern-scenic-aircraft.ts",
+    "dev/scenery-counter/ferry-museum.ts",
+    "licenses/OPEN-SOURCE-MODELS.json"
+  ],
+  "aliases": [
+    [
+      "s72",
+      "sm72",
+      "savoia",
+      "萨沃亚",
+      "萨伏亚",
+      "萨沃伊亚",
+      "萨伏耶",
+      "薩伏亞",
+      "サヴォイア"
+    ],
+    [
+      "hawk3",
+      "hawkIII",
+      "BF2C",
+      "model68",
+      "鷹三",
+      "鹰三",
+      "霍克三",
+      "霍克III",
+      "霍克3",
+      "霍克Ⅲ",
+      "霍克三型",
+      "柯蒂斯霍克",
+      "柯蒂斯鹰",
+      "ホークIII"
+    ],
+    [
+      "gamma2e",
+      "northrop2e",
+      "gamma2",
+      "諾斯洛普",
+      "諾斯羅普",
+      "诺斯罗普2",
+      "诺斯洛普2",
+      "伽玛2",
+      "伽马2",
+      "ガンマ2"
+    ],
+    [
+      "martin139",
+      "martinB10",
+      "B10B",
+      "139wc",
+      "martinb10",
+      "martinb10b",
+      "马丁b10",
+      "马丁139",
+      "马丁式",
+      "馬丁139",
+      "マーチン139"
+    ],
+    [
+      "a5m",
+      "mitsubishiclaude",
+      "九六艦戦",
+      "九六舰战",
+      "九六式戦闘機",
+      "九六式舰",
+      "九六舰",
+      "九六式艦",
+      "96式舰",
+      "96式艦"
+    ],
+    [
+      "g3m",
+      "mitsubishinell",
+      "九六陸攻",
+      "九六陆攻",
+      "九六陆",
+      "九六式陆",
+      "九六式陸",
+      "96式陸",
+      "96式陆"
+    ],
+    [
+      "e8n",
+      "nakajimadave",
+      "九五水偵",
+      "九五水侦",
+      "九五式水",
+      "九五水",
+      "95式水"
+    ],
+    [
+      "ki15",
+      "mitsubishibabs",
+      "九七式司令部",
+      "九七司偵",
+      "九七司侦",
+      "九七式司",
+      "九七司",
+      "97式司",
+      "キ15"
+    ]
+  ],
+  "hits": {
+    "s72": {
+      "src/client/render/models_air.ts": [
+        "s72"
+      ],
+      "src/client/ext/newjets/buildJet.js": [
+        "s72"
+      ],
+      "public/exhibits/models/f117.html": [
+        "s72"
+      ],
+      "public/exhibits/models/f104c.html": [
+        "s72"
+      ]
+    },
+    "hawk3": {},
+    "gamma2e": {},
+    "martin139": {
+      "public/exhibits/models/f117.html": [
+        "B10B"
+      ]
+    },
+    "a5m": {},
+    "g3m": {},
+    "e8n": {
+      "public/exhibits/models/f117.html": [
+        "e8n"
+      ]
+    },
+    "ki15": {
+      "public/exhibits/models/f117.html": [
+        "ki15"
+      ]
+    }
+  },
+  "excerpts": {
+    "public/exhibits/models/f117.html": [
+      "sultshcoefficients7200429043xzresultshcoef",
+      "xture2denvmapuvrgb10blendingdndepthtest1de",
+      "etnedott1returnn1e8n0mathabsexmathabsezthi",
+      "0ivory16777200khaki15787660lavender1513241"
+    ],
+    "src/client/render/models_air.ts": [
+      "029zf162w44h62bows72seats1framelesstruegea"
+    ],
+    "public/exhibits/models/f104c.html": [
+      "roundpolygonpoints722273914872021379577932"
+    ],
+    "src/client/ext/newjets/buildJet.js": [
+      "umathpowmathabsuus7295constphiangleus21814"
+    ]
+  }
+}

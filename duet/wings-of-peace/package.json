@@ -1,0 +1,38 @@
+{
+  "name": "steel-horizon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Steel Horizon - browser combined-arms combat game (original code)",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "tsx watch src/server/index.ts",
+    "build:client": "vite build",
+    "build:server": "esbuild src/server/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/server/server.mjs --external:ws",
+    "build": "npm run typecheck && npm run build:client && npm run build:server && node scripts/precompress.mjs dist/client",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server/server.mjs",
+    "test:sim": "tsx scripts/simtest.ts",
+    "test:net": "tsx scripts/nettest.ts",
+    "test:repair": "tsx scripts/landRepairTest.ts",
+    "test:flight": "tsx scripts/flight-model-check.ts && tsx scripts/flight-online-check.ts && tsx scripts/flight-nozzle-art-check.ts && tsx scripts/flight-bot-check.ts",
+    "test:browser": "tsx dev/play.ts",
+    "test:mp": "tsx dev/mp.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.186.0",
+    "@types/ws": "^8.5.12",
+    "cannon-es": "^0.20.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.56.0",
+    "three": "^0.186.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.1.0"
+  }
+}

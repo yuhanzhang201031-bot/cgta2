@@ -1,0 +1,12 @@
+/* 部位状态小图。大小和原来的飞机状态图一样，颜色之外再用线条区分：受损是粗虚线边，脱落是空心虚线轮廓。 */
+.parts-view svg path{stroke:#122436;stroke-width:1}
+.parts-view .p-ok{fill:#84c9a1}
+.parts-view .p-hurt{fill:#ffb84e;stroke:#fff3d6;stroke-width:1.2;stroke-dasharray:2.4 1.2}
+.parts-view .p-bad{fill:#f0793e;stroke:#fff;stroke-width:1.5;stroke-dasharray:1.4 1}
+.parts-view .p-off{fill:none;stroke:#ff9b9b;stroke-width:1;stroke-dasharray:2 2}
+/* 不许把状态栏撑宽：手机横屏时它右边就是按键 */
+.parts-view ul{max-width:134px}
+body.touch .parts-view ul{max-width:116px}
+.parts-view li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.parts-view .glim{color:#ffcf79}
+.parts-view .glim.over{color:#ff9b9b;font-weight:700}

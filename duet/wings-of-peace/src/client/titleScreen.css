@@ -1,0 +1,114 @@
+/* Keep the film edge-to-edge. The title is a single vector wordmark. */
+.sh-title {
+  position:fixed; inset:0; z-index:260; isolation:isolate; overflow:hidden;
+  background:#040a12; color:#fff6e5; font-family:var(--font);
+}
+.sh-title-art,.sh-title-art video,.sh-title-art::after {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.sh-title-art { z-index:-1; overflow:hidden; background:center/cover no-repeat url('./dawn.jpg') }
+.sh-title-art video { object-fit:cover; opacity:0 }
+.sh-title.playing video {opacity:1;animation:sh-focus 1.15s ease-out both}
+@keyframes sh-focus {from{filter:blur(12px) brightness(.4);transform:scale(1.05)} to{filter:none;transform:none}}
+.sh-title-art::after {content:"";background:radial-gradient(ellipse at 50% 48%,#09202a6b,#03111daf 85%),linear-gradient(transparent 50%,#040b16c4);opacity:0;transition:opacity 1.2s}
+.sh-title.revealed .sh-title-art::after {opacity:1}
+.sh-title-bar {position:absolute;left:0;right:0;height:max(0px,calc((100% - 100vw / 2.39) / 2));background:#03070c;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.sh-title-bar:first-of-type {top:0;transform-origin:top}
+.sh-title-bar:last-of-type {bottom:0;transform-origin:bottom}
+.sh-title.revealed .sh-title-bar {transform:scaleY(0)}
+.sh-title h1 {
+  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);margin:0;
+  width:min(80vw,133vh,1460px);opacity:0;pointer-events:none;
+}
+.sh-title h1 span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sh-title.revealed h1 {opacity:1}
+.sh-title .sh-mark {display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px #0008) drop-shadow(0 0 18px #ffeac21a)}
+.sh-title.revealed .sh-mark {animation:sh-land 1.7s cubic-bezier(.18,.71,.18,1) both}
+@keyframes sh-land {from{opacity:0;transform:scale(1.18);filter:blur(16px) brightness(2)} to{opacity:1;transform:scale(1)}}
+.sh-title h1 i {
+  position:absolute;top:143%;left:5%;width:90%;height:1px;display:block;
+  background:linear-gradient(90deg,transparent,#ffc48066 24%,#fff3ce 50%,#ffc48066 76%,transparent);
+}
+.sh-title h1 i::before,.sh-title h1 i::after {content:"";position:absolute;inset:0;margin:auto}
+.sh-title h1 i::before {width:46%;height:15px;background:radial-gradient(ellipse,#ffdc8e9c,transparent 68%);filter:blur(3px)}
+.sh-title h1 i::after {width:7px;height:7px;background:#fff3cf;transform:rotate(45deg);box-shadow:0 0 12px #ffa135}
+.sh-title.revealed h1 i {animation:sh-horizon 1.65s .48s cubic-bezier(.15,.69,.22,1) both}
+@keyframes sh-horizon {from{opacity:0;transform:scaleX(.015)} to{opacity:1;transform:scaleX(1)}}
+.sh-title button {
+  position:absolute;min-height:46px;min-width:46px;border:1px solid #ffe6b96e;border-radius:2px;
+  color:#fff4df;background:#0916238c;font:600 clamp(14px,1vw,18px)/1.35 var(--font);
+  touch-action:manipulation;cursor:pointer;margin:0;white-space:nowrap;
+}
+.sh-title button[hidden] {display:none!important}
+.sh-title #sh-title-enter {
+  bottom:max(12vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  padding:.9em 2em;letter-spacing:.12em;border-inline-color:transparent;
+  background:linear-gradient(90deg,transparent,#0c1724cf 28% 72%,transparent);
+}
+.sh-title #sh-title-enter {animation:sh-entry .64s ease-out both}
+@keyframes sh-entry {from{opacity:0;transform:translate(-50%,9px)} to{opacity:1;transform:translate(-50%,0)}}
+.sh-title button span {margin-inline-start:1.3em;color:#ffd58f}
+.sh-title button:focus-visible {outline:2px solid #ffe0a3;outline-offset:5px}
+.sh-title button:hover {color:#ffd895;border-color:#f6c478}
+@media (orientation:portrait) {
+  .sh-title-art {background-size:auto 64%;background-color:#081320}
+  .sh-title-art video {height:64%;top:18%;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
+  .sh-title-bar {display:none}
+  .sh-title h1 {width:91vw}
+  .sh-title h1 i {top:170%}
+  .sh-title #sh-title-enter {bottom:20vh}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sh-title *,.sh-title *::before,.sh-title *::after {animation:none!important;transition:none!important}
+}
+
+/* Keep every main-menu action and key, but replace the uniform button stack
+   with a numbered board and a single point of entry for first-time players. */
+.screen.main .brand p { margin-bottom: 12px; }
+.screen.main .sh-release-note { width:min(360px,100%); margin:0 0 4px; padding:0 10px; border-top:1px solid #8198a360; text-align:left; color:#d4dfe5; background:#0f1a24d9; font-size:12px; }
+.screen.main .sh-release-note summary { min-height:40px; line-height:40px; cursor:pointer; color:#f0c69f; }
+.screen.main .sh-release-note summary:focus-visible { outline:2px solid #f0c69f; outline-offset:2px; }
+.screen.main .sh-release-note ul { margin:0; padding:0 4px 9px 19px; line-height:1.55; }
+.screen.main .sh-release-note li+li { margin-top:5px; }
+.screen.main .sh-menu-credit { display:block; margin-bottom:10px; color:#efb887; font:600 10px/1.5 ui-monospace,monospace; letter-spacing:.18em; }
+.screen.main .sh-menu-board { width:min(620px,100%); background:#0f1a24d9; padding:14px; border:1px solid #8198a34d; border-left:2px solid #edaa72; }
+.screen.main .sh-menu-board .row2 { gap:6px; }
+.screen.main .sh-menu-board button { min-height:44px; border-radius:2px; text-align:left; }
+.screen.main .sh-menu-board .sh-first { display:flex; align-items:center; gap:12px; width:100%; color:#ffe4c2; border-color:#e4a56d8f; background:#6a4939; font-weight:700; }
+.screen.main .sh-menu-board .sh-first:hover { background:#7b5743; }
+.screen.main .sh-first-index { color:#fbd1a5; font:600 11px/1 ui-monospace,monospace; }
+.screen.main .sh-first-arrow { margin-inline-start:auto; }
+@media(max-height:520px){ .screen.main .sh-menu-board{padding:8px} }
+.screen.main:has(.sh-menu-board) {
+  background: linear-gradient(90deg,#0a111aec 0%,#0a111ac0 32%,#0a111a22 64%,transparent 84%);
+  padding-inline: max(27px,env(safe-area-inset-left)) max(27px,env(safe-area-inset-right));
+}
+.screen.main .sh-menu-board { width:min(360px,100%); }
+.screen.main .brand h1 { font-weight:900; letter-spacing:-.045em; font-size:clamp(34px,4.3vw,73px); }
+.screen.main .brand h1 span { color:#ffb777; }
+.screen.main .sh-menu-board .langpick { justify-content:center; }
+body.portrait #app:has(#ui .sh-menu-board) #rotate { display:none; }
+@media (max-width:650px) and (orientation:portrait){
+  #ui:has(.sh-menu-board) { touch-action:pan-y; }
+  .screen.main:has(.sh-menu-board) {
+    background:linear-gradient(0deg,#0a111a 0%,#0a111af0 48%,#0a111a22 76%,#0a111a92 100%);
+    justify-content:flex-start; padding-block-start:max(24px,env(safe-area-inset-top));
+  }
+  .screen.main .sh-menu-board { margin-top:clamp(124px,27svh,250px); width:100%; }
+}
+
+.sh-title #sh-title-play {
+  inset:0; width:100%; height:100%; border:0; padding:0;
+  display:grid; place-items:end center; background:linear-gradient(transparent 45%,#020912bb);
+}
+.sh-title #sh-title-play span {
+  display:flex; align-items:center; gap:1em; color:#fff4df;
+  margin:0 0 max(13vh,env(safe-area-inset-bottom)); letter-spacing:.18em;
+  text-shadow:0 2px 8px #000; padding:1em 2em;
+}
+.sh-title #sh-title-play span::before {
+  content:""; border:6px solid transparent; border-left:9px solid #ffda9a;
+}
+.sh-title #sh-title-play:focus-visible {outline-offset:-4px}
+
+.screen.main .brand h1{font-size:clamp(24px,3.4vw,60px);letter-spacing:.015em}

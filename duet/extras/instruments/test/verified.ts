@@ -1,0 +1,22 @@
+/** Online checks made on 2026-12-20/21 (what a public page confirmed for each type). */
+export const VERIFIED:Record<string,string>={
+ su35:'两块 15 英寸 МФИ、平显视场 20×30°（globalsecurity.org Su-35BM avionics）',
+ su57:'两块 15 英寸主显示器加一块小显示器和数字控制面板、平显视场约 30×22°（英文维基 Su-57）',
+ j20:'一块 24×9 英寸主触摸屏加三块小辅助屏、广角全息平显（英文维基 Chengdu J-20）',
+ j10c:'三块液晶多功能显示器、国产全息平显（英文维基 Chengdu J-10）',
+ kf21:'整面板触摸屏，与平显和头盔联动（FlightGlobal ADEX 报道）',
+ f22:'六块彩色液晶，主显示器为投影式战术平面图（airforce-technology F-22）',
+ f35a:'20×8 英寸全景触摸屏、下方小备份屏、没有平显（英文维基 F-35）',
+ f15ex:'10×19 英寸大面积显示器，前后舱都有（英文维基 F-15EX）',
+ typhoon:'三块彩色下视多功能显示器（airforce-technology EF2000）',
+ rafale:'宽视场全息平显、准直平视高度显示器、两块侧触摸屏（airforce-technology Rafale）',
+ gripen:'三块多功能显示器、中间为战术地图、平显视场 22×28°（airforce-technology Gripen）',
+ fa18e:'前方触摸控制显示器、大尺寸彩色多功能显示器、燃油显示器；Block III 换成 10×19 英寸大屏（英文维基 Super Hornet）',
+ mig31:'BM 换装彩色液晶多功能显示器，数量未写明（英文维基 MiG-31）',
+ h6k:'玻璃座舱、大尺寸液晶多功能显示器，未提到平显（英文维基 Xian H-6）',
+ a10:'A-10C 有两块多功能显示器（英文维基 A-10）',
+ tornado:'前舱中央是一块显像管显示器，雷达/地图组合显示器在后舱（英文维基 Panavia Tornado）',
+ j16:'只查到有头盔显示器，显示器数量查不到（英文维基 J-16）',
+ su34:'只查到并列双座，显示器查不到（英文维基 Su-34）',
+ f117:'只查到"数字航电"，显示器和平显查不到（英文维基 F-117）',
+};

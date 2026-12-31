@@ -1,0 +1,11 @@
+import { app, tick, S, w } from './run.mjs';
+const mode = process.argv[2] ?? 'ground', name = process.argv[3] ?? 'app';
+app.ui.createRoom(true); await tick(10, 20);
+const cards = [...w.document.querySelectorAll('.mapcard')].map((e) => e.dataset.map + ':' + e.querySelector('b').textContent); console.log('map cards', cards.join(' | '));
+w.document.querySelector('.mapcard[data-map=strait200]').click(); w.document.querySelector('#mode').value = mode; w.document.querySelector('#bots').checked = true;
+console.log('credit shown:', w.document.querySelector('.maps + small')?.textContent.slice(0, 90));
+w.document.querySelector('#go').click();
+for (let i = 0; i < 400 && !app.game; i++) await tick(1, 25);
+console.log('game', !!app.game, app.game?.world?.constructor.name, 'screen', app.ui.screen);
+await tick(30, 10); const g = app.game; console.log([...w.document.querySelectorAll('#ui button')].map((b) => b.id || b.textContent.trim().slice(0, 14)).join(','));
+export { app, tick, S, w, g, name };

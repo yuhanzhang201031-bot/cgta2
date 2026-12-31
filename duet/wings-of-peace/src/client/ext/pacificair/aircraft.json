@@ -1,0 +1,203 @@
+[
+  {
+    "id": "p51d",
+    "type": "P-51D",
+    "name": "野马",
+    "en": "Mustang",
+    "role": "远程护航战斗机",
+    "side": "US",
+    "length": 9.83,
+    "span": 11.28,
+    "models": {
+      "file": "models/p51d.glb",
+      "triangles": 12478,
+      "drawCalls": 3,
+      "bytes": 1231876
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/p51d.glb",
+      "triangles": 2492,
+      "drawCalls": 2,
+      "bytes": 107248
+    }
+  },
+  {
+    "id": "f4u1d",
+    "type": "F4U-1D",
+    "name": "海盗",
+    "en": "Corsair",
+    "role": "舰载战斗轰炸机",
+    "side": "US",
+    "length": 10.16,
+    "span": 12.49,
+    "models": {
+      "file": "models/f4u1d.glb",
+      "triangles": 13584,
+      "drawCalls": 3,
+      "bytes": 1222476
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/f4u1d.glb",
+      "triangles": 2122,
+      "drawCalls": 2,
+      "bytes": 91400
+    }
+  },
+  {
+    "id": "f6f5",
+    "type": "F6F-5",
+    "name": "地狱猫",
+    "en": "Hellcat",
+    "role": "舰载战斗机",
+    "side": "US",
+    "length": 10.24,
+    "span": 13.06,
+    "models": {
+      "file": "models/f6f5.glb",
+      "triangles": 12868,
+      "drawCalls": 3,
+      "bytes": 1200600
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/f6f5.glb",
+      "triangles": 1954,
+      "drawCalls": 2,
+      "bytes": 87208
+    }
+  },
+  {
+    "id": "tbm3",
+    "type": "TBM-3",
+    "name": "复仇者",
+    "en": "Avenger",
+    "role": "舰载鱼雷轰炸机",
+    "side": "US",
+    "length": 12.48,
+    "span": 16.51,
+    "models": {
+      "file": "models/tbm3.glb",
+      "triangles": 13946,
+      "drawCalls": 3,
+      "bytes": 1265528
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/tbm3.glb",
+      "triangles": 2064,
+      "drawCalls": 2,
+      "bytes": 99016
+    }
+  },
+  {
+    "id": "a6m5",
+    "type": "A6M5",
+    "name": "零式五二型",
+    "en": "Zero",
+    "role": "舰载战斗机",
+    "side": "JP",
+    "length": 9.121,
+    "span": 11,
+    "models": {
+      "file": "models/a6m5.glb",
+      "triangles": 12714,
+      "drawCalls": 3,
+      "bytes": 1207628
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/a6m5.glb",
+      "triangles": 1936,
+      "drawCalls": 2,
+      "bytes": 88980
+    }
+  },
+  {
+    "id": "d4y2",
+    "type": "D4Y2",
+    "name": "彗星",
+    "en": "Suisei",
+    "role": "舰载俯冲轰炸机",
+    "side": "JP",
+    "length": 10.22,
+    "span": 11.5,
+    "models": {
+      "file": "models/d4y2.glb",
+      "triangles": 11624,
+      "drawCalls": 3,
+      "bytes": 1153136
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/d4y2.glb",
+      "triangles": 1854,
+      "drawCalls": 2,
+      "bytes": 84892
+    }
+  },
+  {
+    "id": "b6n2",
+    "type": "B6N2",
+    "name": "天山",
+    "en": "Tenzan",
+    "role": "舰载鱼雷轰炸机",
+    "side": "JP",
+    "length": 10.865,
+    "span": 14.894,
+    "models": {
+      "file": "models/b6n2.glb",
+      "triangles": 13046,
+      "drawCalls": 3,
+      "bytes": 1204240
+    },
+    "propellers": [
+      "Propeller"
+    ],
+    "lod": {
+      "file": "lod/b6n2.glb",
+      "triangles": 1988,
+      "drawCalls": 2,
+      "bytes": 90104
+    }
+  },
+  {
+    "id": "g4m2",
+    "type": "G4M2",
+    "name": "一式陆攻",
+    "en": "Betty",
+    "role": "双发陆上攻击机",
+    "side": "JP",
+    "length": 19.97,
+    "span": 24.88,
+    "models": {
+      "file": "models/g4m2.glb",
+      "triangles": 17396,
+      "drawCalls": 4,
+      "bytes": 1377252
+    },
+    "propellers": [
+      "Propeller_L",
+      "Propeller_R"
+    ],
+    "lod": {
+      "file": "lod/g4m2.glb",
+      "triangles": 3202,
+      "drawCalls": 3,
+      "bytes": 132576
+    }
+  }
+]

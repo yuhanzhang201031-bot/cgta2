@@ -1,0 +1,14 @@
+// look seed secs out : flies a real offline duel, switches the scan width with the L key, logs what the radar data did
+import { duel } from './duel.mjs'; import { pilot } from './fly.mjs'; import { studio } from './shot.mjs';
+const [,, look, seed, secs, out]=process.argv, repo=process.env.REPO??'/home/user/w';
+const H=await duel({ repo, look, seed:+seed, width:1280, height:720 }); await H.run(6); H.click('#spawn'); await H.run(1);
+const S=studio(H,{repo,width:1280,height:720}), P=pilot(H); let t=0,last=null; const by={},locks=[]; let lockT=null,first=null,lost=0,maxAge=0,killed=0;
+const rad=P.g().weapons.findIndex(x=>x.kind==='missile'&&x.missile.guidance==='radar'); let alive=0,deaths=0,shot={}, lt=-1, at=0; const ev={press:0,lockS:[],tilt:0};
+for(let i=0;i<+secs*30;i++){ await H.frame(); t+=1/30; const g=P.g(); if(!g.alive){ if(alive) deaths++; alive=0; const b=H.w.document.querySelector('#spawn'); if(b&&!b.disabled) H.click(b); continue; } alive=1;
+ if(rad>0&&g.ws!==rad) await P.tap('Digit'+rad); const r=g.radarScreen; if(!r) continue; const w=r.pattern.width; by[w]??={s:0,up:0,n:0,modes:{}}; by[w].s+=1/30; by[w].modes[r.mode]=(by[w].modes[r.mode]??0)+1; if(r!==last){ for(const q of r.targets){ by[w].n++; if(q.ageS===0) by[w].up++; maxAge=Math.max(maxAge,q.ageS);} last=r; if(r.targets.length&&first===null) first=t; }
+ if(r.lostWhy) locks.push(r.lostWhy);
+ let best=null,bd=1e9; for(const q of g.remotes.values()){ if(!q.alive||q.team===g.team)continue; const d=q.pos.distanceTo(g.local); if(d<bd){bd=d;best=q;} } if(best) P.steer(best.pos.x,Math.max(best.pos.y,700),best.pos.z);
+ if(!process.env.LAZY&&rad>0&&g.lockTarget<0&&r.targets.length&&i%20===0){ ev.press++; await P.tap('KeyT'); } if(g.lockTarget!==lt){ lt=g.lockTarget; if(lt>=0) at=t; } if(at&&r.lockProgress>=1){ ev.lockS.push(+(t-at).toFixed(1)); at=0; } if(process.env.LAZY&&i%45===0){ P.key('Space'); await H.frame(); P.key('Space',false);} else if((g.me?.lk?.[1]??0)>=1&&!process.env.LAZY) P.key('Space'); else P.key('Space',false); if(g.me?.mws&&i%25===0){P.key('KeyF');P.key('KeyF',false);}
+ if(i%360===359) await P.tap('KeyL'); if(i===600){ await P.tap('BracketRight'); await H.run(.3); ev.tilt=[P.g().radarScreen.pattern.tiltDeg,P.g().radarScreen.pattern.tiltAuto]; await P.tap('Backslash'); await H.run(.5); ev.auto=P.g().radarScreen?.pattern.tiltAuto; }
+ if(out&&r.mode==='track'&&w===2&&!shot.a&&t>6){shot.a=1;await S.shot(out+'-track.png');} if(out&&w===0&&r.targets.length&&!shot.b){shot.b=1;await S.shot(out+'-narrow.png');} }
+console.log(look,JSON.stringify({first,by,lost:[...new Set(locks)],maxAge,ev,shots:rad>0?P.g().me?.am?.[rad]:-1,score:[...(P.g().board??[])].length,deaths,kills:P.g().me?.k,note:P.g().radarScreen?.pattern}),'ERR',H.errors.filter(e=>!/WebSocket/.test(e)).slice(0,3)); process.exit(0);

@@ -1,0 +1,6 @@
+import { getLang } from './i18n';
+export const showcaseWords = () => ({
+  'zh-CN': { title: '新模型陈列室', brief: '一百多件新模型：飞机、舰船、车辆、岛屿和战区地图，转着看。', back: '返回', hint: '拖动旋转 · 滚轮或双指缩放', loading: '正在载入', failed: '没有载入成功，请再点一次', metres: '长 {n} 米', heli: '舰载直升机', map: '200 公里战区', groups: { jets: '喷气机与大飞机', sea: '舰船与直升机', land: '车辆', early: '早期飞机与活塞机', dream: '幻想机', place: '街区、岛屿与机场', maps: '战区地图' } },
+  en: { title: 'Model room', brief: 'Over a hundred new models to look around: aircraft, ships, vehicles, islands and campaign maps.', back: 'Back', hint: 'Drag to turn · wheel or pinch to zoom', loading: 'Loading', failed: 'That did not load. Please try again.', metres: '{n} m long', heli: 'Ship helicopter', map: '200 km theatre', groups: { jets: 'Jets and large aircraft', sea: 'Ships and helicopters', land: 'Vehicles', early: 'Pioneers and piston aircraft', dream: 'Dream machines', place: 'Districts, islands, airfields', maps: 'Campaign maps' } },
+  ja: { title: '新モデル展示室', brief: '飛行機、艦船、車両、島、戦域マップなど100点以上を好きな角度から。', back: '戻る', hint: 'ドラッグで回転・ホイールかピンチで拡大', loading: '読み込み中', failed: '読み込めませんでした。もう一度お試しください。', metres: '全長 {n} m', heli: '艦載ヘリ', map: '200 km の戦域', groups: { jets: 'ジェット機と大型機', sea: '艦船とヘリ', land: '車両', early: '初期の飛行機とプロペラ機', dream: '空想の機体', place: '街区・島・飛行場', maps: '戦域マップ' } },
+})[getLang()];

@@ -1,0 +1,536 @@
+{
+  "baseline": {
+    "file": "Wings-of-Peace-Merged-Source.zip",
+    "version": 0,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "bytes": 21972211,
+    "files": 974,
+    "dirs": 44,
+    "artPaths": [
+      "dev/models.ts",
+      "dev/scenery-counter/aircraft-check.ts",
+      "dev/scenery-counter/island-su-aircraft.ts",
+      "dev/scenery-counter/northern-scenic-aircraft-check.ts",
+      "dev/scenery-counter/northern-scenic-aircraft.ts",
+      "dev/scenery-counter/scenic-aircraft.ts",
+      "licenses/OPEN-SOURCE-MODELS.json",
+      "public/exhibits/archive.html",
+      "public/exhibits/f4c.html",
+      "public/exhibits/me262.html",
+      "public/exhibits/models/britannia.html",
+      "public/exhibits/models/f104c.html",
+      "public/exhibits/models/f117.html",
+      "public/exhibits/models/j5.html",
+      "public/exhibits/models/mig15bis.html",
+      "src/client/airViewArt.ts",
+      "src/client/ext/coldwar/specs.d.ts",
+      "src/client/ext/coldwar/specs.js",
+      "src/client/ext/newjets/contours.js",
+      "src/client/ext/newjets/profiles24.js",
+      "src/client/ext/newjets/profiles25.js",
+      "src/client/ext/newjets/specs.d.ts",
+      "src/client/ext/newjets/specs.js",
+      "src/client/ext/newjets/studies.d.ts",
+      "src/client/ext/newjets/studies.js",
+      "src/client/ext/newjets/us.js",
+      "src/client/ext/newjets/us21.js",
+      "src/client/ext/newjets/us22.js",
+      "src/client/ext/newjets/ussr.js",
+      "src/client/ext/newjets/ussr21.js",
+      "src/client/ext/newjets/ussr22.js",
+      "src/client/ext/newjets/world.js",
+      "src/client/ext/newjets/world21.js",
+      "src/client/ext/newjets/world22.js",
+      "src/client/flightRoster.ts",
+      "src/client/formalAirLooks.ts",
+      "src/client/heavyCatalog.ts",
+      "src/client/heritageCatalog.ts",
+      "src/client/lang/data_ja.ts",
+      "src/client/lang/data_zh.ts",
+      "src/client/lang/en.ts",
+      "src/client/lang/ja.ts",
+      "src/client/lang/zh.ts",
+      "src/client/localAirSeries.ts",
+      "src/client/render/airStudyMesh.ts",
+      "src/client/render/galleryCabinColdWar.ts",
+      "src/client/render/galleryCabinNewJets.ts",
+      "src/client/render/galleryCabinSpecs.ts",
+      "src/client/render/heavyEast.ts",
+      "src/client/render/heavyWest.ts",
+      "src/client/render/heritageArt.ts",
+      "src/client/render/liveryArt.ts",
+      "src/client/render/models.ts",
+      "src/client/render/models_air.ts",
+      "src/client/render/standins.ts",
+      "src/client/restoredJets.ts"
+    ]
+  },
+  "geometry": [
+    "f16xl near vertices=4213 triangles=4604 degenerate=0 reversed=0 badNormals=0 9e69048ab624546d04e417c9b1abe464596e8ae8c001f02eb75a7c00938ef183",
+    "f16xl far vertices=711 triangles=804 degenerate=0 reversed=0 badNormals=0 41f34e5d90c96cc43242bc141497e56527e4b39bead4227e6ed00c29e10b30bb",
+    "yf17 near vertices=5976 triangles=6548 degenerate=0 reversed=0 badNormals=0 fba8f7f6e4ef2ce703bb30a5d368f1277a5654b06f0b6bac127d3bd02ed0bd15",
+    "yf17 far vertices=1190 triangles=1280 degenerate=0 reversed=0 badNormals=0 cd754186a9e8311f61e3597c979b3916b2db1a39fa5ad52e3c8d1e1936a4c2fd",
+    "x29 near vertices=4921 triangles=5356 degenerate=0 reversed=0 badNormals=0 262858e5d40da48b74c46777745da6ffec1e4c04b9c3fc4845b0377069589466",
+    "x29 far vertices=1015 triangles=1080 degenerate=0 reversed=0 badNormals=0 38fddd9ff07d85e750e26087914432978157051140e05f2da5b674d77d2bf075",
+    "x31 near vertices=4337 triangles=4724 degenerate=0 reversed=0 badNormals=0 a6337955b935eb651a3831f20bc87c06782e612a4ba8a32ef1d9feafc7d92db2",
+    "x31 far vertices=857 triangles=920 degenerate=0 reversed=0 badNormals=0 e7b1107660b810655ff6317e84867c880ecd85748658427c7e777c98bb9094fd"
+  ],
+  "canvas": {
+    "f16xl-near-gallery": [
+      1079950,
+      0
+    ],
+    "f16xl-near-top": [
+      480760,
+      0
+    ],
+    "f16xl-near-side": [
+      533747,
+      0
+    ],
+    "f16xl-near-rear": [
+      356619,
+      0
+    ],
+    "f16xl-near-below": [
+      962939,
+      0
+    ],
+    "f16xl-far-gallery": [
+      1080047,
+      0
+    ],
+    "f16xl-far-top": [
+      482626,
+      0
+    ],
+    "f16xl-far-side": [
+      535575,
+      0
+    ],
+    "f16xl-far-rear": [
+      348096,
+      0
+    ],
+    "f16xl-far-below": [
+      961628,
+      0
+    ],
+    "yf17-near-gallery": [
+      903633,
+      0
+    ],
+    "yf17-near-top": [
+      402744,
+      0
+    ],
+    "yf17-near-side": [
+      418537,
+      0
+    ],
+    "yf17-near-rear": [
+      391660,
+      0
+    ],
+    "yf17-near-below": [
+      824032,
+      0
+    ],
+    "yf17-far-gallery": [
+      903830,
+      0
+    ],
+    "yf17-far-top": [
+      404352,
+      0
+    ],
+    "yf17-far-side": [
+      420233,
+      0
+    ],
+    "yf17-far-rear": [
+      376558,
+      0
+    ],
+    "yf17-far-below": [
+      822201,
+      0
+    ],
+    "x29-near-gallery": [
+      845911,
+      0
+    ],
+    "x29-near-top": [
+      290827,
+      0
+    ],
+    "x29-near-side": [
+      453707,
+      0
+    ],
+    "x29-near-rear": [
+      332568,
+      0
+    ],
+    "x29-near-below": [
+      738575,
+      0
+    ],
+    "x29-far-gallery": [
+      845834,
+      0
+    ],
+    "x29-far-top": [
+      291680,
+      0
+    ],
+    "x29-far-side": [
+      455468,
+      0
+    ],
+    "x29-far-rear": [
+      316633,
+      0
+    ],
+    "x29-far-below": [
+      739796,
+      0
+    ],
+    "x31-near-gallery": [
+      965112,
+      0
+    ],
+    "x31-near-top": [
+      361960,
+      0
+    ],
+    "x31-near-side": [
+      558543,
+      0
+    ],
+    "x31-near-rear": [
+      454607,
+      0
+    ],
+    "x31-near-below": [
+      831704,
+      0
+    ],
+    "x31-far-gallery": [
+      964310,
+      0
+    ],
+    "x31-far-top": [
+      363304,
+      0
+    ],
+    "x31-far-side": [
+      560720,
+      0
+    ],
+    "x31-far-rear": [
+      441779,
+      0
+    ],
+    "x31-far-below": [
+      828911,
+      0
+    ]
+  },
+  "three": [
+    {
+      "id": "f16xl",
+      "level": "near",
+      "view": "front",
+      "revision": "186",
+      "triangles": 4604,
+      "calls": 3,
+      "err": 0,
+      "filled": 151631,
+      "remaining": 0
+    },
+    {
+      "id": "f16xl",
+      "level": "near",
+      "view": "back",
+      "revision": "186",
+      "triangles": 4604,
+      "calls": 3,
+      "err": 0,
+      "filled": 91490,
+      "remaining": 0
+    },
+    {
+      "id": "f16xl",
+      "level": "near",
+      "view": "top",
+      "revision": "186",
+      "triangles": 4604,
+      "calls": 3,
+      "err": 0,
+      "filled": 159942,
+      "remaining": 0
+    },
+    {
+      "id": "f16xl",
+      "level": "far",
+      "view": "front",
+      "revision": "186",
+      "triangles": 804,
+      "calls": 3,
+      "err": 0,
+      "filled": 151632,
+      "remaining": 0
+    },
+    {
+      "id": "f16xl",
+      "level": "far",
+      "view": "back",
+      "revision": "186",
+      "triangles": 804,
+      "calls": 3,
+      "err": 0,
+      "filled": 90322,
+      "remaining": 0
+    },
+    {
+      "id": "f16xl",
+      "level": "far",
+      "view": "top",
+      "revision": "186",
+      "triangles": 804,
+      "calls": 3,
+      "err": 0,
+      "filled": 159793,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "near",
+      "view": "front",
+      "revision": "186",
+      "triangles": 6548,
+      "calls": 3,
+      "err": 0,
+      "filled": 133542,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "near",
+      "view": "back",
+      "revision": "186",
+      "triangles": 6548,
+      "calls": 3,
+      "err": 0,
+      "filled": 86451,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "near",
+      "view": "top",
+      "revision": "186",
+      "triangles": 6548,
+      "calls": 3,
+      "err": 0,
+      "filled": 134346,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "far",
+      "view": "front",
+      "revision": "186",
+      "triangles": 1280,
+      "calls": 3,
+      "err": 0,
+      "filled": 133540,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "far",
+      "view": "back",
+      "revision": "186",
+      "triangles": 1280,
+      "calls": 3,
+      "err": 0,
+      "filled": 85346,
+      "remaining": 0
+    },
+    {
+      "id": "yf17",
+      "level": "far",
+      "view": "top",
+      "revision": "186",
+      "triangles": 1280,
+      "calls": 3,
+      "err": 0,
+      "filled": 134181,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "near",
+      "view": "front",
+      "revision": "186",
+      "triangles": 5356,
+      "calls": 3,
+      "err": 0,
+      "filled": 102085,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "near",
+      "view": "back",
+      "revision": "186",
+      "triangles": 5356,
+      "calls": 3,
+      "err": 0,
+      "filled": 68924,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "near",
+      "view": "top",
+      "revision": "186",
+      "triangles": 5356,
+      "calls": 3,
+      "err": 0,
+      "filled": 97303,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "far",
+      "view": "front",
+      "revision": "186",
+      "triangles": 1080,
+      "calls": 3,
+      "err": 0,
+      "filled": 101994,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "far",
+      "view": "back",
+      "revision": "186",
+      "triangles": 1080,
+      "calls": 3,
+      "err": 0,
+      "filled": 67560,
+      "remaining": 0
+    },
+    {
+      "id": "x29",
+      "level": "far",
+      "view": "top",
+      "revision": "186",
+      "triangles": 1080,
+      "calls": 3,
+      "err": 0,
+      "filled": 97154,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "near",
+      "view": "front",
+      "revision": "186",
+      "triangles": 4724,
+      "calls": 3,
+      "err": 0,
+      "filled": 125523,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "near",
+      "view": "back",
+      "revision": "186",
+      "triangles": 4724,
+      "calls": 3,
+      "err": 0,
+      "filled": 86308,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "near",
+      "view": "top",
+      "revision": "186",
+      "triangles": 4724,
+      "calls": 3,
+      "err": 0,
+      "filled": 120678,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "far",
+      "view": "front",
+      "revision": "186",
+      "triangles": 920,
+      "calls": 3,
+      "err": 0,
+      "filled": 125367,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "far",
+      "view": "back",
+      "revision": "186",
+      "triangles": 920,
+      "calls": 3,
+      "err": 0,
+      "filled": 85008,
+      "remaining": 0
+    },
+    {
+      "id": "x31",
+      "level": "far",
+      "view": "top",
+      "revision": "186",
+      "triangles": 920,
+      "calls": 3,
+      "err": 0,
+      "filled": 120545,
+      "remaining": 0
+    }
+  ],
+  "iou": {
+    "f16xl": {
+      "front": 0.99636,
+      "back": 0.98391,
+      "top": 0.99876
+    },
+    "yf17": {
+      "front": 0.99593,
+      "back": 0.98497,
+      "top": 0.99847
+    },
+    "x29": {
+      "front": 0.99477,
+      "back": 0.97468,
+      "top": 0.99843
+    },
+    "x31": {
+      "front": 0.99555,
+      "back": 0.98291,
+      "top": 0.99876
+    }
+  },
+  "pairs": {
+    "f16xl / yf17": 0.70779,
+    "f16xl / x29": 0.50406,
+    "f16xl / x31": 0.73479,
+    "yf17 / x29": 0.53479,
+    "yf17 / x31": 0.64177,
+    "x29 / x31": 0.56716
+  }
+}

@@ -1,0 +1,519 @@
+{
+ "parity": {
+  "f22": {
+   "classic": 604,
+   "physics": 604,
+   "topModel": 619
+  },
+  "f35a": {
+   "classic": 458,
+   "physics": 457,
+   "topModel": 499
+  },
+  "f15ex": {
+   "classic": 625,
+   "physics": 625,
+   "topModel": 654
+  },
+  "f16c": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  },
+  "fa18e": {
+   "classic": 436,
+   "physics": 434,
+   "topModel": 482
+  },
+  "f14d": {
+   "classic": 562,
+   "physics": 560,
+   "topModel": 602
+  },
+  "typhoon": {
+   "classic": 568,
+   "physics": 567,
+   "topModel": 585
+  },
+  "rafale": {
+   "classic": 525,
+   "physics": 524,
+   "topModel": 551
+  },
+  "gripen": {
+   "classic": 472,
+   "physics": 470,
+   "topModel": 516
+  },
+  "m2000": {
+   "classic": 553,
+   "physics": 551,
+   "topModel": 585
+  },
+  "su57": {
+   "classic": 601,
+   "physics": 601,
+   "topModel": 619
+  },
+  "su35": {
+   "classic": 595,
+   "physics": 594,
+   "topModel": 619
+  },
+  "mig31": {
+   "classic": 679,
+   "physics": 674,
+   "topModel": 757
+  },
+  "j20": {
+   "classic": 594,
+   "physics": 593,
+   "topModel": 619
+  },
+  "j16": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "j10c": {
+   "classic": 540,
+   "physics": 538,
+   "topModel": 568
+  },
+  "su34": {
+   "classic": 411,
+   "physics": 407,
+   "topModel": 447
+  },
+  "f4e": {
+   "classic": 532,
+   "physics": 528,
+   "topModel": 585
+  },
+  "swan": {
+   "classic": 625,
+   "physics": 625,
+   "topModel": 654
+  },
+  "j35": {
+   "classic": 594,
+   "physics": 593,
+   "topModel": 619
+  },
+  "kestrel": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  },
+  "ternjet": {
+   "classic": 436,
+   "physics": 434,
+   "topModel": 482
+  },
+  "f16a": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  },
+  "f16b": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  },
+  "f16d": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  },
+  "f15a": {
+   "classic": 625,
+   "physics": 625,
+   "topModel": 654
+  },
+  "f15c": {
+   "classic": 625,
+   "physics": 625,
+   "topModel": 654
+  },
+  "f15e": {
+   "classic": 625,
+   "physics": 625,
+   "topModel": 654
+  },
+  "su27": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "su27ub": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "su30sm": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "su33": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "j11b": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "j15": {
+   "classic": 513,
+   "physics": 511,
+   "topModel": 551
+  },
+  "mig29": {
+   "classic": 568,
+   "physics": 567,
+   "topModel": 585
+  },
+  "mig21": {
+   "classic": 553,
+   "physics": 551,
+   "topModel": 585
+  },
+  "su25": {
+   "classic": 411,
+   "physics": 407,
+   "topModel": 447
+  },
+  "a10": {
+   "classic": 411,
+   "physics": 407,
+   "topModel": 447
+  },
+  "av8b": {
+   "classic": 458,
+   "physics": 457,
+   "topModel": 499
+  },
+  "tornado": {
+   "classic": 562,
+   "physics": 560,
+   "topModel": 602
+  },
+  "f117": {
+   "classic": 458,
+   "physics": 457,
+   "topModel": 499
+  },
+  "f5e": {
+   "classic": 472,
+   "physics": 470,
+   "topModel": 516
+  },
+  "viggen": {
+   "classic": 553,
+   "physics": 551,
+   "topModel": 585
+  },
+  "kf21": {
+   "classic": 524,
+   "physics": 522,
+   "topModel": 551
+  }
+ },
+ "cobra": {
+  "su35": {
+   "peak": 99,
+   "recover": 1.6,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "su35",
+    "cls": "tvc",
+    "tvc": "canted",
+    "aNormDeg": 30,
+    "aPSTDeg": 123,
+    "kulbit": true,
+    "vPSTkmh": 518,
+    "tw": 1.13,
+    "mass": 24850
+   }
+  },
+  "su57": {
+   "peak": 122,
+   "recover": 4.2,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "su57",
+    "cls": "tvc",
+    "tvc": "canted",
+    "aNormDeg": 30,
+    "aPSTDeg": 123,
+    "kulbit": true,
+    "vPSTkmh": 518,
+    "tw": 1.24,
+    "mass": 23450
+   }
+  },
+  "su30sm": {
+   "peak": 95,
+   "recover": 1.9,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "su30sm",
+    "cls": "tvc",
+    "tvc": "canted",
+    "aNormDeg": 30,
+    "aPSTDeg": 119,
+    "kulbit": true,
+    "vPSTkmh": 529,
+    "tw": 1.07,
+    "mass": 23420
+   }
+  },
+  "f22": {
+   "peak": 98,
+   "recover": 1.5,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "f22",
+    "cls": "tvc",
+    "tvc": "2d",
+    "aNormDeg": 60,
+    "aPSTDeg": 101,
+    "kulbit": false,
+    "vPSTkmh": 562,
+    "tw": 1.33,
+    "mass": 23900
+   }
+  },
+  "su27": {
+   "peak": 71,
+   "recover": 1.5,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "su27",
+    "cls": "aero",
+    "tvc": "none",
+    "aNormDeg": 26,
+    "aPSTDeg": 113,
+    "kulbit": false,
+    "vPSTkmh": 529,
+    "tw": 1.18,
+    "mass": 21180
+   }
+  },
+  "mig29": {
+   "peak": 72,
+   "recover": 1.2,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "mig29",
+    "cls": "aero",
+    "tvc": "none",
+    "aNormDeg": 26,
+    "aPSTDeg": 103,
+    "kulbit": false,
+    "vPSTkmh": 594,
+    "tw": 1.3,
+    "mass": 12750
+   }
+  },
+  "f16c": {
+   "peak": 48,
+   "recover": 0.6,
+   "seen": [],
+   "cap": {
+    "id": "f16c",
+    "cls": "fcs",
+    "tvc": "none",
+    "aNormDeg": 26,
+    "aPSTDeg": 100,
+    "kulbit": false,
+    "vPSTkmh": 583,
+    "tw": 1.26,
+    "mass": 10624
+   }
+  },
+  "fa18e": {
+   "peak": 58,
+   "recover": 0.7,
+   "seen": [],
+   "cap": {
+    "id": "fa18e",
+    "cls": "hialpha",
+    "tvc": "none",
+    "aNormDeg": 50,
+    "aPSTDeg": 83,
+    "kulbit": false,
+    "vPSTkmh": 434,
+    "tw": 1.11,
+    "mass": 17986
+   }
+  },
+  "j20": {
+   "peak": 57,
+   "recover": 0.7,
+   "seen": [],
+   "cap": {
+    "id": "j20",
+    "cls": "hialpha",
+    "tvc": "none",
+    "aNormDeg": 50,
+    "aPSTDeg": 100,
+    "kulbit": false,
+    "vPSTkmh": 583,
+    "tw": 1.25,
+    "mass": 23100
+   }
+  },
+  "f15ex": {
+   "peak": 46,
+   "recover": 0.6,
+   "seen": [],
+   "cap": {
+    "id": "f15ex",
+    "cls": "fcs",
+    "tvc": "none",
+    "aNormDeg": 30,
+    "aPSTDeg": 100,
+    "kulbit": false,
+    "vPSTkmh": 605,
+    "tw": 1.38,
+    "mass": 19378
+   }
+  },
+  "mig31": {
+   "peak": 10,
+   "recover": 0,
+   "seen": [],
+   "cap": {
+    "id": "mig31",
+    "cls": "heavy",
+    "tvc": "none",
+    "aNormDeg": 15,
+    "aPSTDeg": 17,
+    "kulbit": false,
+    "vPSTkmh": 499,
+    "tw": 1.03,
+    "mass": 30085
+   }
+  },
+  "su34": {
+   "peak": 8,
+   "recover": 0,
+   "seen": [],
+   "cap": {
+    "id": "su34",
+    "cls": "heavy",
+    "tvc": "none",
+    "aNormDeg": 15,
+    "aPSTDeg": 17,
+    "kulbit": false,
+    "vPSTkmh": 533,
+    "tw": 0.94,
+    "mass": 28750
+   }
+  },
+  "su35 full": {
+   "peak": 102,
+   "recover": 1.6,
+   "seen": [
+    "cobra"
+   ],
+   "cap": {
+    "id": "su35",
+    "cls": "tvc",
+    "tvc": "canted",
+    "aNormDeg": 30,
+    "aPSTDeg": 105,
+    "kulbit": true,
+    "vPSTkmh": 458,
+    "tw": 0.83,
+    "mass": 33800
+   }
+  }
+ },
+ "takeoff": {
+  "seconds": 11.65
+ },
+ "landing": {
+  "landed": true,
+  "sinkMin": -3.8,
+  "stopped": "stopped"
+ },
+ "fuzzJerk": {
+  "f22": 204,
+  "f35a": 149,
+  "f15ex": 141,
+  "f16c": 183,
+  "fa18e": 111,
+  "f14d": 150,
+  "typhoon": 98,
+  "rafale": 185,
+  "gripen": 195,
+  "m2000": 139,
+  "su57": 335,
+  "su35": 305,
+  "mig31": 55,
+  "j20": 125,
+  "j16": 187,
+  "j10c": 184,
+  "su34": 70,
+  "f4e": 108,
+  "t4": 105,
+  "h6k": 119,
+  "h6n": 119,
+  "tu22m": 95,
+  "b1a": 135,
+  "b1b": 129,
+  "b2": 103,
+  "b21": 117,
+  "meteorf8": 121,
+  "mirage3c": 158,
+  "manta": 97,
+  "horizon": 79,
+  "heron": 54,
+  "swan": 148,
+  "j35": 136,
+  "kestrel": 113,
+  "ternjet": 76,
+  "f16a": 182,
+  "f16b": 181,
+  "f16d": 183,
+  "f15a": 160,
+  "f15c": 162,
+  "f15e": 177,
+  "su27": 230,
+  "su27ub": 191,
+  "su30sm": 207,
+  "su33": 229,
+  "j11b": 230,
+  "j15": 183,
+  "mig29": 178,
+  "mig21": 133,
+  "su25": 68,
+  "a10": 70,
+  "av8b": 208,
+  "tornado": 70,
+  "f117": 92,
+  "f5e": 159,
+  "viggen": 184,
+  "kf21": 179
+ },
+ "remote": {
+  "hermiteWithVelocity": 0,
+  "velocityFromNose": 0.41
+ }
+}

@@ -1,0 +1,162 @@
+{
+  "resolution": "1440 × 810",
+  "seed": 3701,
+  "time_s": 2.4,
+  "browser_flags": [
+    "--disable-gpu",
+    "--disable-background-networking",
+    "--disk-cache-size=1",
+    "--media-cache-size=1"
+  ],
+  "checks": [
+    "paused local entry",
+    "cloud-near pixel delta",
+    "cloud-far pixel delta",
+    "cloud zero intensity matches reference",
+    "rain-near pixel delta",
+    "rain-near ripple budget",
+    "rain-far pixel delta",
+    "rain-far ripple budget",
+    "rain zero intensity matches reference",
+    "snow-near pixel delta",
+    "snow-near particle budget",
+    "snow-far pixel delta",
+    "snow-far particle budget",
+    "snow zero intensity matches reference",
+    "fog-near pixel delta",
+    "fog-far pixel delta",
+    "fog zero intensity matches reference",
+    "cloud blended LOD still visible",
+    "rain blended LOD still visible",
+    "snow blended LOD still visible",
+    "fog blended LOD still visible",
+    "split comparison left matches and right differs",
+    "split maximum matches clean reference",
+    "390px layout without horizontal overflow",
+    "deterministic same seed after reload",
+    "cloud animated frame changed",
+    "rain animated frame changed",
+    "snow animated frame changed",
+    "fog animated frame changed",
+    "local crest position moves independent of sky",
+    "on-screen transition enters mixed weights",
+    "on-screen transition reaches rain",
+    "cycle advances and pause freezes time",
+    "interrupt transition without discontinuity",
+    "dry surface and context isolation",
+    "invalid input and idempotent cleanup",
+    "no external requests",
+    "no console or page errors"
+  ],
+  "frames": {
+    "cloud-near": {
+      "rgb_mean_delta": 15.335,
+      "changed_pixels": 471119,
+      "flakes": 0,
+      "impacts": 0
+    },
+    "cloud-far": {
+      "rgb_mean_delta": 15.233,
+      "changed_pixels": 473530,
+      "flakes": 0,
+      "impacts": 0
+    },
+    "rain-near": {
+      "rgb_mean_delta": 37.014,
+      "changed_pixels": 1125139,
+      "flakes": 0,
+      "impacts": 236
+    },
+    "rain-far": {
+      "rgb_mean_delta": 39.125,
+      "changed_pixels": 1127370,
+      "flakes": 0,
+      "impacts": 0
+    },
+    "snow-near": {
+      "rgb_mean_delta": 25.867,
+      "changed_pixels": 1112572,
+      "flakes": 980,
+      "impacts": 0
+    },
+    "snow-far": {
+      "rgb_mean_delta": 25.485,
+      "changed_pixels": 1111710,
+      "flakes": 210,
+      "impacts": 0
+    },
+    "fog-near": {
+      "rgb_mean_delta": 46.717,
+      "changed_pixels": 1146888,
+      "flakes": 0,
+      "impacts": 0
+    },
+    "fog-far": {
+      "rgb_mean_delta": 43.415,
+      "changed_pixels": 1146866,
+      "flakes": 0,
+      "impacts": 0
+    }
+  },
+  "performance_ms": {
+    "off-near": {
+      "samples": 36,
+      "median": 3.1,
+      "p95": 3.4
+    },
+    "cloud-near": {
+      "samples": 36,
+      "median": 5.95,
+      "p95": 6.3
+    },
+    "cloud-far": {
+      "samples": 36,
+      "median": 5.6,
+      "p95": 6.3
+    },
+    "rain-near": {
+      "samples": 36,
+      "median": 15,
+      "p95": 19.6
+    },
+    "rain-far": {
+      "samples": 36,
+      "median": 10.05,
+      "p95": 10.7
+    },
+    "snow-near": {
+      "samples": 36,
+      "median": 12.25,
+      "p95": 17
+    },
+    "snow-far": {
+      "samples": 36,
+      "median": 10.3,
+      "p95": 10.9
+    },
+    "fog-near": {
+      "samples": 36,
+      "median": 12.6,
+      "p95": 14.2
+    },
+    "fog-far": {
+      "samples": 36,
+      "median": 11.75,
+      "p95": 12.6
+    }
+  },
+  "chromium": "138.0.7204.0",
+  "startup_ms": {
+    "art": 559.6,
+    "all": 1365
+  },
+  "source_sha256": {
+    "weather.js": "3ba01deeb4d83520b4dacedf82297e21d823caa5b043de02653de538553c2f4d",
+    "fixture.js": "e399753d8a99247181b04e38472cc9b25417f36d1f45b3f684afc397d04b76a8",
+    "preview.html": "76774361bdd8f7c6edb333004680e6f960d375d049deec96e681df3a59ee0cb7",
+    "preview.js": "815589c4d5a81099a4e2de7a36814ccea663b44ed10f4475d82193ccd9ade4df",
+    "preview.css": "849267a5d2b0a29eb35f4fa3f765bfb236716db56b568231a783e62b253797a7",
+    "weather.d.ts": "2f257cf080d3b7f25bca8e2e89d6fa075fcb265bf8100f91823fb42b0063693d",
+    "verify.py": "709b5d8478647694639ef691a94d31d1bbdf942647a2054475d869f31d5eade2"
+  }
+}

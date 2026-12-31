@@ -1,0 +1,142 @@
+{
+  "node": "v24.24.0",
+  "three": "186",
+  "checks": [
+    {
+      "id": "f19-hawk",
+      "lod": "near",
+      "triangles": 19732,
+      "pixels": 127309,
+      "meshSHA256": "d7916868cf98c5a29b256f13541c16472c3b958206b4811dcf93d2af55f02496",
+      "maskSHA256": "8a194461b0fd7364e405ba946967e52760d6c42aefc057d84d51b85735a4d8e0"
+    },
+    {
+      "id": "f19-hawk",
+      "lod": "far",
+      "triangles": 1932,
+      "pixels": 126616,
+      "meshSHA256": "41fc39daf970876bd2385239da90b644a9c5eb6d6f799a4abd5884fcc1931bbd",
+      "maskSHA256": "96b956808a4d42805615e11b3727dacbbc6155b782a43bf93fc85ae9d7501d35",
+      "overlap": 0.9908
+    },
+    {
+      "id": "f19-gamma",
+      "lod": "near",
+      "triangles": 18012,
+      "pixels": 121190,
+      "meshSHA256": "dce5e9f22c93f0f7fffe23b481a8293139ad15c134f9df5bbb1cffce57436414",
+      "maskSHA256": "95fd567c45c25641faf8411f89b68809c07d2ca0fa943a31755c1b7c5d176e48"
+    },
+    {
+      "id": "f19-gamma",
+      "lod": "far",
+      "triangles": 1780,
+      "pixels": 120903,
+      "meshSHA256": "57ee3a577f03ea62d173fe85c10962f86c128ad9635f8d53ed460aa0d12f3ca5",
+      "maskSHA256": "13d95b8fe593c0cfafd4542992242e490c64362daaff97c171bbe2fb6f5cf525",
+      "overlap": 0.9909
+    },
+    {
+      "id": "f19-martin",
+      "lod": "near",
+      "triangles": 22764,
+      "pixels": 132488,
+      "meshSHA256": "42714fa888aaa8c9ffeaf39eab7a773e06d8a150b2347888cd64e63d3ee1b953",
+      "maskSHA256": "561498bd059d6b955bfa98b61c6e7cb27cd9417b94ada081fa34d2a687a2319a"
+    },
+    {
+      "id": "f19-martin",
+      "lod": "far",
+      "triangles": 2220,
+      "pixels": 131837,
+      "meshSHA256": "a7d22d62803676afd9173338c9437abc352578f19c065f1d1850eabaf8df045f",
+      "maskSHA256": "8e307228161c27adabcf4d2242908c4510eaaf15f9b779393982d5c4579f5b30",
+      "overlap": 0.99
+    },
+    {
+      "id": "f19-s72",
+      "lod": "near",
+      "triangles": 23820,
+      "pixels": 127097,
+      "meshSHA256": "dd2e94e47289613d7c029c2a527727cf52299456d6dcb37fd5bdd09934772e01",
+      "maskSHA256": "68c31ed31f26c48bd458b30d053aca25c06562248df793eef3a1eff7a6a4f95e"
+    },
+    {
+      "id": "f19-s72",
+      "lod": "far",
+      "triangles": 2796,
+      "pixels": 127097,
+      "meshSHA256": "fad66a634eb2f1080a2f90719451e746e48b88602cdbe4b82c208664c7132c39",
+      "maskSHA256": "cc619083b7b91631be30b998cc66f6bde615b77b79a20be17f89eb6b1117009a",
+      "overlap": 0.9911
+    },
+    {
+      "id": "f19-a5m",
+      "lod": "near",
+      "triangles": 15952,
+      "pixels": 139370,
+      "meshSHA256": "fc0d6d20910d27d5a1905290449b623be002c03483809af56519792547641237",
+      "maskSHA256": "29921a27c40a230acc34480b753ad5c0dfc0eae40b181627893272bdbe768359"
+    },
+    {
+      "id": "f19-a5m",
+      "lod": "far",
+      "triangles": 2108,
+      "pixels": 139046,
+      "meshSHA256": "cb349b25db328a53b4d202d1f08064cf1607269bdb04ac17927cbb67ef1b1d0b",
+      "maskSHA256": "46391ff033c0a56cd77960c484509de4db175b5ad6ca98fae385a8b3c6c072f3",
+      "overlap": 0.9916
+    },
+    {
+      "id": "f19-g3m",
+      "lod": "near",
+      "triangles": 24077,
+      "pixels": 106862,
+      "meshSHA256": "c60ed720abe1e7348315dd6d524c296abec0a27476b3d3131375f8f1186e38da",
+      "maskSHA256": "b01d082ad522c0bd3587da4d91373a3630f3233d30302864f90c5f35078e10a9"
+    },
+    {
+      "id": "f19-g3m",
+      "lod": "far",
+      "triangles": 2874,
+      "pixels": 106236,
+      "meshSHA256": "f569f2aa30c3345a307eea03f924693546eb3b42598cc818a6193386ed756ae7",
+      "maskSHA256": "c029283437d917f2370259aa7f2b1ce4172b5e8e918ae6311c08915e215fd830",
+      "overlap": 0.9918
+    },
+    {
+      "id": "f19-e8n",
+      "lod": "near",
+      "triangles": 20884,
+      "pixels": 102863,
+      "meshSHA256": "dc58856bc359554e8da505d9839c583576b5d8a78c3ec04d9696d6abd4daf87f",
+      "maskSHA256": "f1c26d4c6e15e46d3478b4e13271ee55a7d7a0bb4db15c161851af054e35efbb"
+    },
+    {
+      "id": "f19-e8n",
+      "lod": "far",
+      "triangles": 2480,
+      "pixels": 102068,
+      "meshSHA256": "b9be2b221653a71994a952e4d7e9de6a8ea4e23e29550eab326dcd4c76b698e4",
+      "maskSHA256": "8170272cf69543e2bcb6c19249a5e2d13529e0ae489717fade161baf2974f9fe",
+      "overlap": 0.9906
+    },
+    {
+      "id": "f19-ki15",
+      "lod": "near",
+      "triangles": 13516,
+      "pixels": 112940,
+      "meshSHA256": "408d02480ab281d69d1f8ac2e690b8e49ae20e381f943de9812b06ee1d88c836",
+      "maskSHA256": "6fe8f784d97142b92b7e60565a953968de27c32cca277bd416ec72688e1d70db"
+    },
+    {
+      "id": "f19-ki15",
+      "lod": "far",
+      "triangles": 1412,
+      "pixels": 111745,
+      "meshSHA256": "57922a830d16bae597428951a28f2d7023258db40298907ad005057166a814d5",
+      "maskSHA256": "3dd91cefc574ecdedf749e7518e1890ca2adf30d9216fa408481706b4340cc44",
+      "overlap": 0.9772
+    }
+  ]
+}

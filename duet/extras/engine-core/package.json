@@ -1,0 +1,17 @@
+{
+  "name": "steel-horizon-engine-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Steel Horizon new gameplay core: deterministic, server-authoritative, zero-dependency simulation",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "import-legacy": "node --experimental-transform-types --import ./tools/legacy-loader.mjs tools/import-legacy.ts",
+    "test:parity": "LEGACY_ALLOW_THREE=1 node --no-warnings --import ./tools/legacy-loader.mjs --test --test-reporter=spec \"test/parity/*.parity.ts\"",
+    "sim": "node tools/sim.ts",
+    "bench": "node tools/bench.ts",
+    "check": "npm run typecheck && npm test"
+  }
+}

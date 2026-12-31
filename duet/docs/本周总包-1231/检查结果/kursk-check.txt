@@ -1,0 +1,6 @@
+alpine home 0 types 8 kills 23 by team 6/17 tickets 757/866
+desert home 0 types 8 kills 71 by team 22/49 tickets 493/870
+alpine home 1 types 7 kills 6 by team 2/4 tickets 718/970
+desert home 1 types 8 kills 78 by team 46/32 tickets 734/620
+Kursk OK
+exit 0

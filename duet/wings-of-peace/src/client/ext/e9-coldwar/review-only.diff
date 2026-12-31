@@ -1,0 +1,15 @@
+--- a/src/client/ext/newjets/buildJet.js
++++ b/src/client/ext/newjets/buildJet.js
+@@ -1,2 +1,3 @@
++import {addColdWarBody} from '../e9-coldwar/shell.js';
+ import {bay12,canberra12,oldCanberraSeam} from './bay12.js';
+ import {tyre,belly,seams} from './finish.js';
+@@ -492,5 +493,7 @@
+     const fo = spec.facet ? { stationsOnly: true, linear: true, angle0: 0 }
+       : ['he162a2','e2839','e2839late'].includes(spec.id)&&!near ? { stationsOnly:true } : {};
+-    B.add('paint', loft(spec.body, Lb, zN, q.fus[0], q.fus[1], { ...fo, openNose: !!spec.noseIntake, openTail: !!spec.openTail }), undefined, true);
++    if (!addColdWarBody(spec, grp, tools, materials().paint, g => paintColors(g, ctx.liv, zN, k, true))) {
++      B.add('paint', loft(spec.body, Lb, zN, q.fus[0], q.fus[1], { ...fo, openNose: !!spec.noseIntake, openTail: !!spec.openTail }), undefined, true);
++    }
+     if(spec.id==='f106a')bay12(grp,B,tools);
+     if(spec.id==='canberrab2')canberra12(grp,B,tools);

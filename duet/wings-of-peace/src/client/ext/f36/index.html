@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>林缘与田垄 · F36</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:Arial,"Noto Sans CJK SC",sans-serif;color:#fffbe8}
+html,body{margin:0;height:100%;overflow:hidden;background:#202c26}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,aside{position:fixed;z-index:2;display:flex;gap:12px;align-items:center}
+header{left:26px;top:24px;padding:11px 17px;background:#182e29ec;border-radius:4px;border-left:4px solid #e5bf57}
+header small{display:block;color:#f4d889;font-size:10px;letter-spacing:.19em}
+h1{margin:0;font-size:19px;letter-spacing:.15em;font-weight:600}
+nav,div.group{display:flex;gap:3px;padding:4px;background:#12241fea;backdrop-filter:blur(6px);border:1px solid #f6f4db38;border-radius:5px}
+aside{right:24px;top:24px;align-items:flex-end;flex-direction:column;gap:6px}
+footer{left:0;right:0;bottom:20px;justify-content:center;flex-direction:column;gap:7px;pointer-events:none}
+footer>*{pointer-events:auto}
+button{font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;color:#f8f7e9;border:0;background:transparent;border-radius:3px;padding:9px 14px;white-space:nowrap}
+button:focus-visible{outline:2px solid #dfb859}
+button:hover{background:#ffffff24}
+button[aria-pressed=true]{color:#11261d;background:#f3d16a}
+#caption{font-size:12px;letter-spacing:.05em;color:#fffbe7;text-shadow:0 1px 4px #0d160c;background:#0e1a15a6;padding:6px 13px;border-radius:3px}
+body.clean :is(header,footer,aside){display:none}
+@media(max-width:700px){
+header{left:10px;top:12px;padding:6px 9px}header small{font-size:8px}h1{font-size:15px}
+aside{top:12px;right:10px;gap:4px}footer{bottom:12px;gap:5px}
+button{font-size:12px;letter-spacing:0;padding:8px 8px}
+nav{gap:1px;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#caption{font-size:10px;max-width:92vw;text-align:center}div.group{padding:2px}
+}
+</style>
+</head>
+<body>
+<canvas aria-label="拖动环视，滚轮缩放，双击恢复镜头"></canvas>
+<header><div><small>F36 &nbsp; / &nbsp; FIELD STUDY</small><h1>林缘与田垄</h1></div></header>
+<aside><div class="group" id="compare"></div><div class="group" id="lod"></div></aside>
+<footer><div id="caption" aria-live="polite"></div><nav id="views"></nav></footer>
+<script type="module" src="./preview.mjs"></script>
+</body>
+</html>

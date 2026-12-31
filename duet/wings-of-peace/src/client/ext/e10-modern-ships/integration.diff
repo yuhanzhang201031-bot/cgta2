@@ -1,0 +1,19 @@
+--- a/src/client/render/models_modern.ts
++++ b/src/client/render/models_modern.ts
+@@ -1,2 +1,4 @@
++import { coatShell } from '../ext/e10-modern-ships/coat';
++import { fitGlazing } from '../ext/e10-modern-ships/glazing';
+ import { shellSize } from './shell';
+ import { rememberMid } from './marinePack';
+@@ -106,4 +108,5 @@
+ /** Window band on the front face (and front chamfers) of a house at height y. */
+ function windows(c: MC, hr: HR, y: number, ph = 0.95, chamf = true) {
++  if (fitGlazing(c, hr, y, ph, chamf)) return;
+   const hgt = y - hr.base, hw = hr.w / 2 - hgt * hr.lean, zf = hr.z1 - hgt * hr.lean, a = Math.atan(hr.lean);
+   const fw = hw - hr.cf, n = Math.max(1, Math.floor((2 * fw) / 1.1));
+@@ -329,4 +332,5 @@
+   const mid=hullGeometry(hf,44,10);
+   rememberMid(hull,mid.hull);rememberMid(deck,mid.deck);
++  coatShell(c, hull, mid.hull, o.bulwark, c.root.userData.shell.max);
+   hullTrim(c);hullNumber(c);
+   c.p.add(c.camo, hull);

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>和平之翼 · F40 世界涂装图录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wordmark"><svg viewBox="0 0 54 36" width="52" height="36" fill="currentColor" aria-hidden="true"><path d="M0 4h53L22 13H10zM12 16h27L22 23h-4zM20 26h12l-9 6z"/></svg>
+<strong>和平之翼</strong><span>WINGS OF PEACE</span></div><div class="folio">F40 &nbsp;/&nbsp; MATERIAL STUDIES</div></header>
+<main>
+<section class="heading"><div><h1>世界涂装图录</h1><p>八地风物 · 当代展演与历史风格</p></div>
+<nav id="family" aria-label="材质类别">
+<button data-key="air">航空</button><button data-key="ship">船舶</button><button data-key="ground">地面</button></nav></section>
+<div class="spread">
+<section id="studio" aria-label="隔离展示样件">
+<div class="cap"><span id="sample"></span><div class="switch" id="lod" aria-label="细节层次"><button data-key="near">近景</button><button data-key="far">远景</button></div></div>
+<div class="frame"><div class="shadow"></div><canvas id="model" width="1050" height="630" tabindex="0" aria-label="三维样件，可拖动或按方向键旋转"></canvas><p id="error" hidden role="alert"></p></div>
+<div class="tools"><div class="switch" id="compare" aria-label="比较"><button data-key="base">原色</button><button data-key="paint">新涂装</button></div>
+<div class="actions"><button id="side">侧视</button><button id="top">俯视</button><button id="reset">复位</button></div></div>
+</section>
+<aside>
+<div class="row"><div id="index"></div><a id="proof" href="proof.html">同机位对照 ↗</a></div>
+<div class="switch" id="era" aria-label="年代"><button data-key="now">现役主题</button><button data-key="heritage">历史风格</button></div>
+<section aria-live="polite"><small id="eyebrow"></small><h2 id="name"></h2><p id="desc"></p></section>
+<div id="strip"></div><div id="swatches"></div>
+<div class="meta"><span id="finish"></span><span id="data"></span></div>
+</aside>
+</div>
+<section class="archive"><div class="row"><h3>按国家选色</h3><p>拖动模型旋转 · 也可用方向键查看</p></div><div id="countries"></div></section>
+<footer>原创展演配色 · 不对应实际单位、识别标记或复原漆号<span>v0 外观局部样件 · 独立美术预览</span></footer>
+</main>
+<script src="art.js"></script><script src="fixtures.js"></script><script src="renderer.js"></script><script src="viewer.js"></script>
+</body>
+</html>

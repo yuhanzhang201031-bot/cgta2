@@ -1,0 +1,356 @@
+[
+  {
+    "id": "kA",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_A_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "68e5d45928ca0bdb2e3ee88c08833821027fcf8e4c1f394b80e43c714be770e1"
+  },
+  {
+    "id": "kB",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_B_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "6d3bec5feb5c2209d3f827866ede8c6289375878475ae8a36fedd6423925a678"
+  },
+  {
+    "id": "kC",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_C_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "e5875a559a38b91d631a6e5af71647ff4040723db51d4f52b5646da9d1b7aa2b"
+  },
+  {
+    "id": "kD",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_D_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "80a79938d2e3327647bf55e46ab2d104e9df9662582eb874b3fa2d62b0fbfe3b"
+  },
+  {
+    "id": "kE",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_E_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "4d3df18dc4d4e179044a3c359e207f3d712d657ce175940c776fea4e7fc66c4f"
+  },
+  {
+    "id": "kF",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_F_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "08cb9901affefd4f4fa4e0742159b2596c9c903e13d2a60b0f212182a4069915"
+  },
+  {
+    "id": "kG",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_G_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "b257efcbf7597a97b75aa82c8a3273d0883e32fd14419ea4a8b2613f5b728e5c"
+  },
+  {
+    "id": "kH",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/building_H_withoutBase.obj",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "4ea2b32bb2dc986bc22b7c0b9798aa912127b0aa30f029bb1bb4ada5de315c9a"
+  },
+  {
+    "id": "indc",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/building-c.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "8dcbd34479071612e546c1973b6f52a682db4c69ec2300b2d9633e6842fc0adc"
+  },
+  {
+    "id": "indl",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/building-l.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "e441b7bc59ee4a18d20eb92303eab9263f332478443e69abc679362e384d9b28"
+  },
+  {
+    "id": "indt",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/building-t.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "bbdf579fceff8f85e1a6c7c247cbe214d60a6645a9155cc4ddb4bcf66e876f56"
+  },
+  {
+    "id": "indchimney-large",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/chimney-large.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "a02374d515ccabc3e42fde9fd574b93e81f915a25e44a5abb94d8ec908f13c13"
+  },
+  {
+    "id": "inddetail-tank-large",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/detail-tank-large.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "20fe25669b53ab510d5eb7adb1287e03a9eed443969d27df3a073d25d1ab6c20"
+  },
+  {
+    "id": "indshipping-container-a",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-industrial/shipping-container-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "79605f8aea0f9bf748f4f79d0ef48cbed31e34d5c9c4da369b46c9496a308248"
+  },
+  {
+    "id": "citya",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "63345c203050c6f75a6c2897fa409c67db09fe333b2b855021b6b9c15090570c"
+  },
+  {
+    "id": "cityh",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-h.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "80fceef8d1d341d9fc749106c984234a317615d7117d566fe1b14011cc4329e3"
+  },
+  {
+    "id": "cityf",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-f.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "81a2b59a680b75b1e08d2bb7ba9aea42ffb5588822fe1a89a5095fa3fc51b3bc"
+  },
+  {
+    "id": "citySkya",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-skyscraper-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "affb365f6e19725e4e53d71191c1ef306df7d65035f8d770ab166aa8bb5c5923"
+  },
+  {
+    "id": "citySkyb",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-skyscraper-b.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "783151cd937cbd9ebacf3af5dc30f4ef090c9a7ceb9741366c65bc1171dbd4d1"
+  },
+  {
+    "id": "citySkyc",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-skyscraper-c.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "d5a31496b27a5befe83e74e49b3b35e782a1c7ff5718b818deaa284169866478"
+  },
+  {
+    "id": "citySkyd",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-skyscraper-d.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "158729f4bf10d5076532eb00c279bcbf72769dc4a86a77a1b07d3a181b562b2a"
+  },
+  {
+    "id": "citySkye",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/city-kit-commercial/building-skyscraper-e.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "ec1b3b8b6e9c46a130facea4d47ce80ad20dba4fbf25cabfad453d005ad906a4"
+  },
+  {
+    "id": "ship-cargo-a",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/watercraft-kit/ship-cargo-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "4b2174bad4f36847e967f6f46cb04128a4fe0645ebf931eacb24411f19547258"
+  },
+  {
+    "id": "ship-cargo-c",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/watercraft-kit/ship-cargo-c.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "ea761beb2bf04c2c53d03471fa65ebd4fc73352fcacb09bd85f9a807a6b0a660"
+  },
+  {
+    "id": "boat-tug-a",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/watercraft-kit/boat-tug-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "c4c574785c6cf1757e46c596be862a8a5e70295c22d49cd5f53c575bcfe52d7d"
+  },
+  {
+    "id": "boat-sail-a",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/watercraft-kit/boat-sail-a.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "ff03eb0107a954399e9272124b4a15dfe4bf7af2faa53eadb99d0ead76ffb2ea"
+  },
+  {
+    "id": "pinetalla",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-pinetalla.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "1efa0434f6dcef622497e223a2a5884be78428e3e360d5913573ba9e0d9b7707"
+  },
+  {
+    "id": "pinesmallc",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-pinesmallc.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "80a6971a62550a844e3c82901bd01a44d40dfacbbc9ce86b72570716b425a98f"
+  },
+  {
+    "id": "pinesmalld",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-pinesmalld.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "3b7d2c3f4973647a50627c4560f2ed9576ebd216fae5112db6d0c74607738e80"
+  },
+  {
+    "id": "oak",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-oak.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "e40de0c66501792d5d3b5e99bad6cf63b0bb0a263d868c7571086ebefc871456"
+  },
+  {
+    "id": "palm",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-palm.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "2a2b90f0028cd273e87fc1fd5787d199c30290a09c81952301821c5521e20dba"
+  },
+  {
+    "id": "palmbend",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/nature-kit/tree-palmbend.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "565ab969b5d73ed06221d8b2efefd341bd73094eba2b776b51ee8e3949c76835"
+  },
+  {
+    "id": "tower-square",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/tower-square.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "f2242fe7ec92673137e37ee7fb8fd797c9a9133ed07052d3e1fd7c7afdf8c3a9"
+  },
+  {
+    "id": "tower-square-mid-windows",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/tower-square-mid-windows.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "92f29024d420841dbd7fbe8b8bdb089246f5ab90f18a1dac0f660012c4f4cc27"
+  },
+  {
+    "id": "tower-square-top-roof-high",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/tower-square-top-roof-high.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "718d41bd485f7fd9f5f6313a256634b2595c6eb0959d364983cbe03c92d1f235"
+  },
+  {
+    "id": "tower-square-top",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/tower-square-top.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "e8759f9ea4bf766fc4c4c0e75877a59c6e0c33be1d9ca7dcff925d26e0a62478"
+  },
+  {
+    "id": "wall",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/wall.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "196df14932c4277adcc71696722b04c0f1911d34fa3316fff74fab6bb72ffd9c"
+  },
+  {
+    "id": "gate",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/castle-kit/gate.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "ae32a26b2038c50bb1da0b2302550d6697e797c91f662a85fdd52c475d948ed2"
+  },
+  {
+    "id": "crane",
+    "author": "Kenney / GLB packaging by Hidencod",
+    "license": "CC0-1.0",
+    "source": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/packs/factory-kit/crane.glb",
+    "licenseEvidence": "https://github.com/Hidencod/tge-assets/blob/910146fb1a9e598f9eafd3bf0fa6ef8294d5f693/LICENSE",
+    "sha256": "c9acf307fce48000bd02d8eccfc686c585fcae8dab004308e84e8042a2fcacb1"
+  },
+  {
+    "id": "citybits_texture",
+    "author": "Kay Lousberg",
+    "license": "CC0-1.0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/addons/kaykit_city_builder_bits/Assets/obj/citybits_texture.png",
+    "licenseEvidence": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0/blob/63976910ca04d16f0fc531b9c614244be8128713/LICENSE.txt",
+    "sha256": "6d2d9a5a13bce32209cd8c04572ab170504d68f34b1519165c9b0c41871e235b"
+  },
+  {
+    "id": "ph_aerial_ground_rock",
+    "author": "Rob Tuytel / Poly Haven",
+    "license": "CC0-1.0",
+    "source": "https://github.com/csreades/heightmap-studio/blob/703ca5b3775fca81aebd41b6c6fe1a9aa53add67/library/ph_aerial_ground_rock/height.png",
+    "licenseEvidence": "https://github.com/csreades/heightmap-studio/blob/703ca5b3775fca81aebd41b6c6fe1a9aa53add67/LICENSE-NOTES.md",
+    "sha256": "6e06cf1ebac87c0a1722727d669bd7df653d612d4f1757595dd7e1a4c743d127",
+    "originalSource": "https://polyhaven.com/a/aerial_ground_rock"
+  },
+  {
+    "id": "nasa_lola_highlands",
+    "author": "NASA/GSFC LOLA team (Smith et al.)",
+    "license": "Public Domain",
+    "source": "https://github.com/csreades/heightmap-studio/blob/703ca5b3775fca81aebd41b6c6fe1a9aa53add67/library/nasa_lola_highlands/height.png",
+    "licenseEvidence": "https://github.com/csreades/heightmap-studio/blob/703ca5b3775fca81aebd41b6c6fe1a9aa53add67/LICENSE-NOTES.md",
+    "sha256": "a8dd402ea66f8a90a3e67c491dc2a7d4124b55292023e4ec4a5126695f0fac4d",
+    "originalSource": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm"
+  },
+  {
+    "id": "lib/three.module.min.js",
+    "author": "three.js authors",
+    "license": "MIT",
+    "source": "https://github.com/mrdoob/three.js/blob/r170/build/three.module.min.js",
+    "licenseEvidence": "https://github.com/mrdoob/three.js/blob/r170/LICENSE",
+    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+  },
+  {
+    "id": "lib/OrbitControls.js",
+    "author": "three.js authors",
+    "license": "MIT",
+    "source": "https://github.com/mrdoob/three.js/blob/r170/examples/jsm/controls/OrbitControls.js",
+    "licenseEvidence": "https://github.com/mrdoob/three.js/blob/r170/LICENSE",
+    "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+  }
+]

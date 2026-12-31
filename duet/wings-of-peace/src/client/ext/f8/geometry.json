@@ -1,0 +1,62 @@
+{
+  "threeRevision": "186",
+  "passed": 8,
+  "rows": [
+    {
+      "id": "f8-kfir",
+      "lod": "near",
+      "triangles": 43472,
+      "zeroArea": 0,
+      "shape": "6be6c2c4a0e8b58cc01cb346e7bfd26a64cfdbccb3171dc626e904da2061e5d1"
+    },
+    {
+      "id": "f8-kfir",
+      "lod": "far",
+      "triangles": 2124,
+      "zeroArea": 0,
+      "shape": "ea92e1b94f124e438737b17184197d82ddfefaf0a982a2e296e874c6c6597b6c"
+    },
+    {
+      "id": "f8-lavi",
+      "lod": "near",
+      "triangles": 39420,
+      "zeroArea": 0,
+      "shape": "d166f2bc2766e5974e364857cb56e805a58bcdc9445e480367d8cf082b9ca80f"
+    },
+    {
+      "id": "f8-lavi",
+      "lod": "far",
+      "triangles": 2084,
+      "zeroArea": 0,
+      "shape": "669e6f8bf28f6b39312999d67b589fde12471eafe7434b2d0bb5bac5de983cc2"
+    },
+    {
+      "id": "f8-gr3",
+      "lod": "near",
+      "triangles": 44060,
+      "zeroArea": 0,
+      "shape": "fa65d343fad3eee0ad2e69e0e193918ab5ab8f9aac20984ac793720241147e7e"
+    },
+    {
+      "id": "f8-gr3",
+      "lod": "far",
+      "triangles": 2124,
+      "zeroArea": 0,
+      "shape": "17b6739ec5a615dfea00efcec9c1b01bfcd58170dce9fed24b646add6c17b5ef"
+    },
+    {
+      "id": "f8-frs1",
+      "lod": "near",
+      "triangles": 44792,
+      "zeroArea": 0,
+      "shape": "0d3a25e014587d8800c479a93b5aa52b94ec2c537b2282d223f9058c5c94f5ca"
+    },
+    {
+      "id": "f8-frs1",
+      "lod": "far",
+      "triangles": 2196,
+      "zeroArea": 0,
+      "shape": "601ab4e25139e9118a6ae86c822d134464b7d234f2389e72faed498f3f184ad5"
+    }
+  ]
+}

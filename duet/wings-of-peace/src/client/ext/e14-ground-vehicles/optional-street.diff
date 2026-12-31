@@ -1,0 +1,45 @@
+--- a/src/client/street/art.ts
++++ b/src/client/street/art.ts
+@@ -3,6 +3,7 @@
+ import * as T from 'three';
+ import {metroCommuter} from './metroCommuter';
+ import {harborSedan} from './harborSedan';
++import {detailSedan} from '../ext/e14-ground-vehicles/detail';
+ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+ export class Parts{
+  private chunks:T.BufferGeometry[]=[];
+@@ -78,7 +79,7 @@
+  else c.box(0,.623,L-.02,.91,.03,.045,0x384b51);
+ }
+ export function smallCar(type:number,finished=false,harborCity=false){
+- if(harborCity&&type===0&&finished)return harborSedan();
++ if(harborCity&&type===0&&finished)return detailSedan(harborSedan());
+  const c=new Parts(),van=type===1,taxi=type===2,hatch=type===3,suv=type===4,ev=type===5;
+  const paint=[0x6091a0,0xe3dad0,0xd99d45,0xbb6559,0x728388,0xd8d8df][type];
+  const h=[1.47,2.11,1.52,1.47,1.76,1.52][type],L=carLengths[type],w=carWidths[type];
+--- a/src/client/street/railArt.ts
++++ b/src/client/street/railArt.ts
+@@ -2,11 +2,12 @@
+  * once. Only the two cab placements, coach and small lamps move each frame. */
+ import * as T from 'three';
+ import {Parts} from './art';
++import {detailCoach} from '../ext/e14-ground-vehicles/detail';
+ 
+ const steel=0x566773, black=0x202c34, enamel=0xeee5cb, teal=0x14766e, gold=0xeeb34f;
+ export const pitch=14.6, halfTrain=pitch*1.5;
+ 
+-export function coach(cab:boolean,low:boolean){
++export function coach(cab:boolean,low:boolean,finish=true){
+  const p=new Parts();
+  const front=cab?7.15:7.06;
+  p.body([
+@@ -69,7 +70,8 @@
+   p.box(0,3.184,6.846,.998,.173,.098,black);
+   p.box(0,3.196,6.903,.778,.077,.021,0xffc466);
+  }
+- return p.done();
++ const base=p.done();
++ return low||!finish?base:detailCoach(base,cab);
+ }
+ 
+ // Pavement-only artwork for the two existing approaches, kept in the

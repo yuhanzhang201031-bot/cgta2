@@ -1,0 +1,279 @@
+diff --git a/src/client/game.ts b/src/client/game.ts
+index e20bf13..efc2888 100644
+--- a/src/client/game.ts
++++ b/src/client/game.ts
+@@ -47,6 +47,10 @@ import { disposeHazeScreen } from './render/haze';
+ import { placeLinks, trackPathOf } from './render/models_tank';
+ import {CabinSwitch} from './cabinSwitch';
+ import { animateAir } from './render/airanim';
++import { AirDebris, piecesFor, syncBreak } from './render/airBreak';
++import { partText, tidy, word } from './partsWords';
++import type { Mods } from '../shared/physics';
++import { OVERPULL, bit, jetMods, partsFromWire } from '../shared/airparts';
+ import { flightModel } from './render/stores';
+ import { MISSILES as MISSILE_ART, MissileFX, createMissileVisual, pumpSkinBakes, setSkinBaking, type MissileVisual } from './ext/missiles/index.js';
+ import { AIR_STORES, Item, customWeapons, itemsFromCode } from '../shared/armory';
+@@ -74,7 +78,7 @@ export interface Remote {
+   /** The previous life was superseded at the very same local spawn point. Render-only. */
+   retiredVisual?: boolean;
+   buf: Snap[]; kindLabel: string; deadAt: number; seen: number; lastFire: number;
+-  gunT: number[]; fxT: number; trailT: number; ship?: PhysState; charred: boolean;
++  gunT: number[]; fxT: number; trailT: number; ship?: PhysState; charred: boolean; /** 飞机已经脱落的部位（位） */ lost?: number;
+   /** Aircraft-only visual puffs; independent of movement and audio. */
+   vapour?: CondensationFX;
+   /** ships: equipped weapons (incl. air defence) decoded from the snapshot loadout code, and live AD fire tuples */
+@@ -122,7 +126,7 @@ const GROUND_PRESET = [-1, 0, 0.5, 1];
+ /** zoom magnification limits per vehicle kind */
+ const ZOOM_RANGE = { ship: [2, 16, 6], ground: [1.8, 10, 4.5] } as const;
+ const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+-const modText = (k: string) => tOr('modn.' + k, k);
++const modText = (k: string) => partText(k) ?? tOr('modn.' + k, k);
+ const STAB_D = new THREE.Vector3(), STAB_Q = new THREE.Quaternion(), STAB_Y = new THREE.Vector3(0, 1, 0);
+ const LOD_DIST = { low: 1200, medium: 2500, high: 4500 } as const;
+ // aircraft drop to their simplified hull sooner: the close model carries cockpit, gear bays, stores and fans
+@@ -228,6 +232,9 @@ export class Game {
+   private flightShowRotation = new THREE.Quaternion();
+   /** post-stall physics flight model for our own aircraft (null = classic stepAir) */
+   private pf: PhysicsFlight | null = null;
++  private debris: AirDebris | null = null;
++  /** 自己飞机现在的过载 */
++  get myLoad() { return this.pf?.out.nz ?? 1; }
+   private pfState: PhysState | null = null;
+   private pfSeen = 0;
+   private pfHint: CameraHint = { heading: 0, dist: 1, lift: 0, weight: 0 };
+@@ -495,6 +502,7 @@ export class Game {
+       }
+       const wasAlive = r.alive;
+       r.alive = !!(e[20] & F.alive);
++      this.partsLost(r, typeof e[31] === 'number' ? e[31] : 0, wasAlive);
+       if (wasAlive && !r.alive) this.onRemoteDeath(r);
+     }
+     for (const id of [...this.remotes.keys()]) if (!seen.has(id)) this.removeRemote(id);
+@@ -676,8 +684,27 @@ export class Game {
+     if (this.lockTarget === id) this.lockTarget = -1;
+   }
+ 
++  /** 飞机的外形编号：单机外形用它自己的，不用占位机型的 */
++  private airId(r: Remote): string { return r.model.root.userData.formalAirId ?? r.vid; }
++  /** 快照里脱落的部位变了：新掉的那几块断开往下掉，修好了就恢复 */
++  private partsLost(r: Remote, lost: number, wasAlive: boolean) {
++    const had = r.lost ?? 0, gone = lost & ~had;
++    r.lost = lost;
++    if (!gone || !wasAlive || r.model.kind !== 'air' || this.camera.position.distanceTo(r.pos) > 5000) return;
++    const near = !r.model.lod.length || r.model.lod[0].visible;
++    this.debris ??= new AirDebris(this.scene, (x, z) => this.world.heightAt(x, z), this.fx);
++    let h = had;
++    for (const p of piecesFor(gone)) { this.debris.shed(r.model, this.airId(r), p, h, near, r.vel, p[0] === 'e'); h |= bit(p); }
++    if (r.id === this.myEnt) this.shake = Math.max(this.shake, 1);
++  }
++
+   private onRemoteDeath(r: Remote) {
+     r.deadAt = this.t;
++    if (r.model.kind === 'air' && r.def.id !== 'drone' && !(r.flags & F.ground) && this.camera.position.distanceTo(r.pos) < 3500) {
++      this.debris ??= new AirDebris(this.scene, (x, z) => this.world.heightAt(x, z), this.fx);
++      // 离得近才用精细模型切，远处用简化模型，免得卡一下
++      this.debris.wreck(r.model, this.airId(r), r.lost ?? 0, this.camera.position.distanceTo(r.pos) < 250, r.vel);
++    }
+     this.charModel(r);
+     if (isAir(r.def.cls) && !(r.flags & F.ground)) r.model.root.visible = false;
+     if (this.lockTarget === r.id) this.lockTarget = -1;
+@@ -780,6 +807,7 @@ export class Game {
+     if (this.alive && this.local) { const n = Math.min(16, Math.ceil(dt / (1 / 45))); for (let i = 0; i < n && this.local; i++) this.controlLocal(dt / n); }
+     const rt = this.serverNow() - INTERP;
+     this.updateRemotes(dt, rt);
++    this.debris?.update(dt);
+     this.updateMissiles(dt, rt);
+     this.mfx.frame(dt, this.scene);
+     // a missile type first carried or fired: paint its near skin over the next frames instead of all in one
+@@ -1081,8 +1109,11 @@ export class Game {
+     return out;
+   }
+ 
+-  private myMods() {
++  private myMods(): Mods {
+     const m = this.me?.mods ?? {};
++    // 服务器发来各部位的完好程度时，和服务器用同一套算法；旧服务器没有这一项，照旧用下面三个字段
++    const pt = this.myDef?.cls === 'jet' ? partsFromWire(this.myDef, this.me?.pt) : null;
++    if (pt) { const md = jetMods(this.myDef!, pt); md.over = OVERPULL; return md; }
+     const fl: number[] = this.me?.fd ?? [];
+     const avgFlood = fl.length ? (fl[0] + fl[1] + fl[2]) / 3 : 0;
+     const cls = this.myDef?.cls;
+@@ -1144,7 +1175,7 @@ export class Game {
+     const d = [r(s.x), r(s.y), r(s.z), r(s.q.x, 1e4), r(s.q.y, 1e4), r(s.q.z, 1e4), r(s.q.w, 1e4), r(s.speed), r(s.ty, 1e3), r(s.tp, 1e3), r(s.ax, 10), r(s.ay, 10), r(s.az, 10), r(s.thr), r(s.cp), r(s.cr), r(s.cy), flags];
+     // aircraft: the velocity vector, since the nose and the flight path differ in post-stall flight (older servers ignore it)
+     if (this.kindKey === 'air') { d.push(r(s.vx), r(s.vy), r(s.vz)); if (s.nzp !== undefined) d.push(r(s.nzp, 1e3), r(s.nzy ?? 0, 1e3)); }
+-    this.transport.send({ t: 'st', d, trig, ws: this.ws, lock: this.lockTarget, sh: this.shellIdx });
++    this.transport.send({ t: 'st', d, trig, ws: this.ws, lock: this.lockTarget, sh: this.shellIdx, ...(this.kindKey === 'air' ? { g: s.onGround ? 1 : r(this.myLoad, 10) } : {}) });
+     // This is a receipt for a button press, never a prediction of an accepted
+     // action. Server-side feedback arrives separately through onEvent.
+     if (!this.paused && !s.crashed && (fresh & 2 || (fresh && this.kindKey === 'ship'))) {
+@@ -1518,6 +1549,7 @@ export class Game {
+           if (m.wheelSets[0].visible === turn) { for (const w of m.wheelSets) w.visible = !turn; for (const w of m.wheels) if (w?.parent?.userData.role === 'lod') w.visible = turn; }
+         }
+       }
++      if (air) syncBreak(m, this.airId(r), r.lost ?? 0);
+       if (m.belts.length) {
+         // track links scroll with ground speed; the inner track slows (or reverses) in a turn
+         if (!Number.isNaN(r.yawPrev) && dt > 0) { let dy = r.yaw - r.yawPrev; dy -= Math.round(dy / (Math.PI * 2)) * Math.PI * 2; r.yawRate += (dy / dt - r.yawRate) * Math.min(1, dt * 10); }
+@@ -2374,13 +2406,13 @@ export class Game {
+           this.hud.hitMarker(ev.r);
+           audio.hit();
+           if (!ev.blast) {
+-            const mods = (ev.m ?? []).map(modText).join(t('g.sep'));
++            const mods = tidy(ev.m ?? []).map(modText).join(t('g.sep'));
+             this.hud.note(`${tOr('hit.' + ev.r, t('hit.hit'))}${mods ? ' · ' + esc(mods) : ''}${ev.d ? ' · ' + t('hit.dmg', { d: ev.d }) : ''}`, ev.r === 'pen' ? 'good' : ev.r === 'ricochet' || ev.r === 'nopen' ? 'warn' : 'info');
+           }
+         }
+         if (ev.tgt === this.myEnt && this.myEnt >= 0 && this.alive) {
+           this.shake = Math.max(this.shake, ev.r === 'pen' ? 0.8 : 0.3);
+-          const mods = (ev.m ?? []).map(modText);
++          const mods = tidy(ev.m ?? []).map(modText);
+           if (mods.length) this.hud.note(t('n.damaged', { m: esc(mods.join(t('g.sep'))) }), 'bad');
+           audio.impact(0, true);
+         }
+@@ -2428,7 +2460,7 @@ export class Game {
+         const kv = td(ev.kv ?? ''), vv = td(ev.vv ?? '');
+         const killer = ev.kn ? `${esc(ev.kn)} <i>${esc(kv)}</i>` : '';
+         const ck = ev.c === 'crash' ? 'crash' : ev.c === 'flooding' ? 'sank' : ev.c === 'out of bounds' ? 'oob' : ev.c === 'self' ? 'self' : '';
+-        const cause = ck ? t('kc.' + ck) : '';
++        const cause = ev.c === 'bail' ? word('bail') : ck ? t('kc.' + ck) : '';
+         const text = killer && ev.ke !== ev.ve && ev.c !== 'crash' ? `${killer} <b>✕</b> ${esc(ev.vn)} <i>${esc(vv)}</i>` : `${esc(ev.vn)} <i>${esc(vv)}</i> ${cause || t('kc.destroyed')}`;
+         const mine = ev.kp === this.pid || ev.vp === this.pid;
+         this.hud.kill(text, mine, ev.kt >= 0 ? ev.kt : 1 - ev.vt);
+@@ -2444,6 +2476,7 @@ export class Game {
+       }
+       case 'rep': if (ev.e === this.myEnt) this.hud.note(t('n.repaired'), 'good'); break;
+       case 'svc': if (ev.e === this.myEnt) this.hud.note(t('n.rearmed'), 'good'); break;
++      case 'part': if (ev.e === this.myEnt) { this.hud.note(`${esc(word('over'))} · ${esc(tidy(ev.m ?? []).map(modText).join(t('g.sep')))}`, 'bad'); audio.warn(); } break; // 拉断的
+       case 'lrep': if (ev.e === this.myEnt) {
+         // landing repair: start / grade raised / done / cancelled / minor (no wait)
+         if (ev.a === 'start' || ev.a === 'upgrade') this.hud.note(t('lr.start', { g: t('lr.g.' + ev.g), s: ev.g === 'major' ? 10 : 5 }), 'info');
+diff --git a/src/client/hud.ts b/src/client/hud.ts
+index ad705a5..d5b4658 100644
+--- a/src/client/hud.ts
++++ b/src/client/hud.ts
+@@ -3,6 +3,7 @@ import { lockLabel, radarHints, radarView } from './airLock';
+ import {lookName,extraLook} from './formalAirLooks';
+ import {confirmedManifest,manifestIdentity,snapshotCount} from './manifestView';
+ import { aircraftStatus } from './air-status';
++import { partsStatus } from './partsView';
+ import { CODE_GRADE } from '../shared/landRepair';
+ import { FlightPanel, paintSweep, panelStyle } from './render/flightPanel';
+ // Heads-up display: DOM panels (tickets, objectives, weapons, status, kill feed, minimap, scoreboard)
+@@ -412,7 +413,7 @@ export class Hud {
+     if (me.prot&&rules(g.transport)?.display?.state!=='active') extra += `<div class="row dim">${esc(t('st.prot'))}</div>`;
+     if (me.oob) extra += `<div class="row fire">${esc(t('st.oob', { s: me.oob }))}</div>`;
+     const status = g.kindKey === 'air'
+-      ? aircraftStatus(me.mods, hp, getLang())
++      ? partsStatus(def, me.pt, hp, g.myLoad) ?? aircraftStatus(me.mods, hp, getLang())
+       : `<div class="hp"><i style="width:${hp * 100}%" class="${hp < 0.3 ? 'low' : ''}"></i><b>${Math.round(me.hp)}</b></div><div class="mods">${mods}</div>`;
+     const current=g.remotes.get(me.ent)?.model, look=extraLook(current?.root?.userData?.formalAirId);
+     const html = `<div class="vname">${esc(look?lookName(look):appearance(def,current?.skin))}</div>${status}${extra}`;
+diff --git a/src/client/main.ts b/src/client/main.ts
+index c9d1ef1..27746ac 100644
+--- a/src/client/main.ts
++++ b/src/client/main.ts
+@@ -11,6 +11,7 @@ import {openAirGroundStudy,airStudyName,airStudyActive} from './render/airGround
+ // Entry point: owns the renderer, the network transport and the current match, and wires the UI to them.
+ import * as THREE from 'three';
+ import './style.css';
++import './parts-view.css';
+ import './missionArtifacts/twoIslandsPicker.css';
+ import {showTitleScreen} from './titleScreen';
+ import './titleScreen.css';
+diff --git a/src/client/parts-view.css b/src/client/parts-view.css
+new file mode 100644
+index 0000000..b1a61a4
+--- /dev/null
++++ b/src/client/parts-view.css
+@@ -0,0 +1,12 @@
++/* 部位状态小图。大小和原来的飞机状态图一样，颜色之外再用线条区分：受损是粗虚线边，脱落是空心虚线轮廓。 */
++.parts-view svg path{stroke:#122436;stroke-width:1}
++.parts-view .p-ok{fill:#84c9a1}
++.parts-view .p-hurt{fill:#ffb84e;stroke:#fff3d6;stroke-width:1.2;stroke-dasharray:2.4 1.2}
++.parts-view .p-bad{fill:#f0793e;stroke:#fff;stroke-width:1.5;stroke-dasharray:1.4 1}
++.parts-view .p-off{fill:none;stroke:#ff9b9b;stroke-width:1;stroke-dasharray:2 2}
++/* 不许把状态栏撑宽：手机横屏时它右边就是按键 */
++.parts-view ul{max-width:134px}
++body.touch .parts-view ul{max-width:116px}
++.parts-view li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
++.parts-view .glim{color:#ffcf79}
++.parts-view .glim.over{color:#ff9b9b;font-weight:700}
+diff --git a/src/client/partsView.ts b/src/client/partsView.ts
+new file mode 100644
+index 0000000..cf96ccc
+--- /dev/null
++++ b/src/client/partsView.ts
+@@ -0,0 +1,36 @@
++// 座舱外的飞机状态小图：每个部位一块，按完好程度变色，另外用划线和空心轮廓区分，不靠颜色也能看懂。
++// 占的地方和原来的小图一样大（62×70 的图加几行字），所以手机横屏不会多盖住按钮。
++// 旧服务器不发部位状态时，hud.ts 照旧用 air-status.ts。
++import { N_PARTS, PARTS, hasParts, partsFromWire, safeG, type PartName } from '../shared/airparts';
++import type { VehicleDef } from '../shared/vehicles';
++import { getLang } from './i18n';
++import { partName, word } from './partsWords';
++
++// 俯视图，机头朝上；左翼在画面左边
++const SHAPE: Record<PartName, string> = {
++  nose: 'M31 2Q35 8 35.6 14H26.4Q27 8 31 2Z', cockpit: 'M26.3 15H35.7L36 23H26Z', mid: 'M26 24H36V38H26Z',
++  wingL: 'M25 24.5 4 41V46.5L25 41.5Z', wingR: 'M37 24.5 58 41V46.5L37 41.5Z',
++  ailL: 'M4 47.6 14 45.2V48.6L4 51Z', ailR: 'M58 47.6 48 45.2V48.6L58 51Z', flapL: 'M15 45 25 42.6V46.2L15 48.5Z', flapR: 'M47 45 37 42.6V46.2L47 48.5Z',
++  engL: 'M26 39H30.5V56H26Z', engR: 'M31.5 39H36V56H31.5Z', tvc: 'M27 57.2H35L36 62H26Z', tail: 'M25 51 14 61V65L25 61.5ZM37 51 48 61V65L37 61.5Z', bay: 'M28.6 26.5H33.4V36H28.6Z',
++};
++const state = (f: number) => (f <= 0 ? 'off' : f < .35 ? 'bad' : f < .7 ? 'hurt' : 'ok');
++
++export interface PartsView { html: string; worst: [PartName, number][] }
++/** hp 是整机剩余的比例，f 是各部位完好程度（没有的部位 -1），n 是现在的过载 */
++export function partsStatus(def: VehicleDef, pt: unknown, hp: number, n = 1): string | null {
++  const f = partsFromWire(def, pt); if (!f || f.length !== N_PARTS) return null;
++  const lang = getLang() as 'zh-CN' | 'en' | 'ja', single = !hasParts(def)[12];
++  let g = '';
++  PARTS.forEach((p, i) => {
++    if (f[i] < 0) return;
++    const d = single && p === 'engL' ? 'M26 39H36V56H26Z' : SHAPE[p], s = state(f[i]);
++    g += `<path class="p-${s}" d="${d}"/>`;
++  });
++  const bad = PARTS.map((p, i) => [p, f[i]] as [PartName, number]).filter(([p, v]) => v >= 0 && v < .7 && !(/^(ail|flap)L$/.test(p) && f[5] === 0) && !(/^(ail|flap)R$/.test(p) && f[6] === 0)).sort((a, b) => a[1] - b[1]);
++  const lim = safeG(def, f), gm = def.gmax ?? 9, tight = lim < gm - .05, over = n > lim * 1.22 && n > 2, room = tight || over ? 2 : 3; // 最多四行，和原来一样高
++  const show = bad.slice(0, room), more = bad.length - show.length;
++  const rows = show.map(([p, v], i) => `<li><span>${partName(p, single, lang)}${more > 0 && i === show.length - 1 ? ` <i>+${more}</i>` : ''}</span><b class="${v <= 0 ? 'off' : 'hurt'}">${v <= 0 ? word('off', {}, lang) : Math.round(v * 100) + '%'}</b></li>`).join('');
++  const pct = Math.round(Math.max(0, Math.min(1, hp)) * 100);
++  const say = bad.length ? bad.map(([p, v]) => partName(p, single, lang) + ' ' + (v <= 0 ? word('off', {}, lang) : Math.round(v * 100) + '%')).join(lang === 'en' ? ', ' : '，') : word('ok', {}, lang);
++  return `<section class="air-condition parts-view" aria-label="${word('title', {}, lang)}: ${say}"><svg aria-hidden="true" viewBox="0 0 62 70">${g}</svg><ul>${rows || `<li><span>${word('ok', {}, lang)}</span></li>`}${tight || over ? `<li class="glim${over ? ' over' : ''}"><span>${over ? '⚠ ' : ''}${word('g', { n: lim.toFixed(1) }, lang)}</span></li>` : ''}<li class="overall"><span>${word('overall', {}, lang)}</span><b>${pct}%</b></li></ul></section>`;
++}
+diff --git a/src/client/partsWords.ts b/src/client/partsWords.ts
+new file mode 100644
+index 0000000..25edca6
+--- /dev/null
++++ b/src/client/partsWords.ts
+@@ -0,0 +1,30 @@
++// 部位损伤用到的词，三种语言。单独放一个文件，不动 lang/ 里的大词典。
++import { PARTS, type PartName } from '../shared/airparts';
++import { getLang } from './i18n';
++type L = 'zh-CN' | 'en' | 'ja';
++const NAME: Record<PartName, [string, string, string]> = {
++  nose: ['机头', 'Nose', '機首'], cockpit: ['座舱', 'Cockpit', 'コックピット'], mid: ['中段', 'Mid fuselage', '胴体中央'],
++  flapL: ['左襟翼', 'Left flap', '左フラップ'], flapR: ['右襟翼', 'Right flap', '右フラップ'], wingL: ['左翼', 'Left wing', '左翼'], wingR: ['右翼', 'Right wing', '右翼'],
++  ailL: ['左副翼', 'Left aileron', '左エルロン'], ailR: ['右副翼', 'Right aileron', '右エルロン'], tail: ['机尾', 'Tail', '尾翼'], tvc: ['矢量喷口', 'Vectoring nozzle', '推力偏向ノズル'],
++  engL: ['左发动机', 'Left engine', '左エンジン'], engR: ['右发动机', 'Right engine', '右エンジン'], bay: ['弹舱', 'Weapon bay', '兵器倉'],
++};
++const W = {
++  engine: ['发动机', 'Engine', 'エンジン'], lost: ['{p}脱落', '{p} torn off', '{p}脱落'], hurt: ['{p}受损', '{p} damaged', '{p}損傷'], cook: ['弹药殉爆', 'Ammunition explosion', '弾薬誘爆'],
++  title: ['飞机状态', 'Aircraft condition', '機体状態'], overall: ['整体', 'Overall', '機体全体'], ok: ['各部位完好', 'All parts sound', '全部位正常'], off: ['脱落', 'Gone', '脱落'],
++  g: ['最多 {n} g', 'Max {n} g', '最大 {n} g'], over: ['过载过大，正在损坏机体', 'Too much g: the airframe is breaking', '荷重過大、機体損傷中'], bail: ['弃机', 'abandoned', '機体放棄'],
++} as const;
++const at = (l: L) => (l === 'zh-CN' ? 0 : l === 'ja' ? 2 : 1);
++export const partName = (p: PartName, single = false, l = getLang() as L) => (single && p === 'engL' ? W.engine : NAME[p])[at(l)];
++export const word = (k: keyof typeof W, a: Record<string, string | number> = {}, l = getLang() as L) => W[k][at(l)].replace(/\{(\w+)\}/g, (_, n) => String(a[n]));
++/** 命中提示里的部位代号：x开头是脱落，h开头是受损，cook 是殉爆。别的返回 undefined，照旧查词典。single：单发机。 */
++export function partText(k: string, single = false): string | undefined {
++  if (k === 'cook') return word('cook');
++  const p = k.slice(1) as PartName;
++  if ((k[0] !== 'x' && k[0] !== 'h') || !(PARTS as readonly string[]).includes(p)) return undefined;
++  return word(k[0] === 'x' ? 'lost' : 'hurt', { p: partName(p, single) });
++}
++/** 一次命中的部位代号变成要显示的词：机翼断了就不再单独说它的副翼襟翼 */
++export function tidy(list: string[]): string[] {
++  const has = (k: string) => list.includes(k);
++  return list.filter((k) => !((/^x(ail|flap)L$/.test(k) && has('xwingL')) || (/^x(ail|flap)R$/.test(k) && has('xwingR')) || (k === 'xtvc' && (has('xengL') || has('xengR')))));
++}

@@ -1,0 +1,94 @@
+--- a/public/exhibits/models/j5.html
++++ b/public/exhibits/models/j5.html
+@@ -5,7 +5,77 @@
+ const c=document.querySelector('canvas'),gl=c.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});if(!gl){document.getElementById('err').textContent='此浏览器不支持 WebGL，请查看包内的固定视图。';throw Error('no webgl')}
+ let vs='attribute vec3 p,n; uniform vec3 right,up,eye;uniform float zoom,aspect;varying vec3 N,P;void main(){vec3 q=p-vec3(-.2,.23,0.);gl_Position=vec4(dot(q,right)*zoom/aspect,dot(q,up)*zoom,-dot(q,eye)*.073,1.);N=n;P=p;}';
+-let fs='precision highp float;varying vec3 N,P; uniform vec3 eye,col;uniform float metal,rough;void main(){vec3 n=normalize(N);if(dot(n,eye)<0.)n=-n;vec3 l=normalize(vec3(-.48,.88,.54));float diff=max(0.,dot(n,l)),sky=n.y*.5+.5;vec3 ref=reflect(-eye,n);float band=exp(-pow((ref.y-.28)*4.,2.))*metal;float spot=pow(max(0.,dot(ref,l)),mix(36.,8.,rough));vec3 clr=col*(.36+.42*sky+.43*diff)+vec3(.16,.21,.23)*band+vec3(.4,.37,.31)*spot*(.1+metal*.7);gl_FragColor=vec4(pow(clr,vec3(.92)),1.);}';
++let fs=`
++precision highp float;
++varying vec3 N,P;
++uniform vec3 eye,col;
++uniform float metal,rough,e8Part,e8Pixels;
++float strip(float x,float width,float pad){
++  return 1.-smoothstep(width-pad,width+pad,abs(x));
++}
++float rounded(vec2 q,vec2 d,float r){
++  vec2 v=abs(q)-d+r;
++  return length(max(v,0.))+min(max(v.x,v.y),0.)-r;
++}
++vec3 insignia(vec3 base,vec2 q,float aa){
++  float a=atan(q.x,q.y+.00001);
++  float fold=abs(mod(a+.6283185,1.256637)-.6283185);
++  float star=length(q)*cos(fold-1.256637);
++  float outer=min(star-.134,rounded(q,vec2(.824,.122),.006));
++  float inner=min(star-.112,rounded(q,vec2(.78,.091),.005));
++  vec3 sun=vec3(.985,.764,.271), silk=vec3(.792,.093,.078);
++  base=mix(base,sun,1.-smoothstep(-aa,aa,outer));
++  base=mix(base,silk,1.-smoothstep(-aa,aa,inner));
++  vec2 p=vec2(q.x*sign(P.z),q.y);
++  float glyph=min(rounded(p-vec2(.074,0.),vec2(.069,.014),.003),
++    min(rounded(vec2(p.x+.11-.32*p.y,p.y),vec2(.011,.062),.004),
++        rounded(vec2(p.x+.056+.32*p.y,p.y),vec2(.011,.062),.004)));
++  return mix(base,sun,(1.-smoothstep(-aa,aa,glyph))*smoothstep(27.,64.,e8Pixels));
++}
++vec3 aluminium(vec3 n){
++  float aa=.63/max(1.,e8Pixels), lod=smoothstep(32.,99.,e8Pixels);
++  vec2 p=P.xy;
++  float u=p.x+.115,v=p.y;
++  float panel=u+step(1.9,u)*.16+step(3.8,u)*.07;
++  float bay=mod(panel,.706), row=mod(v+.193,.362);
++  float vert=min(bay,.706-bay),hori=min(row,.362-row);
++  vec3 paint=col;
++  paint*=.974+.051*sin(41.3*floor(panel/.706)+2.7*floor((v+.193)/.362));
++  paint+=vec3(.043,.047,.051)*exp(-bay*16.);
++  paint-=vec3(.08,.063,.054)*exp(-hori*18.);
++  paint*=1.-.26*strip(vert,.008,aa)-.17*strip(hori,.006,aa);
++  paint+=vec3(.13)*strip(bay-.019,.005,aa);
++  float studs=length(vec2(bay-.045,mod(v,.067)-.033));
++  paint*=1.-.44*strip(studs,.009,aa)*lod;
++  float cover=min(rounded(p-vec2(-2.263,.044),vec2(.247,.154),.05),
++              min(rounded(p-vec2(-3.16,-.21),vec2(.19,.114),.033),
++                  rounded(p-vec2(3.599,.215),vec2(.174,.107),.032)));
++  paint*=1.-.43*strip(cover,.012,aa)-.04*(1.-smoothstep(-aa,aa,cover));
++  float hatch=length(p-vec2(-2.93,.191))-.093;
++  paint*=1.-.47*strip(hatch,.011,aa);
++  float lip=strip(p.x+5.399,.087,aa);
++  paint=mix(paint,vec3(.38,.45,.49),lip*.57);
++  paint+=vec3(.12)*strip(p.x+5.33,.013,aa);
++  if(p.y>.48&&p.x< -3.1)paint=mix(paint,vec3(.132,.153,.147),
++    smoothstep(.56,.57,p.y+.051*(p.x+3.1))*smoothstep(-5.31,-5.27,p.x));
++  if(abs(p.x-2.24)<.90&&abs(p.y-.176)<.49&&abs(n.z)>.35)
++    paint=insignia(paint,p-vec2(2.24,.176),aa);
++  return paint;
++}
++void main(){
++ vec3 n=normalize(N);if(dot(n,eye)<0.)n=-n;
++ vec3 l=normalize(vec3(-.48,.88,.54));
++ float diff=max(0.,dot(n,l)),sky=n.y*.5+.5;
++ vec3 ref=reflect(-eye,n);
++ float t=(ref.y-.28)*4.,band=exp(-t*t)*metal;
++ float spot=pow(max(0.,dot(ref,l)),mix(36.,8.,rough));
++ vec3 base=col;
++ if(e8Part==1.)base=aluminium(n);
++ if(e8Part==2.)base=vec3(.737,.09,.065);
++ vec3 clr=base*(.36+.42*sky+.43*diff)+vec3(.16,.21,.23)*band+vec3(.4,.37,.31)*spot*(.1+metal*.7);
++ gl_FragColor=vec4(pow(max(vec3(0.),clr),vec3(.92)),1.);
++}
++`;
+ function sh(t,s){let q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q}
+-let prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);let u={},a={};for(const k of ['right','up','eye','zoom','aspect','col','rough','metal'])u[k]=gl.getUniformLocation(prog,k);for(const k of ['p','n'])a[k]=gl.getAttribLocation(prog,k);
++let prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);let u={},a={};for(const k of ['right','up','eye','zoom','aspect','col','rough','metal','e8Part','e8Pixels'])u[k]=gl.getUniformLocation(prog,k);for(const k of ['p','n'])a[k]=gl.getAttribLocation(prog,k);
+ let raw=Uint8Array.from(atob(document.getElementById('data').textContent.trim()),v=>v.charCodeAt(0)),dv=new DataView(raw.buffer),len=dv.getUint32(12,true),data=JSON.parse(new TextDecoder().decode(raw.subarray(20,20+len))),bin=28+len,draws=[];
+ function buf(i,t){let k=data.accessors[i],b=data.bufferViews[k.bufferView],o=gl.createBuffer();gl.bindBuffer(t,o);gl.bufferData(t,raw.subarray(bin+b.byteOffset,bin+b.byteOffset+b.byteLength),gl.STATIC_DRAW);return o}
+@@ -14,4 +84,9 @@
+ for(let[i,v]of poses.entries()){let b=document.createElement('button');b.textContent=v[0];b.onclick=()=>set(i);buttons.append(b)}
+ function set(i){yaw=poses[i][1];pitch=poses[i][2];zoom=1.02;draw()}
+-function draw(){let d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}let ar=w/h,S=Math.min(ar*.157,.187)*zoom;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);let ex=Math.cos(yaw),ez=Math.sin(yaw),ep=Math.sin(pitch),cp=Math.cos(pitch);gl.uniform3f(u.eye,ex*cp,ep,ez*cp);gl.uniform3f(u.right,ez,0,-ex);gl.uniform3f(u.up,-ex*ep,cp,-ez*ep);gl.uniform1f(u.aspect,ar);gl.uniform1f(u.zoom,S);for(let [p,n,i,num,m]of draws){for(let [a0,b]of [[a.p,p],[a.n,n]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(a0);gl.vertexAttribPointer(a0,3,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.uniform3fv(u.col,m.baseColorFactor.slice(0,3));gl.uniform1f(u.metal,m.metallicFactor);gl.uniform1f(u.rough,m.roughnessFactor);gl.drawElements(gl.TRIANGLES,num,gl.UNSIGNED_SHORT,0)}}
++function draw(){let d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}let ar=w/h,S=Math.min(ar*.157,.187)*zoom;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);let ex=Math.cos(yaw),ez=Math.sin(yaw),ep=Math.sin(pitch),cp=Math.cos(pitch);gl.uniform3f(u.eye,ex*cp,ep,ez*cp);gl.uniform3f(u.right,ez,0,-ex);gl.uniform3f(u.up,-ex*ep,cp,-ez*ep);gl.uniform1f(u.aspect,ar);gl.uniform1f(u.zoom,S);
++gl.uniform1f(u.e8Pixels,S*h*.5);
++for(let [p,n,i,num,m]of draws){
++  // v0 monocoque mesh and its historical side number. No shared-material edits.
++  gl.uniform1f(u.e8Part,p===draws[0][0]?1:p===draws[21][0]?2:0);
++  for(let [a0,b]of [[a.p,p],[a.n,n]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(a0);gl.vertexAttribPointer(a0,3,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.uniform3fv(u.col,m.baseColorFactor.slice(0,3));gl.uniform1f(u.metal,m.metallicFactor);gl.uniform1f(u.rough,m.roughnessFactor);gl.drawElements(gl.TRIANGLES,num,gl.UNSIGNED_SHORT,0)}}
+ let pts=new Map,dist=()=>{let v=Array.from(pts.values());return v.length===2?Math.hypot(v[1][0]-v[0][0],v[1][1]-v[0][1]):0};c.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{let q=pts.get(e.pointerId);if(!q)return;let d=dist();pts.set(e.pointerId,[e.clientX,e.clientY]);if(d){zoom=Math.min(2.8,Math.max(.45,zoom*dist()/Math.max(1,d)))}else{yaw-=(e.clientX-q[0])*.009;pitch=Math.min(1.52,Math.max(-1.52,pitch+(e.clientY-q[1])*.008))}draw()};c.onpointerup=c.onpointercancel=e=>pts.delete(e.pointerId);c.onwheel=e=>{e.preventDefault();zoom=Math.min(2.8,Math.max(.45,zoom*Math.exp(-e.deltaY*.0015)));draw()};c.addEventListener('wheel',e=>e.preventDefault(),{passive:false});window.onresize=draw;draw();document.documentElement.dataset.ready='yes';</script></div></html>
+\ No newline at end of file

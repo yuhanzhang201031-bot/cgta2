@@ -1,0 +1,932 @@
+{
+  "errors": [],
+  "requests": [
+    "index.html"
+  ],
+  "ui": {
+    "about": true,
+    "clean": true,
+    "390x844Tap": true
+  },
+  "tests": {
+    "D0": {
+      "id": 1,
+      "cam": 0,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        11.900000000000002,
+        5.08,
+        -27.549999999999997
+      ],
+      "focus": [
+        -3,
+        6.65,
+        -32.92
+      ],
+      "reflected": false,
+      "calls": 128,
+      "triangles": 1814580,
+      "textureCount": 43,
+      "meshCount": 49,
+      "setupMS": 1135,
+      "submitMS": 6067,
+      "faces": 1001529,
+      "instances": 26887,
+      "near": [
+        108,
+        109,
+        110,
+        111,
+        116
+      ],
+      "proxy": 829,
+      "trees": 5263,
+      "assets": {
+        "a97": 18,
+        "a7": 18,
+        "a56": 18,
+        "a73": 52,
+        "a131": 52,
+        "a23": 70,
+        "a35": 23,
+        "a80": 6,
+        "a136": 6,
+        "a68": 5,
+        "a2": 5,
+        "a49": 5,
+        "l": 3,
+        "a85": 12,
+        "a145": 12,
+        "b": 11,
+        "t": 12,
+        "p": 9
+      },
+      "readSeconds": 28.692,
+      "rawRGB": "7df57a4b1b656d287fcc12fcec4e801e1531ce309334643472294bab8cbfd8be"
+    },
+    "F0": {
+      "id": 2,
+      "cam": 0,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        11.900000000000002,
+        5.08,
+        -27.549999999999997
+      ],
+      "focus": [
+        -3,
+        6.65,
+        -32.92
+      ],
+      "reflected": false,
+      "calls": 70,
+      "triangles": 736200,
+      "textureCount": 43,
+      "meshCount": 49,
+      "setupMS": 237,
+      "submitMS": 336,
+      "faces": 462402,
+      "instances": 23857,
+      "near": [],
+      "proxy": 834,
+      "trees": 5263,
+      "assets": {},
+      "readSeconds": 8.175,
+      "rawRGB": "f21210f99a49c7d0c16314971d1147074d2ada895b12ad56dc8cdb0db580d13d"
+    },
+    "F1": {
+      "id": 3,
+      "cam": 1,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        17.849999999999994,
+        4.03,
+        9.70000000000001
+      ],
+      "focus": [
+        -34,
+        7.22,
+        -35.8
+      ],
+      "reflected": true,
+      "calls": 109,
+      "triangles": 1262936,
+      "textureCount": 44,
+      "meshCount": 49,
+      "setupMS": 441,
+      "submitMS": 1149,
+      "faces": 490818,
+      "instances": 26495,
+      "near": [],
+      "proxy": 1020,
+      "trees": 6110,
+      "assets": {},
+      "readSeconds": 8.285,
+      "rawRGB": "ec086649d51614927fc00b9a26960559eccdb3977e56e3e311cd4fdf13e8da34"
+    },
+    "D1": {
+      "id": 4,
+      "cam": 1,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        17.849999999999994,
+        4.03,
+        9.70000000000001
+      ],
+      "focus": [
+        -34,
+        7.22,
+        -35.8
+      ],
+      "reflected": true,
+      "calls": 178,
+      "triangles": 2070852,
+      "textureCount": 44,
+      "meshCount": 49,
+      "setupMS": 410,
+      "submitMS": 767,
+      "faces": 760104,
+      "instances": 28668,
+      "near": [
+        110,
+        111
+      ],
+      "proxy": 1018,
+      "trees": 6110,
+      "assets": {
+        "a97": 8,
+        "a7": 8,
+        "a56": 8,
+        "a73": 30,
+        "a131": 30,
+        "a23": 36,
+        "a35": 10,
+        "a68": 2,
+        "a2": 2,
+        "a49": 2,
+        "a85": 6,
+        "a145": 6,
+        "b": 10,
+        "t": 8,
+        "p": 5
+      },
+      "readSeconds": 10.417,
+      "rawRGB": "f8bd9bf8f57a94aba117a91e6e0a33eb6d38d8ff0ef4d3b0f5ee866586c43994"
+    },
+    "water": {
+      "id": 5,
+      "cam": 1,
+      "mode": "detail",
+      "time": 2.875,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        17.849999999999994,
+        4.03,
+        9.70000000000001
+      ],
+      "focus": [
+        -34,
+        7.22,
+        -35.8
+      ],
+      "reflected": true,
+      "calls": 178,
+      "triangles": 2070852,
+      "textureCount": 44,
+      "meshCount": 49,
+      "setupMS": 410,
+      "submitMS": 767,
+      "faces": 760104,
+      "instances": 28668,
+      "near": [
+        110,
+        111
+      ],
+      "proxy": 1018,
+      "trees": 6110,
+      "assets": {
+        "a97": 8,
+        "a7": 8,
+        "a56": 8,
+        "a73": 30,
+        "a131": 30,
+        "a23": 36,
+        "a35": 10,
+        "a68": 2,
+        "a2": 2,
+        "a49": 2,
+        "a85": 6,
+        "a145": 6,
+        "b": 10,
+        "t": 8,
+        "p": 5
+      },
+      "waveOnly": true,
+      "readSeconds": 6.279,
+      "rawRGB": "9e7ca821849e074315188e7d54545f69ffdde368112ab7e2c7a60e2cf08b0825"
+    },
+    "reset": {
+      "id": 6,
+      "cam": 1,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        17.849999999999994,
+        4.03,
+        9.70000000000001
+      ],
+      "focus": [
+        -34,
+        7.22,
+        -35.8
+      ],
+      "reflected": true,
+      "calls": 178,
+      "triangles": 2070852,
+      "textureCount": 44,
+      "meshCount": 49,
+      "setupMS": 439,
+      "submitMS": 486,
+      "faces": 760104,
+      "instances": 28668,
+      "near": [
+        110,
+        111
+      ],
+      "proxy": 1018,
+      "trees": 6110,
+      "assets": {
+        "a97": 8,
+        "a7": 8,
+        "a56": 8,
+        "a73": 30,
+        "a131": 30,
+        "a23": 36,
+        "a35": 10,
+        "a68": 2,
+        "a2": 2,
+        "a49": 2,
+        "a85": 6,
+        "a145": 6,
+        "b": 10,
+        "t": 8,
+        "p": 5
+      },
+      "readSeconds": 9.572,
+      "rawRGB": "f8bd9bf8f57a94aba117a91e6e0a33eb6d38d8ff0ef4d3b0f5ee866586c43994"
+    },
+    "D2": {
+      "id": 7,
+      "cam": 2,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        434,
+        5.23,
+        -26.509999999999998
+      ],
+      "focus": [
+        450,
+        7.62,
+        -37.1
+      ],
+      "reflected": false,
+      "calls": 85,
+      "triangles": 1124188,
+      "textureCount": 54,
+      "meshCount": 68,
+      "setupMS": 406,
+      "submitMS": 1009,
+      "faces": 674922,
+      "instances": 20061,
+      "near": [
+        135
+      ],
+      "proxy": 349,
+      "trees": 4387,
+      "assets": {
+        "f103": 20,
+        "f22": 20,
+        "f53": 8,
+        "f0": 24,
+        "f118": 12,
+        "f16": 12,
+        "f90": 12,
+        "f135": 2,
+        "f181": 2,
+        "f57": 2,
+        "l": 4,
+        "w": 11,
+        "c": 2
+      },
+      "readSeconds": 7.169,
+      "rawRGB": "d68edc1aa505b1924a5ed807efd11d26a1118f4abca8902db5477d2de59c272b"
+    },
+    "F2": {
+      "id": 8,
+      "cam": 2,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        434,
+        5.23,
+        -26.509999999999998
+      ],
+      "focus": [
+        450,
+        7.62,
+        -37.1
+      ],
+      "reflected": false,
+      "calls": 43,
+      "triangles": 545164,
+      "textureCount": 54,
+      "meshCount": 68,
+      "setupMS": 130,
+      "submitMS": 144,
+      "faces": 385408,
+      "instances": 18640,
+      "near": [],
+      "proxy": 350,
+      "trees": 4387,
+      "assets": {},
+      "readSeconds": 3.331,
+      "rawRGB": "779161d9a2eb81e0b904cfa825e2b9fac6a169364a323360a2e58a88af47f583"
+    },
+    "F3": {
+      "id": 9,
+      "cam": 3,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        273,
+        45,
+        204
+      ],
+      "focus": [
+        462,
+        11,
+        -23
+      ],
+      "reflected": true,
+      "calls": 63,
+      "triangles": 1024434,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 220,
+      "submitMS": 241,
+      "faces": 417242,
+      "instances": 21707,
+      "near": [],
+      "proxy": 573,
+      "trees": 5430,
+      "assets": {},
+      "readSeconds": 5.484,
+      "rawRGB": "7ad09d6a0eb073d9613adbda45be5ed7a4ed1a445a13efd5d3aa6aa31787a4c8"
+    },
+    "D3": {
+      "id": 10,
+      "cam": 3,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        273,
+        45,
+        204
+      ],
+      "focus": [
+        462,
+        11,
+        -23
+      ],
+      "reflected": true,
+      "calls": 63,
+      "triangles": 1066842,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 273,
+      "submitMS": 296,
+      "faces": 431378,
+      "instances": 22885,
+      "near": [],
+      "proxy": 573,
+      "trees": 5430,
+      "assets": {},
+      "readSeconds": 10.277,
+      "rawRGB": "7a346ecb92b4836334881ea13e399f54f5c1fd861731315436c3cea52b3a8b26"
+    },
+    "D4": {
+      "id": 11,
+      "cam": 4,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        -357.00000000000006,
+        77,
+        -857
+      ],
+      "focus": [
+        -292,
+        -24,
+        -247
+      ],
+      "reflected": true,
+      "calls": 61,
+      "triangles": 1377354,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 246,
+      "submitMS": 276,
+      "faces": 502186,
+      "instances": 21415,
+      "near": [],
+      "proxy": 706,
+      "trees": 1831,
+      "assets": {},
+      "readSeconds": 7.847,
+      "rawRGB": "41d4eedf6ef225f6624e8b9d442c74c8f091aaf3d43ed7eb78fdf6c6e24a4be0"
+    },
+    "F4": {
+      "id": 12,
+      "cam": 4,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        -357.00000000000006,
+        77,
+        -857
+      ],
+      "focus": [
+        -292,
+        -24,
+        -247
+      ],
+      "reflected": true,
+      "calls": 55,
+      "triangles": 1115052,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 227,
+      "submitMS": 245,
+      "faces": 415004,
+      "instances": 15609,
+      "near": [],
+      "proxy": 706,
+      "trees": 1831,
+      "assets": {},
+      "readSeconds": 5.305,
+      "rawRGB": "b2cebacf002ea98d0d3dd5705a38f8b6a02a9d0e1506c1b164c751e2bf70f438"
+    },
+    "F5": {
+      "id": 13,
+      "cam": 5,
+      "mode": "far",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        -497.00000000000006,
+        942,
+        1213
+      ],
+      "focus": [
+        10,
+        24,
+        -369
+      ],
+      "reflected": true,
+      "calls": 54,
+      "triangles": 1603164,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 341,
+      "submitMS": 364,
+      "faces": 643188,
+      "instances": 40421,
+      "near": [],
+      "proxy": 1709,
+      "trees": 11040,
+      "assets": {},
+      "readSeconds": 8.071,
+      "rawRGB": "c6a0f94669a546d49997f7495961f51320cc59566ac2d6be6d2d025341995067"
+    },
+    "D5": {
+      "id": 14,
+      "cam": 5,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        1152,
+        720
+      ],
+      "eye": [
+        -497.00000000000006,
+        942,
+        1213
+      ],
+      "focus": [
+        10,
+        24,
+        -369
+      ],
+      "reflected": true,
+      "calls": 54,
+      "triangles": 1603164,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 247,
+      "submitMS": 265,
+      "faces": 643188,
+      "instances": 40421,
+      "near": [],
+      "proxy": 1709,
+      "trees": 11040,
+      "assets": {},
+      "readSeconds": 10.423,
+      "rawRGB": "c6a0f94669a546d49997f7495961f51320cc59566ac2d6be6d2d025341995067"
+    },
+    "portrait": {
+      "id": 16,
+      "cam": 0,
+      "mode": "detail",
+      "time": 2,
+      "frame": [
+        390,
+        844
+      ],
+      "eye": [
+        11.900000000000002,
+        5.08,
+        -27.549999999999997
+      ],
+      "focus": [
+        -3,
+        6.65,
+        -32.92
+      ],
+      "reflected": false,
+      "calls": 128,
+      "triangles": 1697736,
+      "textureCount": 54,
+      "meshCount": 67,
+      "setupMS": 674,
+      "submitMS": 703,
+      "faces": 927669,
+      "instances": 22926,
+      "near": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "proxy": 641,
+      "trees": 4094,
+      "assets": {
+        "a97": 15,
+        "a7": 15,
+        "a56": 15,
+        "a73": 46,
+        "a131": 46,
+        "a23": 58,
+        "a35": 19,
+        "a80": 6,
+        "a136": 6,
+        "a68": 4,
+        "a2": 4,
+        "a49": 4,
+        "l": 3,
+        "a85": 6,
+        "a145": 6,
+        "b": 11,
+        "t": 12,
+        "p": 9
+      },
+      "readSeconds": 11.853,
+      "rawRGB": "f11c8b49eaaadcf3f0f4cb078b6dcc863092adc6db34a93fc4a1d3229f9b40b1"
+    }
+  },
+  "diff": {
+    "0": {
+      "pixels": 515342,
+      "over8": 472241,
+      "avg": 28.5338,
+      "high80Rows": 52802,
+      "px": 829440
+    },
+    "1": {
+      "pixels": 129138,
+      "over8": 123926,
+      "avg": 8.4096,
+      "high80Rows": 0,
+      "px": 829440
+    },
+    "wave": {
+      "pixels": 116946,
+      "over8": 62010,
+      "avg": 2.2222,
+      "high80Rows": 0,
+      "px": 829440
+    },
+    "reset": {
+      "pixels": 0,
+      "over8": 0,
+      "avg": 0.0,
+      "high80Rows": 0,
+      "px": 829440
+    },
+    "2": {
+      "pixels": 244281,
+      "over8": 240283,
+      "avg": 12.902,
+      "high80Rows": 12418,
+      "px": 829440
+    },
+    "3": {
+      "pixels": 6889,
+      "over8": 20,
+      "avg": 0.0116,
+      "high80Rows": 0,
+      "px": 829440
+    },
+    "4": {
+      "pixels": 52957,
+      "over8": 32100,
+      "avg": 0.9497,
+      "high80Rows": 0,
+      "px": 829440
+    },
+    "5": {
+      "pixels": 0,
+      "over8": 0,
+      "avg": 0.0,
+      "high80Rows": 0,
+      "px": 829440
+    }
+  },
+  "images": {
+    "D0": "c83e1f94dcf5fd389b30f82ce9557c2232f0434a5d6b801018c6b87374049067",
+    "desk": "9a0c5b03861ab270bdabce169d86766692e3a1c431afa8ce339bbfb5786879e9",
+    "F0": "a868b78ec68806b40e06aac6fd4893aa3f0a94d14eb279e93fcaec985776bf2c",
+    "F1": "42e608a9b68dd9eb8a72839c51be7ae29345bfb2835c5e62b871be9c063ea5e4",
+    "D1": "c4dcdf3d91677bd4a54b94fe373bda5d8f00a031ef056ba80780b031cc345657",
+    "water": "bd060bd2aa435825ca340640349e61d02308768ea359381a1c16154af50c7794",
+    "D2": "a206f7290ddbc831319120063c9c6f93d8580bc1c8631411fb97a565ca80a885",
+    "F2": "eb2bd40cbdc5a6fb9dbac9db917c505bc3b4770078081c7889bbb1b02b559aac",
+    "F3": "5237eac8b087bc2839656778bc62f924e90474a7d14ebecafa662bc5017edaa2",
+    "D3": "6f98f72402dfdc242b48dedd06edf917e913d4cada3cfc373aa3795d1b48059d",
+    "D4": "b698a28f4727cf60ec3ebf39725c55dbaeeaed19bb083459cf0c4041fdaf9b77",
+    "F4": "f50eaca271504206e197790b72cb5d27cbf80f87125bb32a359ca604696e4ce2",
+    "D5": "ce4a9c056864d150a2bb67e63e1ac74c4172bab741e063f4554b12dcea4b6d51",
+    "mobile": "28e7290654e9ab535edd522d80c013cb98119ad458e082501adf740341346689"
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "400000 100000",
+  "sha": "1f17d9634b1b3a6219c37b3967d57db5e88883a469232b6189dab1c86d0c9e90",
+  "chromium": "156.0.8078.79",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "plan": {
+    "types": {
+      "quay": 40,
+      "old": 612,
+      "hill": 1057
+    },
+    "total": 1709,
+    "envelope": [
+      -1013.974,
+      32,
+      1014.1194081084989,
+      1144.4833332058042
+    ],
+    "minSide": 3.4832614904455568,
+    "minLane": 5.117819388397038,
+    "minBetween": 0.0519999999999996,
+    "overlap": 0,
+    "footSamples": 18799,
+    "bad": 0,
+    "slopeSeam": 9.769962616701378e-15,
+    "levels": [
+      [
+        0,
+        3.2
+      ],
+      [
+        11,
+        3.2
+      ],
+      [
+        25,
+        3.2
+      ],
+      [
+        99,
+        3.2
+      ],
+      [
+        113,
+        3.2
+      ],
+      [
+        187,
+        3.2
+      ],
+      [
+        201,
+        3.2
+      ],
+      [
+        275,
+        3.2
+      ],
+      [
+        289,
+        3.2
+      ],
+      [
+        363,
+        3.2
+      ],
+      [
+        377,
+        3.2
+      ],
+      [
+        451,
+        8.8
+      ],
+      [
+        465,
+        8.8
+      ],
+      [
+        539,
+        17.3
+      ],
+      [
+        553,
+        17.3
+      ],
+      [
+        627,
+        24.6
+      ],
+      [
+        641,
+        24.6
+      ],
+      [
+        715,
+        34.8
+      ],
+      [
+        729,
+        34.8
+      ],
+      [
+        803,
+        42.599999999999994
+      ],
+      [
+        817,
+        42.599999999999994
+      ],
+      [
+        891,
+        52.39999999999999
+      ],
+      [
+        905,
+        52.39999999999999
+      ],
+      [
+        979,
+        62.79999999999999
+      ],
+      [
+        993,
+        62.79999999999999
+      ],
+      [
+        1067,
+        70.49999999999999
+      ],
+      [
+        1081,
+        70.49999999999999
+      ],
+      [
+        1155,
+        77.19999999999999
+      ],
+      [
+        1169,
+        77.19999999999999
+      ]
+    ],
+    "water": 0,
+    "marina": {
+      "piers": 8,
+      "boats": 96,
+      "hullPier": 1.9310986566873507,
+      "hullHull": 3.641388079759201,
+      "walkClear": 5.985981548720252,
+      "deckClear": 8.446512732710277,
+      "topStep": 3.36,
+      "stepRise": 0.16374999999999998,
+      "walkDatum": 1.395
+    }
+  },
+  "passed": true,
+  "independent": {
+    "pairs": 1459486,
+    "overlap": 0,
+    "minSideWallM": 0.0519999999999996,
+    "frontGroundErrorM": 2.842170943040401e-14,
+    "backAboveBaseM": 0.0,
+    "maxPlinthM": 2.1078378378378417,
+    "floorMinMax": {
+      "quay": [
+        3,
+        3
+      ],
+      "old": [
+        3,
+        14
+      ],
+      "hill": [
+        1,
+        3
+      ]
+    },
+    "rise": 74.0,
+    "maxGradePercent": 14.054,
+    "resources": {
+      "entryBytes": 9621958,
+      "artJSONBytes": 8899241,
+      "threeBytes": 669884,
+      "webpCount": 26,
+      "webpTotalBytes": 5280210,
+      "webpRGBA8DecodedBytes": 109051904,
+      "maxSize": [
+        1024,
+        1024
+      ],
+      "vertexIndexPackedBytes": 1390578,
+      "vertexIndexBytes": 3130892,
+      "sourceGeometryTriangles": 89201
+    }
+  },
+  "method": "Headless Chromium, local HTTP from extracted copy, offline on load. Timed from action to WebGL readPixels, D0 includes browser launch. JPEG captured after lossless RGB readback. Forced far and default share pose, viewport and phase. Calls include shadow and optional reflection. Step reuses mirror, counts inherited from initial render."
+}

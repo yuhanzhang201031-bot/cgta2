@@ -1,0 +1,7 @@
+PASS server keeps the flown path during a cobra - nose up to 101° off the path, server path error 0.00°
+PASS other players receive the velocity in the snapshot - 140 of 140 snapshots
+PASS other players receive the nozzle angles (thrust vectoring art) - 140 snapshots, client nozzle up to 12.7°, snapshot up to 12.7°
+PASS older 18-field client still accepted
+PASS forged velocity capped - 969 m/s ≤ 969
+all checks passed
+exit 0

@@ -1,0 +1,3 @@
+4 glows, 2 with NaN positions
+bounding radius NaN
+FAIL

@@ -1,0 +1,16 @@
+air pacific 829 38519e54b17ce698289d spitfire refused
+air desert 829 44c16ffca079a7b0422e spitfire refused
+air alpine 830 52c061e9be947e51663e spitfire refused
+air metro 829 a8dd7afab4b1e30c12f9 spitfire refused
+combined pacific 830 ebf8848ec050720cc87f spitfire refused
+combined desert 830 ab29bef59caf24027979 spitfire refused
+combined alpine 829 ccacd3e101c7a9c5c241 spitfire refused
+combined metro 830 674ae0641c17e146cd60 spitfire refused
+ground pacific 828 2389a29026ffe6c7660f spitfire refused
+ground desert 828 3284512eeb8e7901dbea spitfire refused
+ground alpine 828 5b56f25d214f27665190 spitfire refused
+ground metro 828 822eff4af3724235b87f spitfire refused
+naval pacific 828 913ea8f66f5adb9d6536 spitfire refused
+naval desert 828 2ee6615b8e3bff535b4e spitfire refused
+naval alpine 828 bdd7717e33ba2dd642c3 spitfire refused
+naval metro 828 1509c3b584d0099f0837 spitfire refused

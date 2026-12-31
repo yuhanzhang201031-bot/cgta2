@@ -1,0 +1,42 @@
+diff --git a/src/shared/ai.ts b/src/shared/ai.ts
+index ae9e4a9..fcc0bb7 100644
+--- a/src/shared/ai.ts
++++ b/src/shared/ai.ts
+@@ -437,10 +437,10 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+   if (tAir) {
+     if (d < 1100 && offNose < 0.06 + (1 - skill) * 0.04) press(b, 0), (b.trig |= 1); // guns: held
+     // which missile suits the range and what the radar holds (airRadar.ts); none: guns selected, bay doors shut
+-    const pick = botMissile(m, e, tgt, d, offNose), use = pick.slot;
++    const pick = botMissile(m, e, tgt, d, offNose, skill), use = pick.slot;
+     b.ws = use >= 0 ? use : 0;
+     if (use >= 0) {
+-      if (pick.fire && b.fireCd[use] <= 0 && !m.miss.some((ms) => ms.shooter === e.id && ms.target === tgt.id)) { press(b, use); b.fireCd[use] = 6 - skill * 3; }
++      if (pick.fire && b.fireCd[use] <= 0 && !m.miss.some((ms) => ms.shooter === e.id && ms.target === tgt.id)) { press(b, use); for (let k = 0; k < b.fireCd.length; k++) b.fireCd[k] = Math.max(b.fireCd[k] ?? 0, 16 - skill * 9); }
+     }
+   } else if (agm >= 0 && e.wpn[agm].ammo > 0) {
+     b.ws = agm;
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+index 3502050..8e42443 100644
+--- a/src/shared/airRadar.ts
++++ b/src/shared/airRadar.ts
+@@ -202,7 +202,7 @@ export function launchTarget(m: Match, e: Ent, sp: MissileSpec): number {
+   return supports(m, e, t.id, sp.aam!.kind !== 'arh') ? t.id : -1;
+ }
+ /** 电脑飞行员现在该用哪枚空空导弹：先射程外的雷达弹，再近距红外弹；没有合适的就是 -1（弹舱门关着） */
+-export function botMissile(m: Match, e: Ent, t: Ent, d: number, offNose: number): { slot: number; fire: boolean } {
++export function botMissile(m: Match, e: Ent, t: Ent, d: number, offNose: number, skill = 0.5): { slot: number; fire: boolean } {
+   const s = senseOf(e), half = m.w.half;
+   let best = -1, fire = false, score = -1;
+   e.wpn.forEach((w, i) => {
+@@ -210,9 +210,9 @@ export function botMissile(m: Match, e: Ent, t: Ent, d: number, offNose: number)
+     if (sl.kind !== 'missile' || !sl.missile.aam || w.ammo <= 0) return;
+     const sp = aamFor(sl.missile, half), info = sp.aam!, ir = info.kind === 'ir';
+     if (d < Math.max(info.min * 1.5, ir ? 0 : 1200)) return;
+-    // 射程打个折：目标会躲，追着打更短
++    // 射程打个折：目标会躲，追着打更短；水平高的敢打得更远
+     const tail = tailOn(t, (t.s.x - e.s.x) / d, (t.s.y - e.s.y) / d, (t.s.z - e.s.z) / d);
+-    if (d > sp.range * (tail > 0.3 ? 0.55 : 0.8) || !ignites(e, sp)) return;
++    if (d > sp.range * (tail > 0.3 ? 0.4 + 0.2 * skill : 0.5 + 0.35 * skill) || !ignites(e, sp)) return;
+     if (!ir && s.contacts.get(t.id)?.state !== 2) return;
+     if (ir && (offNose > info.look * 1.3 || (info.rear && tail < 0.35))) return;
+     const k = (ir ? (d < 3000 ? 2 : 1) : d > 2500 ? 2 : 0.8) + (info.kind === 'arh' ? 0.3 : 0) + info.year * 1e-4;

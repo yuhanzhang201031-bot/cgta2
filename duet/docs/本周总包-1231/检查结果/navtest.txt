@@ -1,0 +1,10 @@
+pacific  36 routes spawn -> capture point: mean 6.6 ms, worst 39.2 ms, 6% longer than a straight line
+desert   36 routes spawn -> capture point: mean 3.4 ms, worst 26.1 ms, 5% longer than a straight line
+alpine   48 routes spawn -> capture point: mean 6.3 ms, worst 86.8 ms, 18% longer than a straight line
+metro    48 routes spawn -> capture point: mean 4.0 ms, worst 30.0 ms, 9% longer than a straight line
+pacific  240 s battle: bots that lived 2 min got a median 2313 / 2740 m from spawn (team 0 / 1); 262 route searches, 0 without a route, 1.2 ms of search per second of play, slowest 23.4 ms; captured 2/3
+desert   240 s battle: bots that lived 2 min got a median 2407 / 2387 m from spawn (team 0 / 1); 265 route searches, 0 without a route, 1.8 ms of search per second of play, slowest 23.6 ms; captured 3/3
+alpine   240 s battle: bots that lived 2 min got a median 1815 / 2444 m from spawn (team 0 / 1); 251 route searches, 0 without a route, 2.3 ms of search per second of play, slowest 75.6 ms; captured 3/4
+metro    240 s battle: bots that lived 2 min got a median 3668 / 3319 m from spawn (team 0 / 1); 252 route searches, 0 without a route, 1.4 ms of search per second of play, slowest 12.6 ms; captured 3/4
+PASS: routes exist and stay on passable ground; bots leave their spawn on every map
+exit 0

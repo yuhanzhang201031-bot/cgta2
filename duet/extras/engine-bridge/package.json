@@ -1,0 +1,13 @@
+{
+  "name": "steel-horizon-engine-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Adapter layer between the new gameplay core (../engine-core) and the V165 client/server protocol",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  }
+}

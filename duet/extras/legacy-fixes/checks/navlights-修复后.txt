@@ -1,0 +1,3 @@
+2 glows, 0 with NaN positions
+bounding radius 36.46457185237064
+PASS

@@ -1,0 +1,1028 @@
+{
+  "dateUTC": "2026-12-26",
+  "method": "GitHub 仓库名或描述检索。各机首轮最多 10 条，补充轮最多 6 条。候选筛选依据为型号、外壳来源及许可范围、是否有明显提升。结果有限，空列表不表示不存在。所有检索结果仅供溯源，不参与构建。未取用第三方模型、贴图或外部代码。只查仓库结果、许可文件和说明中的许可线索。",
+  "source": {
+    "name": "Wings-of-Peace-Merged-Source.zip",
+    "version": 0,
+    "bytes": 21972211,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "libraryId": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+    "fileId": "file_00000000a7c09211ba12b1843fbc60a1"
+  },
+  "records": [
+    {
+      "id": "mig15",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig15",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig15 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "MiG-15 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-15%203d%20model"
+        },
+        {
+          "query": "MiG-15 Flightgear",
+          "results": [
+            "Rudolf339/MiG-15"
+          ],
+          "url": "https://github.com/search?type=repositories&q=MiG-15%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig17",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig17",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig17 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "MiG-17 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-17%203d%20model"
+        },
+        {
+          "query": "MiG-17 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-17%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig19",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig19",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig19 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "MiG-19 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-19%203d%20model"
+        },
+        {
+          "query": "MiG-19 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-19%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig21",
+      "sourcePath": "src/client/ext/newjets/specs.js#mig21",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig21 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "MiG-21 3d model",
+          "results": [
+            "SumitM0703/iaf-aircraft-universe"
+          ],
+          "url": "https://github.com/search?type=repositories&q=MiG-21%203d%20model"
+        },
+        {
+          "query": "MiG-21 Flightgear",
+          "results": [
+            "l0k1/MiG-21bis",
+            "colingeniet/MiG-21bis",
+            "Rudolf339/MiG-21bis",
+            "wkitty42/MiG-21bis",
+            "seanwallawalla/L0K1_MiG-21Bis",
+            "NikolaiVChr/MiG-21bis"
+          ],
+          "url": "https://github.com/search?type=repositories&q=MiG-21%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig23",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig23",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig23 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "MiG-23 3d model",
+          "results": [
+            "MightyHasu/mig23catalog"
+          ],
+          "url": "https://github.com/search?type=repositories&q=MiG-23%203d%20model"
+        },
+        {
+          "query": "MiG-23 Flightgear",
+          "results": [
+            "KilledJ3ff/MiG-23MLD-Valhalla-Edition"
+          ],
+          "url": "https://github.com/search?type=repositories&q=MiG-23%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig25",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig25",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig25 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "MiG-25 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-25%203d%20model"
+        },
+        {
+          "query": "MiG-25 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-25%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "mig27",
+      "sourcePath": "src/client/ext/coldwar/specs.js#mig27",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#mig27 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "MiG-27 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-27%203d%20model"
+        },
+        {
+          "query": "MiG-27 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=MiG-27%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su7",
+      "sourcePath": "src/client/ext/coldwar/specs.js#su7",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su7 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Su-7 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-7%203d%20model"
+        },
+        {
+          "query": "Su-7 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-7%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su9",
+      "sourcePath": "src/client/ext/coldwar/specs.js#su9",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su9 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Su-9 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-9%203d%20model"
+        },
+        {
+          "query": "Su-9 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-9%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su15",
+      "sourcePath": "src/client/ext/coldwar/specs.js#su15",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su15 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Su-15 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-15%203d%20model"
+        },
+        {
+          "query": "Su-15 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-15%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su17",
+      "sourcePath": "src/client/ext/coldwar/specs.js#su17",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su17 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Su-17 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-17%203d%20model"
+        },
+        {
+          "query": "Su-17 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-17%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su24",
+      "sourcePath": "src/client/ext/coldwar/specs.js#su24",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su24 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Su-24 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-24%203d%20model"
+        },
+        {
+          "query": "Su-24 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-24%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "su25",
+      "sourcePath": "src/client/ext/newjets/specs.js#su25",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#su25 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "Su-25 3d model",
+          "results": [
+            "Silencer1253/SU25A-PHONE-NAV"
+          ],
+          "url": "https://github.com/search?type=repositories&q=Su-25%203d%20model"
+        },
+        {
+          "query": "Su-25 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Su-25%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "yak38",
+      "sourcePath": "src/client/ext/coldwar/specs.js#yak38",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#yak38 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "Yak-38 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Yak-38%203d%20model"
+        },
+        {
+          "query": "Yak-38 Flightgear",
+          "results": [
+            "Sky4Viper/Yak-38"
+          ],
+          "url": "https://github.com/search?type=repositories&q=Yak-38%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "tu128",
+      "sourcePath": "src/client/ext/coldwar/specs.js#tu128",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#tu128 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "Tu-128 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Tu-128%203d%20model"
+        },
+        {
+          "query": "Tu-128 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=Tu-128%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f86",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f86",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f86 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-86 3d model",
+          "results": [
+            "alvart-98/Autonomous-Navigation-F-86-Sabre",
+            "y316284799/Autonomous-Navigation-F-86-Sabre"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-86%203d%20model"
+        },
+        {
+          "query": "F-86 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-86%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f100",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f100",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f100 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-100 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-100%203d%20model"
+        },
+        {
+          "query": "F-100 Flightgear",
+          "results": [
+            "FlightGearRepublic/FG-1000",
+            "alexeijd/F-100",
+            "sdk2035/FG-1000",
+            "ZorkaA/FG-1000",
+            "Megaf/FG-1000",
+            "WingAirVA/FG-1000"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-100%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f101",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f101",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f101 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-101 3d model",
+          "results": [
+            "alan-papabo/flat-10136-walkthrough"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-101%203d%20model"
+        },
+        {
+          "query": "F-101 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-101%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f102",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f102",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f102 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-102 3d model",
+          "results": [
+            "anggifrdy/Tugas-Akhir-Anggi-Faradyba-10222075"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-102%203d%20model"
+        },
+        {
+          "query": "F-102 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-102%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f104",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f104",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f104 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-104 3d model",
+          "results": [
+            "tejasl-portfolio/F104-lateral-directional"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-104%203d%20model"
+        },
+        {
+          "query": "F-104 Flightgear",
+          "results": [
+            "Megaf/F-104"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-104%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f105",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f105",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f105 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "F-105 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-105%203d%20model"
+        },
+        {
+          "query": "F-105 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-105%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f106",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f106",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f106 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "F-106 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-106%203d%20model"
+        },
+        {
+          "query": "F-106 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-106%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f111",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f111",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f111 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-111 3d model",
+          "results": [
+            "anthony921103/Robot-3D-Model-Fusion-1110605"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-111%203d%20model"
+        },
+        {
+          "query": "F-111 Flightgear",
+          "results": [
+            "Lachlan-Eggins/F-111C",
+            "Marsdolphin/F-111C"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-111%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f8",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f8 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-8 Crusader 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-8%20Crusader%203d%20model"
+        },
+        {
+          "query": "F-8 Flightgear",
+          "results": [
+            "HykiEpRwzEue02513/flightgear-cockpit-fdm-83519"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-8%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "sourcePath": "src/client/ext/coldwar/specs.js#a4",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#a4 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "A-4 Skyhawk 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=A-4%20Skyhawk%203d%20model"
+        },
+        {
+          "query": "A-4 Flightgear",
+          "results": [
+            "MV-DP/A-4K",
+            "FGMEMBERS/A-4K",
+            "davidbend/Ass4-AP2",
+            "SplitDecision/A-4K"
+          ],
+          "url": "https://github.com/search?type=repositories&q=A-4%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "sourcePath": "src/client/ext/coldwar/specs.js#a6",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#a6 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "A-6 Intruder 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=A-6%20Intruder%203d%20model"
+        },
+        {
+          "query": "A-6 Flightgear",
+          "results": [
+            "Rudolf339/A-6E",
+            "Nehal-aditya/flightgear-arm64",
+            "Rudolf339/A-6E-assets",
+            "ZorkaA/A-6E",
+            "sdk2035/A-6E",
+            "ss-hegde/Aircraft-6DOF-Simulation"
+          ],
+          "url": "https://github.com/search?type=repositories&q=A-6%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "sourcePath": "src/client/ext/coldwar/specs.js#a7",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#a7 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "A-7 Corsair 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=A-7%20Corsair%203d%20model"
+        },
+        {
+          "query": "A-7 Flightgear",
+          "results": [
+            "SP-LWD/parrott-airlines-738YV-flightgear",
+            "D-FGFS/AXB-738",
+            "FGMEMBERS/ATR-72-500",
+            "dogsaysmoo/ATR-72-500",
+            "YoRyan/FlightGear-ATR-72-500",
+            "Merlion-Aircraft/ATR-72-500"
+          ],
+          "url": "https://github.com/search?type=repositories&q=A-7%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "yf12",
+      "sourcePath": "src/client/ext/coldwar/specs.js#yf12",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#yf12 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "YF-12 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=YF-12%203d%20model"
+        },
+        {
+          "query": "YF-12 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=YF-12%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "yf23",
+      "sourcePath": "src/client/ext/coldwar/specs.js#yf23",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#yf23 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "检索记录内未命中，基于 v0 自建。",
+      "search": [
+        {
+          "query": "YF-23 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=YF-23%203d%20model"
+        },
+        {
+          "query": "YF-23 Flightgear",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=YF-23%20Flightgear"
+        }
+      ]
+    },
+    {
+      "id": "f20",
+      "sourcePath": "src/client/ext/coldwar/specs.js#f20",
+      "priorAuthor": "用户提供的 v0 项目，原外观未逐项标明个人作者",
+      "modification": "E9 自建外形控制点与程序化表面，保留 v0 美术来源",
+      "author": "《和平之翼》E9（本次制作）",
+      "sourceURL": "本地 portraits.js#f20 + shell.js + surface.js",
+      "license": "保留底稿权利归属，未新增第三方模型许可，未授予底稿额外许可",
+      "obligations": "继续保留 v0 原有通知和许可证。无新外部模型引起的附加义务。",
+      "decision": "未确认有可单独授权且明显优于现有机体的外壳。保留原 ID，自建。",
+      "search": [
+        {
+          "query": "F-20 Tigershark 3d model",
+          "results": [],
+          "url": "https://github.com/search?type=repositories&q=F-20%20Tigershark%203d%20model"
+        },
+        {
+          "query": "F-20 Flightgear",
+          "results": [
+            "franck-vmd/Boeing-777-Flightgear-2048HDR",
+            "franck-vmd/Boeing-777-Flightgear-2048",
+            "FlywardAero/flightgear-202502",
+            "furax3306/CitationX_fgfs_2020",
+            "sdk2035/Boeing-777-Flightgear-2048HDR"
+          ],
+          "url": "https://github.com/search?type=repositories&q=F-20%20Flightgear"
+        }
+      ]
+    }
+  ],
+  "screened": [
+    {
+      "owner": "Rudolf339",
+      "repo": "Rudolf339/MiG-15",
+      "url": "https://github.com/Rudolf339/MiG-15",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 2 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "url": "https://github.com/Rudolf339/MiG-15/blob/master/COPYING",
+          "sha": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e",
+          "match": [
+            "\t\t    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 1989, 1991 Free Software Foundation, Inc."
+          ]
+        }
+      ],
+      "decision": "无法从仓库许可文本确认单独外壳作者、外观依赖与独立许可范围",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "l0k1",
+      "repo": "l0k1/MiG-21bis",
+      "url": "https://github.com/l0k1/MiG-21bis",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "未确认",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "README.md",
+          "reason": "NOT_FOUND"
+        }
+      ],
+      "decision": "许可页未核实",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "KilledJ3ff",
+      "repo": "KilledJ3ff/MiG-23MLD-Valhalla-Edition",
+      "url": "https://github.com/KilledJ3ff/MiG-23MLD-Valhalla-Edition",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 3 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/KilledJ3ff/MiG-23MLD-Valhalla-Edition/blob/main/LICENSE",
+          "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "match": [
+            "                    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>",
+            " of this license document, but changing it is not allowed."
+          ]
+        }
+      ],
+      "decision": "MLD 与底稿 ML 不是相同版本，单独外壳权属未核实",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "Sky4Viper",
+      "repo": "Sky4Viper/Yak-38",
+      "url": "https://github.com/Sky4Viper/Yak-38",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 3 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Sky4Viper/Yak-38/blob/main/LICENSE",
+          "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "match": [
+            "                    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>",
+            " of this license document, but changing it is not allowed."
+          ]
+        }
+      ],
+      "decision": "未核实机身外壳的独立来源链",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "alexeijd",
+      "repo": "alexeijd/F-100",
+      "url": "https://github.com/alexeijd/F-100",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "README 标注 CC BY-NC-SA，版本未确认",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/alexeijd/F-100/blob/main/README.md",
+          "sha": "d3897cffdb4641f00c1b6fb9c372c6bc3f34888b",
+          "match": [
+            "Licence: Creative Commons, Non Commercial, Share Alike (CC-BY-NC-SA) "
+          ]
+        }
+      ],
+      "decision": "含非商业限制，且无证据显示对现有型号有足够优势",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "Megaf",
+      "repo": "Megaf/F-104",
+      "url": "https://github.com/Megaf/F-104",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "README 标注 GPL 2",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Megaf/F-104/blob/main/README.md",
+          "sha": "8ec24a1a42956cd471a35d558880f91b4ff3d951",
+          "match": [
+            "# License",
+            "GNU General Public License v2.0 (check the [LICENSE.MD](https://github.com/Megaf/F-104/blob/main/LICENSE.md))"
+          ]
+        }
+      ],
+      "decision": "模型版本、材质作者和外壳许可范围未核实",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "Lachlan-Eggins",
+      "repo": "Lachlan-Eggins/F-111C",
+      "url": "https://github.com/Lachlan-Eggins/F-111C",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "未确认",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "README.md",
+          "reason": "NOT_FOUND"
+        }
+      ],
+      "decision": "C 与现有 F 版不同，未核实许可",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "MV-DP",
+      "repo": "MV-DP/A-4K",
+      "url": "https://github.com/MV-DP/A-4K",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 2 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/MV-DP/A-4K/blob/master/LICENSE",
+          "sha": "23cb790338e191e29205d6f4123882c0583ef8eb",
+          "match": [
+            "                    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 1989, 1991 Free Software Foundation, Inc., <http://fsf.org/>"
+          ]
+        }
+      ],
+      "decision": "K 与目标 E 版不同",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "Rudolf339",
+      "repo": "Rudolf339/A-6E-assets",
+      "url": "https://github.com/Rudolf339/A-6E-assets",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 2 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Rudolf339/A-6E-assets/blob/master/LICENSE",
+          "sha": "e1b31b5e7b4505c568470e30e9f14f8e5b5c8bdd",
+          "match": [
+            "                    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 1989, 1991 Free Software Foundation, Inc.,"
+          ]
+        }
+      ],
+      "decision": "分立资源库与外壳来源对应关系未核实",
+      "obligations": "未引入，不产生附加分发义务。"
+    },
+    {
+      "owner": "Rudolf339",
+      "repo": "Rudolf339/A-6E",
+      "url": "https://github.com/Rudolf339/A-6E",
+      "author": "独立外壳作者未核实，仓库所有者见 owner",
+      "licenseClue": "GPL 2 许可文本",
+      "probe": [
+        {
+          "path": "LICENSE",
+          "reason": "NOT_FOUND"
+        },
+        {
+          "path": "COPYING",
+          "url": "https://github.com/Rudolf339/A-6E/blob/master/COPYING",
+          "sha": "d60c31a97a544b53039088d14fe9114583c0efc3",
+          "match": [
+            "\t\t    GNU GENERAL PUBLIC LICENSE",
+            " Copyright (C) 1989, 1991 Free Software Foundation, Inc."
+          ]
+        }
+      ],
+      "decision": "未核实完整贴图、作者和独立外壳来源链",
+      "obligations": "未引入，不产生附加分发义务。"
+    }
+  ],
+  "additional": [
+    {
+      "repo": "SumitM0703/iaf-aircraft-universe",
+      "path": "LICENSE",
+      "status": 404
+    },
+    {
+      "repo": "MightyHasu/mig23catalog",
+      "path": "LICENSE",
+      "status": 404
+    }
+  ],
+  "webCheck": [
+    "site:github.com \"MiG-15\" \"F-86\" 3D model gltf license CC-BY CC0 aircraft art",
+    "site:github.com \"MiG-23\" \"MiG-21\" or \"YF-23\" or \"A-6 Intruder\" 3D glb aircraft models license CC0 CC-BY",
+    "site:github.com \"Cold War\" military airplane models 3d creative commons license model assets free glTF"
+  ],
+  "notSelected": [
+    "https://github.com/FGMEMBERS-NONGPL/F-5E",
+    "https://github.com/linuxgurugamer/HumanStuff",
+    "https://github.com/ysangkok/sabre"
+  ]
+}

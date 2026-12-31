@@ -1,0 +1,42 @@
+{
+  "ka27": {
+    "uid": "0ffe5e991aca48efacb178e39e495eb7",
+    "name": "Kamov Ka-27",
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/7c23a1ba438d4306920229c12afcb5f9",
+      "label": "CC0 Public Domain",
+      "fullName": "CC0 Public Domain",
+      "requirements": "Credit is not mandatory. Commercial use is allowed.",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "slug": "cc0"
+    },
+    "uri": "https://api.sketchfab.com/v3/models/0ffe5e991aca48efacb178e39e495eb7",
+    "faceCount": 116609,
+    "publishedAt": "2026-12-09T12:24:14.760622",
+    "author": "mgg8",
+    "authorPage": "https://sketchfab.com/mgg8",
+    "downloadPage": "https://airmuseums.co.uk/hangar/kamov-ka-27",
+    "original": "https://airmuseums.co.uk/models/aircraft/kamov-ka-27.glb",
+    "sha256": "7da37098b631669055af0dbad6a67d9652211d5ec8e052470cb08e6bee536768"
+  },
+  "mh60r": {
+    "uid": "bc3016ba639043b7b354544625c94348",
+    "name": "Sikorsky MH-60R Seahawk — 166563",
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/7c23a1ba438d4306920229c12afcb5f9",
+      "label": "CC0 Public Domain",
+      "fullName": "CC0 Public Domain",
+      "requirements": "Credit is not mandatory. Commercial use is allowed.",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "slug": "cc0"
+    },
+    "uri": "https://api.sketchfab.com/v3/models/bc3016ba639043b7b354544625c94348",
+    "faceCount": 227806,
+    "publishedAt": "2026-12-09T13:38:11.501652",
+    "author": "mgg8",
+    "authorPage": "https://sketchfab.com/mgg8",
+    "downloadPage": "https://airmuseums.co.uk/hangar/sikorsky-mh-60r-seahawk",
+    "original": "https://airmuseums.co.uk/models/aircraft/sikorsky-mh-60r-seahawk.glb",
+    "sha256": "2fe56c77892da1fbac5056dc27240653f541af46d5feb1d993ed3ad87b5835e2"
+  }
+}

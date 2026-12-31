@@ -1,0 +1,18 @@
+{
+ "library": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+ "filename": "Wings-of-Peace-Merged-Source.zip",
+ "id": "file_00000000a7c09211ba12b1843fbc60a1",
+ "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+ "version": 0,
+ "reference_files": {
+  "dev/two-islands-500/land.ts": "e20e8aa55bd538a5e2261e2f18959b2cec156c34638f97084d93131042b69a23",
+  "dev/two-islands-500/view.ts": "f9c0d89856dc832a8aa56a357fbc80e7a81a1b9ba617f5691bd2405259252460",
+  "dev/scenery-counter/island-light.ts": "aaa6a4482af5c77cc5f659ba03b8c3f1bd5b0561969cb66cc73b28bb64bf8ced",
+  "src/shared/noise.ts": "f18201c8c01c93a11ca72866e2059244c6fbffbdd071cc336c737e99cac2efb8",
+  "src/client/render/big/scenery.ts": "c701a1d1d0b942368f9b472e1a0240e06d80d6cd6effcefaaca1472abd366ee2",
+  "src/client/render/water.ts": "35a1e7a5f5529d293ec85d9d7ddc0b419f244a7986a28c24a84823480a74f51c"
+ },
+ "selected": "Only the visual functions and snippets from dev/two-islands-500, island-light constants and noise math are compiled. Normalised into baseline.js. The full viewer and game were never launched. No shots were sourced from the original ZIP.",
+ "lines_view_art": "16,18-63 inclusive",
+ "art_ts_sha256": "c1550cd41180dd86812e2517e738fd79d14c93eef1179a12e8da46c4e8b00fae"
+}

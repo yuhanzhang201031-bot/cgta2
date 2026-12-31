@@ -1,0 +1,6 @@
+{
+  "name": "wings-of-peace-f7-art",
+  "private": true,
+  "type": "module",
+  "peerDependencies":{"three":"^0.186.1"}
+}

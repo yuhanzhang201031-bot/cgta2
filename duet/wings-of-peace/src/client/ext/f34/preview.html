@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>燕草坡 · Swallow Vale | 和平之翼 F34</title>
+<style>
+:root{color:#173f42;font:14px "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+body{background:#c6dee0;margin:0;overflow:hidden}
+canvas{display:block;outline:none;touch-action:none;cursor:grab;width:100vw;height:100dvh}
+canvas:active{cursor:grabbing}
+main,header,footer{position:absolute;pointer-events:none}
+main{inset:0}
+header,footer{left:3vw;right:3vw;display:flex;gap:12px;justify-content:space-between;align-items:start}
+header{top:max(22px,4vh)}
+footer{bottom:max(20px,4vh);align-items:end}
+h1{font:700 37px/1.25 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.12em;margin:0}
+#title{display:flex;align-items:center;gap:14px;color:#194e4d;text-shadow:0 1px 10px #fff9e6a8}
+#title div{display:grid;gap:5px}
+small{font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.22em}
+#title svg{width:54px;filter:drop-shadow(0 1px 3px #16395033)}
+.bar{display:flex;align-items:center;padding:5px;gap:3px;pointer-events:auto;border:1px solid #fff8e366;border-radius:15px;background:#fff8e8ed;box-shadow:0 5px 20px #21373524}
+button{border:0;outline-offset:3px;appearance:none;background:none;color:inherit;border-radius:10px;cursor:pointer;padding:9px 15px;font:inherit;white-space:nowrap;line-height:1.5}
+button:hover{background:#173f4210}
+button[aria-pressed=true]{color:#fff8e6;background:#184f4d}
+i{height:21px;border-left:1px solid #193c382f;margin:0 4px}
+#meta{display:grid;text-align:right;gap:8px;justify-items:end}
+output{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.09em;color:white;background:#173f42b0;padding:6px 10px;border-radius:8px}
+#detail button{padding:9px 12px}
+#note{position:absolute;left:3vw;bottom:calc(max(20px,4vh) + 62px);color:#fffef1;text-shadow:0 1px 5px #122626aa;font-size:12px;letter-spacing:.025em;background:#173f429c;border-radius:7px;padding:5px 10px}
+#reveal{position:absolute;right:18px;bottom:18px;background:#fff8e8cc;opacity:0}
+#reveal:hover,#reveal:focus-visible{opacity:1}
+@media(pointer:coarse){#reveal{opacity:.78}}
+[hidden]{display:none!important}
+#error{position:absolute;inset:30% 10%;text-align:center}
+@media(max-width:740px){
+  header{top:16px;left:14px;right:14px}
+  #title svg,#note{display:none}
+  #title h1{font-size:29px}
+  small{font-size:8px}
+  button,#detail button{font-size:13px;padding:8px 11px}
+  footer{flex-direction:column;align-items:center;bottom:max(14px,env(safe-area-inset-bottom));gap:8px}
+  output{font-size:10px}
+}
+@media(max-width:370px){button,#detail button{padding:7px 8px}#title h1{font-size:25px}}
+@media(max-height:510px){
+  #note,#title svg,output{display:none}
+  #title h1{font-size:24px}
+  footer{flex-direction:row;bottom:12px}
+  button,#detail button{padding:6px 9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<canvas aria-label="燕草坡三维布景，拖动环视，滚轮缩放，双击复位" tabindex="0"></canvas>
+<main>
+  <header>
+    <div id="title"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffe8ba"/><circle cx="32" cy="32" r="25" fill="#f8ae41"/><path d="M7 23 31 31 36 26 36 31 57 22 35 38 39 48 32 42 25 48 29 38Z" fill="#184f4d"/></svg>
+      <div><h1>燕草坡</h1><small>F34 &nbsp; SWALLOW VALE</small></div>
+    </div>
+    <div id="meta">
+      <div class="bar"><button id="light">切至斜阳</button><i></i><button id="base">看底景</button></div>
+      <output aria-live="polite"></output>
+    </div>
+  </header>
+  <div id="note">拖动环视　滚轮缩放　双击复位　H 隐藏面板</div>
+  <footer>
+    <nav class="bar" id="views" aria-label="取景">
+      <button data-view="0" aria-pressed="true">全景</button><button data-view="1">机库</button><button data-view="2">草跑道</button><button data-view="3">远眺</button>
+    </nav>
+    <div class="bar" id="detail" aria-label="细节层级">
+      <button data-lod="auto" aria-pressed="true">自动</button><i></i><button data-lod="0">近</button><button data-lod="1">中</button><button data-lod="2">远</button><i></i><button id="hide" aria-label="隐藏面板">净图</button>
+    </div>
+  </footer>
+</main>
+<button id="reveal" hidden>显示面板</button>
+<p id="error">请先运行 node src/client/ext/f34/preview.mjs 并打开输出的本地文件。</p>
+<!-- ART -->
+</body>
+</html>

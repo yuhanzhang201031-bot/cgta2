@@ -1,0 +1,35 @@
+import {Match} from '../src/shared/match';
+import {VEHICLES} from '../src/shared/vehicles';
+import {MAPS} from '../src/shared/maps';
+import {strict as assert} from 'node:assert';
+const m=new Match({name:'test',map:MAPS[0].id,mode:'air',objective:'capture',isPublic:false,maxPlayers:8,teamSize:8,bots:false,difficulty:'normal',timeLimit:900},()=>{});
+const f=m.addEnt(VEHICLES.f22,'veh',1,1,300,3000,300,0);
+const i=f.wpn.findIndex(w=>w.slot.kind==='missile'&&w.slot.missile.guidance==='radar');
+assert(i>=0);
+Object.assign(f.s,{speed:240,onGround:false,gear:false,sink:0});
+f.lockTarget=-1;f.lockProgress=0;
+const ammo=f.wpn[i].ammo;
+m.fireSlot(f,i,true,true,.025);
+assert.equal(f.wpn[i].ammo,ammo-1);
+const x=m.miss[0],y=x.y;
+assert.equal(x.target,-1);
+for(let j=0;j<13;j++)m.stepMissiles(.025);
+assert(x.age<0&&x.y<y-1.5&&x.speed===240);
+console.log('unlocked + clear',x.target,y-x.y,x.age,x.speed);
+for(let j=0;j<3;j++)m.stepMissiles(.025);
+assert(x.age>0&&x.speed>240);
+console.log('ignition',x.age,x.speed);
+import {stepAir,newState,forwardOf} from '../src/shared/physics';
+import {Vector3} from 'three';
+function pull(tvc:boolean,pitch:number){
+ const d={...VEHICLES.su35,tvc};const s=newState(d,450,3100,350,0);
+ Object.assign(s,{onGround:false,gear:false,thr:1,speed:d.stall!,sink:0});
+ const input={pitch,roll:0,yaw:0,steer:0,throttle:1,brake:false,ab:true};
+ for(let n=0;n<16;n++)stepAir(s,input as any,d,.025,m.w);
+ assert(Number.isFinite(s.speed)&&s.speed>0&&!s.crashed);
+ return forwardOf(s.q,new Vector3()).y;
+}
+const v=pull(true,1),normal=pull(false,1);
+assert(v>normal+.08);
+assert(Math.abs(pull(true,0)-pull(false,0))<.001);
+console.log({v,normal});

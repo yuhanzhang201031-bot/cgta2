@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'">
+<title>深海剪影 · F25 · 和平之翼</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123244;--muted:#496570;--paper:#f5f6f2;--rule:#12324433;--sea:#087976}
+body{margin:0;background:var(--paper);font:15px/1.45 system-ui,Arial,sans-serif;color:var(--ink)}
+main{margin:auto;max-width:2000px;padding:0 4vw}
+header,.row,footer,nav,.toggles,#pad,.info{display:flex;align-items:center;gap:16px}
+header,footer,.row,#pad{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:650;letter-spacing:.12em}
+svg{width:39px;fill:none;stroke:var(--sea);stroke-width:3.1}
+small,#en,#group,#catalog span,footer{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.12em}
+#en{font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+button{cursor:pointer;font:inherit;background:transparent;border:none;padding:8px 14px;color:inherit;border-radius:6px}
+button:hover{background:#1232440e}
+button[aria-pressed=true],.save{color:white;background:var(--ink)}
+.save:hover{background:var(--sea)}
+button:focus-visible,canvas:focus-visible{outline:3px solid #ff8756;outline-offset:2px}
+.toggles{gap:3px;background:#14374909;border:1px solid var(--rule);padding:3px;border-radius:9px;font-size:14px}
+.toggles button{padding:6px 13px}
+.row{margin:19px 0 16px;gap:12px}
+#group{color:var(--sea);white-space:pre}
+h1{font-size:clamp(26px,2.4vw,45px);margin:2px 0 0;line-height:1.4;display:flex;align-items:baseline;gap:16px}
+#detail{color:var(--muted);margin:0 0 0 22px;max-width:27em}
+.studio{position:relative;background:radial-gradient(ellipse at 39% 13%,#eef7f6 0%,#c2d9db 58%,#89adb6 115%);border-radius:18px;overflow:hidden;isolation:isolate}
+.studio:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(123deg,#f5ffff30 6%,transparent 35%,#f5ffff30 49%,transparent 60%);z-index:-1}
+.studio:after{content:"";position:absolute;width:64%;bottom:3%;left:19%;height:12%;background:radial-gradient(ellipse,#153e4b44 0%,transparent 69%);filter:blur(8px);z-index:-1}
+html[data-mode="2"] .studio{background:#e0e8e8} html[data-mode="2"] .studio:after{display:none}
+#view{touch-action:none;display:block;width:100%;height:clamp(308px,calc(100svh - 436px),68vw);cursor:grab;outline-offset:-4px}
+#view:active{cursor:grabbing}
+#fallback{position:absolute;inset:15%;z-index:2;line-height:2;text-align:center}.mini{position:absolute;inset:17px 20px auto;display:flex;justify-content:space-between;pointer-events:none;color:#385d69}
+#pad{padding:12px 0;gap:8px;min-height:68px}
+nav{gap:4px;font-size:14px}
+#status{color:var(--muted);font-size:13px}
+#catalog{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+#catalog button{border:1px solid var(--rule);border-radius:11px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#catalog button[aria-pressed=true]{background:#d8eae7;border:1px solid var(--sea);color:var(--ink);box-shadow:inset 0 0 0 .65px var(--sea)}
+#catalog span{color:var(--sea)}
+#catalog canvas{width:100%;height:clamp(30px,4vw,78px);object-fit:contain}
+#catalog b{font-size:15px;font-weight:600}
+footer{color:var(--muted);font-size:11px;margin:20px 0 12px;letter-spacing:.09em}
+@media(max-width:1000px){#detail{display:none}#status{display:none}header{height:62px}.row{margin:15px 0}#view{height:clamp(290px,calc(100svh - 388px),58vw)}#catalog{gap:7px}#catalog button{padding:8px}}
+@media(max-width:760px){
+main{padding:0 3vw}header{height:54px}header small{display:none}.logo{font-size:14px;gap:6px}.logo svg{width:32px}
+#name{font-size:23px}h1{gap:8px}#en{font-size:12px}.info{gap:0}#group,footer{font-size:10px}
+.row{flex-wrap:wrap;gap:8px;margin:12px 0}.row>div:last-child{width:100%;justify-content:space-between;gap:5px}
+.toggles{font-size:13px}.toggles button,button{padding:6px 10px}
+#view{height:clamp(205px,calc(100svh - 492px),65vw)}
+#pad{min-height:51px;padding:5px 0;gap:3px}nav{gap:0;font-size:13px}nav button{padding:6px 9px}#reset{font-size:13px}
+#catalog{grid-template-columns:repeat(3,1fr)}#catalog button{padding:6px 9px;gap:0}#catalog b{font-size:13px}#catalog span{font-size:11px}
+.mini{inset:10px 12px auto}.mini small{font-size:10px}.save{font-size:13px}footer{gap:0;margin:11px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo"><svg viewBox="0 0 48 37" aria-hidden="true"><path d="M2 28 Q10 32 23 26T46 24 M2 20Q10 24 23 18T46 16 M2 12Q10 16 23 10T46 8"/></svg>和平之翼 &nbsp; / &nbsp; 深海剪影</div>
+ <small>F25 &nbsp; • &nbsp; PELAGIC COLLECTION</small>
+ <button id="save" class="save" title="导出当前款式和当前 LOD 的带色网格">导出 GLB ↓</button>
+</header>
+<section class="row">
+ <div class="info"><div aria-live="polite"><div id="group"></div><h1><span id="name"></span><span id="en"></span></h1></div><p id="detail"></p></div>
+ <div class="info">
+  <div class="toggles" aria-label="细节层次"><button data-lod="near">近景</button><button data-lod="far">远景</button></div>
+  <div class="toggles" aria-label="材质预览"><button data-mode="0">彩绘</button><button data-mode="1">素模</button><button data-mode="2">剪影</button></div>
+ </div>
+</section>
+<div class="studio"><p role="alert" id="fallback" hidden></p><canvas id="view" tabindex="0" aria-label="外观模型。拖动或按方向键旋转，滚轮或加减键缩放，Home 复位。"></canvas>
+ <div class="mini"><small id="az"></small><small><span id="tris"></span> TRI</small></div>
+</div>
+<div id="pad">
+ <nav aria-label="视角"><button data-view="portrait">斜视</button><button data-view="profile">正侧</button><button data-view="above">俯视</button><button data-view="reverse">尾侧</button></nav>
+ <div id="status" role="status">拖动旋转 · 滚轮缩放 · 双击复位</div><button id="reset">↺ 复位</button>
+</div>
+<div id="catalog" aria-label="六款潜艇外观"></div>
+<footer><span>F25 &nbsp; / &nbsp; 06 DESIGNS</span><span>虚构外观 · 独立美术预览</span></footer>
+</main>
+<script src="fleet.js"></script><script src="glb.js"></script><script src="preview.js"></script>
+</body>
+</html>

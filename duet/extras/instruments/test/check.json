@@ -1,0 +1,7184 @@
+{
+ "aircraft": 80,
+ "problems": [],
+ "report": [
+  {
+   "id": "f22",
+   "name": "F-22 RAPTOR",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 9,
+   "triangles": 8014,
+   "drawMs": 3.65,
+   "hudCanvas": "512x429"
+  },
+  {
+   "id": "f35a",
+   "name": "F-35A",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "hmd",
+   "instruments": 6,
+   "triangles": 5454,
+   "drawMs": 5.53,
+   "hudCanvas": "512x384"
+  },
+  {
+   "id": "f15ex",
+   "name": "F-15EX",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 7,
+   "triangles": 6246,
+   "drawMs": 4.77,
+   "hudCanvas": "512x426"
+  },
+  {
+   "id": "f16c",
+   "name": "F-16C",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usGD",
+   "instruments": 14,
+   "triangles": 14634,
+   "drawMs": 5.01,
+   "hudCanvas": "512x429"
+  },
+  {
+   "id": "fa18e",
+   "name": "F/A-18E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usNavy",
+   "instruments": 9,
+   "triangles": 7794,
+   "drawMs": 3.2,
+   "hudCanvas": "512x513"
+  },
+  {
+   "id": "f14d",
+   "name": "F-14D",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usNavy",
+   "instruments": 15,
+   "triangles": 17082,
+   "drawMs": 2.71,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "typhoon",
+   "name": "TYPHOON",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 8,
+   "triangles": 8494,
+   "drawMs": 3.23,
+   "hudCanvas": "512x365"
+  },
+  {
+   "id": "rafale",
+   "name": "RAFALE M",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 6,
+   "triangles": 6850,
+   "drawMs": 3.87,
+   "hudCanvas": "512x374"
+  },
+  {
+   "id": "gripen",
+   "name": "GRIPEN",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 6,
+   "triangles": 8102,
+   "drawMs": 3.61,
+   "hudCanvas": "512x401"
+  },
+  {
+   "id": "m2000",
+   "name": "MIRAGE 2000-5",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 10,
+   "triangles": 11554,
+   "drawMs": 3.34,
+   "hudCanvas": "512x338"
+  },
+  {
+   "id": "su57",
+   "name": "СУ-57",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru5",
+   "instruments": 6,
+   "triangles": 8942,
+   "drawMs": 3.08,
+   "hudCanvas": "512x374"
+  },
+  {
+   "id": "su35",
+   "name": "СУ-35С",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru5",
+   "instruments": 7,
+   "triangles": 7294,
+   "drawMs": 2.6,
+   "hudCanvas": "512x338"
+  },
+  {
+   "id": "mig31",
+   "name": "МИГ-31БМ",
+   "units": "met",
+   "fid": "partial",
+   "hud": "ru",
+   "instruments": 11,
+   "triangles": 14810,
+   "drawMs": 2.73,
+   "hudCanvas": "512x397"
+  },
+  {
+   "id": "j20",
+   "name": "歼-20",
+   "units": "met",
+   "fid": "partial",
+   "hud": "zh",
+   "instruments": 5,
+   "triangles": 7874,
+   "drawMs": 4.61,
+   "hudCanvas": "512x411"
+  },
+  {
+   "id": "j16",
+   "name": "歼-16",
+   "units": "met",
+   "fid": "inferred",
+   "hud": "zh",
+   "instruments": 6,
+   "triangles": 7554,
+   "drawMs": 5,
+   "hudCanvas": "512x382"
+  },
+  {
+   "id": "j10c",
+   "name": "歼-10C",
+   "units": "met",
+   "fid": "partial",
+   "hud": "zh",
+   "instruments": 7,
+   "triangles": 7070,
+   "drawMs": 3,
+   "hudCanvas": "512x382"
+  },
+  {
+   "id": "su34",
+   "name": "СУ-34",
+   "units": "met",
+   "fid": "partial",
+   "hud": "ru",
+   "instruments": 12,
+   "triangles": 13774,
+   "drawMs": 3.24,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f4e",
+   "name": "F-4E PHANTOM II",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 19,
+   "triangles": 20234,
+   "drawMs": 2.77,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "j35",
+   "name": "歼-35",
+   "units": "met",
+   "fid": "inferred",
+   "hud": "zh",
+   "instruments": 5,
+   "triangles": 7026,
+   "drawMs": 5.72,
+   "hudCanvas": "512x411"
+  },
+  {
+   "id": "f16a",
+   "name": "F-16A",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usGD",
+   "instruments": 14,
+   "triangles": 15606,
+   "drawMs": 3.45,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f16b",
+   "name": "F-16B",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usGD",
+   "instruments": 14,
+   "triangles": 14262,
+   "drawMs": 3.5,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f16d",
+   "name": "F-16D",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usGD",
+   "instruments": 14,
+   "triangles": 14634,
+   "drawMs": 4.93,
+   "hudCanvas": "512x431"
+  },
+  {
+   "id": "f15a",
+   "name": "F-15A",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 20,
+   "triangles": 20270,
+   "drawMs": 2.67,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f15c",
+   "name": "F-15C",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 20,
+   "triangles": 19694,
+   "drawMs": 2.64,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f15e",
+   "name": "F-15E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 10,
+   "triangles": 11730,
+   "drawMs": 2.53,
+   "hudCanvas": "512x418"
+  },
+  {
+   "id": "su27",
+   "name": "СУ-27С",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru",
+   "instruments": 15,
+   "triangles": 18358,
+   "drawMs": 2.27,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "su27ub",
+   "name": "СУ-27УБ",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru",
+   "instruments": 15,
+   "triangles": 18214,
+   "drawMs": 2.83,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "su30sm",
+   "name": "СУ-30СМ",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru",
+   "instruments": 12,
+   "triangles": 15334,
+   "drawMs": 2.58,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "su33",
+   "name": "СУ-33",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru",
+   "instruments": 16,
+   "triangles": 18382,
+   "drawMs": 2.4,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "j11b",
+   "name": "歼-11B",
+   "units": "met",
+   "fid": "partial",
+   "hud": "zh",
+   "instruments": 8,
+   "triangles": 10054,
+   "drawMs": 4.79,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "j15",
+   "name": "歼-15",
+   "units": "met",
+   "fid": "partial",
+   "hud": "zh",
+   "instruments": 9,
+   "triangles": 10222,
+   "drawMs": 5.04,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "meteorf8",
+   "name": "METEOR F.8",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 15,
+   "triangles": 19062,
+   "drawMs": 1.87,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mirage3c",
+   "name": "MIRAGE IIIC",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16074,
+   "drawMs": 2.46,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "t4",
+   "name": "Т-4 СОТКА",
+   "units": "met",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 13,
+   "triangles": 17390,
+   "drawMs": 1.87,
+   "hudCanvas": ""
+  },
+  {
+   "id": "h6k",
+   "name": "轰-6K",
+   "units": "met",
+   "fid": "partial",
+   "hud": "none",
+   "instruments": 10,
+   "triangles": 11058,
+   "drawMs": 4.33,
+   "hudCanvas": ""
+  },
+  {
+   "id": "tu22m",
+   "name": "ТУ-22М3",
+   "units": "met",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 16,
+   "triangles": 19930,
+   "drawMs": 3.07,
+   "hudCanvas": ""
+  },
+  {
+   "id": "b1b",
+   "name": "B-1B",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 12,
+   "triangles": 11638,
+   "drawMs": 2.6,
+   "hudCanvas": ""
+  },
+  {
+   "id": "b2",
+   "name": "B-2 SPIRIT",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 10,
+   "triangles": 11782,
+   "drawMs": 3.5,
+   "hudCanvas": ""
+  },
+  {
+   "id": "b21",
+   "name": "B-21",
+   "units": "imp",
+   "fid": "inferred",
+   "hud": "none",
+   "instruments": 6,
+   "triangles": 5242,
+   "drawMs": 2.4,
+   "hudCanvas": ""
+  },
+  {
+   "id": "h6n",
+   "name": "轰-6N",
+   "units": "met",
+   "fid": "partial",
+   "hud": "none",
+   "instruments": 10,
+   "triangles": 11058,
+   "drawMs": 4.43,
+   "hudCanvas": ""
+  },
+  {
+   "id": "mig29",
+   "name": "МИГ-29",
+   "units": "met",
+   "fid": "photo",
+   "hud": "ru",
+   "instruments": 14,
+   "triangles": 17266,
+   "drawMs": 3.02,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "mig21",
+   "name": "МИГ-21БИС",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 14,
+   "triangles": 18506,
+   "drawMs": 1.66,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su25",
+   "name": "СУ-25",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 12,
+   "triangles": 16010,
+   "drawMs": 2.19,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "a10",
+   "name": "A-10C",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usA10",
+   "instruments": 17,
+   "triangles": 17990,
+   "drawMs": 2.87,
+   "hudCanvas": "512x409"
+  },
+  {
+   "id": "av8b",
+   "name": "AV-8B",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usNavy",
+   "instruments": 15,
+   "triangles": 13878,
+   "drawMs": 4.18,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "tornado",
+   "name": "TORNADO",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 15,
+   "triangles": 16738,
+   "drawMs": 3.39,
+   "hudCanvas": "512x408"
+  },
+  {
+   "id": "f117",
+   "name": "F-117A",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usMD",
+   "instruments": 9,
+   "triangles": 12414,
+   "drawMs": 3.89,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f5e",
+   "name": "F-5E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 18,
+   "triangles": 19366,
+   "drawMs": 2.46,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "viggen",
+   "name": "AJ 37 VIGGEN",
+   "units": "met",
+   "fid": "photo",
+   "hud": "euro",
+   "instruments": 12,
+   "triangles": 15854,
+   "drawMs": 2.13,
+   "hudCanvas": "512x382"
+  },
+  {
+   "id": "kf21",
+   "name": "KF-21",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "usGD",
+   "instruments": 6,
+   "triangles": 7190,
+   "drawMs": 3.55,
+   "hudCanvas": "512x374"
+  },
+  {
+   "id": "mig15",
+   "name": "МИГ-15БИС",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 1.5,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mig17",
+   "name": "МИГ-17Ф",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 2.19,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mig19",
+   "name": "МИГ-19С",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16942,
+   "drawMs": 2.22,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mig23",
+   "name": "МИГ-23МЛ",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16158,
+   "drawMs": 2.3,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mig25",
+   "name": "МИГ-25ПД",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16526,
+   "drawMs": 2.38,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "mig27",
+   "name": "МИГ-27К",
+   "units": "met",
+   "fid": "partial",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 1.73,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su7",
+   "name": "СУ-7Б",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 1.76,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su9",
+   "name": "СУ-9",
+   "units": "met",
+   "fid": "partial",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16158,
+   "drawMs": 1.56,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su15",
+   "name": "СУ-15ТМ",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16526,
+   "drawMs": 2.43,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su17",
+   "name": "СУ-17М4",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 1.97,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "su24",
+   "name": "СУ-24М",
+   "units": "met",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16322,
+   "drawMs": 2.19,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "yak38",
+   "name": "ЯК-38",
+   "units": "met",
+   "fid": "partial",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16574,
+   "drawMs": 1.55,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "tu128",
+   "name": "ТУ-128",
+   "units": "met",
+   "fid": "partial",
+   "hud": "none",
+   "instruments": 13,
+   "triangles": 16914,
+   "drawMs": 1.42,
+   "hudCanvas": ""
+  },
+  {
+   "id": "mig144",
+   "name": "МИГ 1.44",
+   "units": "met",
+   "fid": "inferred",
+   "hud": "ru5",
+   "instruments": 7,
+   "triangles": 9546,
+   "drawMs": 2.02,
+   "hudCanvas": "512x373"
+  },
+  {
+   "id": "su47",
+   "name": "СУ-47 БЕРКУТ",
+   "units": "met",
+   "fid": "partial",
+   "hud": "ru5",
+   "instruments": 7,
+   "triangles": 9546,
+   "drawMs": 2.18,
+   "hudCanvas": "512x373"
+  },
+  {
+   "id": "f86",
+   "name": "F-86F",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 15962,
+   "drawMs": 2.12,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f100",
+   "name": "F-100D",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 14,
+   "triangles": 16850,
+   "drawMs": 2.28,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f101",
+   "name": "F-101B",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "sight",
+   "instruments": 14,
+   "triangles": 16778,
+   "drawMs": 1.79,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f102",
+   "name": "F-102A",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "none",
+   "instruments": 14,
+   "triangles": 16382,
+   "drawMs": 1.55,
+   "hudCanvas": ""
+  },
+  {
+   "id": "f104",
+   "name": "F-104G",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 15,
+   "triangles": 17298,
+   "drawMs": 1.77,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f105",
+   "name": "F-105D",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 13410,
+   "drawMs": 1.88,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f106",
+   "name": "F-106A",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 13,
+   "triangles": 13382,
+   "drawMs": 1.71,
+   "hudCanvas": ""
+  },
+  {
+   "id": "f111",
+   "name": "F-111F",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 13,
+   "triangles": 16322,
+   "drawMs": 1.96,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "f8",
+   "name": "F-8E",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "sight",
+   "instruments": 15,
+   "triangles": 17298,
+   "drawMs": 1.74,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "a4",
+   "name": "A-4E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "sight",
+   "instruments": 14,
+   "triangles": 16850,
+   "drawMs": 2.24,
+   "hudCanvas": "512x383"
+  },
+  {
+   "id": "a6",
+   "name": "A-6E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "none",
+   "instruments": 13,
+   "triangles": 16294,
+   "drawMs": 2.57,
+   "hudCanvas": ""
+  },
+  {
+   "id": "a7",
+   "name": "A-7E",
+   "units": "imp",
+   "fid": "photo",
+   "hud": "usNavy",
+   "instruments": 15,
+   "triangles": 17298,
+   "drawMs": 2.28,
+   "hudCanvas": "512x382"
+  },
+  {
+   "id": "yf12",
+   "name": "YF-12A",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "none",
+   "instruments": 14,
+   "triangles": 16750,
+   "drawMs": 1.66,
+   "hudCanvas": ""
+  },
+  {
+   "id": "yf23",
+   "name": "YF-23",
+   "units": "imp",
+   "fid": "inferred",
+   "hud": "usMD",
+   "instruments": 7,
+   "triangles": 9058,
+   "drawMs": 2.96,
+   "hudCanvas": "512x409"
+  },
+  {
+   "id": "f20",
+   "name": "F-20",
+   "units": "imp",
+   "fid": "partial",
+   "hud": "usMD",
+   "instruments": 7,
+   "triangles": 8846,
+   "drawMs": 2.69,
+   "hudCanvas": "512x382"
+  }
+ ],
+ "values": {
+  "f22": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 13,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 13638,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 59279,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 26.1,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 7505,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 858,
+    "vs": 0
+   }
+  },
+  "f35a": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 10,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     813
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 7348,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.3,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     975
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 36289,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 20.8,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 4044,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 463,
+    "vs": 0
+   }
+  },
+  "f15ex": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 7.5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 8971,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 49855,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 16.4,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 4936,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 565,
+    "vs": 0
+   }
+  },
+  "f16c": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.8,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     813
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4485,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     975
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 24928,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.4,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2468,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 282,
+    "vs": 0
+   }
+  },
+  "fa18e": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 7,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 6819,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.9,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 37239,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 15.4,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3752,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 429,
+    "vs": 0
+   }
+  },
+  "f14d": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.1,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 8547,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 45561,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 12.1,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 4703,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 538,
+    "vs": 0
+   }
+  },
+  "typhoon": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 8.5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 7054,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.1,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 34199,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 18.1,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3882,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 444,
+    "vs": 0
+   }
+  },
+  "rafale": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.7,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 5879,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 28499,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.1,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3235,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 370,
+    "vs": 0
+   }
+  },
+  "gripen": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6.4,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     813
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3174,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.9,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     975
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 15295,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 14.5,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 1747,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 200,
+    "vs": 0
+   }
+  },
+  "m2000": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.8,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     774
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3983,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     925
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 19017,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.4,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     561
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2188,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 251,
+    "vs": 0
+   }
+  },
+  "su57": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 11.1,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10382,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.5,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 54035,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 22.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5713,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 653,
+    "vs": 0
+   }
+  },
+  "su35": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 11.1,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10146,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.5,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 52173,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 22.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5583,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 639,
+    "vs": 0
+   }
+  },
+  "mig31": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6.1,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     742,
+     748
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 11791,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     884,
+     890
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 63791,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 14,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     544,
+     550
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 6444,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 744,
+    "vs": 0
+   }
+  },
+  "j20": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 9.3,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10581,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.3,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 53959,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 19.6,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5823,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 666,
+    "vs": 0
+   }
+  },
+  "j16": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6.5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10529,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.9,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 53993,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 14.6,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5784,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 663,
+    "vs": 0
+   }
+  },
+  "j10c": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     774
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 5265,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     925
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 26997,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     561
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2892,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 332,
+    "vs": 0
+   }
+  },
+  "su34": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6.5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9836,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.9,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 52954,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 14.6,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5403,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 619,
+    "vs": 0
+   }
+  },
+  "f4e": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6.3,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 7907,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 31907,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 14.3,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 4283,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 502,
+    "vs": 0
+   }
+  },
+  "j35": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 8,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 8465,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.1,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 44079,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 17.3,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 4658,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 533,
+    "vs": 0
+   }
+  },
+  "f16a": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     774
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4045,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     925
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 21277,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     561
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2222,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 255,
+    "vs": 0
+   }
+  },
+  "f16b": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     774
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4045,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     925
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 21277,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     561
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2222,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 255,
+    "vs": 0
+   }
+  },
+  "f16d": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     813
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4485,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     975
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 24928,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2468,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 282,
+    "vs": 0
+   }
+  },
+  "f15a": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 8089,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 42555,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 4444,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 509,
+    "vs": 0
+   }
+  },
+  "f15c": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 8040,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 42275,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 4416,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 506,
+    "vs": 0
+   }
+  },
+  "f15e": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9312,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 49285,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5124,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 586,
+    "vs": 0
+   }
+  },
+  "su27": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9318,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 49034,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5119,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 587,
+    "vs": 0
+   }
+  },
+  "su27ub": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9318,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 49034,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5119,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 587,
+    "vs": 0
+   }
+  },
+  "su30sm": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 12,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9318,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 1.6,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 49034,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 24.4,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5119,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 587,
+    "vs": 0
+   }
+  },
+  "su33": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9229,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 50194,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5070,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 581,
+    "vs": 0
+   }
+  },
+  "j11b": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 9786,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 52794,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5376,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 616,
+    "vs": 0
+   }
+  },
+  "j15": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10529,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 53993,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 5784,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 663,
+    "vs": 0
+   }
+  },
+  "meteorf8": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3.6,
+    "rpm": [
+     89,
+     89
+    ],
+    "egt": [
+     522,
+     528
+    ],
+    "noz": [
+     6,
+     6
+    ],
+    "ff_kgph": 2528,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.5,
+    "rpm": [
+     97,
+     98
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     2,
+     2
+    ],
+    "ff_kgph": 3266,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 9.4,
+    "rpm": [
+     71,
+     72
+    ],
+    "egt": [
+     428,
+     434
+    ],
+    "noz": [
+     16,
+     16
+    ],
+    "ff_kgph": 1298,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     35,
+     35
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 176,
+    "vs": 0
+   }
+  },
+  "mirage3c": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3070,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 11724,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 1663,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 195,
+    "vs": 0
+   }
+  },
+  "t4": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3.6,
+    "rpm": [
+     95,
+     96,
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616,
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7,
+     7,
+     7
+    ],
+    "ff_kgph": 28751,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.5,
+    "rpm": [
+     101,
+     102,
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719,
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95,
+     95,
+     95
+    ],
+    "ff_kgph": 125261,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 9.4,
+    "rpm": [
+     85,
+     86,
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483,
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29,
+     29,
+     29
+    ],
+    "ff_kgph": 15574,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62,
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356,
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80,
+     80,
+     80
+    ],
+    "ff_kgph": 1824,
+    "vs": 0
+   }
+  },
+  "h6k": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 2.8,
+    "rpm": [
+     95,
+     95
+    ],
+    "egt": [
+     675,
+     681
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 12886,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     775,
+     781
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 16337,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8,
+    "rpm": [
+     85,
+     85
+    ],
+    "egt": [
+     506,
+     512
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 6901,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 826,
+    "vs": 0
+   }
+  },
+  "tu22m": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3.2,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 17590,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 99149,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 9663,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 1108,
+    "vs": 0
+   }
+  },
+  "b1b": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3.2,
+    "rpm": [
+     95,
+     96,
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780,
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7,
+     7,
+     7
+    ],
+    "ff_kgph": 19176,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     101,
+     102,
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931,
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95,
+     95,
+     95
+    ],
+    "ff_kgph": 109507,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8.7,
+    "rpm": [
+     86,
+     86,
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567,
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "ff_kgph": 10534,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62,
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356,
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80,
+     80,
+     80
+    ],
+    "ff_kgph": 1207,
+    "vs": 0
+   }
+  },
+  "b2": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3,
+    "rpm": [
+     95,
+     96,
+     95,
+     96
+    ],
+    "egt": [
+     681,
+     687,
+     681,
+     687
+    ],
+    "noz": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "ff_kgph": 18343,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "egt": [
+     780,
+     786,
+     780,
+     786
+    ],
+    "noz": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ff_kgph": 23095,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8.4,
+    "rpm": [
+     86,
+     86,
+     86,
+     86
+    ],
+    "egt": [
+     515,
+     521,
+     515,
+     521
+    ],
+    "noz": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "ff_kgph": 10077,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62,
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356,
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30,
+     30,
+     30
+    ],
+    "ff_kgph": 1155,
+    "vs": 0
+   }
+  },
+  "b21": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     681,
+     687
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 14293,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     780,
+     786
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 17996,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8.4,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     515,
+     521
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 7852,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 900,
+    "vs": 0
+   }
+  },
+  "h6n": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 2.8,
+    "rpm": [
+     95,
+     95
+    ],
+    "egt": [
+     675,
+     681
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 12886,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.4,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     775,
+     781
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 16337,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 8,
+    "rpm": [
+     85,
+     85
+    ],
+    "egt": [
+     506,
+     512
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 6901,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 826,
+    "vs": 0
+   }
+  },
+  "mig29": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.2,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 6194,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 32516,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 12.3,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3403,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 390,
+    "vs": 0
+   }
+  },
+  "mig21": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5.6,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3008,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 13881,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 1630,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 191,
+    "vs": 0
+   }
+  },
+  "su25": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 4,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     570,
+     576
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 6240,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.5,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     638,
+     644
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 7895,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 10.2,
+    "rpm": [
+     85,
+     85
+    ],
+    "egt": [
+     457,
+     463
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 3361,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 398,
+    "vs": 0
+   }
+  },
+  "a10": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     90,
+     91
+    ],
+    "egt": [
+     707,
+     713
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 3796,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     816,
+     822
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 4803,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     70,
+     71
+    ],
+    "egt": [
+     523,
+     529
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 2045,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     24,
+     24
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 242,
+    "vs": 0
+   }
+  },
+  "av8b": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 4.4,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     651
+    ],
+    "noz": [
+     5
+    ],
+    "ff_kgph": 6173,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.6,
+    "rpm": [
+     100
+    ],
+    "egt": [
+     740
+    ],
+    "noz": [
+     0
+    ],
+    "ff_kgph": 7770,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 10.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     500
+    ],
+    "noz": [
+     14
+    ],
+    "ff_kgph": 3399,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     30
+    ],
+    "ff_kgph": 389,
+    "vs": 0
+   }
+  },
+  "tornado": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 4.2,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 5426,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.6,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 30716,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 10.5,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 2981,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 342,
+    "vs": 0
+   }
+  },
+  "f117": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 3.6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     681,
+     687
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 4788,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.5,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     780,
+     786
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 6029,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 9.4,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     515,
+     521
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 2630,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 302,
+    "vs": 0
+   }
+  },
+  "f5e": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 4.8,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 2321,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.6,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 8869,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.6,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 1257,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 147,
+    "vs": 0
+   }
+  },
+  "viggen": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 4.8,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     774
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4063,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.6,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     925
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 23137,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.6,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     561
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 2232,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 256,
+    "vs": 0
+   }
+  },
+  "kf21": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 6,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 6819,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.8,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 37239,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 13.7,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3752,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 429,
+    "vs": 0
+   }
+  },
+  "mig15": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     89
+    ],
+    "egt": [
+     522
+    ],
+    "noz": [
+     6
+    ],
+    "ff_kgph": 2093,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     97
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     2
+    ],
+    "ff_kgph": 2705,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     71
+    ],
+    "egt": [
+     428
+    ],
+    "noz": [
+     16
+    ],
+    "ff_kgph": 1075,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     35
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     30
+    ],
+    "ff_kgph": 146,
+    "vs": 0
+   }
+  },
+  "mig17": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     89
+    ],
+    "egt": [
+     522
+    ],
+    "noz": [
+     10
+    ],
+    "ff_kgph": 2054,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     97
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     2
+    ],
+    "ff_kgph": 2654,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     71
+    ],
+    "egt": [
+     428
+    ],
+    "noz": [
+     34
+    ],
+    "ff_kgph": 1054,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     35
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 143,
+    "vs": 0
+   }
+  },
+  "mig19": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 3819,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 12715,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 2068,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 242,
+    "vs": 0
+   }
+  },
+  "mig23": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 6274,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 25326,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 3399,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 398,
+    "vs": 0
+   }
+  },
+  "mig25": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 11006,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 39870,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 5962,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 698,
+    "vs": 0
+   }
+  },
+  "mig27": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 5878,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 22491,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 3184,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 373,
+    "vs": 0
+   }
+  },
+  "su7": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4987,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 18761,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 2701,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 316,
+    "vs": 0
+   }
+  },
+  "su9": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 4987,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 18741,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 2701,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 316,
+    "vs": 0
+   }
+  },
+  "su15": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 6739,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 27921,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 3650,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 428,
+    "vs": 0
+   }
+  },
+  "su17": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 5728,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 21932,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 3103,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 363,
+    "vs": 0
+   }
+  },
+  "su24": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 11231,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 43868,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 6084,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 713,
+    "vs": 0
+   }
+  },
+  "yak38": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96,
+     95
+    ],
+    "egt": [
+     570,
+     576,
+     570
+    ],
+    "noz": [
+     5,
+     5,
+     5
+    ],
+    "ff_kgph": 8898,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100,
+     100,
+     100
+    ],
+    "egt": [
+     638,
+     644,
+     638
+    ],
+    "noz": [
+     0,
+     0,
+     0
+    ],
+    "ff_kgph": 11258,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     85,
+     85
+    ],
+    "egt": [
+     457,
+     463,
+     457
+    ],
+    "noz": [
+     14,
+     14,
+     14
+    ],
+    "ff_kgph": 4793,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356,
+     350
+    ],
+    "noz": [
+     30,
+     30,
+     30
+    ],
+    "ff_kgph": 567,
+    "vs": 0
+   }
+  },
+  "tu128": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 10332,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 39478,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 5597,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 656,
+    "vs": 0
+   }
+  },
+  "mig144": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 13379,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 70391,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 7349,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 842,
+    "vs": 0
+   }
+  },
+  "su47": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 11520,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 60792,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 6329,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 725,
+    "vs": 0
+   }
+  },
+  "f86": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     570
+    ],
+    "noz": [
+     5
+    ],
+    "ff_kgph": 1857,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100
+    ],
+    "egt": [
+     638
+    ],
+    "noz": [
+     0
+    ],
+    "ff_kgph": 2350,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     457
+    ],
+    "noz": [
+     14
+    ],
+    "ff_kgph": 1001,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     30
+    ],
+    "ff_kgph": 118,
+    "vs": 0
+   }
+  },
+  "f100": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3332,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 14161,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 1805,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 211,
+    "vs": 0
+   }
+  },
+  "f101": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     610,
+     616
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 7787,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     713,
+     719
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 29908,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     477,
+     483
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 4218,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 494,
+    "vs": 0
+   }
+  },
+  "f102": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3893,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 15154,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 2109,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 247,
+    "vs": 0
+   }
+  },
+  "f104": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3594,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 13958,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 1947,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 228,
+    "vs": 0
+   }
+  },
+  "f105": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 5728,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 23332,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 3103,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 363,
+    "vs": 0
+   }
+  },
+  "f106": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 5690,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 21733,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 3082,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 361,
+    "vs": 0
+   }
+  },
+  "f111": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     774,
+     780
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 6937,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     925,
+     931
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 37595,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     561,
+     567
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 3811,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 437,
+    "vs": 0
+   }
+  },
+  "f8": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     610
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 3564,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     713
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 15958,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     477
+    ],
+    "noz": [
+     29
+    ],
+    "ff_kgph": 1931,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 226,
+    "vs": 0
+   }
+  },
+  "a4": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     570
+    ],
+    "noz": [
+     5
+    ],
+    "ff_kgph": 3531,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100
+    ],
+    "egt": [
+     638
+    ],
+    "noz": [
+     0
+    ],
+    "ff_kgph": 4467,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85
+    ],
+    "egt": [
+     457
+    ],
+    "noz": [
+     14
+    ],
+    "ff_kgph": 1902,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     30
+    ],
+    "ff_kgph": 225,
+    "vs": 0
+   }
+  },
+  "a6": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     570,
+     576
+    ],
+    "noz": [
+     5,
+     5
+    ],
+    "ff_kgph": 5790,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100,
+     100
+    ],
+    "egt": [
+     638,
+     644
+    ],
+    "noz": [
+     0,
+     0
+    ],
+    "ff_kgph": 7327,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     85
+    ],
+    "egt": [
+     457,
+     463
+    ],
+    "noz": [
+     14,
+     14
+    ],
+    "ff_kgph": 3120,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     30,
+     30
+    ],
+    "ff_kgph": 369,
+    "vs": 0
+   }
+  },
+  "a7": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     681
+    ],
+    "noz": [
+     5
+    ],
+    "ff_kgph": 3841,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     100
+    ],
+    "egt": [
+     780
+    ],
+    "noz": [
+     0
+    ],
+    "ff_kgph": 4837,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     515
+    ],
+    "noz": [
+     14
+    ],
+    "ff_kgph": 2110,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     30
+    ],
+    "ff_kgph": 242,
+    "vs": 0
+   }
+  },
+  "yf12": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     742,
+     748
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 14074,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     884,
+     890
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 63362,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     85,
+     86
+    ],
+    "egt": [
+     544,
+     550
+    ],
+    "noz": [
+     29,
+     29
+    ],
+    "ff_kgph": 7691,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 888,
+    "vs": 0
+   }
+  },
+  "yf23": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95,
+     96
+    ],
+    "egt": [
+     813,
+     819
+    ],
+    "noz": [
+     7,
+     7
+    ],
+    "ff_kgph": 11992,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101,
+     102
+    ],
+    "egt": [
+     975,
+     981
+    ],
+    "noz": [
+     95,
+     95
+    ],
+    "ff_kgph": 59279,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86,
+     86
+    ],
+    "egt": [
+     580,
+     586
+    ],
+    "noz": [
+     28,
+     28
+    ],
+    "ff_kgph": 6599,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62,
+     62
+    ],
+    "egt": [
+     350,
+     356
+    ],
+    "noz": [
+     80,
+     80
+    ],
+    "ff_kgph": 755,
+    "vs": 0
+   }
+  },
+  "f20": {
+   "turn": {
+    "ias_kmh": 620,
+    "mach": 0.61,
+    "g": 4,
+    "aoa": 5,
+    "rpm": [
+     95
+    ],
+    "egt": [
+     813
+    ],
+    "noz": [
+     7
+    ],
+    "ff_kgph": 2786,
+    "vs": 7
+   },
+   "climb": {
+    "ias_kmh": 726,
+    "mach": 0.81,
+    "g": 0.91,
+    "aoa": 0.7,
+    "rpm": [
+     101
+    ],
+    "egt": [
+     975
+    ],
+    "noz": [
+     95
+    ],
+    "ff_kgph": 14440,
+    "vs": 109.9
+   },
+   "approach": {
+    "ias_kmh": 266,
+    "mach": 0.22,
+    "g": 1,
+    "aoa": 11.9,
+    "rpm": [
+     86
+    ],
+    "egt": [
+     580
+    ],
+    "noz": [
+     28
+    ],
+    "ff_kgph": 1533,
+    "vs": -6.6
+   },
+   "ground": {
+    "ias_kmh": 0,
+    "mach": 0,
+    "g": 1,
+    "aoa": 0,
+    "rpm": [
+     62
+    ],
+    "egt": [
+     350
+    ],
+    "noz": [
+     80
+    ],
+    "ff_kgph": 175,
+    "vs": 0
+   }
+  }
+ }
+}

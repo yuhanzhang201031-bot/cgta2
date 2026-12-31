@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · F3 外观展厅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3543;background:#eff1ee;font:15px/1.5 system-ui,'Noto Sans CJK SC',sans-serif}button,a{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:10px 18px;border-radius:5px}button[aria-pressed=true]{color:#fafaf7;background:#173849}button:hover:not([aria-pressed=true]){background:#d4dfdf}button:focus-visible,a:focus-visible{outline:3px solid #c76230}b,h1,h2,h3,p{margin:0}small,.mono,.tag{font:600 12px/1.6 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:1.4px}.frame{margin:auto;max-width:1920px;padding:0 4.5vw}header,footer,.rail,.tools,.lead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #aebec1;padding:19px 0}.brand{font-size:17px;letter-spacing:3px;font-weight:bold;display:flex;align-items:center;gap:13px}.mark{background:#173849;color:white;display:inline-flex;align-items:center;justify-content:center;width:42px;height:37px;font:700 21px/1 monospace;border-radius:2px}.mono,small{color:#426172}nav{display:flex;gap:2px;flex-wrap:wrap}#main{position:relative;isolation:isolate;margin-top:22px;border-radius:8px;background:radial-gradient(ellipse at 38% 22%,#fefdf7,#dbe7ea 81%,#d3dfe0);overflow:hidden}.sight{position:absolute;inset:0;z-index:-1;display:grid;place-items:center;opacity:.62;background:repeating-linear-gradient(90deg,#40678409 0 1px,transparent 1px 68px),repeating-linear-gradient(#40678409 0 1px,transparent 1px 68px)}.sight:after{content:'';height:81%;aspect-ratio:1;border:1px solid #57717f23;border-radius:50%;box-shadow:0 0 0 24px #52738006,0 0 0 58px #52738006}.copy{position:absolute;top:5%;left:3.6%;pointer-events:none}.copy h1{font-size:clamp(36px,5vw,77px);line-height:1.16;letter-spacing:-2.8px;margin:10px 0 9px}.copy p{font-size:16px;letter-spacing:1px}.tag{border-left:4px solid var(--accent);padding:3px 8px;background:#173849;color:#fff;display:inline-block}.corner{position:absolute;top:6%;right:3.5%;text-align:right;pointer-events:none}.corner b{display:block;font-size:17px}#hero{width:100%;height:clamp(430px,63vh,930px);display:block;touch-action:none;cursor:grab}#hero:active{cursor:grabbing}.bar{display:flex;gap:0;position:absolute;right:3.5%;bottom:5.4%;border:1px solid #ffffff66}.bar i{width:32px;height:11px}.caption{position:absolute;bottom:4.2%;left:3.6%;pointer-events:none}.caption b{font-weight:500;border-left:2px solid currentColor;padding-left:10px;font-size:14px}.tools{padding:16px 0 20px;border-bottom:1px solid #aebec1}.tools button{padding:8px 14px}.tools a{text-decoration:none;border-bottom:1px solid currentColor;font-size:14px;font-weight:600}footer{padding:18px 0;color:#536d77;font-size:13px}#compare{padding:22px 0 5px}.lead{padding:0 0 15px}.lead h2{font-size:28px}.board{display:grid;grid-template-columns:1fr 1.13fr 1.13fr;gap:2px;border-radius:9px;overflow:hidden}.board article,.board .shot{display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0;min-height:220px;background:#e6edef}.board article{padding:24px 8%;background:#183849;color:#edf4f5}.board h3{font-size:26px;margin:9px 0 5px}.board article p{font-size:14px}.board article small{color:#acc8d4;letter-spacing:.25px;font-weight:400;margin-top:12px}.board .shot{background:radial-gradient(ellipse at 30% 18%,#fafbf9,#d5e3e7)}.shot label{position:absolute;top:13px;left:18px;font-weight:600;font-size:13px}.shot canvas{width:100%;height:clamp(233px,19.5vw,400px)}.shot small{position:absolute;bottom:8px;right:13px;font-size:10px}.board [data-missing]{color:#ffe2ac;font-size:14px}.hint{letter-spacing:0;color:#526e7a;font-size:13px}.board .tag{color:var(--accent);padding-block:0;margin-top:8px}.empty{padding:36px;color:#832} [hidden]{display:none!important}
+@media(max-width:850px){.frame{padding:0 4vw}.brand{font-size:15px}.brand small,.corner small,.bar{display:none}header{padding:12px 0}.tools{gap:8px}.tools button,button{font-size:13px;padding:8px 10px}.copy h1{letter-spacing:-1.5px}.copy p,.caption b{font-size:13px}.corner b{font-size:14px}.board{grid-template-columns:1fr 1fr}.board article{grid-column:span 2;padding:14px;min-height:auto}.board h3{font-size:20px;margin:5px 0}.board article small{margin-top:5px}.shot canvas{height:175px}.board .shot{min-height:165px}.shot label{top:8px;left:8px;font-size:11px}.shot small{font-size:9px}.caption{width:92%}.lead h2{font-size:23px}.lead small{font-size:11px}#hero{height:clamp(365px,54vh,680px)}.corner{top:auto;bottom:16%}.copy{top:6%}.copy h1{margin:8px 0 5px}}
+</style>
+<div class="frame">
+<header><div class="brand"><span class="mark">F3</span>和平之翼 <small>EXTERIOR STUDIES</small></div>
+<nav id="choose" aria-label="选择外观"><button data-select="j20s">歼-20S</button><button data-select="j35a">歼-35A</button><button data-select="j15t">歼-15T</button><button data-select="compare">前后对照</button></nav></header>
+<main id="single">
+<section id="main">
+<div class="sight"></div>
+<canvas id="hero" tabindex="0" aria-label="模型外观。拖动或按方向键旋转，双击还原。"></canvas>
+<div class="copy"><span id="series" class="tag"></span><h1></h1><p id="paint"></p></div>
+<div class="corner"><small id="level"></small><b id="count"></b></div>
+<div class="caption"><b id="note"></b></div>
+<div class="bar" aria-hidden="true"></div>
+</section>
+<section class="tools">
+<nav id="pose" aria-label="观察角度"><button data-view="hero">斜视</button><button data-view="above">俯视</button><button data-view="side">侧视</button><button data-view="rear">后视</button><button data-view="low">仰视</button></nav>
+<nav id="detail" aria-label="细节层级"><button data-lod="near">近景</button><button data-lod="far">远景</button></nav>
+<a id="save" download>下载 GLB ↓</a></section>
+</main>
+<main id="compare" hidden>
+<div class="lead"><h2>v0 外观清单与 F3 新增外壳</h2><small>同一视角 · 近远档等大显示，便于比较轮廓</small></div>
+<section class="board"></section>
+</main>
+<footer><span id="help"></span><span class="mono">F3 / STATIC ART &nbsp; · &nbsp; 01—03</span></footer>
+<noscript>需要启用 JavaScript 才能显示模型。</noscript>
+</div>
+<script type="module">
+// BEGIN F3 SOURCE
+/**
+ * Wings of Peace · F3. Hand drawn, dimensionless toy silhouettes.
+ * +Y up, +Z toward the nose. Static, independent of any aircraft simulation.
+ * No dependencies. The gallery, glTF files and optional THREE adapter share this geometry.
+ */
+export const gallery = Object.freeze([
+  { id:'j20s', title:'歼-20S', code:'J-20S', paint:'琥珀', accent:'#edb457', note:'连贯的双段琥珀色穹顶、前翼和长三角翼。', base:'j20 · 歼-20', evidence:'airGroundStudy.ts · L20' },
+  { id:'j35a', title:'歼-35A', code:'J-35A', paint:'银雾', accent:'#7edbd1', note:'紧凑的肩部、短梯形翼和外倾的双尾。', base:'j35 / carrier35 · 舰载歼-35', evidence:'models_air.ts · L451–453' },
+  { id:'j15t', title:'歼-15T', code:'J-15T', paint:'海潮', accent:'#ff845b', note:'长鼻、宽展主翼、小前翼和中央尾尖。', base:'j15 · 歼-15', evidence:'airGroundStudy.ts · L24' }
+].map(Object.freeze));
+
+// Hull, shoulders, underside, nose, trim, glass, reflection, livery, enamel,
+// shadow, tip, accent rim, edge light, low contrast decal and dark glass.
+const palettes = {
+  j20s:['647581','8999a2','394c5e','455768','a9b6bb','a66320','ffdb85','f3ad36','fdf1d2','243141','283b4d','b98238','cbd6d9','536879','563520'],
+  j35a:['96a9b3','bdcacf','667e91','718694','d0dee1','226c78','83f4ec','4fd1c1','e9fbf7','1c3646','315569','358c89','dce9ec','7d959e','143644'],
+  j15t:['79a1bb','a8c7d5','426486','dadfdc','c6dce5','285875','8fdff2','fc6b3b','f8f3dd','243c55','295278','d85739','e3eef0','577f9c','152d46']
+};
+const swatches=['enamel','sky','belly','pearl','seam','glass','glint','ribbon','ivory','ink','midnight','border','rim','shade','glass-dark'];
+export function sculpt(id, lod='near') {
+  if (!gallery.some(t=>t.id===id) || !['near','far'].includes(lod)) throw new RangeError('Unknown F3 art selection');
+  const high = lod==='near', pieces=new Map();
+  const add=(a,b)=>a.map((v,i)=>v+b[i]);
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+  const mul=(a,m)=>a.map(v=>v*m);
+  const mix=(a,b,t)=>add(a,mul(sub(b,a),t));
+  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+  const dot=(a,b)=>a.reduce((v,n,i)=>v+n*b[i],0);
+  function triangle(col,a,b,c,face) {
+    let v=cross(sub(b,a),sub(c,a)), d=Math.hypot(...v);
+    if(d<1e-8)return;
+    if(dot(v,face)<0){[b,c]=[c,b];d=-d}
+    const n=mul(v,1/d);
+    if(!pieces.has(col))pieces.set(col,{name:id+'-'+swatches[col],hex:'#'+palettes[id][col],roughness:[5,6,14].includes(col)?.18:.61,metalness:[5,14].includes(col)?.37:.14,position:[],normal:[]});
+    const p=pieces.get(col);p.position.push(...a,...b,...c);p.normal.push(...n,...n,...n);
+  }
+  function polygon(c,p,f) {
+    for(let i=1;i+1<p.length;i++)triangle(c,p[0],p[i],p[i+1],f);
+  }
+  const up=[0,1,0],down=[0,-1,0],nose=[0,0,1],back=[0,0,-1];
+  // A closed paper sculpture interpolated between artist-placed loops. Ends are solid colour.
+  function pebble(guide,material,kind='shell'){
+    const n=high?(kind==='cap'?18:24):8;
+    const loops=guide.map(([z,w,h,y=0,x=0])=>Array.from({length:n},(_,j)=>{
+      const a=Math.PI*2*j/n;
+      return [x+w*Math.cos(a),y+h*Math.sin(a),z];
+    }));
+    if (high&&kind==='shell')bands(guide,loops);
+    polygon(material(0,0,0),loops[0],nose);
+    polygon(material(guide.length-1,0,0),loops.at(-1),back);
+    for(let i=1;i<loops.length;i++)for(let j=0;j<n;j++){
+      const k=(j+1)%n,t=(j+.5)*2*Math.PI/n;
+      const sy=Math.sin(t),sx=Math.cos(t);
+      polygon(material(i,sy,sx),[loops[i-1][j],loops[i-1][k],loops[i][k],loops[i][j]],[sx,sy,0]);
+    }
+  }
+  // Clip ornamental ribbons to the triangular facets of the upper surface.
+  // The drawings use a paper grid (facet column, artwork depth), mirrored about the ridge.
+  function bands(guide,loops) {
+    const facets=[];
+    for(let i=1;i<guide.length;i++)for(let u=0;u<6;u++){
+      const v=(a,b)=>[a,guide[b][0],...loops[b][6-a]];
+      const a=v(u,i-1),b=v(u+1,i-1),c=v(u+1,i),d=v(u,i);
+      facets.push([a,b,c],[a,c,d]);
+    }
+    let ink=0;
+    function ribbon(col,path){
+      const offset=.005+.0021*ink++;
+      for(const facet of facets) {
+        let clipped=facet;
+        for(let j=0;j<path.length&&clipped.length;j++){
+          const a=path[j],b=path[(j+1)%path.length];
+          const weight=p=>(b[1]-a[1])*(p[0]-a[0])-(b[0]-a[0])*(p[1]-a[1]);
+          const tmp=[];
+          for(let m=0;m<clipped.length;m++){
+            const l=clipped[m],r=clipped[(m+1)%clipped.length],e=weight(l),f=weight(r);
+            if(e>=0)tmp.push(l);
+            if((e<0)!==(f<0))tmp.push(mix(l,r,e/(e-f)));
+          }
+          clipped=tmp;
+        }
+        if(clipped.length>2)for(const sign of [1,-1]){
+          const face=clipped.map(([u,z,x,y])=>[sign*x,y+offset,z]);
+          polygon(col,face,up);
+        }
+      }
+    }
+    if(id==='j20s'){
+      ribbon(0,[[0,1.16],[2.59,-.47],[2.94,-3.65],[0,-2.46]]);
+      ribbon(13,[[.11,.83],[2.57,-.66],[2.78,-2.96],[1.75,-2.14]]);
+      ribbon(4,[[.56,1.68],[3.25,.04],[3.28,-.06],[.56,1.56]]);
+      ribbon(0,[[0,-2.94],[2.94,-4.23],[2.63,-4.94],[0,-4.33]]);
+      ribbon(7,[[.14,-2.13],[.99,-2.53],[1.02,-2.63],[.14,-2.26]]);
+      ribbon(4,[[.14,-2.42],[.81,-2.73],[.84,-2.82],[.14,-2.51]]);
+      ribbon(10,[[3.51,2.03],[4.01,1.48],[4.23,-1.92],[3.6,-.99]]);
+      ribbon(7,[[3.83,1.57],[3.96,1.31],[3.99,.34],[3.86,.61]]);
+    }else if(id==='j35a'){
+      ribbon(0,[[.05,1.38],[3.39,.29],[3.13,-1.73],[1.11,-.19]]);
+      ribbon(13,[[.48,1.12],[2.82,.31],[2.41,-.36]]);
+      ribbon(0,[[0,-1.28],[1.45,-.78],[3.36,-2.23],[0,-3.67]]);
+      ribbon(13,[[.13,-1.62],[1.78,-1.08],[1.86,-1.92],[.13,-2.64]]);
+      ribbon(4,[[.18,-2.79],[2.18,-2.01],[2.09,-2.19],[.18,-2.93]]);
+      ribbon(7,[[.12,-.57],[1,-.31],[1.31,-.56],[.12,-.90]]);
+      ribbon(10,[[4.16,2.25],[4.84,1.51],[4.93,.004],[4.39,.74]]);
+    }else{
+      ribbon(0,[[0,1.73],[2.49,.49],[1.72,-.34],[0,-.53]]);
+      ribbon(13,[[.89,.42],[2.81,.93],[3.74,-.41],[1.71,-1.02]]);
+      ribbon(0,[[0,-1.17],[2.69,-.67],[3.72,-1.52],[0,-2.67]]);
+      ribbon(0,[[2.69,-.67],[3.74,-.41],[4.17,-1.44],[3.72,-1.52]]);
+      ribbon(13,[[.12,-2.67],[2.52,-2.06],[3.87,-3.58],[2.12,-3.80]]);
+      ribbon(0,[[0,-3.49],[2.84,-3.13],[2.31,-4.51],[0,-4.13]]);
+      ribbon(4,[[.08,-1.87],[1.07,-1.655],[1.08,-1.746],[.08,-1.962]]);
+      ribbon(7,[[.10,-1.45],[.86,-1.29],[.98,-1.49],[.10,-1.68]]);
+    }
+  }
+  // Opaque cut-glass crest; no interior.
+  function crown(shape,join){
+    const strip=shape.map(([z,w,h,y])=>[z,w+.055,h*.81,y-.073]);
+    if(high)pebble(strip,()=>9,'cap');
+    pebble(shape,(i,y,x)=>{
+      if(y<.02)return 9;
+      if(i===join)return 10;
+      if(!high)return 5;
+      if(y>.77&&x>.12)return 6;
+      return y<.4?14:5;
+    },'cap');
+  }
+  // Bevel a convex cutout in any plane. All inlays use the same face transform.
+  function tile(outline,project,dir,depth,fill=0){
+    const lift=mul(dir,depth),rim=high?.93:1;
+    const mid=mul(outline.reduce(add),1/outline.length);
+    const inner=outline.map(p=>mix(mid,p,rim));
+    const plane=(p,t)=>add(project(...p),mul(lift,t));
+    polygon(fill,inner.map(p=>plane(p,1)),dir);
+    polygon(2,outline.map(p=>plane(p,-.64)),mul(dir,-1));
+    const ctr=project(...mid);
+    for(let i=0;i<outline.length;i++){
+      const k=(i+1)%outline.length;
+      const [a,b,c,d]=[plane(outline[i],high?0:1),plane(outline[k],high?0:1),plane(inner[k],1),plane(inner[i],1)];
+      const side=sub(mix(a,b,.5),ctr);
+      if(high)polygon(i===0?4:13,[a,b,c,d],add(side,dir));
+      polygon(2,[a,b,plane(outline[k],-.64),plane(outline[i],-.64)],side);
+    }
+    let layer=0;
+    return (col,p)=>polygon(col,p.map(q=>plane(q,1+(.008+.003*layer++)/depth)),dir);
+  }
+  function wing(s,outline,y,tilt,depth,fill=0) {
+    return tile(outline,(x,z)=>[s*x,y+tilt*x,z],[-s*tilt,1,0],depth,fill);
+  }
+  function blade(s,outline,x,lean,fill) {
+    const project=(z,y)=>[s*(x+lean*y),y,z];
+    const paint=tile(outline,project,[s,-lean,0],.077,fill);
+    // Both faces carry a cap so the distant silhouette remains legible.
+    let innerLayer=0;
+    return (col,p)=>{
+      paint(col,p);
+      const t=.057+.004*innerLayer++;
+      polygon(col,p.map(([z,y])=>add(project(z,y),[-s*t,t*lean,0])),[-s,lean,0]);
+    };
+  }
+  function insignia(paint,x,z,size) {
+    const t=(p)=>p.map(([a,b])=>[x+size*a,z+size*b]);
+    paint(8,t([[-1,0],[0,.43],[1,0],[0,-.43]]));
+    paint(10,t([[-.67,0],[0,.32],[.67,0],[0,-.32]]));
+    paint(7,t([[-.36,0],[0,.26],[.36,0],[0,-.26]]));
+  }
+  const side=[1,-1];
+  if(id==='j20s'){
+    pebble(high?[
+      [6,.038,.037,-.09],[5.57,.265,.172,-.04],[4.56,.52,.371,.015],[4.48,.531,.381,.018],
+      [3.39,.676,.485,.052],[2.52,.868,.56,.04],[1.74,1.298,.56,.01],[.25,1.56,.55,.015],
+      [-1.75,1.58,.475,.018],[-3.47,1.42,.382,.015],[-4.81,1.28,.25,-.02],[-5.16,1.1,.15,-.019]
+    ]:[[6,.04,.04,-.09],[4.45,.53,.39],[2.5,.88,.56,.04],[1.74,1.298,.56,.01],[.63,1.56,.57,.015],[-3.32,1.45,.39],[-5.13,1.09,.15]],
+    (i,y,x)=>i<=(high?2:1)?3:i===3&&high?13:y<-.12?2:y>.7?1:0);
+    crown(high?[[4.24,.07,.075,.36],[3.73,.297,.363,.44],[3.29,.374,.459,.505],[2.9,.377,.417,.53],[2.81,.38,.41,.54],[2.23,.402,.5,.56],[1.64,.346,.377,.55],[1.04,.124,.112,.518]]:
+      [[4.24,.08,.07,.36],[3.31,.37,.455,.5],[2.95,.38,.423,.52],[2.78,.38,.422,.53],[2.20,.40,.5,.56],[1.04,.124,.11,.53]],high?4:3);
+    for(const s of side){
+      const a=wing(s,[[.62,2.09],[1.48,1.53],[1.79,-3.71],[.78,-4.45]],.07,-.041,.205,0);
+      const p=wing(s,[[.91,1.08],[4.39,-2.48],[4.24,-3.56],[1.12,-4.19]],.109,-.019,.103);
+      const b=wing(s,[[.56,3.08],[2.26,1.68],[2.08,1.18],[.68,1.66]],.084,.057,.066,1);
+      const f=blade(s,[[-2.55,.15],[-4.08,1.831],[-4.96,1.68],[-4.66,.09]],1.12,.48,10);
+      f(7,[[-3.87,1.496],[-4.11,1.77],[-4.866,1.63],[-4.82,1.43]]);
+      p(10,[[3.64,-1.918],[4.265,-2.529],[4.15,-3.479],[3.647,-3.567]]);
+      if(high){
+        a(1,[[.78,1.585],[1.38,1.336],[1.628,-2.46],[1.169,-1.103]]);
+        p(13,[[1.71,-.02],[3.454,-1.81],[2.536,-2.658],[1.767,-1.54]]);
+        p(1,[[1.664,-.048],[3.416,-1.85],[2.686,-1.355]]);
+        p(13,[[1.56,-3.475],[4.014,-3.048],[4.065,-3.451],[1.54,-3.957]]);
+        p(7,[[3.712,-2.13],[3.844,-2.23],[3.788,-3.25],[3.663,-3.326]]);
+        p(4,[[1.85,-3.594],[3.433,-3.321],[3.419,-3.362],[1.84,-3.637]]);
+        insignia(p,2.844,-2.621,.58);
+        b(10,[[1.601,2.085],[2.146,1.641],[2.026,1.266],[1.698,1.409]]);
+        b(7,[[1.80,1.888],[1.894,1.803],[1.913,1.36],[1.822,1.39]]);
+        f(8,[[-3.57,1.127],[-3.73,1.305],[-4.645,1.175],[-4.72,1.037]]);
+        f(7,[[-3.505,.545],[-3.77,.845],[-4.481,.434],[-4.072,.501]]);
+      }
+    }
+  } else if(id==='j35a'){
+    pebble(high?[
+      [5.29,.056,.061,.018],[4.92,.37,.228,.035],[4.02,.662,.411,.047],[3.43,.712,.533,.066],
+      [2.86,.798,.604,.072],[1.66,1.389,.63,.075],[.44,1.607,.665,.056],[-1.043,1.656,.619,.052],
+      [-2.29,1.571,.495,.048],[-3.39,1.34,.395,.026],[-4.23,1.073,.289,.02],[-4.46,.751,.183]
+    ]:[[5.29,.056,.061,.018],[4.02,.662,.417,.047],[2.76,.847,.63,.065],[1.66,1.389,.633,.074],[.46,1.603,.67,.055],[-2.29,1.552,.505,.047],[-4.46,.751,.19]],
+    (i,y,x)=>i<=(high?2:1)?3:y<-.23?2:y>.56?1:0);
+    crown(high?[[3.827,.058,.062,.452],[3.433,.277,.33,.562],[3.01,.397,.44,.632],[2.536,.414,.497,.665],[2.047,.369,.386,.697],[1.444,.072,.078,.687]]:
+      [[3.827,.057,.062,.452],[3.347,.312,.373,.577],[2.6,.415,.493,.663],[2.018,.369,.37,.697],[1.444,.072,.074,.687]],-1);
+    for(const s of side){
+      const shoulder=wing(s,[[.524,2.72],[1.52,1.796],[1.896,-1.326],[1.128,-3.58],[.413,.36]],.075,-.015,.264,0);
+      const p=wing(s,[[1.08,1.932],[3.882,-.424],[3.682,-1.832],[1.139,-2.739]],.157,-.026,.098,1);
+      const q=wing(s,[[.886,-2.257],[2.998,-3.696],[2.772,-4.678],[1.074,-4.272]],.037,-.057,.084,0);
+      const f=blade(s,[[-1.768,.133],[-3.047,1.992],[-4.407,1.609],[-3.78,.085]],1.098,.483,0);
+      f(10,[[-2.794,1.49],[-3.091,1.917],[-4.317,1.568],[-4.14,1.127]]);
+      p(10,[[3.178,-.002],[3.78,-.48],[3.593,-1.76],[3.216,-1.89]]);
+      f(7,[[-2.872,1.525],[-2.951,1.667],[-4.184,1.292],[-4.129,1.157]]);
+      if(high){
+        f(8,[[-2.58,1.027],[-3.02,1.206],[-3.825,.675],[-3.355,.85]]);
+        shoulder(4,[[.886,2.151],[1.391,1.687],[1.762,-.956],[1.489,-.144]]);
+        p(0,[[1.819,.948],[3.183,-.136],[2.622,-1.013],[1.866,-.851]]);
+        p(13,[[1.663,-1.756],[3.578,-1.255],[3.529,-1.719],[1.61,-2.388]]);
+        p(7,[[3.337,-.955],[3.701,-.572],[3.674,-.825],[3.298,-1.211]]);
+        p(0,[[2.079,.008],[2.859,-.306],[2.756,-.735],[2.014,-.622]]);
+        insignia(p,2.594,-1.256,.535);
+        q(10,[[1.644,-3.824],[2.815,-3.904],[2.683,-4.587],[1.84,-4.421]]);
+        q(7,[[2.382,-4.007],[2.838,-4.027],[2.806,-4.20],[2.414,-4.167]]);
+      }
+    }
+  } else {
+    pebble(high?[
+      [6.11,.047,.047,-.14],[5.613,.231,.201,-.086],[4.635,.509,.416,-.026],[4.54,.53,.426,-.017],
+      [3.701,.583,.498,.038],[2.878,.68,.573,.057],[2.316,.782,.591,.055],[1.122,1.202,.51,.036],
+      [-.458,1.531,.453,.018],[-2.618,1.415,.379,.012],[-3.892,1.279,.306],[-4.419,.709,.192],[-4.873,.24,.15],[-5.68,.063,.073]
+    ]:[[6.11,.047,.047,-.14],[4.635,.509,.418],[2.657,.698,.598,.046],[1.12,1.2,.51,.036],[-.48,1.52,.48],[-3.9,1.269,.307],[-4.88,.24,.152],[-5.68,.067,.071]],
+    (i,y,x)=>i<=(high?2:1)?3:i===3&&high?10:y<-.3?2:y>.6?1:0);
+    crown(high?[[4.085,.064,.068,.391],[3.758,.22,.272,.49],[3.307,.339,.43,.555],[2.937,.368,.443,.565],[2.496,.318,.351,.582],[1.865,.161,.09,.565]]:
+      [[4.085,.064,.067,.391],[3.457,.322,.412,.542],[2.946,.371,.447,.563],[2.426,.318,.34,.581],[1.858,.157,.08,.565]],-1);
+    for(const s of side){
+      const root=wing(s,[[.496,2.467],[1.707,.371],[1.58,-3.88],[.701,-3.979]],.004,-.022,.217,1);
+      const p=wing(s,[[1.057,1.354],[4.966,-1.427],[4.793,-2.548],[1.178,-2.93]],.072,-.026,.099,0);
+      const q=wing(s,[[.839,-2.873],[3.347,-4.168],[2.938,-5.149],[1.142,-4.768]],0,-.038,.078,1);
+      const c=wing(s,[[.688,2.216],[2.129,1.029],[1.999,.656],[.738,.838]],.053,.057,.051,1);
+      const f=blade(s,[[-2.156,.07],[-3.583,2.084],[-4.39,1.966],[-4.286,.13]],1.276,.104,10);
+      f(7,[[-3.361,1.607],[-3.619,2.008],[-4.304,1.897],[-4.256,1.483]]);
+      p(1,[[2.106,.311],[3.527,-.641],[2.723,-1.25],[1.714,-1.013]]);
+      if(high){
+        p(13,[[1.664,-1.081],[2.761,-1.329],[2.412,-2.064],[1.723,-2.253]]);
+        p(1,[[3.542,-.968],[4.795,-1.536],[4.327,-1.852],[3.242,-1.477]]);
+        p(10,[[4.406,-1.243],[4.796,-1.478],[4.66,-2.471],[4.14,-2.497]]);
+        p(7,[[4.243,-1.722],[4.763,-1.804],[4.727,-1.971],[4.18,-1.871]]);
+        p(13,[[1.602,-2.327],[3.953,-2.016],[4.083,-2.485],[1.63,-2.713]]);
+        p(4,[[1.735,-2.608],[3.603,-2.369],[3.623,-2.416],[1.761,-2.658]]);
+        insignia(p,3.351,-1.743,.577);
+        c(13,[[1.098,1.682],[1.902,1.024],[1.727,.834],[1.173,1.05]]);
+        q(0,[[1.439,-3.44],[2.617,-4.056],[2.134,-4.81],[1.32,-4.63]]);
+        q(10,[[2.499,-4.014],[3.202,-4.201],[2.867,-5.05],[2.706,-4.934]]);
+        f(8,[[-3.148,1.318],[-3.28,1.514],[-4.238,1.344],[-4.192,1.164]]);
+        f(7,[[-3.109,.82],[-3.717,1.01],[-4.158,.529],[-3.685,.761]]);
+        root(0,[[1.043,1.16],[1.557,.248],[1.489,-1.365],[1.213,-.734]]);
+      }
+    }
+  }
+  return [...pieces.values()].map(p=>({...p,position:new Float32Array(p.position),normal:new Float32Array(p.normal)}));
+}
+
+// Supply the host's THREE namespace explicitly; both detail levels are selectable.
+// Each call creates a group owned by the caller. No scene, renderer, or registry mutations.
+export function createF3(THREE,id,lod='near') {
+  const group=new THREE.Group();
+  group.name='f3-'+id+'-'+lod;
+  group.userData.role=lod==='near'?'lod':'lodfar';
+  for(const p of sculpt(id,lod)){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.BufferAttribute(p.position,3));
+    geometry.setAttribute('normal',new THREE.BufferAttribute(p.normal,3));
+    const material=new THREE.MeshStandardMaterial({color:p.hex,roughness:p.roughness,metalness:p.metalness,side:THREE.DoubleSide});
+    material.name=p.name;
+    const mesh=new THREE.Mesh(geometry,material);mesh.name=p.name;
+    mesh.castShadow=true;mesh.receiveShadow=true;
+    group.add(mesh);
+  }
+  return group;
+}
+export function disposeF3(group) {
+  for(const m of group.children){m.geometry.dispose();m.material.dispose()}
+  group.clear();
+}
+// END F3 SOURCE
+
+// Tiny offline depth-buffer renderer. The display never loads the game, a CDN, or a GPU driver.
+const $=q=>document.querySelector(q);
+const hero=$('#hero'), scenes=new Map();
+const poses={hero:[53,30],above:[90,90],side:[90,0],rear:[134,21],low:[57,-29]};
+let selected='j20s',lod='near',view='hero',angle=poses.hero;
+const colors=h=>h.slice(1).match(/../g).map(t=>parseInt(t,16));
+function scene(id,l){
+  const k=id+l;
+  if(!scenes.has(k))scenes.set(k,sculpt(id,l).map(p=>({...p,color:colors(p.hex)})));
+  return scenes.get(k);
+}
+function render(canvas,id,l,[yaw,pitch],active=false) {
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  const res=active?.85:Math.min(2.25,2500/W,1500/H), w=canvas.width=Math.round(res*W),h=canvas.height=Math.round(res*H);
+  if(!w||!h)return;
+  const groups=scene(id,l), ctx=canvas.getContext('2d');
+  const frame=ctx.createImageData(w,h),pixels=frame.data, depth=new Float32Array(w*h).fill(-1e6);
+  const y=yaw*Math.PI/180,p=pitch*Math.PI/180;
+  const a=Math.sin(y),b=Math.cos(y),d=Math.cos(p),e=Math.sin(p);
+  const project=(x,y,z)=>[b*x-a*z,e*(a*x+b*z)-d*y,d*(a*x+b*z)+e*y];
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  const batches=groups.map(g=>{
+    const coords=[];
+    for(let i=0;i<g.position.length;i+=3){
+      const [X,Y,Z]=project(g.position[i],g.position[i+1],g.position[i+2]);
+      coords.push([X,Y,Z]);left=Math.min(X,left);right=Math.max(X,right);top=Math.min(Y,top);bottom=Math.max(Y,bottom);
+    }
+    return {g,coords};
+  });
+  const mobile=canvas===hero&&W<730;
+  const s=Math.min(w*(canvas===hero?(mobile?.91:.77):.9)/(right-left),h*(mobile?.58:.768)/(bottom-top));
+  const cx=w*(canvas===hero&&!mobile?.528:.50)-(right+left)*.5*s,cy=h*(mobile?.536:.507)-(bottom+top)*.5*s;
+  for(const {g,coords} of batches) {
+    for(let i=0;i<coords.length;i+=3){
+      const [A,B,C]=coords.slice(i,i+3).map(([x,y,z])=>[cx+s*x,cy+s*y,z*s]);
+      const x0=Math.max(0,Math.floor(Math.min(A[0],B[0],C[0]))),x1=Math.min(w-1,Math.ceil(Math.max(A[0],B[0],C[0])));
+      const y0=Math.max(0,Math.floor(Math.min(A[1],B[1],C[1]))),y1=Math.min(h-1,Math.ceil(Math.max(A[1],B[1],C[1])));
+      const bx=B[0]-A[0],by=B[1]-A[1],tx=C[0]-A[0],ty=C[1]-A[1],den=bx*ty-by*tx;
+      if(Math.abs(den)<.001)continue;
+      let [nx,ny,nz]=project(...g.normal.subarray(i*3,i*3+3));
+      if(nz<0){nx=-nx;ny=-ny;nz=-nz}
+      const sun=Math.max(0,-nx*.46-ny*.77+nz*.43),sky=Math.max(0,ny*-.81+.35*nz);
+      const glossy=g.roughness<.5;
+      const spec=Math.pow(Math.max(0,-.31*nx-.462*ny+.828*nz),glossy?22:48)*(glossy?99:35);
+      const rim=Math.pow(1-nz,4)*(glossy?68:39);
+      const bright=.625+.446*sun+.083*sky;
+      const [red,green,blue]=g.color.map((c,j)=>Math.min(255,c*bright+rim+spec+[3,7,13][j]*(1-sun)));
+      for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){
+        const dx=px+.5-A[0],dy=py+.5-A[1],u=(dx*ty-dy*tx)/den,v=(dy*bx-dx*by)/den;
+        if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+        const z=A[2]+(B[2]-A[2])*u+(C[2]-A[2])*v,k=py*w+px;
+        if(z<depth[k])continue;
+        depth[k]=z;pixels[k*4]=red;pixels[k*4+1]=green;pixels[k*4+2]=blue;pixels[k*4+3]=255;
+      }
+    }
+  }
+  if(!active){
+    // Short-range contact shadows. No geometry is changed.
+    const ring=[1,3,7,13].map(m=>Math.max(1,Math.round(m*s/165)));
+    for(let k=0;k<depth.length;k++)if(depth[k]>-1e5){
+      let shade=0;
+      for(const r of ring){
+        const left=depth[k-r]-depth[k],right=depth[k+r]-depth[k],above=depth[k-w*r]-depth[k],below=depth[k+w*r]-depth[k];
+        if(left>r*.84&&left<s*1.38&&right>-.8*r)shade++;
+        if(right>r*.84&&right<s*1.38&&left>-.8*r)shade++;
+        if(above>r*.84&&above<s*1.38&&below>-.8*r)shade++;
+        if(below>r*.84&&below<s*1.38&&above>-.8*r)shade++;
+      }
+      if(shade)for(let j=0;j<3;j++)pixels[k*4+j]*=1-.037*shade;
+    }
+  }
+  ctx.putImageData(frame,0,0);
+  canvas.dataset.triangles=groups.reduce((n,g)=>n+g.position.length/9,0);
+  canvas.dataset.visual=id+'-'+l;
+}
+const press=(attr,v)=>document.querySelectorAll('[data-'+attr+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[attr]===v)));
+function refresh(){
+  const compare=selected==='compare';
+  $('#single').hidden=compare;$('#compare').hidden=!compare;
+  press('select',selected);
+  if(compare){
+    $('#help').textContent='左栏为 v0 清单核查。原包没有这三个变型的独立外观，未运行游戏或替用近似型号截图。';
+    const board=$('.board');board.replaceChildren();
+    for(const item of gallery){
+      const note=document.createElement('article');
+      note.innerHTML='<div><span class="tag" style="--accent:'+item.accent+'">v0 / '+item.code+'</span></div><h3>'+item.title+'</h3><p data-missing>未见该变型独立外观</p><p>已有 '+item.base+'</p><small>'+item.evidence+'</small>';
+      board.append(note);
+      for(const l of ['near','far']){
+        const frame=document.createElement('div');frame.className='shot';
+        frame.innerHTML='<label>F3 · '+(l==='near'?'近景':'远景')+'</label><canvas></canvas><small></small>';
+        board.append(frame);const c=frame.querySelector('canvas');render(c,item.id,l,poses.hero);
+        frame.querySelector('small').textContent=c.dataset.triangles+' TRI';
+      }
+    }
+    return;
+  }
+  const item=gallery.find(t=>t.id===selected);
+  press('lod',lod);press('view',view);
+  $('#help').textContent='拖动或按方向键旋转 · 双击还原视角 · 外观采用虚构配色';
+  $('#main').style.setProperty('--accent',item.accent);
+  $('#series').textContent='F3 / 0'+(1+gallery.indexOf(item))+'   '+item.code;
+  $('h1').textContent=item.title;
+  $('#paint').textContent='展览涂装 · '+item.paint;
+  $('#note').textContent=item.note;
+  $('#level').textContent=lod==='near'?'NEAR / 近景':'FAR / 远景';
+  $('#save').href='models/'+selected+'-'+lod+'.glb';
+  $('.bar').innerHTML=[9,0,1,7,8].map(i=>'<i style="background:#'+palettes[selected][i]+'"></i>').join('');
+  render(hero,selected,lod,angle);
+  $('#count').textContent=hero.dataset.triangles+' 个三角面';
+}
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+  if(button.dataset.select)selected=button.dataset.select;
+  if(button.dataset.lod)lod=button.dataset.lod;
+  if(button.dataset.view)angle=poses[view=button.dataset.view];
+  refresh();
+};
+let drag=null,raf=0;
+const tilt=(a,p)=>[a,Math.min(90,Math.max(-89,p))];
+hero.onpointerdown=e=>{if(!e.isPrimary)return;hero.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,...angle]};
+hero.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  angle=tilt(drag[2]-(e.clientX-drag[0])*.52,drag[3]+(e.clientY-drag[1])*.49);
+  view='free';press('view',view);
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(drag)render(hero,selected,lod,angle,true)});
+};
+hero.onlostpointercapture=()=>{drag=null;refresh()};
+hero.ondblclick=()=>{angle=poses[view='hero'];refresh()};
+hero.onkeydown=e=>{
+  const offset={ArrowLeft:[5,0],ArrowRight:[-5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];
+  if(offset){e.preventDefault();angle=tilt(angle[0]+offset[0],angle[1]+offset[1]);view='free';refresh()}
+};
+let resize;
+addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(refresh,95)});
+refresh();
+</script>
+</html>

@@ -1,0 +1,90 @@
+/* CGTA · menu layer for hosting 172. JS checks this flag before moving any controls. */
+#ui {--cgta-mode-css:172}
+#ui .screen.main .sh-menu-board[data-mode-menu] {
+  width: min(406px,100%); padding: 15px; gap: 12px; color: #edf5fa;
+  background: linear-gradient(120deg,#0b1826f2,#102336e6); border:1px solid #aac8d350;
+  border-top:2px solid #eeae77; box-shadow:0 16px 48px #030b1766;
+}
+#ui [data-mode-menu] [hidden] {display:none!important}
+#ui [data-mode-menu] h2 {
+  font: 650 15px/1.4 system-ui,sans-serif; letter-spacing:.09em; margin:0 0 11px;
+  color:#e6edf3; display:flex; align-items:center; gap:14px;
+}
+#ui [data-mode-menu] h2::after {content:"";height:1px;flex:1;background:#9ab4c838}
+#ui [data-mode-menu] .sh-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ui [data-mode-menu] .sh-choices button,#ui [data-mode-menu] .sh-method button {
+  display:grid; gap:7px; text-align:left; align-content:center; position:relative;
+  color: #f4f7fb; background:linear-gradient(120deg,#213a50,#192d40);
+  border:1px solid #82aec547; padding: 12px 14px; min-height: 85px; line-height:1.25;
+}
+#ui [data-mode-menu] .sh-choices svg {width:25px;height:25px;stroke:#92cdd8;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#ui [data-mode-menu] .sh-choices button::after,#ui [data-mode-menu] .sh-method .big::after {content:"›";position:absolute;right:13px;top:9px;color:#b7ced9;font:22px/1 Arial}
+#ui [data-mode-menu] .sh-choices strong,#ui [data-mode-menu] .sh-method strong {font:650 18px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+#ui [data-mode-menu] .sh-choices button:is(:hover,:focus-visible,:active),#ui [data-mode-menu] .sh-method .big:is(:hover,:focus-visible,:active) {border-color:#ffbb80;background:#654334}
+#ui [data-mode-menu] .sh-choices button:is(:hover,:focus-visible,:active) svg {stroke:#ffcb9a}
+#ui [data-mode-menu] :is(button,summary,input,select,a):focus-visible {outline:3px solid #ffcd99;outline-offset:2px}
+#ui [data-mode-menu] .sh-method {display:grid;gap:8px}
+#ui [data-mode-menu] .sh-method h2 {margin-bottom:3px;color:#ffbd85}
+#ui [data-mode-menu] .sh-method small {font:400 12px/1.45 system-ui,sans-serif;color:#c9dce6;white-space:normal}
+#ui [data-mode-menu] .sh-method button:last-child {min-height:44px;background:none;text-align:center;display:block;padding:6px}
+#ui [data-mode-menu] .sh-method button:last-child::before {content:"←";margin-right:.55em}
+#ui [data-mode-menu] .sh-callsign {display:flex;flex-direction:row;align-items:center;gap:14px;color:#b2cbd9}
+#ui [data-mode-menu] .sh-callsign input {min-width:0;flex:1;min-height:44px;font-size:16px;background:#08152199}
+#ui [data-mode-menu] .sh-extras {border-top:1px solid #8aa3b13b}
+#ui [data-mode-menu] .sh-extras summary {min-height:44px;display:flex;align-items:center;justify-content:space-between;color:#bdcfdc;cursor:pointer;font-size:14px}
+#ui [data-mode-menu] .sh-extras summary::after{content:"+";font:20px/1 monospace;color:#edb780}
+#ui [data-mode-menu] .sh-extras[open] summary::after{content:"−"}
+#ui [data-mode-menu] .sh-extras summary::-webkit-details-marker {display:none}
+#ui [data-mode-menu] .sh-extras > :not(summary) {margin:6px 0;max-width:100%}
+#ui [data-mode-menu] .sh-extras .row2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+#ui [data-mode-menu] .sh-extras :is(a,button) {overflow-wrap:anywhere;white-space:normal;min-width:0}
+#ui [data-mode-menu] .sh-extras .row2:has(> #b-flight-practice:only-child){display:block}
+@media (max-width:650px) and (orientation:portrait) {
+  #ui .screen.main .sh-menu-board[data-mode-menu]{margin-top:clamp(16px,calc(100svh - 585px),24svh);padding:12px;gap:9px}
+  #ui [data-mode-menu] .sh-choices button {padding:10px;min-height:78px}
+  #ui [data-mode-menu] .sh-choices strong {font-size:16px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #ui .screen.main:has([data-mode-menu]){display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,43%);align-items:center;gap:20px;align-content:safe center}
+  #ui .screen.main:has([data-mode-menu]) .brand h1 {font-size:clamp(21px,3.25vw,41px)}
+  #ui .screen.main .sh-menu-board[data-mode-menu]{padding:9px;gap:6px;justify-self:end}
+  #ui [data-mode-menu] .sh-choices button {display:flex;align-items:center;min-height:62px;padding:8px;gap:8px}
+  #ui [data-mode-menu] .sh-choices svg {width:20px;height:20px;flex-shrink:0}
+  #ui [data-mode-menu] .sh-choices button::after {display:none}
+  #ui [data-mode-menu] .sh-choices strong {font-size:15px}
+  #ui [data-mode-menu] .sh-method button {min-height:62px;gap:2px;padding:6px 10px}
+  #ui [data-mode-menu] .sh-method small {line-height:1.2}
+}
+@media (max-width:680px) and (orientation:landscape) {
+  #ui .screen.main:has(.sh-menu-board[data-mode-menu]) .brand > .sh-menu-credit {height:auto;line-height:0}
+  #ui .screen.main:has([data-mode-menu]) .brand h1 span {display:block;margin-left:0}
+}
+@media (max-height:365px) and (orientation:landscape) {
+  #ui [data-mode-menu] .sh-method {grid-template-columns:1fr auto;gap:5px}
+  #ui [data-mode-menu] .sh-method .big {grid-column:1/-1;min-height:54px}
+  #ui [data-mode-menu] .sh-method h2 {margin:0;align-self:center}
+  #ui [data-mode-menu] .sh-method button:last-child {grid-row:1;grid-column:2}
+}
+
+#ui [data-mode-menu] .sh-extras .sh-first {display:block; color:inherit; background:var(--panel2); border-color:var(--line); font-weight:normal}
+#ui [data-mode-menu] .sh-extras .sh-first > [aria-hidden="true"] {display:none}
+#ui [data-mode-menu] .sh-extras select {max-width:100%}
+#ui [data-mode-menu] .sh-extras :is(.row2, .langpick) {min-width:0}
+#ui [data-mode-menu] .sh-method button:disabled {opacity:.55;cursor:default}
+#ui [data-mode-menu] .sh-choices svg {pointer-events:none}
+#ui [data-mode-menu] :is(.sh-method, .sh-choices) button::after {pointer-events:none}
+#ui [data-mode-menu] .sh-choices button {min-width:0}
+#ui [data-mode-menu] .sh-choices strong {min-width:0}
+@media (max-width:400px) {
+  #ui [data-mode-menu="en"] .sh-choices strong {font-size:14px}
+  #ui [data-mode-menu] .sh-method button.big {padding-inline:10px 21px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #ui [data-mode-menu="en"] .sh-choices strong {font-size:14px}
+  #ui [data-mode-menu] .sh-method button.big {padding-inline-end:20px}
+}
+
+#ui [data-mode-menu] .langpick select.lang {min-width:0;max-width:100%}
+@media (max-height:365px) and (orientation:landscape) {
+  #ui .screen.main .sh-menu-board[data-mode-menu]{padding-block:6px}
+}

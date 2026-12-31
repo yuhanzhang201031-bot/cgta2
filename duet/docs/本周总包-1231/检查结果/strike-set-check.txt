@@ -1,0 +1,13 @@
+yj62         fits 33: f15ex f16c fa18e f14d typhoon rafale gripen m2000 su35 mig31 j16 j10c su34 f4e f16a f16b f16d f15a f15c f15e su27 su27ub su30sm su33 j11b j15 t4 h6k h6n tu22m b1b b2 b21
+yj8          fits 33: f15ex f16c fa18e f14d typhoon rafale gripen m2000 su35 mig31 j16 j10c su34 f4e f16a f16b f16d f15a f15c f15e su27 su27ub su30sm su33 j11b j15 t4 h6k h6n tu22m b1b b2 b21
+rgm109c      fits 34: f15ex f16c fa18e f14d typhoon rafale gripen m2000 su35 mig31 j16 j10c su34 f4e f16a f16b f16d f15a f15c f15e su27 su27ub su30sm su33 j11b j15 mirage3c t4 h6k h6n tu22m b1b b2 b21
+stormshadow  fits 34: f15ex f16c fa18e f14d typhoon rafale gripen m2000 su35 mig31 j16 j10c su34 f4e f16a f16b f16d f15a f15c f15e su27 su27ub su30sm su33 j11b j15 mirage3c t4 h6k h6n tu22m b1b b2 b21
+yj62         vs burke  clean 100% hit; smoke 38% decoyed; full defence 33% shot down, 67% hit (48 rounds)
+yj8          vs burke  clean 100% hit; smoke 50% decoyed; full defence 48% shot down, 52% hit (48 rounds)
+rgm109c      vs burke  clean 100% hit; smoke 63% decoyed; full defence 100% shot down, 0% hit (8 rounds)
+rgm109c      vs m1a2   clean 100% hit; smoke 63% decoyed
+stormshadow  vs burke  clean 100% hit; smoke 50% decoyed; full defence 100% shot down, 0% hit (8 rounds)
+stormshadow  vs m1a2   clean 100% hit; smoke 38% decoyed
+bot ships laid smoke in 9 of 12 attacks
+1487/1487 checks passed
+exit 0

@@ -1,0 +1,583 @@
+{
+ "title": "和平之翼 / Wings of Peace — 游戏内使用的开源模型清单",
+ "format": 1,
+ "items": [
+  {
+   "name": "MiG-21bis cockpit and instruments",
+   "usedFor": [
+    "mig21"
+   ],
+   "part": "cockpit interior, instrument panel, instruments, gunsight, stick and throttle",
+   "authors": [
+    "Petar Jedvaj",
+    "David Culp",
+    "Raptor",
+    "Stuart Cassie",
+    "Gary Brown",
+    "Brendan Black",
+    "Tomaskom"
+   ],
+   "group": "FGUK (FlightGear UK)",
+   "repo": "https://github.com/FGMEMBERS/MiG-21bis",
+   "commit": "e311484c897339337c464f9f0cacd458ade68962",
+   "version": "1.4.2",
+   "license": "GPL-3.0",
+   "licenseFile": "licenses/GPL-3.0.txt",
+   "licenseNote": "README: model, textures and configuration files are GPLv3 licensed; repository COPYING.txt is the GPLv3 text; no 'or later' statement found",
+   "modified": true,
+   "changes": [
+    "pilot figure, radar target/text overlays and conditional overlays removed",
+    "switch geometry simplified (about 51k to 24k triangles), normals smoothed",
+    "textures packed into one WebP atlas",
+    "dial faces redrawn in Russian and metric units with a small 'state property' mark; needle scales re-mapped",
+    "compass cards relabelled С/В/Ю/З; English words on flaps, gear and volt panels replaced with Russian",
+    "geometry moved to the game's seat frame, quantised and indexed; animations driven by the game's flight data"
+   ],
+   "files": [
+    "src/client/render/fgCockpitData/mig21.ts",
+    "src/client/render/fgCockpitData/fg-mig21-cockpit.webp"
+   ],
+   "converter": "tools/fg_export.py, tools/fg_faces.py (instruments-v2/工具)"
+  },
+  {
+   "name": "Muster — WWII Model Archive",
+   "usedFor": [
+    "Battle of Britain aircraft",
+    "Kursk tanks",
+    "Iwo Jima aircraft"
+   ],
+   "part": "parametric shapes, parts and geometry tools",
+   "authors": [
+    "Kenton Wang"
+   ],
+   "repo": "https://github.com/Kenton-GMI/muster-ww2",
+   "license": "MIT-Muster",
+   "licenseFile": "licenses/Muster-MIT.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, rebuilt, repainted, reduced and converted to GLB"
+   ],
+   "commit": "7d2fa86ebc3b999eaf085831cdcd5dccefea63d4"
+  },
+  {
+   "name": "World War II Aircraft Silhouettes",
+   "usedFor": [
+    "Ju 87 B"
+   ],
+   "part": "wing outline; the Ju 87 model is shared under the same licence",
+   "authors": [
+    "Tom Nardi (MS3FGX)"
+   ],
+   "repo": "https://github.com/MS3FGX/WWII-Aircraft-Silhouettes",
+   "license": "CC-BY-SA-4.0",
+   "licenseFile": "licenses/CC-BY-SA-4.0.txt",
+   "modified": true,
+   "changes": [
+    "wing plan sampled into a new 3D wing with inverted gull bend"
+   ],
+   "commit": "39597fd4c22fb4c67bf2f722c0f9f72be263d40a"
+  },
+  {
+   "name": "Chengdu J-10A",
+   "usedFor": [
+    "J-10A"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "maddog107 (SKYWAR)"
+   ],
+   "repo": "https://github.com/maddog107/skywar",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "belly, pylons and canopy material adjusted; distant model added"
+   ],
+   "commit": "2271f31442869a34d5ad980e3f261e1da953e129"
+  },
+  {
+   "name": "HAL Tejas",
+   "usedFor": [
+    "Tejas"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "dimal965",
+    "chiragvx (Marut version)"
+   ],
+   "repo": "https://sketchfab.com/3d-models/hal-tejas-fd95c85e2452490cbe32f80175498441",
+   "license": "CC-BY-4.0",
+   "licenseFile": "licenses/CC-BY-4.0.txt",
+   "modified": true,
+   "changes": [
+    "wings corrected, wheel bays closed, meshes merged; distant model added"
+   ]
+  },
+  {
+   "name": "B52",
+   "usedFor": [
+    "B-52H"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "manilov.ap",
+    "maddog107 (SKYWAR version)"
+   ],
+   "repo": "https://sketchfab.com/3d-models/b52-3ca2f507a0a749799e16a4eee12e456c",
+   "license": "CC-BY-4.0",
+   "licenseFile": "licenses/CC-BY-4.0.txt",
+   "modified": true,
+   "changes": [
+    "materials merged, UVs repacked, reduced; distant model added"
+   ]
+  },
+  {
+   "name": "XB-70 Valkyrie for Orbiter",
+   "usedFor": [
+    "XB-70"
+   ],
+   "part": "exterior model and textures",
+   "authors": [
+    "MatiasSaibene"
+   ],
+   "repo": "https://github.com/MatiasSaibene/XB-70_Valkyrie_for_Orbiter",
+   "license": "MIT-XB70",
+   "licenseFile": "licenses/XB70-MIT.txt",
+   "modified": true,
+   "changes": [
+    "converted, wheels removed, materials adjusted; distant model added"
+   ],
+   "commit": "6446b123680ef9b62213e147d11c39a33ff6f0c7"
+  },
+  {
+   "name": "Low poly 1:1 USAF F35A",
+   "usedFor": [
+    "F-35C"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "WTigerTw / Yi Tsung Lee",
+    "maddog107 (F-35C version)"
+   ],
+   "repo": "https://sketchfab.com/3d-models/low-poly-11-usaf-f35a-dc727cb5c1404f26b3a29a7e2d50bb2b",
+   "license": "CC-BY-4.0",
+   "licenseFile": "licenses/CC-BY-4.0.txt",
+   "modified": true,
+   "changes": [
+    "larger wing and tail, Navy paint, fold lines; distant model added"
+   ]
+  },
+  {
+   "name": "Sikorsky MH-60R Seahawk",
+   "usedFor": [
+    "MH-60R"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "mgg8 / Aviation Gazetteer"
+   ],
+   "repo": "https://sketchfab.com/3d-models/bc3016ba639043b7b354544625c94348",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "reduced, rotors separated, details adjusted"
+   ]
+  },
+  {
+   "name": "Kamov Ka-27",
+   "usedFor": [
+    "Ka-27"
+   ],
+   "part": "exterior model",
+   "authors": [
+    "mgg8 / Aviation Gazetteer"
+   ],
+   "repo": "https://sketchfab.com/3d-models/0ffe5e991aca48efacb178e39e495eb7",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "reduced, rotors separated, details adjusted"
+   ]
+  },
+  {
+   "name": "Zuujis free game assets: aircraft",
+   "usedFor": [
+    "opening animation"
+   ],
+   "part": "F-16 model",
+   "authors": [
+    "Zuujis"
+   ],
+   "repo": "https://github.com/zuujis-cc0/free-game-assets-aircraft",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "landing gear removed, repainted, quantised"
+   ],
+   "commit": "89c8edd14966e587d7dc1fbec628eabcf2a43092"
+  },
+  {
+   "name": "Sunbeam Cloud Sea Sunset",
+   "usedFor": [
+    "opening animation"
+   ],
+   "part": "sky image",
+   "authors": [
+    "aiboom AI Studio"
+   ],
+   "repo": "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "reframed at run time"
+   ],
+   "commit": "33b6766ee166b82915a9e72f3bf105bdd0657e17"
+  },
+  {
+   "name": "KayKit City Builder Bits",
+   "usedFor": [
+    "Nibuchu, Biancheng and Weimingwan maps"
+   ],
+   "part": "buildings",
+   "authors": [
+    "Kay Lousberg"
+   ],
+   "repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "merged, recoloured, rescaled"
+   ],
+   "commit": "63976910ca04d16f0fc531b9c614244be8128713"
+  },
+  {
+   "name": "Kenney kits",
+   "usedFor": [
+    "Nibuchu, Biancheng and Weimingwan maps"
+   ],
+   "part": "buildings, boats, trees, castle parts, crane",
+   "authors": [
+    "Kenney"
+   ],
+   "repo": "https://kenney.nl",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "merged, recoloured, rescaled"
+   ]
+  },
+  {
+   "name": "Aerial Ground Rock",
+   "usedFor": [
+    "Nibuchu, Biancheng and Weimingwan maps"
+   ],
+   "part": "height data",
+   "authors": [
+    "Rob Tuytel / Poly Haven"
+   ],
+   "repo": "https://polyhaven.com/a/aerial_ground_rock",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "resampled and mixed into fictional terrain"
+   ]
+  },
+  {
+   "name": "Barlow Condensed",
+   "usedFor": [
+    "opening animation"
+   ],
+   "part": "font",
+   "authors": [
+    "The Barlow Project Authors"
+   ],
+   "repo": "https://github.com/jpt/barlow",
+   "license": "OFL-Barlow",
+   "licenseFile": "licenses/Barlow-OFL.txt",
+   "modified": false,
+   "changes": []
+  },
+  {
+   "name": "Smiley Sans",
+   "usedFor": [
+    "opening animation"
+   ],
+   "part": "title lettering",
+   "authors": [
+    "atelierAnchor"
+   ],
+   "repo": "https://github.com/atelier-anchor/smiley-sans",
+   "license": "OFL-Smiley",
+   "licenseFile": "licenses/Smiley-OFL.txt",
+   "modified": true,
+   "changes": [
+    "four characters drawn as title artwork"
+   ]
+  },
+  {
+   "name": "F-15J ADTW",
+   "usedFor": [
+    "F-15J"
+   ],
+   "part": "exterior",
+   "authors": [
+    "Hitoshi Uchida"
+   ],
+   "repo": "https://github.com/Uchi-craft-room/F-15J_ADTW",
+   "license": "GPL-2.0-or-later",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "F-4EJ ADTW",
+   "usedFor": [
+    "F-4EJ"
+   ],
+   "part": "exterior",
+   "authors": [
+    "Hitoshi Uchida"
+   ],
+   "repo": "https://github.com/Uchi-craft-room/F-4EJ_ADTW",
+   "license": "GPL-2.0-or-later",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Ryan-SoSL (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/Ryan-SoSL",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "DO-X (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/DO-X",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "HP-42 (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/HP-42",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Macchi-Castoldi-MC72 (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/Macchi-Castoldi-MC72",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Gee-Bee (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/Gee-Bee",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Beechcraft-Staggerwing (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/Beechcraft-Staggerwing",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "DH-88 (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors per ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/DH-88",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Lockheed Model 10 Electra (FlightGear)",
+   "usedFor": [
+    "1925-1939 collection"
+   ],
+   "part": "exterior; authors and address in ext/f16/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/Lockheed-Model10",
+   "license": "GPL-2.0-or-later",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Antonov An-2",
+   "usedFor": [
+    "An-2"
+   ],
+   "part": "exterior",
+   "authors": [
+    "A. Yemelianov (DUST)",
+    "Yurik V. Nikiforoff"
+   ],
+   "repo": "https://github.com/FGMEMBERS/an2",
+   "license": "GPL-2.0-or-later",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "DO-335",
+   "usedFor": [
+    "Do 335"
+   ],
+   "part": "exterior; authors per ext/f18/SOURCES.md",
+   "authors": [
+    "FlightGear contributors"
+   ],
+   "repo": "https://github.com/FGMEMBERS/DO-335",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Me 323",
+   "usedFor": [
+    "Me 323"
+   ],
+   "part": "exterior",
+   "authors": [
+    "Detlef Faber"
+   ],
+   "repo": "https://github.com/FGMEMBERS/me323",
+   "license": "GPL-2.0-only",
+   "licenseFile": "licenses/GPL-2.0.txt",
+   "modified": true,
+   "changes": [
+    "reshaped, repainted and reduced for the model room"
+   ]
+  },
+  {
+   "name": "Kit Cidade Low Poly",
+   "usedFor": [
+    "Swallow Vale",
+    "airfield buildings"
+   ],
+   "part": "fence, shrub, warehouse, workshop",
+   "authors": [
+    "Kayque Rotondo",
+    "Cláudia Dias Roxinol"
+   ],
+   "repo": "https://github.com/kayquer/kit-cidade-lowpoly",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "recoloured and rebuilt as game meshes"
+   ]
+  },
+  {
+   "name": "Nature & Countryside Low Poly 3D Models",
+   "usedFor": [
+    "Fields and trees"
+   ],
+   "part": "trees, rocks, shrubs",
+   "authors": [
+    "Kayque Rotondo"
+   ],
+   "repo": "https://github.com/kayquer/nature-countryside-low-poly-3d-models",
+   "license": "CC0-1.0",
+   "licenseFile": "licenses/CC0-1.0.txt",
+   "modified": true,
+   "changes": [
+    "recoloured, distant versions added"
+   ]
+  }
+ ]
+}

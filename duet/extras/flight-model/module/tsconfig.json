@@ -1,0 +1,1 @@
+{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "allowImportingTsExtensions": true, "skipLibCheck": true, "types": ["node"], "typeRoots": ["/home/user/v165/Steel-Horizon-V165-full/node_modules/@types"] }, "include": ["src", "tests"] }

@@ -1,0 +1,254 @@
+/* One local room, no overlap with battle controls or the flight room. */
+#portrait-ground{display:none}
+#app:has(#ui .screen.main) #portrait-ground{display:block}
+body.portrait.ground-practice-open #rotate{display:none}
+#ground-practice{
+  --sx:max(13px,env(safe-area-inset-left));--rx:max(13px,env(safe-area-inset-right));
+  --sy:max(12px,env(safe-area-inset-top));--by:max(14px,env(safe-area-inset-bottom));
+  --glass:#102633e8;--line:#a2c7d65b;--warm:#ffce79;--mint:#95f3d6;
+  position:absolute;inset:0;z-index:21;overflow:hidden;color:#f3f5f1;
+  font:600 14px/1.38 system-ui,sans-serif;touch-action:none;
+}
+#ground-practice [hidden]{display:none!important}
+#ground-practice button{min-height:44px;min-width:44px;padding:7px 14px;border:1px solid var(--line);font:inherit;background:var(--glass);color:#f5f7f8;touch-action:none}
+#ground-practice button:not(:disabled):hover,#ground-practice button.gp-lit{background:#31535c;border-color:var(--mint)}
+#ground-practice button:disabled{opacity:.79;color:#d5e1e2}
+#ground-practice button:focus-visible{outline:3px solid #fff4bd;outline-offset:2px}
+#ground-practice .gp-head{position:absolute;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;left:var(--sx);right:var(--rx);top:var(--sy)}
+#ground-practice .gp-info,#ground-practice .gp-actions{display:flex;align-items:center;gap:6px}
+#ground-practice .gp-info{background:var(--glass);padding:0 12px;border:1px solid var(--line);border-radius:7px;min-height:44px;gap:16px}
+#ground-practice .gp-stats{color:#b6cbd1;font-size:12px;font-variant-numeric:tabular-nums}
+#ground-practice .gp-title{color:var(--mint)}
+#ground-practice .gp-kit{position:absolute;right:max(var(--rx),5vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;width:min(410px,44vw);background:#0e222cee;border:1px solid var(--line);border-radius:14px;padding:25px;box-shadow:0 8px 56px #0e1d2147}
+#ground-practice:not([data-screen=kit]) .gp-kit,#ground-practice[data-screen=kit] :is(.gp-travel,.gp-dock,.gp-trail){display:none}
+#ground-practice .gp-kit h2{font-size:clamp(18px,3vw,24px);line-height:1.1;letter-spacing:.01em;margin:0}
+#ground-practice .gp-kit p{font-weight:500;color:#c1d6da;margin:0;line-height:1.55}
+#ground-practice .gp-kit small{font-size:11px;letter-spacing:.12em;color:var(--mint)}
+#ground-practice .gp-modes,#ground-practice .gp-entry-options{display:grid;gap:5px}
+#ground-practice .gp-modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ground-practice .gp-entry-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ground-practice .gp-mode,#ground-practice .gp-entry{padding:5px;overflow-wrap:anywhere}
+#ground-practice .gp-mode{font-size:14px}
+/* Keep existing controls in place; both tours share the second row. */
+#ground-practice .gp-mode:nth-child(n+5){grid-column:span 2}
+#ground-practice .gp-district-map{pointer-events:auto;width:fit-content;max-width:100%}
+#ground-practice :is(.gp-mode,.gp-entry)[aria-pressed=true]{background:#153f43;border-color:var(--mint);color:var(--mint)}
+#ground-practice .gp-clock{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--warm)}
+#ground-practice:not([data-mode=free]) .gp-stats{display:none}
+#ground-practice .gp-kit-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:5px}
+#ground-practice .gp-compact{font-size:.88em;padding-inline:4px;overflow-wrap:anywhere}
+#ground-practice .gp-compact[aria-pressed=true]{background:#153f43;border-color:var(--mint);color:var(--mint)}
+#ground-practice .gp-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#ground-practice .gp-choices button{padding:7px 3px;font-size:13px;text-wrap:balance;overflow-wrap:anywhere}
+#ground-practice .gp-choices button[aria-pressed=true]{background:#153f43;border-color:var(--mint);color:var(--mint)}
+#ground-practice .gp-go,#ground-practice .gp-use:not(:disabled){background:var(--warm);color:#1d2832;border-color:var(--warm);font-weight:780}
+#ground-practice :is(.gp-go,.gp-use):not(:disabled):hover{background:#ffe2a7;color:#192932}
+#ground-practice .gp-travel{position:absolute;left:var(--sx);top:calc(var(--sy) + 54px);padding:11px 14px;border-radius:7px;display:grid;gap:4px;background:var(--glass);border:1px solid var(--line);max-width:min(calc(100% - var(--sx) - var(--rx)),480px);pointer-events:none}
+#ground-practice .gp-status{color:var(--warm);font-size:16px;font-variant-numeric:tabular-nums}
+#ground-practice .gp-objective{white-space:pre-wrap;color:#e0eff0;font-variant-numeric:tabular-nums}
+#ground-practice .gp-targets{display:grid;grid-template-columns:1fr 1fr;gap:5px;pointer-events:auto}
+#ground-practice .gp-target{min-width:82px;padding:4px 8px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ground-practice .gp-target[data-ride=jet]{--arrow:var(--mint)}
+#ground-practice .gp-target[data-ride=tank]{--arrow:var(--warm)}
+#ground-practice .gp-target[aria-pressed=true]{box-shadow:inset 0 -2px var(--arrow);border-color:var(--arrow);color:var(--arrow);background:#173b44}
+#ground-practice .gp-target[data-ride=jet][aria-pressed=false]{color:#bcf2e4}
+#ground-practice .gp-target[data-ride=tank][aria-pressed=false]{color:#ffdea4}
+#ground-practice .gp-objective:empty{display:none}
+#ground-practice .gp-landing-progress{width:fit-content;max-width:100%;color:#e3f2f4;font-size:.84em;line-height:1.35;overflow-wrap:anywhere}
+#ground-practice .gp-ring-progress:not([hidden]){display:flex;flex-wrap:wrap;gap:4px}
+#ground-practice .gp-ring-chip{padding:1px 5px;border:1px solid #49616c;border-radius:3px;color:#b6c9d1;font-size:.85em;font-variant-numeric:tabular-nums}
+#ground-practice .gp-ring-chip[data-phase=next]{border-color:var(--warm);color:var(--warm)}
+#ground-practice .gp-ring-chip[data-phase=done]{border-color:#42766b;color:var(--mint)}
+#ground-practice .gp-gate-height:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px;font-size:.85em;font-variant-numeric:tabular-nums;color:var(--mint)}
+#ground-practice .gp-gate-height:is([data-zone=low],[data-zone=high]){color:var(--warm)}
+#ground-practice .gp-gate-height-band{width:68px;height:7px;position:relative;border-radius:4px;background:linear-gradient(90deg,#40565d 0 27%,#42766b 27% 73%,#40565d 73% 100%)}
+#ground-practice .gp-gate-height-band::after{content:'';position:absolute;left:50%;top:0;height:100%;border-left:1px solid #d5fff5}
+#ground-practice .gp-gate-height-marker{position:absolute;z-index:1;top:50%;width:8px;height:8px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #132e35}
+
+#ground-practice :is(.gp-retry-b,.gp-restart-landing,.gp-restart-air){justify-self:start;pointer-events:auto;padding:3px 10px;font-size:12px;border-color:#78d2be;color:#b3ffe9;background:#173b44}
+#ground-practice .gp-flight-tools{display:flex;flex-wrap:wrap;gap:5px;pointer-events:auto}
+#ground-practice .gp-flight-toggle{padding:3px 9px;font-size:12px;white-space:nowrap}
+#ground-practice .gp-flight-toggle[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#173b44}
+#ground-practice[data-flight-input=tap] .gp-right{width:clamp(140px,28vw,184px)}
+#ground-practice[data-flight-input=tap] .gp-stick{position:relative}
+#ground-practice[data-flight-input=tap] .gp-stick::before,#ground-practice[data-flight-input=tap] .gp-stick::after{content:'‹';position:absolute;left:8%;top:50%;transform:translateY(-50%);font-size:22px;color:#e7f6ece3;pointer-events:none}
+#ground-practice[data-flight-input=tap] .gp-stick::after{content:'›';left:auto;right:8%}
+#ground-practice .gp-flight-pad{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px}
+#ground-practice .gp-fly-action{font-size:12px;padding:3px 2px}
+#ground-practice .gp-fly-action[aria-pressed=true]{border-color:var(--mint);color:#affeec;background:#19484e;box-shadow:inset 0 -2px #85cfbc}
+#ground-practice .gp-note{font-size:12px;font-weight:500;color:#b6cbd1}
+#ground-practice .gp-dock{position:absolute;bottom:var(--by);left:var(--sx);right:var(--rx);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#ground-practice .gp-stick,#ground-practice .gp-right{pointer-events:auto}
+#ground-practice .gp-stick{display:grid;place-items:center;width:clamp(108px,min(36vw,31vh),146px);aspect-ratio:1;border-radius:50%;border:2px solid #bfd1c5ba;background:radial-gradient(circle,#1d393984 24%,#0b242f94 25% 61%,#203638b0 62%);box-shadow:0 2px 11px #1124203f;touch-action:none}
+#ground-practice .gp-thumb{width:34%;aspect-ratio:1;border-radius:50%;background:#e7f6ece3;border:2px solid #fff;box-shadow:0 2px 7px #0e242899;pointer-events:none}
+#ground-practice .gp-right{display:grid;gap:5px;width:clamp(136px,25vw,180px)}
+#ground-practice .gp-row{display:flex;gap:5px}
+#ground-practice .gp-row button{flex:1;padding:4px}
+#ground-practice .gp-pace[aria-pressed=true],#ground-practice .gp-rear[aria-pressed=true]{background:#19484e;color:#affeec;border-color:var(--mint);box-shadow:inset 0 -2px #85cfbc}
+#ground-practice .gp-use{font-size:16px}
+#ground-practice .gp-handover-notice{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#ground-practice .gp-trail{position:absolute;bottom:var(--by);left:50%;transform:translateX(-50%);background:var(--glass);padding:6px 10px;font-size:12px;font-weight:500;border-radius:7px;pointer-events:none}
+@media (max-width:760px),(pointer:coarse){
+  #ground-practice .gp-note{display:none}
+  #ground-practice .gp-travel{font-size:13px;gap:2px;padding:7px 10px}
+  #ground-practice .gp-status{font-size:14px}
+  #ground-practice .gp-info{gap:6px;padding:0 9px}
+  #ground-practice .gp-actions button{padding:4px 9px}
+  #ground-practice .gp-actions{gap:4px}
+}
+@media (max-width:900px) and (orientation:portrait){
+  #ground-practice .gp-kit{top:auto;bottom:var(--by);transform:none;width:auto;left:var(--sx);right:var(--rx);padding:16px;gap:10px}
+  #ground-practice .gp-trail{bottom:calc(var(--by) + 158px);width:max-content;max-width:92vw;text-align:center}
+  #ground-practice .gp-info{font-size:13px}
+  #ground-practice .gp-stats{display:none}
+  #ground-practice .gp-head{gap:3px}
+  #ground-practice .gp-actions button{font-size:12px}
+  #ground-practice .gp-choices button{font-size:12px;padding:3px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #ground-practice .gp-kit{right:var(--rx);top:calc(var(--sy) + 52px);bottom:var(--by);transform:none;justify-content:center;gap:6px;width:min(400px,47vw);padding:12px}
+  #ground-practice .gp-kit small{display:none}
+  #ground-practice .gp-kit h2{font-size:21px}
+  #ground-practice .gp-kit p{font-size:12px;line-height:1.33}
+  #ground-practice .gp-kit button{padding:3px;font-size:12px}
+  #ground-practice .gp-note{display:none}
+  #ground-practice .gp-trail{bottom:calc(var(--by) + 4px);max-width:38vw;text-align:center}
+  #ground-practice .gp-status{font-size:13px}
+  #ground-practice .gp-travel{gap:2px;padding:6px 8px;font-size:12px}
+  #ground-practice .gp-right{width:140px}
+}
+@media (max-height:370px) and (orientation:landscape){
+  #ground-practice .gp-trail{display:none}
+  #ground-practice .gp-kit h2{display:none}
+}
+@media (max-width:540px) and (orientation:landscape){
+  #ground-practice .gp-trail{display:none}
+  #ground-practice .gp-kit{width:49vw;overflow:auto;justify-content:flex-start}
+}
+@media (max-width:365px){
+  #ground-practice .gp-info{font-size:12px;padding:0 5px}
+  #ground-practice .gp-actions button{padding:3px 5px}
+}
+@media (max-height:690px) and (orientation:portrait){
+  #ground-practice .gp-kit{padding:10px;gap:6px}
+  #ground-practice .gp-kit small{display:none}
+  #ground-practice .gp-kit p{font-size:12px;line-height:1.25}
+  #ground-practice .gp-kit button{font-size:12px;padding:3px}
+}
+@media (max-height:540px) and (orientation:portrait){
+  #ground-practice .gp-kit h2,#ground-practice .gp-trail{display:none}
+}
+#ground-practice[data-screen=score] :is(.gp-travel,.gp-dock,.gp-trail){display:none}
+#ground-practice .gp-score{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - var(--sx) - var(--rx)));max-height:calc(100% - var(--sy) - var(--by) - 58px);overflow:auto;touch-action:pan-y;padding:20px;border:1px solid var(--line);border-radius:13px;background:#102633fa;color:#f5f7f8;box-shadow:0 10px 45px #00131ac7}
+#ground-practice .gp-score small,#ground-practice .gp-score-note{font-size:12px;color:var(--mint)}
+#ground-practice .gp-score h2{font-size:23px;margin:4px 0 0}
+#ground-practice .gp-score-total{color:var(--warm);font-size:clamp(30px,7vw,42px);font-variant-numeric:tabular-nums;line-height:1.13}
+#ground-practice .gp-score-note{margin:4px 0 0}
+#ground-practice .gp-splits{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;margin:12px 0;font-size:13px}
+#ground-practice .gp-splits dd{margin:0;font-variant-numeric:tabular-nums}
+#ground-practice .gp-air-compare{margin:10px 0 0;color:#aec9d0;font-size:12px;text-align:right}
+#ground-practice .gp-air-compare:not([hidden])+.gp-air-splits{margin-top:3px}
+#ground-practice .gp-air-splits dd{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+#ground-practice .gp-air-delta{min-width:58px;padding:2px 4px;border-radius:4px;text-align:center;background:#294451;color:#dbe2e6;font-size:11px}
+#ground-practice .gp-air-delta[data-pace=ahead]{background:#1b4b46;color:#c6f5df}
+#ground-practice .gp-air-delta[data-pace=behind]{background:#573c2c;color:#ffe2b7}
+#ground-practice .gp-score-links{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#ground-practice .gp-score-modes{grid-column:1/-1;overflow-wrap:anywhere}
+#ground-practice .gp-retry{background:var(--warm);color:#1b2933;border-color:var(--warm);font-weight:750}
+#ground-practice .gp-retry:not(:disabled):hover{background:#ffe2a7;color:#1b2933}
+@media(max-width:440px){
+  #ground-practice[data-mode=inspection] .gp-outfit{display:none}
+  #ground-practice .gp-mode{font-size:13px;padding:3px}
+}
+@media(max-height:420px) and (orientation:landscape){
+  #ground-practice .gp-kit{overflow:auto;justify-content:safe center}
+  #ground-practice .gp-score{top:calc(var(--sy) + 55px);transform:translateX(-50%);padding:11px}
+  #ground-practice .gp-score small,#ground-practice .gp-score h2{display:none}
+  #ground-practice .gp-splits{margin:6px 0}
+}
+body.portrait #rotate:has(#portrait-ground){overflow:auto;justify-content:safe center}
+
+@media(max-height:590px) and (orientation:portrait){
+  #ground-practice .gp-kit{max-height:calc(100% - var(--sy) - var(--by) - 51px);overflow:auto;touch-action:pan-y}
+}
+#ground-practice[data-screen=kit]{touch-action:pan-y}
+
+#ground-practice .gp-landing-plot{position:relative;aspect-ratio:3.45;margin:8px 0 5px;overflow:hidden;border:1px solid #668896;border-radius:7px;background:repeating-linear-gradient(90deg,#38525e80 0 1px,transparent 1px 12.5%),linear-gradient(0deg,#263e49,#263e49);color:#f5f7f8}
+#ground-practice .gp-landing-zone{position:absolute;left:17%;top:27%;width:66%;height:46%;display:grid;place-items:center;border:1px solid var(--mint);background:#7ddcc22a;color:var(--mint);font-size:11px;font-weight:700}
+#ground-practice :is(.gp-landing-contact,.gp-landing-stop){position:absolute;transform:translate(-50%,-50%);line-height:1;font-weight:900;text-shadow:0 0 2px #08171d,0 0 2px #08171d}
+#ground-practice .gp-landing-contact{color:#ffd281;font-size:10px}
+#ground-practice .gp-landing-stop{color:#cdeaff;font-size:20px}
+#ground-practice .gp-landing-readings{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:3px 8px;margin:0 0 10px;font-size:13px}
+#ground-practice .gp-landing-readings dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#ground-practice .gp-contact-key::before{content:'●';color:#ffd281}
+#ground-practice .gp-stop-key::before{content:'□';color:#cdeaff}
+#ground-practice :is(.gp-contact-key,.gp-stop-key)::before{display:inline-block;text-align:center;width:14px;margin-right:4px}
+@media(max-height:420px) and (orientation:landscape){
+  #ground-practice .gp-landing-plot{width:75%;margin-inline:auto}
+}
+
+@media (max-height:560px) and (orientation:landscape){
+  #ground-practice .gp-kit:has(.gp-mode:nth-child(5)){overflow:auto;justify-content:safe center}
+}
+
+#ground-practice .gp-survey-route:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;pointer-events:auto}
+#ground-practice .gp-survey-stop{padding:4px 6px;min-height:30px;font-size:12px;white-space:nowrap}
+#ground-practice .gp-survey-stop[aria-current=true]{box-shadow:inset 0 -2px currentColor}
+#ground-practice .gp-survey-stop[aria-pressed=true]{color:var(--warm);border-color:var(--warm)}
+#ground-practice .gp-survey-stop:disabled{color:var(--mint);opacity:.8}
+
+/* Opt-in field guide: never intercept movement or steering. */
+#ground-practice .gp-kit-actions:has(.gp-intro-start:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+#ground-practice .gp-intro-start{color:var(--mint);border-color:#6dbda9;padding-inline:4px;overflow-wrap:anywhere;font-size:.88em}
+#ground-practice .gp-intro-open{justify-self:start;pointer-events:auto;padding:4px 9px;font-size:12px}
+#ground-practice .gp-intro{display:flex;align-items:center;gap:9px;max-width:350px;padding:4px 0 0;border-top:1px solid var(--line)}
+#ground-practice .gp-intro-copy{margin:0;font-size:12px;line-height:1.3;color:#e0f0eb}
+#ground-practice .gp-intro-skip{pointer-events:auto;padding-inline:8px;font-size:12px;white-space:nowrap}
+
+#ground-practice .gp-scope{pointer-events:auto;max-width:18rem;font-size:12px}
+#ground-practice .gp-scope[hidden]{display:none}
+#ground-practice .gp-scope summary{cursor:pointer;min-height:38px;color:#a8ecdf}
+#ground-practice .gp-scope button{margin:0 4px 4px 0;padding:5px 9px;min-height:42px}
+#ground-practice .gp-scope-plot{position:relative;width:94px;height:94px;border:1px solid #78c7bd;border-radius:50%;overflow:hidden;background:repeating-radial-gradient(circle at center,#081b19 0 12px,#27504a 13px 14px)}
+#ground-practice .gp-scope-sweep{position:absolute;width:41%;height:1px;left:50%;top:50%;background:#80ead7;transform-origin:left}
+#ground-practice .gp-scope[open][data-style=sweep] .gp-scope-sweep{animation:gpScanSweep 3s linear infinite}
+#ground-practice .gp-scope[open][data-style=quick] .gp-scope-plot{animation:gpScanRefresh .8s steps(2,end) infinite}
+#ground-practice .gp-scope[data-style=quick] .gp-scope-sweep{display:none}
+#ground-practice .gp-scope-mark{position:absolute;transform:translate(-50%,-50%);font-weight:700;color:#d9fff6}
+#ground-practice .gp-scope-caption{margin:3px 0}
+@keyframes gpScanSweep{to{transform:rotate(1turn)}}
+@keyframes gpScanRefresh{50%{opacity:.73}}
+@media(prefers-reduced-motion:reduce){#ground-practice .gp-scope-sweep,#ground-practice .gp-scope-plot{animation:none!important}}
+
+body.portrait #app:has(#ui .screen.offline-missions) #rotate{display:none}
+#ui .screen.offline-missions{overflow-y:auto;touch-action:pan-y}
+#ground-practice .gp-district-exit{grid-column:1/-1}
+
+#ground-practice .gp-cab[aria-pressed=true]{background:#19484e;color:#affeec;border-color:var(--mint);box-shadow:inset 0 -2px #85cfbc}
+#ground-practice .gp-cameras:has(.gp-cab:not([hidden])){display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:2px}
+#ground-practice .gp-cameras:has(.gp-cab:not([hidden])) button{font-size:12px;padding:3px 1px}
+
+/* Direct offline game card: keep the match briefing usable in portrait, like the mission list.
+   The existing 3D combat HUD still uses its normal landscape layout on phones. */
+#portrait-air-duel{display:none}
+#app:has(#ui .screen.main) #portrait-air-duel{display:block}
+body.portrait #app:has(#ui .screen.air-duel-brief) #rotate{display:none}
+#ui .screen.air-duel-brief{overflow-y:auto;touch-action:pan-y;align-content:start}
+#ui #b-air-duel{border-left:3px solid #e1b66b;background:linear-gradient(118deg,#23313a,#142733)}
+#ui .air-duel-brief .eyebrow{color:#d6b578;font-weight:700;letter-spacing:.08em;font-size:.78rem}
+#ui .air-duel-brief .form{width:min(100%,520px)}
+@media(max-height:450px){#ui .air-duel-brief p{margin:2px 0}#ui .air-duel-brief .actions{margin-top:8px}}
+@media(max-width:450px){#ui .air-duel-brief .actions{flex-wrap:wrap}}
+
+/* A round is over here: allow reading the series card without the landscape flight overlay. */
+body.portrait #app:has(#ui .screen.air-series-results) #rotate{display:none}
+#ui .air-series-results{align-items:center;overflow-y:auto;touch-action:pan-y;background:linear-gradient(145deg,rgba(9,24,34,.96),rgba(17,36,46,.90))}
+#ui .air-series-results .results{width:min(100%,760px);gap:8px}
+#ui .air-series-results h1{font-size:clamp(1.6rem,5vmin,3.2rem);color:#ebd9ab;overflow-wrap:anywhere}
+#ui .air-series-results .eyebrow{color:#c1a66a;letter-spacing:.08em}
+#ui .air-series-results #series-score{padding:12px;border-block:1px solid #52606a}
+#ui .air-series-results #series-score b{font-size:1.4rem;white-space:nowrap}
+#ui .air-series-results .actions{margin:0;justify-content:center;flex-wrap:wrap}
+#ui .air-series-results button,#ui .air-series-results summary{min-height:44px}
+#ui .air-series-results details{margin-top:8px}
+#ui .air-series-results summary{cursor:pointer;padding:10px}

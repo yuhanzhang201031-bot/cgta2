@@ -1,0 +1,28 @@
+
+Pacific Island [air] sim 180s in 2202ms (avg 0.31ms, worst 17.4ms) NaN=0 tickets=948,872 state=playing
+ events {"spawn":24,"msg":1,"msl":66,"laserkill":6,"boom":73,"nolock":2,"flare":79,"hit":48,"imp":81,"cap":9,"kill":10,"gone":8}
+ kills by cause {"MICA EM":2,"R-77M":1,"MICA IR":1,"AIM-9X":2,"laser":2,"destroyed":1,"AIM-9M":1}
+ hit results {"hit":48}
+ alive {"laser/site":2,"jet":12} caps A:1 B:0 C:0
+ top [AI] Viper(f35a) k4 d1 | [AI] Talon(rafale) k3 d0 | [AI] Saber(typhoon) k1 d0 | [AI] Mako(gripen) k0 d1 | [AI] Hammer(mig31) k0 d1
+
+Desert Frontier [air] sim 180s in 2448ms (avg 0.34ms, worst 3.4ms) NaN=0 tickets=806,933 state=playing
+ events {"spawn":32,"msg":1,"msl":71,"flare":80,"hit":133,"boom":86,"laserkill":7,"imp":199,"kill":16,"cap":8,"gone":16}
+ kills by cause {"AGM-65 Maverick":1,"AIM-9X":3,"destroyed":4,"R-73":1,"laser":3,"fire":1,"MICA IR":1,"AIM-9M":1,"crash":1}
+ hit results {"hit":132,"pen":1}
+ alive {"laser/site":1,"jet":15} caps A:1 B:1 C:-1
+ top [AI] Viper(typhoon) k5 d1 | [AI] Raven(su35) k1 d1 | [AI] Bishop(f15ex) k2 d1 | [AI] Hammer(f22) k1 d2 | [AI] Cobra(f22) k1 d0
+
+Alpine Coast [air] sim 180s in 2141ms (avg 0.30ms, worst 1.8ms) NaN=0 tickets=821,910 state=playing
+ events {"spawn":31,"msg":1,"msl":66,"flare":112,"laserkill":7,"boom":81,"cap":11,"hit":84,"kill":16,"imp":157,"gone":15}
+ kills by cause {"AASM Hammer":1,"laser":2,"destroyed":3,"AIM-120D":2,"AIM-9X":2,"R-74M2":1,"R-73":3,"PL-10":1,"IRIS-T":1}
+ hit results {"hit":83,"pen":1}
+ alive {"laser/site":1,"jet":14} caps A:1 B:1 C:1 D:-1
+ top [AI] Viper(f35a) k6 d2 | [AI] Spectre(su57) k3 d1 | [AI] Hammer(m2000) k0 d0 | [AI] Talon(gripen) k1 d1 | [AI] Cobra(j10c) k1 d0
+
+Coastal Metropolis [air] sim 180s in 2263ms (avg 0.31ms, worst 2.3ms) NaN=0 tickets=824,910 state=playing
+ events {"spawn":36,"msg":1,"cap":8,"msl":73,"flare":119,"hit":102,"boom":90,"kill":19,"laserkill":5,"gone":19,"imp":105}
+ kills by cause {"AIM-9X":2,"AIM-9M":1,"Meteor":2,"PL-10":1,"destroyed":4,"IRIS-T":2,"laser":1,"R-74M2":3,"AIM-120D":2,"fire":1}
+ hit results {"hit":102}
+ alive {"laser/site":2,"jet":15} caps A:0 B:1 C:0 D:1
+ top [AI] Viper(su57) k3 d2 | [AI] Lynx(typhoon) k3 d1 | [AI] Mako(su57) k2 d1 | [AI] Ghost(f22) k2 d1 | [AI] Saber(f16c) k2 d1

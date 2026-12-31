@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海面藏品 · F22 | 和平之翼</title>
+<script type="importmap">{"imports":{"three":"../../../../node_modules/three/build/three.module.js"}}</script>
+<style>
+:root{color-scheme:dark;font:14px system-ui,"Noto Sans CJK SC",sans-serif;color:#eaf5f5;--gold:#edc485}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#0c222f;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+main{position:fixed;inset:0;display:flex;flex-direction:column;padding:3.5vh 3.2vw;pointer-events:none;background:linear-gradient(#061d2bb0,transparent 27%,transparent 69%,#061823ce)}
+.row,nav,.box{display:flex;align-items:center}
+.row{justify-content:space-between;gap:16px}
+nav{pointer-events:auto;border-radius:5px;background:#0d2737cc;border:1px solid #abc4cc44;padding:4px;gap:2px}
+button{border:0;cursor:pointer;padding:9px 16px;font:inherit;font-weight:500;color:#cee0e7;background:transparent;border-radius:3px;white-space:nowrap}
+button:hover{color:white;background:#c0ddee25}
+button[aria-pressed=true]{background:#e4eff1;color:#122c3a}
+.brand{font:bold 12px ui-monospace,monospace;letter-spacing:.2em;color:#e5eff1}
+.brand strong{font-size:16px;letter-spacing:.1em;border-right:1px solid #abc4cc88;padding-right:13px;margin-right:14px;color:var(--gold)}
+h1{margin:.8vh 0 0;font-size:clamp(28px,3.4vw,66px);font-weight:550;letter-spacing:.08em;text-shadow:0 2px 9px #091e2c66}
+h1 small{font:italic .63em Georgia,serif;color:#d7e5e7;letter-spacing:.005em;margin-left:.43em}
+#desc{display:block;margin-top:6px;font-size:13px;letter-spacing:.19em;color:#e1eeee}
+footer{margin-top:auto}
+.box{gap:10px}
+#count{font:13px ui-monospace,monospace;color:var(--gold)}
+.note{font-size:12px;color:#bbd2d8;margin-top:14px;letter-spacing:.09em}
+#absent{position:absolute;top:47%;align-self:center;text-align:center;color:#e1eeef;font-size:17px;letter-spacing:.08em;line-height:1.9}
+#absent small{display:block;color:#bfd5dd}
+@media(max-width:850px){
+ main{padding:3vh 4vw}.row{flex-wrap:wrap;gap:9px}
+ .brand{width:100%}button{padding:7px 10px}h1{margin-top:14px}
+ .note{font-size:11px}.box{gap:5px;flex-wrap:wrap}
+ #count{font-size:11px}#absent{font-size:14px}
+}
+@media(max-width:490px){button{padding:7px 7px;font-size:12px}.note span{display:none}#count{width:100%}.brand{font-size:10px}}
+@media(max-width:370px){.box{gap:3px}button{padding:6px 5px;font-size:11px}}
+@media(max-height:510px){main{padding:10px 2.5vw}.row{flex-wrap:nowrap}button{padding:5px 8px;font-size:11px}.brand{width:auto;font-size:9px}h1{font-size:23px;margin-top:2px}#desc,.note{display:none}}
+</style>
+<body>
+<canvas aria-label="静态船体预览，拖动旋转，滚轮缩放"></canvas>
+<main>
+<header class="row"><div class="brand"><strong>F22</strong>和平之翼 &nbsp; / &nbsp; MARITIME STUDIES</div><nav aria-label="舰型" id="ships"></nav></header>
+<h1></h1><span id="desc"></span>
+<div hidden id="absent">v0 未收录本型号的完整外观<small>同一预览场景留空，未载入原游戏</small></div>
+<footer>
+<div class="row"><div class="box"><nav id="views" aria-label="视角"></nav><nav id="detail" aria-label="细节级别"></nav></div>
+<div class="box"><output id="count"></output><nav id="state" aria-label="对照"></nav></div></div>
+<div class="note row"><div>拖动旋转 · 滚轮缩放 · 双击复位</div><span>独立美术预览 &nbsp; / &nbsp; 静态外壳</span></div>
+</footer>
+</main>
+<script type="module" src="./preview.js"></script>
+</body></html>

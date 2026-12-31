@@ -1,0 +1,366 @@
+[
+  {
+    "frame": "01-mirage5-02-finish.jpg",
+    "entry": "mirage5/near/art/cover",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 2693,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "600f72f27f2b25e33b0139d237d7680290db860cf810680f1b9519298c7c20ed"
+  },
+  {
+    "frame": "01-mirage5-01-clay.jpg",
+    "entry": "mirage5/near/clay/cover",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 2692,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "375d456d537ae7bfc44abdd44a607a9239b112f6a277efd0501ca129d65aa7b3"
+  },
+  {
+    "frame": "01-mirage5-03-top.jpg",
+    "entry": "mirage5/near/art/top",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 2944,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "698e6e99deaf664616fe7dfe21ead55ad5ccec822a7e49f90977341f713b61b2"
+  },
+  {
+    "frame": "01-mirage5-04-side.jpg",
+    "entry": "mirage5/near/art/side",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 2081,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "7f6e9b4700a48e753d516ea049e31fc699e2f31b28565b1def8f8d0ef91ad64b"
+  },
+  {
+    "frame": "01-mirage5-05-rear.jpg",
+    "entry": "mirage5/near/art/rear",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 3086,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "2b8a60cd8907a111339b069990a6a02ba5c47fe974dec2109d9fcc907d38d3b7"
+  },
+  {
+    "frame": "01-mirage5-06-bottom.jpg",
+    "entry": "mirage5/near/art/bottom",
+    "caption": "9,766 TRI  ·  15 MESH",
+    "opaqueSamples": 3031,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "81010154ca4b898118fdfdeb296dd32f770b20abe9168a50a1089cdfb20af117"
+  },
+  {
+    "frame": "01-mirage5-07-mid.jpg",
+    "entry": "mirage5/mid/art/cover",
+    "caption": "2,366 TRI  ·  15 MESH",
+    "opaqueSamples": 2679,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "2bd8b893adadf99b454671d41070b760863df48617eec637c48ace536766b791"
+  },
+  {
+    "frame": "01-mirage5-08-far.jpg",
+    "entry": "mirage5/far/art/cover",
+    "caption": "1,040 TRI  ·  13 MESH",
+    "opaqueSamples": 2665,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "a6d2dc4e7da41c7eb9050af706da6da667ab6efb1f1b30b53be674aafbbc2169"
+  },
+  {
+    "frame": "01-mirage5-00-v0.jpg",
+    "entry": "mirage5/far/v0/cover",
+    "caption": "974 FILES   /   44 DIRS",
+    "opaqueSamples": 0,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "660f7c3ce2fc244be3ab0624241d30c1e8d918c9a5ab591c1873e32f0547bf25"
+  },
+  {
+    "frame": "02-mirage4000-02-finish.jpg",
+    "entry": "mirage4000/near/art/cover",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 3058,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "76e7fa864359003617bba35431055683b24502de5135f659d90a45d148f2bce0"
+  },
+  {
+    "frame": "02-mirage4000-01-clay.jpg",
+    "entry": "mirage4000/near/clay/cover",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 3057,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "85a152d4a0ef141eaad3ce6c21b020599b61953c94f93602c2c01198e917d346"
+  },
+  {
+    "frame": "02-mirage4000-03-top.jpg",
+    "entry": "mirage4000/near/art/top",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 2597,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "c41f10448279d283506d50b33b917267bf9afed4a309d0b7e896a943b503a167"
+  },
+  {
+    "frame": "02-mirage4000-04-side.jpg",
+    "entry": "mirage4000/near/art/side",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 2844,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "9123b49394930a3069273e567699f6659aeecf497f8edec996098b872fdba58f"
+  },
+  {
+    "frame": "02-mirage4000-05-rear.jpg",
+    "entry": "mirage4000/near/art/rear",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 3966,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "75ea195b7e8ffa4d1aa46091255594d78af574b52752aace568bfd2ab27b4d3c"
+  },
+  {
+    "frame": "02-mirage4000-06-bottom.jpg",
+    "entry": "mirage4000/near/art/bottom",
+    "caption": "10,438 TRI  ·  16 MESH",
+    "opaqueSamples": 2658,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "c42c9ba76a3a2b63b40c954ade7a57cd7fcc60eb099372d0361202cf5625bdaf"
+  },
+  {
+    "frame": "02-mirage4000-07-mid.jpg",
+    "entry": "mirage4000/mid/art/cover",
+    "caption": "2,786 TRI  ·  16 MESH",
+    "opaqueSamples": 3058,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "b88c947e6e2002506a500503fd0c73251dc95f38228691d9d4b50e15ef61edc7"
+  },
+  {
+    "frame": "02-mirage4000-08-far.jpg",
+    "entry": "mirage4000/far/art/cover",
+    "caption": "1,328 TRI  ·  14 MESH",
+    "opaqueSamples": 3045,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "b0088c6d88f73903eb631f6fe6e84330a2fad736ac4c84f6dda47a8bb87f5676"
+  },
+  {
+    "frame": "02-mirage4000-00-v0.jpg",
+    "entry": "mirage4000/far/v0/cover",
+    "caption": "974 FILES   /   44 DIRS",
+    "opaqueSamples": 0,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "6070613b3437aa942fa871b5fc0ab27a39090051652fb07b06fb975d7466ccd6"
+  },
+  {
+    "frame": "03-mirageiv-02-finish.jpg",
+    "entry": "mirageiv/near/art/cover",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 2672,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "5f1723e78177d4b35f2f283d8228ba8f57ae5118e8597beb00ccd0b8f63a9220"
+  },
+  {
+    "frame": "03-mirageiv-01-clay.jpg",
+    "entry": "mirageiv/near/clay/cover",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 2671,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "60c89dfd73d19d2f6073e36227d37e84441fac69c42a5c5673df4f69e1f21fdc"
+  },
+  {
+    "frame": "03-mirageiv-03-top.jpg",
+    "entry": "mirageiv/near/art/top",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 3712,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "ee81db91b8f9da4049d589c4ff597300c21eb76c5f96f4eead0422a4f6e80922"
+  },
+  {
+    "frame": "03-mirageiv-04-side.jpg",
+    "entry": "mirageiv/near/art/side",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 1716,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "8354c02117e00c47c60783d3c4e85b35ab80de4cbab97942d4419b7b7a8e1054"
+  },
+  {
+    "frame": "03-mirageiv-05-rear.jpg",
+    "entry": "mirageiv/near/art/rear",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 2849,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "cf18c70f8d4407a2e4572428ebe4b4d6aed9a71cd82e40a18f8d64b0b6bb024b"
+  },
+  {
+    "frame": "03-mirageiv-06-bottom.jpg",
+    "entry": "mirageiv/near/art/bottom",
+    "caption": "11,234 TRI  ·  15 MESH",
+    "opaqueSamples": 3789,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "574e8f7577a212d9135351d1ff32febf27e0f15f1904dda4e7792ca478f56cd0"
+  },
+  {
+    "frame": "03-mirageiv-07-mid.jpg",
+    "entry": "mirageiv/mid/art/cover",
+    "caption": "2,766 TRI  ·  15 MESH",
+    "opaqueSamples": 2657,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "d29c410daa78e88cf361a20ce2403119aa33f3131458dd6444ed994ae270d8a4"
+  },
+  {
+    "frame": "03-mirageiv-08-far.jpg",
+    "entry": "mirageiv/far/art/cover",
+    "caption": "1,180 TRI  ·  13 MESH",
+    "opaqueSamples": 2655,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "cfab7533cfb2e5f2b57e5d1fa9e92950f95bd5dfa3404b441b1582ee05e1626e"
+  },
+  {
+    "frame": "03-mirageiv-00-v0.jpg",
+    "entry": "mirageiv/far/v0/cover",
+    "caption": "974 FILES   /   44 DIRS",
+    "opaqueSamples": 0,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      1200,
+      780
+    ],
+    "sha256": "a5bd4ab8911abb513e47bb56f67a733901cbce033de4646c62e4397dae8da736"
+  },
+  {
+    "frame": "04-mobile.jpg",
+    "entry": "mirageiv/far/art/cover",
+    "caption": "1,180 TRI  ·  13 MESH",
+    "opaqueSamples": 2655,
+    "borderHits": 0,
+    "WebGL": 0,
+    "viewport": [
+      390,
+      844
+    ],
+    "sha256": "14bf601a439a85835c7b0c5989ecd0bf3b7f53151dbcc0e49a31e50042493932"
+  }
+]

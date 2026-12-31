@@ -1,0 +1,1290 @@
+[
+ {
+  "id": "iowa",
+  "name": "Iowa-class Battleship",
+  "near_tris": [
+   76614,
+   76614
+  ],
+  "near_draws": [
+   131,
+   131
+  ],
+  "far_tris": [
+   18064,
+   18064
+  ],
+  "proxy_tris": [
+   772,
+   1408
+  ],
+  "build_ms": [
+   933,
+   899
+  ],
+  "proxy_iou": {
+   "side": [
+    0.755,
+    0.901
+   ],
+   "quarter": [
+    0.839,
+    0.965
+   ],
+   "bow": [
+    0.657,
+    0.898
+   ],
+   "high": [
+    0.897,
+    0.98
+   ]
+  },
+  "zfight_pct": [
+   0.051,
+   0.049
+  ]
+ },
+ {
+  "id": "yamato",
+  "name": "Yamato-class Battleship",
+  "near_tris": [
+   68104,
+   68104
+  ],
+  "near_draws": [
+   85,
+   85
+  ],
+  "far_tris": [
+   14298,
+   14298
+  ],
+  "proxy_tris": [
+   796,
+   1408
+  ],
+  "build_ms": [
+   430,
+   413
+  ],
+  "proxy_iou": {
+   "side": [
+    0.775,
+    0.905
+   ],
+   "quarter": [
+    0.892,
+    0.964
+   ],
+   "bow": [
+    0.682,
+    0.865
+   ],
+   "high": [
+    0.946,
+    0.981
+   ]
+  },
+  "zfight_pct": [
+   0.023,
+   0.021
+  ]
+ },
+ {
+  "id": "burke",
+  "name": "Arleigh Burke-class Destroyer",
+  "near_tris": [
+   38478,
+   38478
+  ],
+  "near_draws": [
+   34,
+   34
+  ],
+  "far_tris": [
+   9066,
+   9066
+  ],
+  "proxy_tris": [
+   808,
+   1408
+  ],
+  "build_ms": [
+   224,
+   347
+  ],
+  "proxy_iou": {
+   "side": [
+    0.744,
+    0.933
+   ],
+   "quarter": [
+    0.798,
+    0.938
+   ],
+   "bow": [
+    0.614,
+    0.817
+   ],
+   "high": [
+    0.87,
+    0.969
+   ]
+  },
+  "zfight_pct": [
+   0.163,
+   0.057
+  ]
+ },
+ {
+  "id": "type055",
+  "name": "Type 055 Destroyer",
+  "near_tris": [
+   32276,
+   32276
+  ],
+  "near_draws": [
+   19,
+   19
+  ],
+  "far_tris": [
+   8044,
+   8044
+  ],
+  "proxy_tris": [
+   604,
+   1264
+  ],
+  "build_ms": [
+   182,
+   304
+  ],
+  "proxy_iou": {
+   "side": [
+    0.93,
+    0.969
+   ],
+   "quarter": [
+    0.937,
+    0.97
+   ],
+   "bow": [
+    0.947,
+    0.927
+   ],
+   "high": [
+    0.969,
+    0.982
+   ]
+  },
+  "zfight_pct": [
+   0.073,
+   0.067
+  ]
+ },
+ {
+  "id": "type45",
+  "name": "Type 45 Destroyer",
+  "near_tris": [
+   37260,
+   37260
+  ],
+  "near_draws": [
+   39,
+   39
+  ],
+  "far_tris": [
+   8904,
+   8904
+  ],
+  "proxy_tris": [
+   748,
+   1408
+  ],
+  "build_ms": [
+   89,
+   115
+  ],
+  "proxy_iou": {
+   "side": [
+    0.809,
+    0.957
+   ],
+   "quarter": [
+    0.806,
+    0.947
+   ],
+   "bow": [
+    0.716,
+    0.876
+   ],
+   "high": [
+    0.867,
+    0.973
+   ]
+  },
+  "zfight_pct": [
+   0.285,
+   0.218
+  ]
+ },
+ {
+  "id": "bismarck",
+  "name": "Bismarck-class Battleship",
+  "near_tris": [
+   75096,
+   75096
+  ],
+  "near_draws": [
+   123,
+   123
+  ],
+  "far_tris": [
+   19638,
+   19638
+  ],
+  "proxy_tris": [
+   808,
+   1408
+  ],
+  "build_ms": [
+   229,
+   407
+  ],
+  "proxy_iou": {
+   "side": [
+    0.775,
+    0.897
+   ],
+   "quarter": [
+    0.841,
+    0.958
+   ],
+   "bow": [
+    0.688,
+    0.862
+   ],
+   "high": [
+    0.889,
+    0.98
+   ]
+  },
+  "zfight_pct": [
+   0.021,
+   0.021
+  ]
+ },
+ {
+  "id": "richelieu",
+  "name": "Richelieu-class Battleship",
+  "near_tris": [
+   65012,
+   65012
+  ],
+  "near_draws": [
+   87,
+   87
+  ],
+  "far_tris": [
+   15110,
+   15110
+  ],
+  "proxy_tris": [
+   808,
+   1408
+  ],
+  "build_ms": [
+   222,
+   475
+  ],
+  "proxy_iou": {
+   "side": [
+    0.787,
+    0.925
+   ],
+   "quarter": [
+    0.873,
+    0.962
+   ],
+   "bow": [
+    0.797,
+    0.887
+   ],
+   "high": [
+    0.911,
+    0.976
+   ]
+  },
+  "zfight_pct": [
+   0.022,
+   0.022
+  ]
+ },
+ {
+  "id": "kgv",
+  "name": "King George V-class Battleship",
+  "near_tris": [
+   73456,
+   73456
+  ],
+  "near_draws": [
+   122,
+   122
+  ],
+  "far_tris": [
+   20014,
+   20014
+  ],
+  "proxy_tris": [
+   808,
+   1408
+  ],
+  "build_ms": [
+   362,
+   438
+  ],
+  "proxy_iou": {
+   "side": [
+    0.808,
+    0.92
+   ],
+   "quarter": [
+    0.861,
+    0.964
+   ],
+   "bow": [
+    0.688,
+    0.875
+   ],
+   "high": [
+    0.907,
+    0.976
+   ]
+  },
+  "zfight_pct": [
+   0.028,
+   0.028
+  ]
+ },
+ {
+  "id": "sodak",
+  "name": "South Dakota-class Battleship",
+  "near_tris": [
+   64842,
+   64842
+  ],
+  "near_draws": [
+   128,
+   128
+  ],
+  "far_tris": [
+   19088,
+   19088
+  ],
+  "proxy_tris": [
+   820,
+   1408
+  ],
+  "build_ms": [
+   251,
+   376
+  ],
+  "proxy_iou": {
+   "side": [
+    0.822,
+    0.918
+   ],
+   "quarter": [
+    0.878,
+    0.967
+   ],
+   "bow": [
+    0.772,
+    0.89
+   ],
+   "high": [
+    0.918,
+    0.986
+   ]
+  },
+  "zfight_pct": [
+   0.03,
+   0.03
+  ]
+ },
+ {
+  "id": "vanguard",
+  "name": "HMS Vanguard",
+  "near_tris": [
+   76816,
+   76816
+  ],
+  "near_draws": [
+   125,
+   125
+  ],
+  "far_tris": [
+   20026,
+   20026
+  ],
+  "proxy_tris": [
+   820,
+   1408
+  ],
+  "build_ms": [
+   87,
+   181
+  ],
+  "proxy_iou": {
+   "side": [
+    0.814,
+    0.924
+   ],
+   "quarter": [
+    0.87,
+    0.966
+   ],
+   "bow": [
+    0.695,
+    0.907
+   ],
+   "high": [
+    0.914,
+    0.982
+   ]
+  },
+  "zfight_pct": [
+   0.048,
+   0.047
+  ]
+ },
+ {
+  "id": "littorio",
+  "name": "Littorio-class Battleship",
+  "near_tris": [
+   70472,
+   70472
+  ],
+  "near_draws": [
+   100,
+   100
+  ],
+  "far_tris": [
+   18062,
+   18062
+  ],
+  "proxy_tris": [
+   856,
+   1408
+  ],
+  "build_ms": [
+   185,
+   366
+  ],
+  "proxy_iou": {
+   "side": [
+    0.801,
+    0.894
+   ],
+   "quarter": [
+    0.877,
+    0.959
+   ],
+   "bow": [
+    0.762,
+    0.912
+   ],
+   "high": [
+    0.925,
+    0.981
+   ]
+  },
+  "zfight_pct": [
+   0.069,
+   0.068
+  ]
+ },
+ {
+  "id": "montana",
+  "name": "Montana-class Battleship",
+  "near_tris": [
+   84286,
+   84286
+  ],
+  "near_draws": [
+   151,
+   151
+  ],
+  "far_tris": [
+   22780,
+   22780
+  ],
+  "proxy_tris": [
+   856,
+   1408
+  ],
+  "build_ms": [
+   134,
+   318
+  ],
+  "proxy_iou": {
+   "side": [
+    0.785,
+    0.922
+   ],
+   "quarter": [
+    0.847,
+    0.969
+   ],
+   "bow": [
+    0.673,
+    0.892
+   ],
+   "high": [
+    0.913,
+    0.982
+   ]
+  },
+  "zfight_pct": [
+   0.048,
+   0.047
+  ]
+ },
+ {
+  "id": "h39",
+  "name": "H-39 Battleship",
+  "near_tris": [
+   77372,
+   77372
+  ],
+  "near_draws": [
+   123,
+   123
+  ],
+  "far_tris": [
+   19638,
+   19638
+  ],
+  "proxy_tris": [
+   844,
+   1408
+  ],
+  "build_ms": [
+   113,
+   185
+  ],
+  "proxy_iou": {
+   "side": [
+    0.802,
+    0.913
+   ],
+   "quarter": [
+    0.866,
+    0.965
+   ],
+   "bow": [
+    0.727,
+    0.889
+   ],
+   "high": [
+    0.903,
+    0.981
+   ]
+  },
+  "zfight_pct": [
+   0.024,
+   0.023
+  ]
+ },
+ {
+  "id": "kirov",
+  "name": "Kirov-class Battlecruiser",
+  "near_tris": [
+   50160,
+   50160
+  ],
+  "near_draws": [
+   48,
+   48
+  ],
+  "far_tris": [
+   13024,
+   13024
+  ],
+  "proxy_tris": [
+   1076,
+   1556
+  ],
+  "build_ms": [
+   196,
+   303
+  ],
+  "proxy_iou": {
+   "side": [
+    0.906,
+    0.956
+   ],
+   "quarter": [
+    0.931,
+    0.951
+   ],
+   "bow": [
+    0.892,
+    0.9
+   ],
+   "high": [
+    0.959,
+    0.977
+   ]
+  },
+  "zfight_pct": [
+   0.376,
+   0.355
+  ]
+ },
+ {
+  "id": "atago",
+  "name": "Atago-class Destroyer",
+  "near_tris": [
+   40794,
+   40794
+  ],
+  "near_draws": [
+   35,
+   35
+  ],
+  "far_tris": [
+   8902,
+   8902
+  ],
+  "proxy_tris": [
+   808,
+   1408
+  ],
+  "build_ms": [
+   217,
+   309
+  ],
+  "proxy_iou": {
+   "side": [
+    0.786,
+    0.931
+   ],
+   "quarter": [
+    0.803,
+    0.93
+   ],
+   "bow": [
+    0.615,
+    0.867
+   ],
+   "high": [
+    0.877,
+    0.969
+   ]
+  },
+  "zfight_pct": [
+   0.164,
+   0.06
+  ]
+ },
+ {
+  "id": "fremm",
+  "name": "FREMM-class Frigate",
+  "near_tris": [
+   28416,
+   28416
+  ],
+  "near_draws": [
+   18,
+   18
+  ],
+  "far_tris": [
+   6412,
+   6412
+  ],
+  "proxy_tris": [
+   568,
+   1240
+  ],
+  "build_ms": [
+   236,
+   265
+  ],
+  "proxy_iou": {
+   "side": [
+    0.947,
+    0.973
+   ],
+   "quarter": [
+    0.942,
+    0.958
+   ],
+   "bow": [
+    0.93,
+    0.923
+   ],
+   "high": [
+    0.965,
+    0.973
+   ]
+  },
+  "zfight_pct": [
+   0.244,
+   0.234
+  ]
+ },
+ {
+  "id": "sh_sundog",
+  "name": "Sundog",
+  "near_tris": [
+   33876,
+   33876
+  ],
+  "near_draws": [
+   34,
+   34
+  ],
+  "far_tris": [
+   8200,
+   8200
+  ],
+  "proxy_tris": [
+   748,
+   1408
+  ],
+  "build_ms": [
+   1042,
+   1128
+  ],
+  "proxy_iou": {
+   "side": [
+    0.781,
+    0.947
+   ],
+   "quarter": [
+    0.818,
+    0.935
+   ],
+   "bow": [
+    0.784,
+    0.886
+   ],
+   "high": [
+    0.873,
+    0.974
+   ]
+  },
+  "zfight_pct": [
+   0.365,
+   0.326
+  ]
+ },
+ {
+  "id": "sh_petrel",
+  "name": "Petrel",
+  "near_tris": [
+   36128,
+   36128
+  ],
+  "near_draws": [
+   39,
+   39
+  ],
+  "far_tris": [
+   9000,
+   9000
+  ],
+  "proxy_tris": [
+   760,
+   1408
+  ],
+  "build_ms": [
+   598,
+   712
+  ],
+  "proxy_iou": {
+   "side": [
+    0.771,
+    0.947
+   ],
+   "quarter": [
+    0.798,
+    0.941
+   ],
+   "bow": [
+    0.729,
+    0.874
+   ],
+   "high": [
+    0.838,
+    0.971
+   ]
+  },
+  "zfight_pct": [
+   0.31,
+   0.245
+  ]
+ },
+ {
+  "id": "sh_solace",
+  "name": "Solace",
+  "near_tris": [
+   41304,
+   41304
+  ],
+  "near_draws": [
+   35,
+   35
+  ],
+  "far_tris": [
+   9652,
+   9652
+  ],
+  "proxy_tris": [
+   832,
+   1408
+  ],
+  "build_ms": [
+   620,
+   470
+  ],
+  "proxy_iou": {
+   "side": [
+    0.795,
+    0.956
+   ],
+   "quarter": [
+    0.851,
+    0.963
+   ],
+   "bow": [
+    0.81,
+    0.918
+   ],
+   "high": [
+    0.862,
+    0.976
+   ]
+  },
+  "zfight_pct": [
+   0.089,
+   0.083
+  ]
+ },
+ {
+  "id": "sh_vesper",
+  "name": "Vesper",
+  "near_tris": [
+   48512,
+   48512
+  ],
+  "near_draws": [
+   50,
+   50
+  ],
+  "far_tris": [
+   12908,
+   12908
+  ],
+  "proxy_tris": [
+   1172,
+   1556
+  ],
+  "build_ms": [
+   602,
+   483
+  ],
+  "proxy_iou": {
+   "side": [
+    0.878,
+    0.957
+   ],
+   "quarter": [
+    0.916,
+    0.951
+   ],
+   "bow": [
+    0.911,
+    0.87
+   ],
+   "high": [
+    0.946,
+    0.974
+   ]
+  },
+  "zfight_pct": [
+   0.459,
+   0.44
+  ]
+ },
+ {
+  "id": "sh_tico",
+  "name": "Ticonderoga-class",
+  "near_tris": [
+   45096,
+   45096
+  ],
+  "near_draws": [
+   20,
+   20
+  ],
+  "far_tris": [
+   9660,
+   9660
+  ],
+  "proxy_tris": [
+   928,
+   1552
+  ],
+  "build_ms": [
+   191,
+   194
+  ],
+  "proxy_iou": {
+   "side": [
+    0.845,
+    0.899
+   ],
+   "quarter": [
+    0.893,
+    0.926
+   ],
+   "bow": [
+    0.875,
+    0.884
+   ],
+   "high": [
+    0.945,
+    0.949
+   ]
+  },
+  "zfight_pct": [
+   0.352,
+   0.341
+  ]
+ },
+ {
+  "id": "sh_sejong",
+  "name": "Sejong the Great-class",
+  "near_tris": [
+   35692,
+   35692
+  ],
+  "near_draws": [
+   19,
+   19
+  ],
+  "far_tris": [
+   7876,
+   7876
+  ],
+  "proxy_tris": [
+   604,
+   1408
+  ],
+  "build_ms": [
+   190,
+   168
+  ],
+  "proxy_iou": {
+   "side": [
+    0.922,
+    0.93
+   ],
+   "quarter": [
+    0.926,
+    0.94
+   ],
+   "bow": [
+    0.877,
+    0.844
+   ],
+   "high": [
+    0.958,
+    0.973
+   ]
+  },
+  "zfight_pct": [
+   0.14,
+   0.132
+  ]
+ },
+ {
+  "id": "sh_sachsen",
+  "name": "Sachsen-class",
+  "near_tris": [
+   33920,
+   33920
+  ],
+  "near_draws": [
+   20,
+   20
+  ],
+  "far_tris": [
+   7404,
+   7404
+  ],
+  "proxy_tris": [
+   604,
+   1408
+  ],
+  "build_ms": [
+   156,
+   171
+  ],
+  "proxy_iou": {
+   "side": [
+    0.925,
+    0.951
+   ],
+   "quarter": [
+    0.93,
+    0.96
+   ],
+   "bow": [
+    0.935,
+    0.91
+   ],
+   "high": [
+    0.961,
+    0.972
+   ]
+  },
+  "zfight_pct": [
+   0.143,
+   0.137
+  ]
+ },
+ {
+  "id": "sh_auriga",
+  "name": "Auriga",
+  "near_tris": [
+   36780,
+   36780
+  ],
+  "near_draws": [
+   34,
+   34
+  ],
+  "far_tris": [
+   9604,
+   9604
+  ],
+  "proxy_tris": [
+   772,
+   1408
+  ],
+  "build_ms": [
+   475,
+   516
+  ],
+  "proxy_iou": {
+   "side": [
+    0.789,
+    0.943
+   ],
+   "quarter": [
+    0.821,
+    0.941
+   ],
+   "bow": [
+    0.783,
+    0.885
+   ],
+   "high": [
+    0.876,
+    0.973
+   ]
+  },
+  "zfight_pct": [
+   0.205,
+   0.168
+  ]
+ },
+ {
+  "id": "sh_headland",
+  "name": "Headland",
+  "near_tris": [
+   41500,
+   41500
+  ],
+  "near_draws": [
+   35,
+   35
+  ],
+  "far_tris": [
+   9532,
+   9532
+  ],
+  "proxy_tris": [
+   820,
+   1408
+  ],
+  "build_ms": [
+   490,
+   732
+  ],
+  "proxy_iou": {
+   "side": [
+    0.8,
+    0.953
+   ],
+   "quarter": [
+    0.859,
+    0.958
+   ],
+   "bow": [
+    0.815,
+    0.92
+   ],
+   "high": [
+    0.872,
+    0.977
+   ]
+  },
+  "zfight_pct": [
+   0.079,
+   0.075
+  ]
+ },
+ {
+  "id": "sh_ternlight",
+  "name": "Ternlight",
+  "near_tris": [
+   8668,
+   8668
+  ],
+  "near_draws": [
+   10,
+   10
+  ],
+  "far_tris": [
+   3388,
+   3388
+  ],
+  "proxy_tris": [
+   688,
+   808
+  ],
+  "build_ms": [
+   741,
+   590
+  ],
+  "proxy_iou": {
+   "side": [
+    0.842,
+    0.9
+   ],
+   "quarter": [
+    0.866,
+    0.923
+   ],
+   "bow": [
+    0.8,
+    0.942
+   ],
+   "high": [
+    0.95,
+    0.958
+   ]
+  },
+  "zfight_pct": [
+   0.015,
+   0.014
+  ]
+ },
+ {
+  "id": "sh_lanternreef",
+  "name": "Lantern Reef",
+  "near_tris": [
+   9244,
+   9244
+  ],
+  "near_draws": [
+   9,
+   9
+  ],
+  "far_tris": [
+   3340,
+   3340
+  ],
+  "proxy_tris": [
+   688,
+   1000
+  ],
+  "build_ms": [
+   735,
+   493
+  ],
+  "proxy_iou": {
+   "side": [
+    0.817,
+    0.905
+   ],
+   "quarter": [
+    0.86,
+    0.925
+   ],
+   "bow": [
+    0.847,
+    0.873
+   ],
+   "high": [
+    0.944,
+    0.962
+   ]
+  },
+  "zfight_pct": [
+   0.026,
+   0.004
+  ]
+ },
+ {
+  "id": "sh_borealis",
+  "name": "Borealis",
+  "near_tris": [
+   9280,
+   9280
+  ],
+  "near_draws": [
+   9,
+   9
+  ],
+  "far_tris": [
+   3492,
+   3492
+  ],
+  "proxy_tris": [
+   836,
+   1004
+  ],
+  "build_ms": [
+   434,
+   701
+  ],
+  "proxy_iou": {
+   "side": [
+    0.884,
+    0.956
+   ],
+   "quarter": [
+    0.916,
+    0.961
+   ],
+   "bow": [
+    0.897,
+    0.951
+   ],
+   "high": [
+    0.953,
+    0.979
+   ]
+  },
+  "zfight_pct": [
+   1.085,
+   0
+  ]
+ }
+]

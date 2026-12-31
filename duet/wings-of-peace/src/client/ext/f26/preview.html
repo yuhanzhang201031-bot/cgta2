@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海上图志 · F26</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font:15px system-ui,"Noto Sans CJK SC",sans-serif;color:#162e37;background:#f7f4eb;--ink:#163944;--edge:#c8cec8;--red:#a74830}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:100vh;height:100dvh;overflow:hidden}
+header,footer,.tabs,.modes{display:flex;align-items:center}
+header{padding:15px 3%;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--edge)}
+b,button{white-space:nowrap}
+button{font:inherit;background:transparent;color:inherit;cursor:pointer;border:0;padding:9px 15px}
+button:hover{background:#e3e4d9}
+button[aria-pressed=true]{background:var(--ink);color:#fbf6e9}
+button:focus-visible{outline:2px solid var(--red)}
+.modes{gap:3px}
+.tabs{overflow-x:auto;gap:2px;scrollbar-width:thin}
+.tabs small{font:12px ui-monospace,monospace;opacity:.7;margin-right:.4em}
+.heading{display:flex;align-items:center;gap:13px}
+.heading b{font:700 23px 'Noto Serif CJK SC',serif;letter-spacing:.12em}
+.emblem{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:white;font:italic 17px Georgia,serif}
+main{position:relative;overflow:hidden;background:#8fbdc5;min-height:0}
+canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}
+canvas:active{cursor:grabbing}
+main article{position:absolute;inset:4% auto auto 3%;pointer-events:none;color:#fff9e9;text-shadow:0 1px 5px #183f4c80}
+h1{font:700 clamp(27px,3.15vw,56px) 'Noto Serif CJK SC',serif;letter-spacing:.09em;margin:.15em 0}
+#english{font:italic clamp(16px,1.65vw,30px) Georgia,serif;letter-spacing:.04em}
+#series,#details,#caption{font:13px ui-monospace,monospace;letter-spacing:.08em}
+#details{position:absolute;right:3%;top:5%;color:#fff9ea;text-align:right;line-height:2}
+#caption{position:absolute;right:3%;bottom:4%;color:#fff9ea}
+#missing{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);color:#fff9ea;font-size:19px;letter-spacing:.07em;white-space:nowrap}
+footer{padding:15px 3%;justify-content:space-between;gap:10px}
+#story{max-width:51%;line-height:1.8;font-size:14px}
+#help{font-size:12px;opacity:.73;white-space:nowrap}
+@media(max-width:1080px){
+ header{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 3%}
+ .tabs,.modes{max-width:100%;overflow:auto}
+ .modes button{font-size:13px;padding:10px 12px}
+ .heading b{font-size:18px}
+ .emblem{width:30px;height:30px;font-size:14px}
+ footer{align-items:flex-start;flex-direction:column;padding:9px 3%}
+ #story{max-width:100%;font-size:13px}
+ #help{display:none}
+ button{padding:8px 10px}
+ #details,#caption,#series{font-size:11px}
+}
+@media(max-width:550px) and (min-height:561px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px}.tabs button{padding:6px 2px;font-size:13px}.tabs small{display:none}.modes{width:100%;justify-content:space-between}.modes button{padding:9px 7px}}
+@media(max-width:550px){#details{top:auto;bottom:9%}#missing{font-size:14px}#series{letter-spacing:0}}
+@media(max-height:560px){#story,.heading,#help,#caption{display:none}header,footer{padding:4px 2%}h1{font-size:22px}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<header><div class="heading"><div class="emblem">F26</div><b>海上图志</b></div>
+<nav class="tabs" aria-label="舰名"></nav></header>
+<main><canvas aria-label="可拖动的静态三维船模"></canvas>
+<article><div id="series"></div><h1></h1><div id="english"></div></article>
+<div id="details"></div><div id="caption">和平之翼　/　1910 — 1940</div>
+<div id="missing" hidden>v0 名录中没有这艘舰的独立外观</div></main>
+<footer><div id="story"></div><div class="modes">
+<button data-view="near">全貌</button><button data-view="side">舷侧</button><button data-view="close">近看</button><button data-view="far">远景</button><button data-view="base">原版</button></div>
+<div id="help">拖动旋转　·　滚轮缩放</div></footer>
+<script type="module" src="./gallery.mjs"></script>
+</body></html>

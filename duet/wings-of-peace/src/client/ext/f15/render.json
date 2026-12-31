@@ -1,0 +1,573 @@
+{
+  "browser": "138.0.7204.0",
+  "frames": [
+    {
+      "id": "f15-fabre",
+      "lod": "near",
+      "view": "side",
+      "pixels": 113495,
+      "iou": null
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "far",
+      "view": "side",
+      "pixels": 99818,
+      "iou": 0.8543
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "near",
+      "view": "top",
+      "pixels": 95828,
+      "iou": null
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "far",
+      "view": "top",
+      "pixels": 92552,
+      "iou": 0.9649
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "near",
+      "view": "front",
+      "pixels": 54307,
+      "iou": null
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "far",
+      "view": "front",
+      "pixels": 50008,
+      "iou": 0.9086
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 137743,
+      "iou": null
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 130709,
+      "iou": 0.9296
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 120349,
+      "iou": null
+    },
+    {
+      "id": "f15-fabre",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 115726,
+      "iou": 0.9468
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "near",
+      "view": "side",
+      "pixels": 129817,
+      "iou": null
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "far",
+      "view": "side",
+      "pixels": 122868,
+      "iou": 0.9286
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "near",
+      "view": "top",
+      "pixels": 107998,
+      "iou": null
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "far",
+      "view": "top",
+      "pixels": 104219,
+      "iou": 0.965
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "near",
+      "view": "front",
+      "pixels": 44562,
+      "iou": null
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "far",
+      "view": "front",
+      "pixels": 39838,
+      "iou": 0.8028
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 164286,
+      "iou": null
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 160424,
+      "iou": 0.9251
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 191417,
+      "iou": null
+    },
+    {
+      "id": "f15-deperdussin",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 187558,
+      "iou": 0.9262
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "near",
+      "view": "side",
+      "pixels": 117650,
+      "iou": null
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "far",
+      "view": "side",
+      "pixels": 114615,
+      "iou": 0.9703
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "near",
+      "view": "top",
+      "pixels": 120559,
+      "iou": null
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "far",
+      "view": "top",
+      "pixels": 117388,
+      "iou": 0.9737
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "near",
+      "view": "front",
+      "pixels": 55126,
+      "iou": null
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "far",
+      "view": "front",
+      "pixels": 49210,
+      "iou": 0.891
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 204690,
+      "iou": null
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 197629,
+      "iou": 0.9592
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 190263,
+      "iou": null
+    },
+    {
+      "id": "f15-benoist",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 185797,
+      "iou": 0.971
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "near",
+      "view": "side",
+      "pixels": 130875,
+      "iou": null
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "far",
+      "view": "side",
+      "pixels": 129337,
+      "iou": 0.9556
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "near",
+      "view": "top",
+      "pixels": 118889,
+      "iou": null
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "far",
+      "view": "top",
+      "pixels": 116945,
+      "iou": 0.9531
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "near",
+      "view": "front",
+      "pixels": 44286,
+      "iou": null
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "far",
+      "view": "front",
+      "pixels": 43181,
+      "iou": 0.9472
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 167782,
+      "iou": null
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 164336,
+      "iou": 0.969
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 205741,
+      "iou": null
+    },
+    {
+      "id": "f15-junkers",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 202113,
+      "iou": 0.9592
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "near",
+      "view": "side",
+      "pixels": 138729,
+      "iou": null
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "far",
+      "view": "side",
+      "pixels": 132337,
+      "iou": 0.9287
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "near",
+      "view": "top",
+      "pixels": 124606,
+      "iou": null
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "far",
+      "view": "top",
+      "pixels": 121929,
+      "iou": 0.963
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "near",
+      "view": "front",
+      "pixels": 125493,
+      "iou": null
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "far",
+      "view": "front",
+      "pixels": 106927,
+      "iou": 0.8378
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 214045,
+      "iou": null
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 208227,
+      "iou": 0.9488
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 264954,
+      "iou": null
+    },
+    {
+      "id": "f15-caproni",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 263054,
+      "iou": 0.9707
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "near",
+      "view": "side",
+      "pixels": 139769,
+      "iou": null
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "far",
+      "view": "side",
+      "pixels": 136151,
+      "iou": 0.9702
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "near",
+      "view": "top",
+      "pixels": 155610,
+      "iou": null
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "far",
+      "view": "top",
+      "pixels": 152349,
+      "iou": 0.979
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "near",
+      "view": "front",
+      "pixels": 52696,
+      "iou": null
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "far",
+      "view": "front",
+      "pixels": 49703,
+      "iou": 0.9139
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 93218,
+      "iou": null
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 91025,
+      "iou": 0.9708
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 117081,
+      "iou": null
+    },
+    {
+      "id": "f15-peyret",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 114509,
+      "iou": 0.9746
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "near",
+      "view": "side",
+      "pixels": 145357,
+      "iou": null
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "far",
+      "view": "side",
+      "pixels": 141996,
+      "iou": 0.9689
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "near",
+      "view": "top",
+      "pixels": 90064,
+      "iou": null
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "far",
+      "view": "top",
+      "pixels": 87420,
+      "iou": 0.9702
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "near",
+      "view": "front",
+      "pixels": 60073,
+      "iou": null
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "far",
+      "view": "front",
+      "pixels": 56390,
+      "iou": 0.9124
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 232517,
+      "iou": null
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 224497,
+      "iou": 0.9258
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 198656,
+      "iou": null
+    },
+    {
+      "id": "f15-sealion",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 192807,
+      "iou": 0.9182
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "near",
+      "view": "side",
+      "pixels": 166364,
+      "iou": null
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "far",
+      "view": "side",
+      "pixels": 164568,
+      "iou": 0.9805
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "near",
+      "view": "top",
+      "pixels": 159662,
+      "iou": null
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "far",
+      "view": "top",
+      "pixels": 157946,
+      "iou": 0.9826
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "near",
+      "view": "front",
+      "pixels": 53185,
+      "iou": null
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "far",
+      "view": "front",
+      "pixels": 51340,
+      "iou": 0.9276
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "near",
+      "view": "rear",
+      "pixels": 159677,
+      "iou": null
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "far",
+      "view": "rear",
+      "pixels": 157438,
+      "iou": 0.9797
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "near",
+      "view": "hero",
+      "pixels": 184822,
+      "iou": null
+    },
+    {
+      "id": "f15-jabiru",
+      "lod": "far",
+      "view": "hero",
+      "pixels": 182756,
+      "iou": 0.9817
+    }
+  ],
+  "requests": [
+    "index.mjs",
+    "preview.html",
+    "three.core.js",
+    "three.module.js",
+    "viewer.mjs"
+  ],
+  "errors": []
+}

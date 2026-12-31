@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F24 · 海面舰影 | 和平之翼</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#123743;color:#f4f4ed;font-family:system-ui,"Noto Sans CJK SC",sans-serif}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:0;right:0;pointer-events:none;display:flex;justify-content:space-between;padding:clamp(14px,3vw,54px);gap:12px}
+header{top:0;align-items:flex-start;background:linear-gradient(#062331a3,transparent)}
+footer{bottom:0;align-items:flex-end;background:linear-gradient(transparent,#031e2ce0)}
+button{pointer-events:auto;cursor:pointer;background:none;border:0;color:inherit;font:inherit;font-weight:500;letter-spacing:.04em;padding:10px 15px;border-radius:5px}
+nav{display:flex;border:1px solid #d8edf139;padding:3px;background:#082738ce;border-radius:8px;font-size:14px}
+button:hover{background:#bfd7e42a}button[aria-pressed=true]{background:#e5edea;color:#0e3640}
+button:focus-visible{outline:2px solid #ffd072}
+.brand{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.2em;color:#d6efec}
+.brand b{color:#ffc55e} h1{font-size:clamp(24px,2.7vw,48px);font-weight:600;margin:.23em 0 0;line-height:1.24}
+#latin{font:500 13px ui-monospace,monospace;letter-spacing:.16em;margin:.6em 0 0;color:#d9e9eb}
+#stats{font:500 13px ui-monospace,monospace;margin:0 0 7px;letter-spacing:.03em;color:#ffd27c}
+#hint{font-size:13px;color:#e2edf1;margin:0}.controls{display:flex;gap:10px}
+#note{position:fixed;inset:35% 15% auto;line-height:1.6;font-size:20px;background:#123744;padding:24px;text-align:center}
+@media(max-width:790px){header,footer{flex-direction:column;align-items:flex-start}header{gap:16px}h1{font-size:24px}.brand{font-size:10px}#latin{font-size:11px}.controls{gap:6px;flex-wrap:wrap}button{padding:8px 9px;font-size:12px}#stats{font-size:12px}#hint{font-size:11px}}
+@media(max-height:520px){header,footer{flex-direction:row;padding:10px}h1{font-size:18px}.brand{font-size:9px}#hint{display:none}button{padding:5px 7px;font-size:11px}}
+</style>
+<script type="importmap">{"imports":{"three":"./engine/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="舰船静态外观。可拖动旋转视角，滚轮缩放。"></canvas>
+<header>
+<div><div class="brand"><b>F24</b>　/　和平之翼　·　舰船外观</div><h1 id="name"></h1><p id="latin"></p></div>
+<nav id="models" aria-label="选择舰船"></nav>
+</header>
+<footer>
+<div aria-live="polite"><p id="stats"></p><p id="hint">拖动旋转　·　滚轮或双指缩放　·　双击复位</p></div>
+<div class="controls">
+<nav id="detail" aria-label="细节"><button data-v="near">近景</button><button data-v="far">远景</button></nav>
+<nav id="angles" aria-label="观察角度"><button data-v="bow">斜前</button><button data-v="side">侧面</button><button data-v="deck">俯瞰</button></nav>
+<nav id="modes" aria-label="环境"><button data-v="sea">海面</button><button data-v="studio">展台</button></nav>
+</div>
+</footer>
+<div id="note" role="status">正在载入独立美术预览…</div>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>

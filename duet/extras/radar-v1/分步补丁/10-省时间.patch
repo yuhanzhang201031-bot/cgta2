@@ -1,0 +1,72 @@
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+index 8e42443..174376d 100644
+--- a/src/shared/airRadar.ts
++++ b/src/shared/airRadar.ts
+@@ -36,6 +36,8 @@ export interface Sense {
+   rcs: number; rcsKey: number;
+   /** 等门打开再发射的那一枚：武器槽和从什么时候起可以发射 */
+   pend: { slot: number; at: number } | null;
++  /** 红外导引头上次的结果 */
++  ir: { id: number; spec: string; until: number; ok: boolean } | null;
+ }
+ 
+ const _q = new Quaternion(), _v = new Vector3(), _t = new Vector3();
+@@ -48,7 +50,7 @@ export function senseOf(e: Ent): Sense {
+   const id = senseId(e);
+   if (e.sense?.id === id) return e.sense;
+   const hasBay = !!HISTORY_BY_ID[id]?.rcs.bayOpen || !!airframe(e.def).bay;
+-  return (e.sense = { id, radar: e.def.radar === 0 && !HISTORY_BY_ID[id] ? null : radarOf(id), contacts: new Map(), lockId: -1, lock: 0, warn: new Map(), next: 0, last: 0, hasBay, door: 0, wantAt: -9, inBay: [], slotsFor: null, rcs: 5, rcsKey: NaN, pend: null });
++  return (e.sense = { id, radar: e.def.radar === 0 && !HISTORY_BY_ID[id] ? null : radarOf(id), contacts: new Map(), lockId: -1, lock: 0, warn: new Map(), next: 0, last: 0, hasBay, door: 0, wantAt: -9, inBay: [], slotsFor: null, rcs: 5, rcsKey: NaN, pend: null, ir: null });
+ }
+ 
+ /** 每个武器槽有几件挂在弹舱里（换了挂载才重算） */
+@@ -148,7 +150,7 @@ export function stepRadar(m: Match, e: Ent) {
+     if (ok && single && o.id !== s.lockId) ok = false;
+     if (ok) {
+       if (!c) s.contacts.set(o.id, (c = { id: o.id, seen: -9, next: m.t + r.frame * ((o.id * 7 + e.id * 3) % 10) / 10, hits: 0, state: 0, az, el, dist, closing: 0, blocked: false, rayAt: -9 }));
+-      if (m.t - c.rayAt > 0.35) { c.rayAt = m.t; c.blocked = m.w.raycast(e.s.x, e.s.y + 2, e.s.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, dist / 250)) >= 0; } // 远了步子放大，省时间
++      if (m.t - c.rayAt > 0.6) { c.rayAt = m.t; c.blocked = m.w.raycast(e.s.x, e.s.y + 2, e.s.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, dist / 250)) >= 0; } // 远了步子放大，省时间
+       ok = !c.blocked;
+     }
+     if (!c) continue;
+@@ -191,6 +193,15 @@ export function irSees(m: Match, info: AamInfo, range: number, ax: number, ay: n
+   if (info.rear ? tail < (o.s.ab ? 0 : 0.35) : tail < 0 && d > range * 0.6 && !o.s.ab) return false;
+   return m.w.raycast(ax, ay, az, o.s.x, o.s.y + 1, o.s.z, Math.max(18, d / 250)) < 0;
+ }
++/** 挂在机翼下的红外弹现在咬不咬得住这个目标。每秒算 10 次，中间用上次的结果。 */
++export function irLock(m: Match, e: Ent, o: Ent, spec: MissileSpec): boolean {
++  const s = senseOf(e), c = s.ir;
++  if (c && c.id === o.id && c.spec === spec.id && m.t < c.until) return c.ok;
++  const sp = aamFor(spec, m.w.half), f = _v.set(0, 0, 1).applyQuaternion(e.s.q);
++  const ok = irSees(m, sp.aam!, Math.min(sp.range, sp.aam!.seeker), e.s.x, e.s.y + 2, e.s.z, f.x, f.y, f.z, o, sp.aam!.look);
++  s.ir = { id: o.id, spec: spec.id, until: m.t + 0.1, ok };
++  return ok;
++}
+ /** 1 是正对它的尾巴，-1 是迎头 */
+ export function tailOn(o: Ent, ux: number, uy: number, uz: number) { const f = _t.set(0, 0, 1).applyQuaternion(o.s.q); return f.x * ux + f.y * uy + f.z * uz; }
+ 
+diff --git a/src/shared/match.ts b/src/shared/match.ts
+index b9fbe5c..442b5db 100644
+--- a/src/shared/match.ts
++++ b/src/shared/match.ts
+@@ -19,7 +19,7 @@ import { sanitizeSkin, skinIndex, skinsFor } from './skins';
+ import { LOOK_BASE, lookLoadout, mixedLoadout, sanitizeLoadout } from './armory';
+ import { ALL_VEHICLES, DRONE, LASER_SITE, MissileSpec, ShellSpec, Slot, VEHICLES, VehicleDef, isAir, isGround, isNaval, penAids } from './vehicles';
+ import type { MountRT, WeaponRT } from './entity';
+-import { doorReady, holdForDoor, ignites, irSees, launchTarget, radarWire, stepDoors, stepRadar } from './airRadar';
++import { doorReady, holdForDoor, ignites, irLock, launchTarget, radarWire, stepDoors, stepRadar } from './airRadar';
+ import { newAam, stepAam } from './aam';
+ import { aamFor } from './aamSpecs';
+ import { AIR_ZONE_CEILING, World, buildWorld, zoneRadius } from './world';
+@@ -618,10 +618,7 @@ export class Match {
+     const dx = tgt.s.x - e.s.x, dy = tgt.s.y - e.s.y, dz = tgt.s.z - e.s.z;
+     const dist = Math.hypot(dx, dy, dz);
+     let range = spec.range;
+-    if (spec.aam && g === 'ir') {
+-      const sp = aamFor(spec, this.w.half), f = forwardOf(e.s.q, new Vector3());
+-      return irSees(this, sp.aam!, Math.min(sp.range, sp.aam!.seeker), e.s.x, e.s.y + 2, e.s.z, f.x, f.y, f.z, tgt, sp.aam!.look);
+-    }
++    if (spec.aam && g === 'ir') return irLock(this, e, tgt, spec); // the seeker's own rules (airRadar.ts)
+     if (g === 'radar' && e.def.radar) range = Math.min(range, e.def.radar * (1 - (tgt.def.stealth ?? 0)));
+     if (dist > range) return false;
+     // reference direction: aircraft nose, or aim direction for vehicles/ships

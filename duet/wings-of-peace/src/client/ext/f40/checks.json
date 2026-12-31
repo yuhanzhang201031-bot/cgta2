@@ -1,0 +1,124 @@
+{
+  "browser": "138.0.7204.0",
+  "comparison": "proof.html from index, both periods and LOD, previous/next/back",
+  "entry": "index.html file://, 3 families, both periods, LOD, before/after, keyboard, pointer, side/top/reset, widths 320/390/820/1440",
+  "isolated": [
+    {
+      "family": "air",
+      "lod": "near",
+      "triangles": 17572,
+      "draws": 12,
+      "visible": 47847,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 87.18,
+      "maxChangedPct": 97.26
+    },
+    {
+      "family": "air",
+      "lod": "far",
+      "triangles": 1740,
+      "draws": 7,
+      "visible": 21866,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 95.6,
+      "maxChangedPct": 97.63
+    },
+    {
+      "family": "ship",
+      "lod": "near",
+      "triangles": 202,
+      "draws": 9,
+      "visible": 45693,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 47.13,
+      "maxChangedPct": 50.86
+    },
+    {
+      "family": "ship",
+      "lod": "far",
+      "triangles": 150,
+      "draws": 9,
+      "visible": 20971,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 47.69,
+      "maxChangedPct": 51.46
+    },
+    {
+      "family": "ground",
+      "lod": "near",
+      "triangles": 684,
+      "draws": 16,
+      "visible": 81062,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 43.66,
+      "maxChangedPct": 54.82
+    },
+    {
+      "family": "ground",
+      "lod": "far",
+      "triangles": 528,
+      "draws": 15,
+      "visible": 37391,
+      "distinct": 16,
+      "alphaDifferences": 0,
+      "minChangedPct": 43.98,
+      "maxChangedPct": 55.64
+    }
+  ],
+  "three": {
+    "revision": "186",
+    "applied": 96,
+    "restored": 96,
+    "customUV": 6,
+    "afterDispose": [
+      {
+        "family": "air",
+        "lod": "near",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      },
+      {
+        "family": "air",
+        "lod": "far",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      },
+      {
+        "family": "ship",
+        "lod": "near",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      },
+      {
+        "family": "ship",
+        "lod": "far",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      },
+      {
+        "family": "ground",
+        "lod": "near",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      },
+      {
+        "family": "ground",
+        "lod": "far",
+        "initialTextures": 1,
+        "textures": 1,
+        "geometries": 0
+      }
+    ]
+  },
+  "errors": []
+}

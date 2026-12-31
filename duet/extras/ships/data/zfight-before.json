@@ -1,0 +1,506 @@
+{
+ "iowa": {
+  "zfFrac": 0.051,
+  "zfPix": 605,
+  "shipPix": 1196913,
+  "exactPix": 20,
+  "src": [
+   {
+    "src": "?",
+    "samples": 83,
+    "exact": 20,
+    "at": [
+     0.1,
+     46.7,
+     18.6
+    ]
+   }
+  ]
+ },
+ "yamato": {
+  "zfFrac": 0.023,
+  "zfPix": 318,
+  "shipPix": 1395727,
+  "exactPix": 21,
+  "src": [
+   {
+    "src": "?",
+    "samples": 54,
+    "exact": 21,
+    "at": [
+     19.9,
+     9,
+     -61.1
+    ]
+   }
+  ]
+ },
+ "burke": {
+  "zfFrac": 0.163,
+  "zfPix": 2222,
+  "shipPix": 1364743,
+  "exactPix": 48,
+  "src": [
+   {
+    "src": "?",
+    "samples": 321,
+    "exact": 48,
+    "at": [
+     -0.1,
+     35.9,
+     12.8
+    ]
+   }
+  ]
+ },
+ "type055": {
+  "zfFrac": 0.073,
+  "zfPix": 983,
+  "shipPix": 1348157,
+  "exactPix": 11,
+  "src": [
+   {
+    "src": "?",
+    "samples": 141,
+    "exact": 11,
+    "at": [
+     6.8,
+     13.2,
+     -54.1
+    ]
+   }
+  ]
+ },
+ "type45": {
+  "zfFrac": 0.285,
+  "zfPix": 4444,
+  "shipPix": 1559856,
+  "exactPix": 267,
+  "src": [
+   {
+    "src": "?",
+    "samples": 636,
+    "exact": 267,
+    "at": [
+     2.9,
+     33.6,
+     10.8
+    ]
+   }
+  ]
+ },
+ "bismarck": {
+  "zfFrac": 0.021,
+  "zfPix": 277,
+  "shipPix": 1327418,
+  "exactPix": 3,
+  "src": [
+   {
+    "src": "?",
+    "samples": 39,
+    "exact": 3,
+    "at": [
+     18,
+     6.1,
+     -73.9
+    ]
+   }
+  ]
+ },
+ "richelieu": {
+  "zfFrac": 0.022,
+  "zfPix": 300,
+  "shipPix": 1356081,
+  "exactPix": 29,
+  "src": [
+   {
+    "src": "?",
+    "samples": 44,
+    "exact": 29,
+    "at": [
+     -16.2,
+     6.9,
+     -84.7
+    ]
+   }
+  ]
+ },
+ "kgv": {
+  "zfFrac": 0.028,
+  "zfPix": 407,
+  "shipPix": 1436039,
+  "exactPix": 49,
+  "src": [
+   {
+    "src": "?",
+    "samples": 62,
+    "exact": 49,
+    "at": [
+     0.7,
+     27.2,
+     13.3
+    ]
+   }
+  ]
+ },
+ "sodak": {
+  "zfFrac": 0.03,
+  "zfPix": 481,
+  "shipPix": 1629556,
+  "exactPix": 52,
+  "src": [
+   {
+    "src": "?",
+    "samples": 68,
+    "exact": 52,
+    "at": [
+     0.1,
+     36.3,
+     9.3
+    ]
+   }
+  ]
+ },
+ "vanguard": {
+  "zfFrac": 0.048,
+  "zfPix": 669,
+  "shipPix": 1392488,
+  "exactPix": 69,
+  "src": [
+   {
+    "src": "?",
+    "samples": 96,
+    "exact": 69,
+    "at": [
+     16.3,
+     9.5,
+     -78.9
+    ]
+   }
+  ]
+ },
+ "littorio": {
+  "zfFrac": 0.069,
+  "zfPix": 1004,
+  "shipPix": 1445551,
+  "exactPix": 53,
+  "src": [
+   {
+    "src": "?",
+    "samples": 138,
+    "exact": 53,
+    "at": [
+     -0.6,
+     37.4,
+     15.5
+    ]
+   }
+  ]
+ },
+ "montana": {
+  "zfFrac": 0.048,
+  "zfPix": 626,
+  "shipPix": 1297474,
+  "exactPix": 34,
+  "src": [
+   {
+    "src": "?",
+    "samples": 84,
+    "exact": 34,
+    "at": [
+     -18.3,
+     10,
+     -65.5
+    ]
+   }
+  ]
+ },
+ "h39": {
+  "zfFrac": 0.024,
+  "zfPix": 320,
+  "shipPix": 1331857,
+  "exactPix": 43,
+  "src": [
+   {
+    "src": "?",
+    "samples": 47,
+    "exact": 43,
+    "at": [
+     -18.2,
+     10,
+     -77.1
+    ]
+   }
+  ]
+ },
+ "kirov": {
+  "zfFrac": 0.376,
+  "zfPix": 4769,
+  "shipPix": 1269041,
+  "exactPix": 76,
+  "src": [
+   {
+    "src": "?",
+    "samples": 662,
+    "exact": 76,
+    "at": [
+     -0.9,
+     13.5,
+     -99
+    ]
+   }
+  ]
+ },
+ "atago": {
+  "zfFrac": 0.164,
+  "zfPix": 2144,
+  "shipPix": 1306516,
+  "exactPix": 45,
+  "src": [
+   {
+    "src": "?",
+    "samples": 297,
+    "exact": 45,
+    "at": [
+     0.2,
+     38.6,
+     14.3
+    ]
+   }
+  ]
+ },
+ "fremm": {
+  "zfFrac": 0.244,
+  "zfPix": 3459,
+  "shipPix": 1419793,
+  "exactPix": 6,
+  "src": [
+   {
+    "src": "?",
+    "samples": 492,
+    "exact": 6,
+    "at": [
+     0.1,
+     9.4,
+     42.8
+    ]
+   }
+  ]
+ },
+ "sh_sundog": {
+  "zfFrac": 0.365,
+  "zfPix": 5275,
+  "shipPix": 1443828,
+  "exactPix": 183,
+  "src": [
+   {
+    "src": "?",
+    "samples": 769,
+    "exact": 183,
+    "at": [
+     -3.9,
+     16.8,
+     -51.1
+    ]
+   }
+  ]
+ },
+ "sh_petrel": {
+  "zfFrac": 0.31,
+  "zfPix": 4525,
+  "shipPix": 1460692,
+  "exactPix": 385,
+  "src": [
+   {
+    "src": "?",
+    "samples": 635,
+    "exact": 385,
+    "at": [
+     3,
+     33.6,
+     12.3
+    ]
+   }
+  ]
+ },
+ "sh_solace": {
+  "zfFrac": 0.089,
+  "zfPix": 1223,
+  "shipPix": 1370841,
+  "exactPix": 99,
+  "src": [
+   {
+    "src": "?",
+    "samples": 174,
+    "exact": 99,
+    "at": [
+     11,
+     8,
+     -48.2
+    ]
+   }
+  ]
+ },
+ "sh_vesper": {
+  "zfFrac": 0.459,
+  "zfPix": 5463,
+  "shipPix": 1190044,
+  "exactPix": 235,
+  "src": [
+   {
+    "src": "?",
+    "samples": 766,
+    "exact": 235,
+    "at": [
+     14,
+     10,
+     -67.2
+    ]
+   }
+  ]
+ },
+ "sh_tico": {
+  "zfFrac": 0.352,
+  "zfPix": 4062,
+  "shipPix": 1154118,
+  "exactPix": 223,
+  "src": [
+   {
+    "src": "?",
+    "samples": 588,
+    "exact": 223,
+    "at": [
+     2,
+     31.5,
+     -5
+    ]
+   }
+  ]
+ },
+ "sh_sejong": {
+  "zfFrac": 0.14,
+  "zfPix": 1938,
+  "shipPix": 1384507,
+  "exactPix": 28,
+  "src": [
+   {
+    "src": "?",
+    "samples": 299,
+    "exact": 28,
+    "at": [
+     -3.7,
+     30.3,
+     17.6
+    ]
+   }
+  ]
+ },
+ "sh_sachsen": {
+  "zfFrac": 0.143,
+  "zfPix": 2029,
+  "shipPix": 1421599,
+  "exactPix": 11,
+  "src": [
+   {
+    "src": "?",
+    "samples": 280,
+    "exact": 11,
+    "at": [
+     -2,
+     29.8,
+     13
+    ]
+   }
+  ]
+ },
+ "sh_auriga": {
+  "zfFrac": 0.205,
+  "zfPix": 2863,
+  "shipPix": 1399079,
+  "exactPix": 213,
+  "src": [
+   {
+    "src": "?",
+    "samples": 412,
+    "exact": 213,
+    "at": [
+     -6.2,
+     12.6,
+     -34.4
+    ]
+   }
+  ]
+ },
+ "sh_headland": {
+  "zfFrac": 0.079,
+  "zfPix": 1122,
+  "shipPix": 1420114,
+  "exactPix": 62,
+  "src": [
+   {
+    "src": "?",
+    "samples": 158,
+    "exact": 62,
+    "at": [
+     7.8,
+     11.7,
+     -34.7
+    ]
+   }
+  ]
+ },
+ "sh_ternlight": {
+  "zfFrac": 0.015,
+  "zfPix": 251,
+  "shipPix": 1688290,
+  "exactPix": 4,
+  "src": [
+   {
+    "src": "?",
+    "samples": 35,
+    "exact": 4,
+    "at": [
+     -0.3,
+     6.1,
+     -24.5
+    ]
+   }
+  ]
+ },
+ "sh_lanternreef": {
+  "zfFrac": 0.026,
+  "zfPix": 432,
+  "shipPix": 1640641,
+  "exactPix": 1,
+  "src": [
+   {
+    "src": "?",
+    "samples": 65,
+    "exact": 1,
+    "at": [
+     -6.3,
+     13,
+     -34.2
+    ]
+   }
+  ]
+ },
+ "sh_borealis": {
+  "zfFrac": 1.085,
+  "zfPix": 16741,
+  "shipPix": 1542867,
+  "exactPix": 99,
+  "src": [
+   {
+    "src": "?",
+    "samples": 2398,
+    "exact": 99,
+    "at": [
+     9,
+     8.7,
+     -8.8
+    ]
+   }
+  ]
+ }
+}

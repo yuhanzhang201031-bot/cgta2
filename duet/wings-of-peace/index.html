@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1118" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="peace-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="peace-180.png" />
+  <meta name="application-version" content="V175" />
+  <title>和平之翼 · Wings of Peace · V175</title>
+  <link rel="stylesheet" href="/cgta-menu/menu.css">
+  <link rel="stylesheet" href="/cgta-menu/menu-mode.css">
+  <link rel="stylesheet" href="/cgta-menu/hud-layout.css">
+  <link rel="stylesheet" href="/cgta-menu/gear-strip.css">
+  <script defer src="/cgta-menu/menu-mode.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="hud"></div>
+    <div id="touch"></div>
+    <div id="ui"></div>
+    <div id="rotate">Rotate your device to landscape to play.</div>
+  </div>
+  <!-- shown while the game code loads and starts (several seconds on a phone, longer for the offline single file); main.ts removes it -->
+  <div id="boot" style="position:fixed;inset:0;z-index:98;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b1118;color:#cfd8e3;font:16px/1.5 system-ui,sans-serif;text-align:center"><b style="font-size:22px;letter-spacing:.08em">和平之翼 · WINGS OF PEACE · 平和の翼</b><span>载入中… · Loading… · 読み込み中…</span></div>
+  <script type="module" src="/src/client/main.ts"></script>
+</body>
+</html>

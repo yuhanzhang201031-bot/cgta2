@@ -1,0 +1,258 @@
+[
+  {
+    "file": "models/p51d.glb",
+    "sha256": "1d65dbb244855ca29461090b3b1c622c23fe5d7b3f5882222aeaba477f89cb18",
+    "triangles": 12478,
+    "vertices": 8342,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/p51d.glb",
+    "sha256": "2b048b413302cc6b660a578d09f99ad3a63218d2fe6310e4eda4abb6ccf2d9c2",
+    "triangles": 2492,
+    "vertices": 1626,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/f4u1d.glb",
+    "sha256": "64c846e31c2c876d270e9c6e3054962b2040efa3fa38b33ec6a04b10619570fa",
+    "triangles": 13584,
+    "vertices": 9807,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/f4u1d.glb",
+    "sha256": "59f957b67168fd77bc2c04a1f3a316776414bd108b2e03439ea25eaacbcbdf66",
+    "triangles": 2122,
+    "vertices": 1488,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/f6f5.glb",
+    "sha256": "a9173b74be37e15ff385025fdd50651f80294d08aae2e9dd6057fa2cc44d0659",
+    "triangles": 12868,
+    "vertices": 9255,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/f6f5.glb",
+    "sha256": "68a2ef444d8503293109ae37605bdb04aea791f1c30437b50b294f5f360a1605",
+    "triangles": 1954,
+    "vertices": 1397,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/tbm3.glb",
+    "sha256": "5859cfb7730469345f0ff043b78c2564670fb489d2a05ab8eb587fe7806a2cb3",
+    "triangles": 13946,
+    "vertices": 9784,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/tbm3.glb",
+    "sha256": "23dd6c2cfc8d1dc60bb1c8610330edeab1ee9fd1ab3b8f56f4f8447ef6c82600",
+    "triangles": 2064,
+    "vertices": 1548,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/a6m5.glb",
+    "sha256": "d69e3822343fdbf5fe263c5aa94c4b989c1cf2764703b3fb38e8b4c07f197bb7",
+    "triangles": 12714,
+    "vertices": 8914,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/a6m5.glb",
+    "sha256": "46fb89b84d9620491f8ff10c01026023206077b65a7452d01fbaad70d6ea902b",
+    "triangles": 1936,
+    "vertices": 1351,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/d4y2.glb",
+    "sha256": "9cd56dff712a6e9e35568b7df6aa7441f2cca14d34cc70afb3a52a52aa3f513d",
+    "triangles": 11624,
+    "vertices": 7428,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/d4y2.glb",
+    "sha256": "dacd59959bd946112addcef687b5a79a42ed70b6762efeb07651d5e096e2040d",
+    "triangles": 1854,
+    "vertices": 1238,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/b6n2.glb",
+    "sha256": "39cf00aa2af5f3df29c3ae1c50b9eb8b3aabcb356ba987b9729620f75f11e682",
+    "triangles": 13046,
+    "vertices": 8996,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/b6n2.glb",
+    "sha256": "b30c156c008ea36cf80afdbd2f9480214e18ab347d455b67a6afcba091b01a3e",
+    "triangles": 1988,
+    "vertices": 1389,
+    "drawCalls": 2,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "models/g4m2.glb",
+    "sha256": "cacea3964d84293d5a420b7e0ac74a1b12f671651f369862f87d5f9a07f78c06",
+    "triangles": 17396,
+    "vertices": 13097,
+    "drawCalls": 4,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  {
+    "file": "lod/g4m2.glb",
+    "sha256": "f192afebea19583f9638fa48e77f220e1d4a1d4ea671405b9873be40b2178700",
+    "triangles": 3202,
+    "vertices": 2368,
+    "drawCalls": 3,
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  }
+]

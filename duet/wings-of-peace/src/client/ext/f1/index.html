@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:">
+<title>和平之翼 · F1 ｜ 早期机形展</title>
+<style>
+:root{color-scheme:dark;--fg:#f4f1e6;--muted:#aabfc9;--line:#aac0c937;--accent:#ffbb78;font:15px system-ui,'Noto Sans CJK SC',sans-serif;color:var(--fg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:#0e2029}
+h1,p{margin:0}header,footer,.set,.label,.info,.corner{display:flex;align-items:center}
+header,footer{padding:20px 4vw;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.17em;font-size:18px;gap:14px}
+.brand svg{width:36px;height:29px;color:var(--accent)}
+.brand small,small,#count,.folio,#code{font:500 12px/1.4 ui-monospace,monospace;color:var(--muted);letter-spacing:.13em}
+.brand small{border-left:1px solid var(--line);padding-left:16px}
+button{font:500 14px system-ui,sans-serif;font-family:inherit;appearance:none;background:transparent;color:var(--muted);border:none;padding:8px 14px;cursor:pointer;white-space:nowrap;border-radius:4px}
+button:hover{color:var(--fg);background:#b3d1e315}
+button[aria-pressed=true]{color:#1d2e33;background:#eee9da;font-weight:700}
+nav button{min-width:88px;font-size:16px}
+.set{gap:3px;flex-wrap:wrap}
+main{position:relative;min-height:480px;overflow:hidden;display:grid;grid-template-rows:auto minmax(340px,1fr) auto;background:radial-gradient(ellipse at 56% 44%,#415764,#263d49 44%,#162c37 84%)}
+body.outline main{background:#e9e5d9;--fg:#142839;--muted:#536572;--line:#34566444;--accent:#9c462b;color:var(--fg)}
+main:before{position:absolute;inset:0;content:'';background:repeating-linear-gradient(0deg,transparent 0px 75px,#98afb00a 75px 76px),repeating-linear-gradient(90deg,transparent 0px 75px,#98afb00a 75px 76px);pointer-events:none}
+.top{display:flex;align-items:start;justify-content:space-between;padding:3.1vh 4vw 0;gap:18px;pointer-events:none;z-index:1}
+h1{font-size:clamp(30px,4vw,67px);font-weight:700;letter-spacing:.045em;line-height:1.16}
+#code{letter-spacing:.07em;font-size:18px;color:var(--accent)}
+#paint{font-size:14px;letter-spacing:.135em;padding-left:17px;color:var(--muted)}
+.label{gap:17px;align-items:baseline}
+.folio{text-align:right;line-height:2}
+#number{color:var(--fg);font-size:17px}
+#stage{position:relative;margin:-32px 2.5vw -16px}
+canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;outline-offset:-2px}
+canvas:active{cursor:grabbing}
+#notice{position:absolute;left:12%;top:50%;color:#ffc284}
+.info{padding:0 4vw 3vh;gap:18px;justify-content:space-between;align-items:end;z-index:1;pointer-events:none}
+#cue{font-weight:600;letter-spacing:.07em;font-size:16px;line-height:1.8}
+#caption{color:var(--muted);font-size:14px;line-height:1.8}
+.corner{pointer-events:auto;gap:5px}
+.corner button{border:1px solid var(--line);min-width:40px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:16px 4vw 18px}
+footer .set+.set{border-left:1px solid var(--line);padding-left:15px}
+footer .set button{font-size:14px}
+.note{display:flex;gap:16px;justify-content:space-between;flex-basis:100%;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:12px;letter-spacing:.05em}
+#baseline{color:var(--accent)}
+@media(max-width:1050px){button{padding:8px 10px}footer{gap:11px}.brand small{font-size:11px}footer .set+.set{padding-left:0;border:none}}
+@media(max-width:740px){
+ header{padding-block:13px;gap:12px}.brand{font-size:16px;gap:10px}.brand small{padding-left:10px}
+ nav.set{width:100%}nav button{min-width:0;flex:1;font-size:15px}
+ .label{gap:8px;flex-wrap:wrap}#paint{font-size:12px;padding:0;flex-basis:100%}#code{font-size:14px}
+ main{grid-template-rows:auto minmax(263px,1fr) auto;min-height:415px}
+ #stage{margin:-10px 0 0}.info{gap:10px;align-items:flex-start;flex-flow:column;padding-bottom:14px}
+ .corner button{padding:5px 9px;font-size:13px}.folio,#count{font-size:11px}
+ #cue{font-size:14px}#caption{font-size:12px}footer{padding-block:10px;gap:8px}
+ footer .set button{font-size:13px;padding:7px 10px}.note{font-size:11px;flex-flow:column;gap:5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="set brand"><svg viewBox="0 0 42 32" fill="currentColor" aria-hidden="true"><path d="M1 18 39 2 27 30l-7-11 11-10-16 10-1 8-3-8Z"/></svg>和平之翼<small>F1 &nbsp; / &nbsp; 早期机形展</small></div>
+  <nav class="set" aria-label="展品">
+    <button data-id="f1-j6">歼-6</button><button data-id="f1-j7">歼-7</button><button data-id="f1-j8">歼-8</button>
+  </nav>
+</header>
+<main>
+  <div class="top"><div class="label"><h1 id="model"></h1><span id="code"></span><span id="paint"></span></div>
+    <div class="folio"><span id="number"></span> / 03<br><span id="count"></span></div>
+  </div>
+  <div id="stage"><canvas tabindex="0"></canvas><p id="notice" hidden>此预览需要浏览器开启 WebGL 2。</p></div>
+  <div class="info"><div aria-live="polite"><p id="cue"></p><p id="caption"></p></div>
+    <div class="corner"><button data-zoom="0.84" aria-label="缩小">−</button><button data-zoom="1.18" aria-label="放大">+</button><button data-reset>复位</button></div>
+  </div>
+</main>
+<footer>
+  <div class="set" role="group" aria-label="视角">
+    <button data-view="portrait">斜前</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="front">正面</button><button data-view="rear">斜后</button><button data-view="below">仰视</button>
+  </div>
+  <div class="set" role="group" aria-label="细节"><button data-lod="near">近景</button><button data-lod="far">远景</button></div>
+  <div class="set" role="group" aria-label="表面"><button data-mode="0">涂装</button><button data-mode="2">白模</button><button data-mode="1">剪影</button></div>
+  <div class="note"><span id="baseline"></span><span>拖动旋转 · 滚轮缩放 · 方向键微调</span><span>独立静态展品 &nbsp; / &nbsp; 非等比例</span></div>
+</footer>
+<script src="airframes.js"></script><script src="studio.js"></script>
+</body>
+</html>

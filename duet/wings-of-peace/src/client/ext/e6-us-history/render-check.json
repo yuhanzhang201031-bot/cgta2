@@ -1,0 +1,392 @@
+[
+  {
+    "id": "p59a",
+    "changedPixels": {
+      "gallery": 37865,
+      "side": 103364,
+      "nose": 177348,
+      "WebGL": 22348
+    },
+    "drawnTriangles": {
+      "near": 46956,
+      "far": 2812
+    }
+  },
+  {
+    "id": "f80c",
+    "changedPixels": {
+      "gallery": 37123,
+      "side": 146262,
+      "nose": 156734,
+      "WebGL": 24548
+    },
+    "drawnTriangles": {
+      "near": 36430,
+      "far": 3184
+    }
+  },
+  {
+    "id": "fj1",
+    "changedPixels": {
+      "gallery": 106856,
+      "side": 277765,
+      "nose": 529358,
+      "WebGL": 23962
+    },
+    "drawnTriangles": {
+      "near": 45454,
+      "far": 2564
+    }
+  },
+  {
+    "id": "f84g",
+    "changedPixels": {
+      "gallery": 52553,
+      "side": 173289,
+      "nose": 288097,
+      "WebGL": 18959
+    },
+    "drawnTriangles": {
+      "near": 35414,
+      "far": 2700
+    }
+  },
+  {
+    "id": "t33a",
+    "changedPixels": {
+      "gallery": 42582,
+      "side": 139260,
+      "nose": 164733,
+      "WebGL": 22328
+    },
+    "drawnTriangles": {
+      "near": 47258,
+      "far": 3316
+    }
+  },
+  {
+    "id": "f9f2",
+    "changedPixels": {
+      "gallery": 107297,
+      "side": 215236,
+      "nose": 406388,
+      "WebGL": 22264
+    },
+    "drawnTriangles": {
+      "near": 47950,
+      "far": 4100
+    }
+  },
+  {
+    "id": "f2h2",
+    "changedPixels": {
+      "gallery": 61033,
+      "side": 159483,
+      "nose": 357875,
+      "WebGL": 18592
+    },
+    "drawnTriangles": {
+      "near": 43676,
+      "far": 3652
+    }
+  },
+  {
+    "id": "f86f30",
+    "changedPixels": {
+      "gallery": 57311,
+      "side": 208528,
+      "nose": 382620,
+      "WebGL": 17241
+    },
+    "drawnTriangles": {
+      "near": 122614,
+      "far": 25854
+    }
+  },
+  {
+    "id": "f86f40",
+    "changedPixels": {
+      "gallery": 55322,
+      "side": 200688,
+      "nose": 367342,
+      "WebGL": 20281
+    },
+    "drawnTriangles": {
+      "near": 119009,
+      "far": 22254
+    }
+  },
+  {
+    "id": "rf86f40",
+    "changedPixels": {
+      "gallery": 38945,
+      "side": 140154,
+      "nose": 241419,
+      "WebGL": 21458
+    },
+    "drawnTriangles": {
+      "near": 121545,
+      "far": 22982
+    }
+  },
+  {
+    "id": "f86d",
+    "changedPixels": {
+      "gallery": 43048,
+      "side": 168179,
+      "nose": 277296,
+      "WebGL": 23759
+    },
+    "drawnTriangles": {
+      "near": 81816,
+      "far": 12000
+    }
+  },
+  {
+    "id": "f94c",
+    "changedPixels": {
+      "gallery": 39489,
+      "side": 137203,
+      "nose": 182380,
+      "WebGL": 20877
+    },
+    "drawnTriangles": {
+      "near": 39846,
+      "far": 3536
+    }
+  },
+  {
+    "id": "f89d",
+    "changedPixels": {
+      "gallery": 23651,
+      "side": 76922,
+      "nose": 196346,
+      "WebGL": 22762
+    },
+    "drawnTriangles": {
+      "near": 43610,
+      "far": 3546
+    }
+  },
+  {
+    "id": "f3d2",
+    "changedPixels": {
+      "gallery": 89245,
+      "side": 195950,
+      "nose": 525492,
+      "WebGL": 22767
+    },
+    "drawnTriangles": {
+      "near": 46808,
+      "far": 2900
+    }
+  },
+  {
+    "id": "bellx5",
+    "changedPixels": {
+      "gallery": 26196,
+      "side": 90413,
+      "nose": 121234,
+      "WebGL": 22823
+    },
+    "drawnTriangles": {
+      "near": 45062,
+      "far": 2440
+    }
+  },
+  {
+    "id": "f84f",
+    "changedPixels": {
+      "gallery": 71796,
+      "side": 169654,
+      "nose": 311156,
+      "WebGL": 21258
+    },
+    "drawnTriangles": {
+      "near": 52314,
+      "far": 3308
+    }
+  },
+  {
+    "id": "f9f8",
+    "changedPixels": {
+      "gallery": 120672,
+      "side": 178614,
+      "nose": 418139,
+      "WebGL": 23127
+    },
+    "drawnTriangles": {
+      "near": 54758,
+      "far": 3888
+    }
+  },
+  {
+    "id": "f3h2",
+    "changedPixels": {
+      "gallery": 33068,
+      "side": 71131,
+      "nose": 212753,
+      "WebGL": 17580
+    },
+    "drawnTriangles": {
+      "near": 54110,
+      "far": 4008
+    }
+  },
+  {
+    "id": "f4d1",
+    "changedPixels": {
+      "gallery": 39524,
+      "side": 118912,
+      "nose": 199102,
+      "WebGL": 23349
+    },
+    "drawnTriangles": {
+      "near": 52866,
+      "far": 3296
+    }
+  },
+  {
+    "id": "f100d",
+    "changedPixels": {
+      "gallery": 62954,
+      "side": 143776,
+      "nose": 458016,
+      "WebGL": 28407
+    },
+    "drawnTriangles": {
+      "near": 40226,
+      "far": 3052
+    }
+  },
+  {
+    "id": "f104c",
+    "changedPixels": {
+      "gallery": 24260,
+      "side": 67985,
+      "nose": 152697,
+      "WebGL": 15283
+    },
+    "drawnTriangles": {
+      "near": 40202,
+      "far": 3136
+    }
+  },
+  {
+    "id": "f107a",
+    "changedPixels": {
+      "gallery": 29808,
+      "side": 114191,
+      "nose": 265517,
+      "WebGL": 23788
+    },
+    "drawnTriangles": {
+      "near": 50478,
+      "far": 3104
+    }
+  },
+  {
+    "id": "f11f1",
+    "changedPixels": {
+      "gallery": 22956,
+      "side": 60541,
+      "nose": 103129,
+      "WebGL": 20494
+    },
+    "drawnTriangles": {
+      "near": 45770,
+      "far": 3104
+    }
+  },
+  {
+    "id": "f8e",
+    "changedPixels": {
+      "gallery": 24924,
+      "side": 81414,
+      "nose": 180991,
+      "WebGL": 25891
+    },
+    "drawnTriangles": {
+      "near": 47094,
+      "far": 3312
+    }
+  },
+  {
+    "id": "a4e",
+    "changedPixels": {
+      "gallery": 35795,
+      "side": 124502,
+      "nose": 161074,
+      "WebGL": 23569
+    },
+    "drawnTriangles": {
+      "near": 46050,
+      "far": 3344
+    }
+  },
+  {
+    "id": "a7e",
+    "changedPixels": {
+      "gallery": 25017,
+      "side": 89846,
+      "nose": 136644,
+      "WebGL": 30285
+    },
+    "drawnTriangles": {
+      "near": 46916,
+      "far": 3642
+    }
+  },
+  {
+    "id": "t38a",
+    "changedPixels": {
+      "gallery": 30531,
+      "side": 90007,
+      "nose": 105221,
+      "WebGL": 18500
+    },
+    "drawnTriangles": {
+      "near": 41268,
+      "far": 2588
+    }
+  },
+  {
+    "id": "f102a",
+    "changedPixels": {
+      "gallery": 19254,
+      "side": 40194,
+      "nose": 134538,
+      "WebGL": 20232
+    },
+    "drawnTriangles": {
+      "near": 42202,
+      "far": 2812
+    }
+  },
+  {
+    "id": "f105d",
+    "changedPixels": {
+      "gallery": 25258,
+      "side": 72476,
+      "nose": 243596,
+      "WebGL": 30656
+    },
+    "drawnTriangles": {
+      "near": 42750,
+      "far": 3348
+    }
+  },
+  {
+    "id": "f106a",
+    "changedPixels": {
+      "gallery": 20105,
+      "side": 82464,
+      "nose": 178140,
+      "WebGL": 26824
+    },
+    "drawnTriangles": {
+      "near": 34678,
+      "far": 2400
+    }
+  }
+]

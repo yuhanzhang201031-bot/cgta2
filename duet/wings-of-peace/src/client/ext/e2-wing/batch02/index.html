@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和平之翼 · E2 机翼展览 02</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title"><svg width="46" height="30" viewBox="0 0 48 30" aria-hidden="true"><path fill="currentColor" d="M0 1h46L31 9H10zM12 12h20L19 19zM20 21l8-4-6 11z"/></svg>
+    <div><strong>和平之翼</strong><small>WINGS OF PEACE</small></div>
+  </div>
+  <nav id="fleet" aria-label="选择机型">
+    <button id="prev" aria-label="上一架">‹</button>
+    <select id="modelPicker" aria-label="机型"><optgroup id="jets" label="扩展外观"></optgroup><optgroup id="historic" label="历史外观"></optgroup></select>
+    <button id="next" aria-label="下一架">›</button>
+  </nav>
+  <div class="series"><b>E2</b><span>机翼展览<br>第二批 · 15 架</span></div>
+</header>
+<main>
+  <section class="caption">
+    <h1><small id="number"></small><span id="name"></span><code id="identity"></code></h1>
+    <p id="description"></p>
+    <div id="views" role="group" aria-label="取景">
+      <button data-view="spread">双景</button><button data-view="plan">俯视</button><button data-view="edge">后缘</button><button data-view="bottom">下视</button><button data-view="detail">近看</button>
+    </div>
+  </section>
+  <section id="stage" aria-label="两栏使用相同的机位、照明与缩放">
+    <canvas id="viewport" aria-label="拖动旋转，滚轮缩放，双击复位"></canvas>
+    <div class="badge a"><b>01</b> 原始外观 <small>V0</small></div>
+    <div class="badge b"><b>02</b> 翼面精修 <small>E2 · 02</small></div>
+    <div class="ruler"></div>
+    <div class="lower"><span>左翼近景</span><span>左翼近景</span></div>
+    <p id="failure" hidden>未能初始化 WebGL 2。请检查浏览器的图形加速支持。</p>
+  </section>
+  <section class="bar">
+    <button id="play">▶　演示</button>
+    <label for="pose">进度</label><input type="range" id="pose" min="0" max="100" value="0" step="1" aria-label="美术展示进度"><output id="pct">0%</output>
+    <p class="hint">拖动旋转　滚轮缩放　双击复位</p>
+    <div class="levels" role="group" aria-label="细节级别"><span>LOD</span>
+      <button data-lod="near">近</button><button data-lod="mid">中</button><button data-lod="far">远</button>
+    </div>
+    <button id="reset">复位</button>
+  </section>
+</main>
+<footer><span>外观对照　/　同镜头 · 同照明 · 同比例</span><span>仅供美术审核　·　展示进度不对应实际动作</span></footer>
+<script src="scene.js" type="module"></script>
+</body>
+</html>
+

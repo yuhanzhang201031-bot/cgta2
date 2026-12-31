@@ -1,0 +1,5 @@
+import { open, sleep } from './scene'; import { net } from '/root/w/gl/shim.mjs';
+const s = await open(process.argv[2]); const speed = Number(process.argv[3] ?? 340), alt = Number(process.argv[4] ?? 700);
+const pos = [-44866, 44861], h = -2.6; s.look(pos[0], alt, pos[1], h, -0.1); await s.settle(); const b0 = net.bytes, f0 = net.files; let miss = 0, n = 0, coarse = 0;
+const secs = 60; for (let i = 0; i < secs * 20; i++) { pos[0] += speed / 20 * Math.sin(h); pos[1] += speed / 20 * Math.cos(h); s.look(pos[0], Math.max(alt, s.w.heightAt(pos[0], pos[1]) + 250), pos[1], h, -0.1); await s.frame(1 / 20); await sleep(12); n++; if (!s.w.store.ready(pos[0], pos[1])) miss++; }
+console.log(process.argv[2], speed, 'm/s', alt, 'm: first view', (b0 / 1e6).toFixed(1), 'MB', f0, 'files; flight', ((net.bytes - b0) / 1e6).toFixed(1), 'MB in', secs, 's =', ((net.bytes - b0) * 8 / 1e6 / secs).toFixed(1), 'Mbit/s', net.files - f0, 'files; ground missing', miss, '/', n, 'textures', s.terrain.colour.stats.ready, JSON.stringify(s.w.store.stats), 'land tiles held', s.w.store.land.size); process.exit(0);

@@ -1,0 +1,155 @@
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+index 174376d..ab29032 100644
+--- a/src/shared/airRadar.ts
++++ b/src/shared/airRadar.ts
+@@ -10,7 +10,9 @@ import { Item, airframe, assignStations } from './armory';
+ import { AamInfo, aamFor } from './aamSpecs';
+ import { BayState, Radar, detectRange, groundBehind, hasRwr, radarOf, rcsFactor, rcsOf, scanTarget, searchHeard } from './radar';
+ import type { RadarWire } from './radarWire';
++import { bit } from './airparts';
+ 
++const NOSE_BIT = bit('nose'), BAY_BIT = bit('bay');
+ export const MACH = 330; // 游戏里 1 马赫，米每秒
+ const LOOK_HZ = 10, DOOR_S = 0.5, DOOR_HOLD_S = 1;
+ /** 锁定断了以后还记得多久（秒） */
+@@ -80,7 +82,7 @@ export function needsDoor(e: Ent, slot: number): boolean {
+   const inside = bayCounts(e, s)[slot];
+   return inside > 0 && storesLeft(w) <= inside;
+ }
+-export const bayState = (e: Ent): BayState => { const s = senseOf(e); return !s.hasBay ? 0 : s.door > 0.05 ? 2 : 1; };
++export const bayState = (e: Ent): BayState => { const s = senseOf(e); return !s.hasBay ? 0 : s.door > 0.05 || (e.parts && e.parts.lost & BAY_BIT) ? 2 : 1; }; // 弹舱掉了和开着门一样显眼
+ /** 现在的正面反射面积（平方米）。挂载和弹舱门没变就用上次的数。 */
+ export function rcsNow(e: Ent): number {
+   const s = senseOf(e), bay = bayState(e);
+@@ -130,7 +132,7 @@ export function stepRadar(m: Match, e: Ent) {
+   const dt = Math.min(0.5, s.last ? m.t - s.last : 0.1);
+   s.last = m.t; s.next = m.t + 1 / LOOK_HZ - 1e-6;
+   for (const [k, w] of s.warn) if (w.until < m.t) s.warn.delete(k);
+-  const r = s.radar;
++  const r = e.parts && e.parts.lost & NOSE_BIT ? null : s.radar; // 机头没了，雷达就没了
+   if (s.lockId !== e.lockTarget) { s.lockId = e.lockTarget; s.lock = 0; }
+   if (!r || r.scan === 3 || e.s.onGround) { if (s.contacts.size) s.contacts.clear(); s.lock = 0; return; }
+   const half = m.w.half, single = r.tracks === 1 && s.lock >= 1, base = detectRange(r, half), reach = base * 2.1;
+diff --git a/src/shared/landRepair.ts b/src/shared/landRepair.ts
+index 5f6b996..1b49f3e 100644
+--- a/src/shared/landRepair.ts
++++ b/src/shared/landRepair.ts
+@@ -42,7 +42,9 @@ export type RepairRules = typeof REPAIR_RULES;
+ export const RF = { repair: 4096, medium: 131072, major: 262144 } as const;
+ 
+ /** The damage fields of a jet entity (Ent in entity.ts). */
+-export interface Damageable { hp: number; maxHp: number; mods: Record<string, number>; fire: number }
++export interface Damageable { hp: number; maxHp: number; mods: Record<string, number>; fire: number;
++  /** 各部位的结构强度（airparts.ts），没有的机型不填 */
++  parts?: { hp: number[]; max: number[]; lost: number } | null }
+ 
+ const JET_MODS = ['engine', 'control', 'wing'];
+ 
+@@ -62,6 +64,9 @@ export function gradeDamage(d: Damageable, R: RepairRules = REPAIR_RULES): Repai
+     if (v <= 0) broken++;
+     else if (v < 1) hit++;
+   }
++  // 掉了东西算大修，有部位伤到一半以下至少中修
++  const P = d.parts;
++  if (P) { if (P.lost) broken++; else if (!hit && P.hp.some((h, i) => h < P.max[i] * 0.5)) hit = 1; }
+   if (broken > 0 || hit >= 2 || share < R.majorHp) return 'major';
+   if (hit === 1 || (d.fire || 0) > 0 || share < R.mediumHp) return 'medium';
+   if (share < R.ignoreHp) return 'minor';
+@@ -72,6 +77,7 @@ export function gradeDamage(d: Damageable, R: RepairRules = REPAIR_RULES): Repai
+ export function applyRepair(d: Damageable) {
+   d.hp = d.maxHp;
+   for (const k of Object.keys(d.mods)) d.mods[k] = 1;
++  if (d.parts) { d.parts.hp = d.parts.max.slice(); d.parts.lost = 0; }
+   d.fire = 0;
+ }
+ 
+diff --git a/src/shared/match.ts b/src/shared/match.ts
+index e11a5e9..92d5645 100644
+--- a/src/shared/match.ts
++++ b/src/shared/match.ts
+@@ -14,6 +14,7 @@ import { muzzlePos, barrelMuzzle, Body, DRAG_SCALE, gearHeight, SIM_DT, hullCaps
+ const _sh = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 };
+ import { F, MODE_CLASSES, PlayerInfo, RoomOpts, SpawnAt } from './protocol';
+ import { onOwnAirfield } from './landRepair';
++import { COOK_BLAST, CREDIT_S, airSpread, airTick, claimG, partsWire } from './airparts';
+ import { AD_SYSTEMS, AdSlot, adCode, sanitizeAd } from './naval';
+ import { sanitizeSkin, skinIndex, skinsFor } from './skins';
+ import { LOOK_BASE, lookLoadout, mixedLoadout, sanitizeLoadout } from './armory';
+@@ -386,6 +387,7 @@ export class Match {
+       else { s.nzp = undefined; s.nzy = undefined; }
+     } else { s.vx = fwd.x * s.speed; s.vz = fwd.z * s.speed; s.vy = isAir(e.def.cls) ? fwd.y * s.speed : 0; }
+     s.yaw = Math.atan2(fwd.x, fwd.z);
++    if (e.parts) e.parts.n = claimG(e, this.t, m.g);
+     e.lockTarget = typeof m.lock === 'number' ? m.lock : -1;
+     if (typeof m.sh === 'number') { const w = e.wpn.find((w) => w.slot.kind === 'cannon'); if (w) w.shell = clamp(m.sh | 0, 0, 2); }
+     // Keep state updates from pre-fix clients above water as well. One
+@@ -519,6 +521,7 @@ export class Match {
+     e.rwr = Math.max(0, e.rwr - dt); e.mws = Math.max(0, e.mws - dt); e.laserWarn = Math.max(0, e.laserWarn - dt); e.tws = Math.max(0, e.tws - dt);
+     // aircraft radar, bay doors
+     if (isAir(e.def.cls) && e.kind === 'veh') { stepDoors(this, e, p && !p.bot ? p.ws : e.brain?.ws ?? 1, dt); stepRadar(this, e); }
++    if (e.parts) { airTick(this, e, p && !p.bot ? e.parts.n : s.onGround ? 1 : e.flight?.out.nz ?? 1, dt); if (!e.alive) return; }
+     // weapons
+     this.updateLock(e, p, dt);
+     e.wpn.forEach((w, i) => {
+@@ -889,14 +892,15 @@ export class Match {
+         if (pen * f > top && this.rnd() < 0.3) { e.mods.tracks = 0; }
+       } else if (isNaval(e.def.cls)) dealt *= 0.5;
+       if (dealt < 0.5) continue;
+-      this.damageRaw(e, dealt, shooter, 'blast');
++      this.damageRaw(e, dealt, shooter, 'blast', [x, y, z]);
+       this.event({ k: 'hit', p: [r2(e.s.x), r2(e.s.y + 2), r2(e.s.z)], r: 'hit', s: 0, tgt: e.id, by: shooter, d: Math.round(dealt), blast: 1 });
+     }
+   }
+ 
+-  damageRaw(e: Ent, dmg: number, by: number, cause: string) {
++  damageRaw(e: Ent, dmg: number, by: number, cause: string, at?: readonly number[]) {
+     if (!e.alive) return;
+     e.hp -= dmg;
++    if (e.parts) airSpread(e, dmg, cause, at, this.rnd);
+     if (e.comp.length) { const i = this.rng.int(0, 2); e.comp[i] -= dmg; }
+     this.noteDamage(e, by, dmg);
+     if (e.hp <= 0) this.kill(e, by, cause);
+@@ -1221,7 +1225,7 @@ export class Match {
+         if (this.t >= tg.protectUntil) {
+           const mult = tg.kind === 'drone' ? 2.5 : 1;
+           this.damageRaw(tg, dmg * mult, e.id, 'laser');
+-          if (tg.alive && this.rnd() < dt * 0.15) { tg.mods.control = Math.max(0, (tg.mods.control ?? 1) - 0.5); }
++          if (tg.alive && !tg.parts && this.rnd() < dt * 0.15) { tg.mods.control = Math.max(0, (tg.mods.control ?? 1) - 0.5); }
+         }
+       }
+     }
+@@ -1440,7 +1444,7 @@ export class Match {
+     e.alive = false; e.destroyedAt = this.t; e.hp = 0;
+     e.s.speed = isAir(e.def.cls) ? e.s.speed : 0;
+     let killerEnt = by >= 0 ? this.ents.get(by) : undefined;
+-    if ((!killerEnt || killerEnt.team === e.team) && e.lastDamager >= 0 && this.t - e.lastDamageTime < 25) killerEnt = this.ents.get(e.lastDamager);
++    if ((!killerEnt || killerEnt.team === e.team) && e.lastDamager >= 0 && this.t - e.lastDamageTime < (e.parts?.lost ? CREDIT_S : 25)) killerEnt = this.ents.get(e.lastDamager);
+     const victimP = this.players.get(e.owner);
+     const killerP = killerEnt ? this.players.get(killerEnt.owner) : undefined;
+     if (victimP && victimP.ent === e) {
+@@ -1460,6 +1464,7 @@ export class Match {
+     const vname = victimP?.name ?? (e.kind === 'site' ? (e.team === 0 ? 'Blue' : 'Red') + ' laser site' : e.kind === 'drone' ? 'Drone' : '?');
+     this.event({ k: 'kill', ke: killerEnt?.id ?? -1, ve: e.id, kn: kname, vn: vname, kt: killerEnt?.team ?? -1, vt: e.team, kv: killerEnt?.def.name ?? '', vv: e.def.name, c: cause, kp: killerP?.id ?? 0, vp: victimP?.id ?? 0 });
+     this.event({ k: 'boom', p: v3(e.pos()), s: isNaval(e.def.cls) ? 3 : 2, air: isAir(e.def.cls) && !e.s.onGround ? 1 : 0, dead: e.id });
++    if (e.cooked) this.splash(e.s.x, e.s.y, e.s.z, COOK_BLAST.radius, COOK_BLAST.dmg, 0, killerEnt?.id ?? -1, -1, e.id);
+     this.playersDirty = true;
+   }
+ 
+@@ -1527,7 +1532,7 @@ export class Match {
+       if (e.hp < e.maxHp * 0.5) flags |= F.damaged;
+       if (e.hp < e.maxHp * 0.25) flags |= F.lowHp;
+       const extra = e.laser?.firing ? [r2(e.laser.tx), r2(e.laser.ty), r2(e.laser.tz)] : e.autoTarget ? e.autoTarget.map(r2) : 0;
+-      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0, e.sense && e.sense.door > 0.05 ? 1 : 0]);
++      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0, e.sense && e.sense.door > 0.05 ? 1 : 0, ...(e.parts?.lost ? [e.parts.lost] : [])]);
+     }
+     const ms = this.miss.map((m) => [m.id, r2(m.x), r2(m.y), r2(m.z), r3(m.dx), r3(m.dy), r3(m.dz), r1(m.speed), m.team, m.spec.id, m.target]);
+     const caps = this.caps.map((c) => [c.id, c.owner, r2(c.prog), c.contested ? 1 : 0]);
+@@ -1559,7 +1564,7 @@ export class Match {
+         for (const m of w.mt) { heat = Math.max(heat, m.heat); over += m.over ? 1 : 0; mag += m.mag / per; rl = Math.max(rl, m.reloadUntil ? m.reloadUntil - this.t : 0); pw = Math.min(pw, m.power); firing += m.firing ? 1 : 0; }
+         return [r2(heat), over, r2(mag / w.mt.length), r1(rl), r2(pw), firing];
+       }),
+-      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode, rdr: radarWire(this, e, p.ws),
++      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode, rdr: radarWire(this, e, p.ws), pt: e.parts ? partsWire(e.parts) : undefined,
+     };
+   }
+ }

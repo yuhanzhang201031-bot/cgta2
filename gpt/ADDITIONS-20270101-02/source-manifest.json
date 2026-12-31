@@ -1,0 +1,166 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-178-building-identity-audit/audit.py",
+      "source_archive": "PA-178-214卷建筑身份去重及许可索引.zip",
+      "source_archive_sha256": "f107d3c4f365ecdd6979e86e9bb4ea630b6e79d5eab777f15ffbce10e94da6a4",
+      "sha256": "34a3bd66fbef5d11bb3aa00563f1d174c165da5d843dde1a73b1bf73f7ac17a6",
+      "bytes": 21806
+    },
+    {
+      "path": "gpt/PA-178-building-identity-audit/identity_config.py",
+      "source_archive": "PA-178-214卷建筑身份去重及许可索引.zip",
+      "source_archive_sha256": "f107d3c4f365ecdd6979e86e9bb4ea630b6e79d5eab777f15ffbce10e94da6a4",
+      "sha256": "acd9c86cecf87b0d550dbdcc09fb6aa388ad34e408ffe63ba704e75b65995f4d",
+      "bytes": 12780
+    },
+    {
+      "path": "gpt/PA-182-MITSkyscraperRefine/refine.py",
+      "source_archive": "PA182-MIT原塔裙楼外观独立可选精修.zip",
+      "source_archive_sha256": "5c67d0ea9293e32aefd54ea575610314460f1ac22fa0365e957c06648b874e90",
+      "sha256": "bbe09ab7bde323c461ebe57a7756b2072271df99e1b1476d8bf1ed397cc06968",
+      "bytes": 12578
+    },
+    {
+      "path": "gpt/PA-182-MITSkyscraperRefine/verify.py",
+      "source_archive": "PA182-MIT原塔裙楼外观独立可选精修.zip",
+      "source_archive_sha256": "5c67d0ea9293e32aefd54ea575610314460f1ac22fa0365e957c06648b874e90",
+      "sha256": "7d5d9bb293a1d239ce881d8ba1c2c52c5be9bdc3ca1dec51adc6d7fd8fdc40d3",
+      "bytes": 4313
+    },
+    {
+      "path": "gpt/PA-182-MITSkyscraperRefine/check_formats.py",
+      "source_archive": "PA182-MIT原塔裙楼外观独立可选精修.zip",
+      "source_archive_sha256": "5c67d0ea9293e32aefd54ea575610314460f1ac22fa0365e957c06648b874e90",
+      "sha256": "6fadb85b7310e3d1b02fe20da916dadefe0c23d9ff2fec640b14f33a38d552a1",
+      "bytes": 2765
+    },
+    {
+      "path": "gpt/PA-182-MITSkyscraperRefine/inventory_art.py",
+      "source_archive": "PA182-MIT原塔裙楼外观独立可选精修.zip",
+      "source_archive_sha256": "5c67d0ea9293e32aefd54ea575610314460f1ac22fa0365e957c06648b874e90",
+      "sha256": "28391b326314221dc43d324e6c0a509ffe0002aa745fcc5de74a9b4ec037e4cd",
+      "bytes": 2594
+    },
+    {
+      "path": "gpt/PA-182-MITSkyscraperRefine/missing_faces.py",
+      "source_archive": "PA182-MIT原塔裙楼外观独立可选精修.zip",
+      "source_archive_sha256": "5c67d0ea9293e32aefd54ea575610314460f1ac22fa0365e957c06648b874e90",
+      "sha256": "6d37711bb06e0e64fca18a1d578ec38f61ccac48207faf8f169070bb4593c0b5",
+      "bytes": 1301
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/build.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "5dc0d6c7afaea591e383a62a59b4ad3b7767d7c99ac64b8f5d03e70eec03b63f",
+      "bytes": 24183
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/texture.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "81a8891921186ebd023d3f87f5b48b573b93c12e9067fd7b893dec2656a2c344",
+      "bytes": 2741
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/verify.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "05e3094dce20fbc286eb17817957a6bdf4c8ed2f2e2e1949196ac3a7140e9ff3",
+      "bytes": 4828
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/render.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "35e870dc12ba62d8daf5dbe1ecb98cc00d5cc1a4139373c93c1bdd9b489592fb",
+      "bytes": 4848
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/portability.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "54897f4a0cf9a7488760aa0d8ad770108c7e0e54deea525da65d5966ad45a683",
+      "bytes": 1117
+    },
+    {
+      "path": "gpt/PA-0101-nichecourt/compare.py",
+      "source_archive": "PA-183-NicheCourt.zip",
+      "source_archive_sha256": "38b6ecddf04ff4e59f2dce18ca65a67ed87500dc88d43be66ab5901fb180c165",
+      "sha256": "a9c385d6161a29b677fdd71204c7d963ca29bfa89552fce6b70770bd4abac331",
+      "bytes": 2972
+    },
+    {
+      "path": "gpt/PA-184-MITSkyscraperFinish/finish.py",
+      "source_archive": "PA184-MIT原塔上层屋顶入口独立可选精修.zip",
+      "source_archive_sha256": "1cea40c75495afb3f8e51d8f1aff04c854ac665c5cd6baa6a0c69a8140b306c0",
+      "sha256": "a194b2c48a16e44cc88c21cfe9ebc5b43487a6af2dc5d7bb82f953bb6b2520d6",
+      "bytes": 14190
+    },
+    {
+      "path": "gpt/PA-184-MITSkyscraperFinish/verify.py",
+      "source_archive": "PA184-MIT原塔上层屋顶入口独立可选精修.zip",
+      "source_archive_sha256": "1cea40c75495afb3f8e51d8f1aff04c854ac665c5cd6baa6a0c69a8140b306c0",
+      "sha256": "966618f2821fb607a0abede335186654cc513f1096e4092d12ad056791c97e33",
+      "bytes": 6021
+    },
+    {
+      "path": "gpt/PA-184-MITSkyscraperFinish/check_formats.py",
+      "source_archive": "PA184-MIT原塔上层屋顶入口独立可选精修.zip",
+      "source_archive_sha256": "1cea40c75495afb3f8e51d8f1aff04c854ac665c5cd6baa6a0c69a8140b306c0",
+      "sha256": "b0c110d32ed0ce85606d95ef9c9869cea5bcb7e278a8fdfdf4570f45e67d6268",
+      "bytes": 3209
+    },
+    {
+      "path": "gpt/PA-184-MITSkyscraperFinish/inspect_art.py",
+      "source_archive": "PA184-MIT原塔上层屋顶入口独立可选精修.zip",
+      "source_archive_sha256": "1cea40c75495afb3f8e51d8f1aff04c854ac665c5cd6baa6a0c69a8140b306c0",
+      "sha256": "32acda7de8ce4e39f2f8fbbffce6f385b8cd5a17c4b25ecd7b1f62c574b31a44",
+      "bytes": 1718
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/build.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "e520ce7b71260178d1859e46b61bb4033af7c5cbbd0fa25e85f3bd8840e0b4d5",
+      "bytes": 20056
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/glb_audit.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "89dd123967d6213871f8cd24c3e1249e690276d2cca930163636f48bd90e4903",
+      "bytes": 3351
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/render.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "982ea1a5e20bfbee9010f94c835440e5bffc70fcacd3f73af89b3edff36e63e9",
+      "bytes": 6923
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/review.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "1c71e236d18d37a475e0ae9bba6a8798af06fee64e0d7a52c9f442c77d2625a6",
+      "bytes": 3334
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/textures.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "e90828d0415686ed0546fd97ccb6d3daaa24e51abfe56b476bc1eb5c75a516e9",
+      "bytes": 1256
+    },
+    {
+      "path": "gpt/PA185-ivory-reed/verify_editable.py",
+      "source_archive": "PA185-IvoryReed-IndependentArt.zip",
+      "source_archive_sha256": "d3d3cb7dc22c1ba9fe930e110fb77ff019c67a339179370e67776a866e713db3",
+      "sha256": "63d37087bfca3999f69d242c3d42afe22b96541416f339a18fa3ea4a1d91955e",
+      "bytes": 1573
+    }
+  ]
+}

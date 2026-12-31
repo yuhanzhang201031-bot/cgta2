@@ -1,0 +1,37 @@
+沿街钟表店 · Z08
+
+来源与许可
+
+Kayque Rotondo 与 Cláudia Dias Roxinol · Kit Cidade Low Poly 的 vaso_planta.glb。仅门口两盆花使用该上游素材。店体、钟表及贴图均为项目原创。
+
+OpenAI Codex 按委托制作本组项目美术。委托方已授权随本项目交接。上游的原许可仅适用于相应原素材。项目新增部分没有另授公共许可。
+
+上游素材采用 CC0 1.0 Universal，可商用、修改和再分发。法律文本见 CC0-1.0.txt。
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+SHA-256  a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/vaso_planta.glb
+SHA-256  6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56
+
+使用说明
+
+钟表店是独立外观模型。
+
+near.glb 与 far.glb 可分别独立打开。各自已内嵌所需贴图。textures 目录提供同字节副本，材质乘色、透明度和发光仍由 GLB 定义。底色和发光色使用 sRGB。法线、金属度及粗糙度使用线性数据。
+
+near.glb  14,688 个三角面，4 张嵌图。
+- textures/near-00-baseColor.jpg  baseColorTexture  256 × 256
+- textures/near-01-baseColor.jpg  baseColorTexture  256 × 256
+- textures/near-02-baseColor.jpg  baseColorTexture  384 × 384
+- textures/near-03-baseColor.jpg  baseColorTexture  384 × 384
+
+far.glb  8,380 个三角面，4 张嵌图。
+- textures/far-00-baseColor.jpg  baseColorTexture  128 × 128
+- textures/far-01-baseColor.jpg  baseColorTexture  128 × 128
+- textures/far-02-baseColor.jpg  baseColorTexture  192 × 192
+- textures/far-03-baseColor.jpg  baseColorTexture  192 × 192
+
+
+原包  Z08-Clock-Shop.zip
+SHA-256  ed6c95ca9b7c27fb6fefe0728278e545753980bc496039d57b498f6e4042f674

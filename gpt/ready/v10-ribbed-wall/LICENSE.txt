@@ -1,0 +1,20 @@
+V10 雨后仓房外墙
+
+普通压型板与砖基外墙样件，原许可限定随作品分发。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+OpenAI Codex 按 V10 委托制作。原包授权委托用户商用、复制、修改和随作品分发。限本项目随作品交接。
+项目原始资料
+  licenses/247-README.md  ←  V10-0101-static-art.zip / V10-0101-static-art/README.md
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  3,636 三角面，内嵌图像 3 张 JPEG。
+V10-0101-static-art.zip / V10-0101-static-art/V10-LOD0.glb
+ZIP SHA-256  26e4d662a2a3e4b3749fa167ae12a52d171903f4641a41b3b91f918d4277e9c6
+GLB SHA-256  6dc247efcc9fa27f5d236a7f9a27a1e59be1eac560402aa2850782ee09b4f637
+far.glb  316 三角面，内嵌图像 3 张 JPEG。
+V10-0101-static-art.zip / V10-0101-static-art/V10-LOD1.glb
+ZIP SHA-256  26e4d662a2a3e4b3749fa167ae12a52d171903f4641a41b3b91f918d4277e9c6
+GLB SHA-256  76330e6c3a9de917114d340b19339d12a02e24f6e656a9d9e504e014c2de45b6
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

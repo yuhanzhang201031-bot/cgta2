@@ -1,0 +1,27 @@
+Aster 花店
+
+PA39 / PA39-v2，独立两层沿街商铺。近档与 PA39 原件相同。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原创归属依据原包所附创作说明。项目原创部分依据项目方本次公开交接授权，原包未另授独立的公众商用许可。
+项目原始资料
+  licenses/004-来源与筛选.md  ←  PA39-v2-RowShops-LOD.zip / 来源与筛选.md
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/vaso_planta.glb
+上游原件 SHA-256  6ad47f7851aa0c12c88aea45abce49b8f1271b583c25dcf104802ec7abca0a56
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  12,996 三角面，材质参数及网格配色，无图像纹理。
+PA39-v2-RowShops-LOD.zip / near/Aster.glb
+ZIP SHA-256  46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8
+GLB SHA-256  c6bf0ccca4763e4f90165c8b6b0fd7c4c1220672813fe3794349049cdfbca766
+far.glb  7,198 三角面，材质参数及网格配色，无图像纹理。
+PA39-v2-RowShops-LOD.zip / models/Aster-Far.glb
+ZIP SHA-256  46a3cef7f5357bac762a05f1a55d53d2572bac4728f838ce0b14134081d745b8
+GLB SHA-256  d9e3ec7192e7ad29062b47e0c088e5fa8924d0dcebff548b59f1622d94f7f84b
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

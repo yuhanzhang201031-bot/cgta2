@@ -1,0 +1,29 @@
+Alpine Lane 三间街边住宅
+
+三间低层屋舍及自带景观共用一组静态模型。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原创归属依据原包所附创作说明。项目原创部分依据项目方本次公开交接授权，原包未另授独立的公众商用许可。
+项目原始资料
+  licenses/005-来源与检索.md  ←  PA-1231-Alpine-Lane-three-houses.zip / 来源与检索.md
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/barril_chuva.glb
+上游原件 SHA-256  f2017ffc51eb9f782dc866350fe98f6b3caba00c18b23a428e550d41f842c0fe
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/cerca_madeira.glb
+上游原件 SHA-256  46adfd08f9b96cd966c817eb0b5c3adda31d72030d6479f4d0e53d7f6de47e99
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  166,076 三角面，内嵌图像 32 张 PNG。
+PA-1231-Alpine-Lane-three-houses.zip / Alpine-Lane-near.glb
+ZIP SHA-256  815615cc0ee8a7f18ac0eee8b0edd7329e60b3726ca09a01799b66bf5826374e
+GLB SHA-256  43f516e14bf9820bfcc5467b57e3e36be52a8edce915a87caf41647274c24639
+far.glb  42,232 三角面，内嵌图像 26 张 PNG。
+PA-1231-Alpine-Lane-three-houses.zip / Alpine-Lane-far.glb
+ZIP SHA-256  815615cc0ee8a7f18ac0eee8b0edd7329e60b3726ca09a01799b66bf5826374e
+GLB SHA-256  466c0317c5d4a1b76bf505c13fa9a8ab391fc4b316fbd8e8d2b6c9f31d1a2b0c
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

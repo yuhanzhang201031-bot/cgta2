@@ -1,0 +1,306 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-150-SkylineCourt/build_court.py",
+      "source_archive": "PA150-晨榭庭七栋民用天际线组合.zip",
+      "source_archive_sha256": "8a06bcb4503a51aa2b3c51beadded98ff43c191331554750ce2e94f380fce0f8",
+      "sha256": "3388a0c4c74622c5649f79cb7b6d240808ce440499aec53add941945b4e26a71",
+      "bytes": 18120
+    },
+    {
+      "path": "gpt/PA-150-SkylineCourt/verify.py",
+      "source_archive": "PA150-晨榭庭七栋民用天际线组合.zip",
+      "source_archive_sha256": "8a06bcb4503a51aa2b3c51beadded98ff43c191331554750ce2e94f380fce0f8",
+      "sha256": "6ce38cf5fa1064c417ecb6765e4132fc325b8def2f417c1c39b33083b20f9b27",
+      "bytes": 5380
+    },
+    {
+      "path": "gpt/PA-150-SkylineCourt/dependencies.json",
+      "source_archive": "PA150-晨榭庭七栋民用天际线组合.zip",
+      "source_archive_sha256": "8a06bcb4503a51aa2b3c51beadded98ff43c191331554750ce2e94f380fce0f8",
+      "sha256": "bb3707483f29049129f38cff4f8526c8d76fbb1a6203c048554ce6a5f01cdf7c",
+      "bytes": 12509
+    },
+    {
+      "path": "gpt/PA-151-openwater-isle/work/build_isle.py",
+      "source_archive": "PA-151-Farwater-Island-Art.zip",
+      "source_archive_sha256": "5c8a8f802e559f339cbea826ce0f5c1731170b4858e7c6cdafa1391ee540900a",
+      "sha256": "34145486c6ce817a0c8c2bb08bc12bfa3a4ef6ab880f07b91f361a0cdde2eb88",
+      "bytes": 15052
+    },
+    {
+      "path": "gpt/PA-151-openwater-isle/work/render_final.py",
+      "source_archive": "PA-151-Farwater-Island-Art.zip",
+      "source_archive_sha256": "5c8a8f802e559f339cbea826ce0f5c1731170b4858e7c6cdafa1391ee540900a",
+      "sha256": "cefd6d350c97386c6ab5056ddba9c717e052f6c844a7942897a2274ba3350333",
+      "bytes": 5365
+    },
+    {
+      "path": "gpt/PA-151-openwater-isle/work/finish_review.py",
+      "source_archive": "PA-151-Farwater-Island-Art.zip",
+      "source_archive_sha256": "5c8a8f802e559f339cbea826ce0f5c1731170b4858e7c6cdafa1391ee540900a",
+      "sha256": "c2a27285034dc20047d4ad3a73d308b4f8b72dd61f9d794ca4665b6326ef239b",
+      "bytes": 5875
+    },
+    {
+      "path": "gpt/PA152-woodland-layers/build-authored-static-scene.py",
+      "source_archive": "PA152-WoodlandLayers.zip",
+      "source_archive_sha256": "353451889acbe7e223742ef9b00e6196ba030e9db6d0e530ff4a5583b3760310",
+      "sha256": "a79569e23919898a686004b8c86d85d7a87acd384c58835febdae60a16d108c9",
+      "bytes": 18548
+    },
+    {
+      "path": "gpt/PA152-woodland-layers/verify-and-render-recipe.py",
+      "source_archive": "PA152-WoodlandLayers.zip",
+      "source_archive_sha256": "353451889acbe7e223742ef9b00e6196ba030e9db6d0e530ff4a5583b3760310",
+      "sha256": "2c6d2059887522c9da8e60ff0f8742539b280ca97f2030b5e9e9134cfcd4343d",
+      "bytes": 5144
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/check.py",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "1b8b850e90e7a3ca044a639e77330ea0da9fe0ddecc098faab4fa29cad854856",
+      "bytes": 1774
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/generate.cjs",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "54829843d68c02163fe31d7c486bccc374d63959da058c8361107d50d7c31f10",
+      "bytes": 704
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/index.html",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "cf96cbc91cf05649b118bd2865c766a30c865e998c64dec6320b055ced67be2c",
+      "bytes": 2740
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/layout.js",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "9bc85c4065d824d3ad3776d64f875e2cd47d415dda76343335a813647a9dcbf7",
+      "bytes": 9908
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/prepare.py",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "2499939d34f3415cdbfbbf6b02357d2ed0532be3bf41cc98e40144e68e1c4fb2",
+      "bytes": 4319
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/render.py",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "db0e9d504b2d12b19048b36b2c80df0d6432bffc4f202811285ea8d2cd702a15",
+      "bytes": 772
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/state.js",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "04ee01e05de4a72f7b5dd847b27a9347c4e2b0b6d4dee99a0c46de01acc9e03e",
+      "bytes": 630
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/verify.cjs",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "2918f050a03b76115fb03122705764200a82b04f589e0fef6b506f3398db6907",
+      "bytes": 4252
+    },
+    {
+      "path": "gpt/PA-1231-editorial-entry/viewer.js",
+      "source_archive": "PA-153-双语静态风景展示入口.zip",
+      "source_archive_sha256": "32908ecdadd102008ded44afa5e1e7990894fbc877c644bae37a745983144e61",
+      "sha256": "eb07d0ec86321c715c10b6d0c77653c2fb68aaa9cfd48287e58f0df338649e8d",
+      "bytes": 1983
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/assemble.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "56b70c082b6400c2c62a40d9beca59de3e41b49ec3512510986d2b0d639eb3cd",
+      "bytes": 9957
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/inspect_stage.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "706a22cbebdbfbd5e8d712971ad8ed5417e21bf0263a45f6fa293ff72ce99489",
+      "bytes": 1416
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/inspect_assets.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "ad96cfaa66d4d25d60d727f337b28b0f8dcc9b0771d8234a5e0258c1d9b07c28",
+      "bytes": 1517
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/inspect_collections.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "d5f40aa4134a79d37f149c2fde3221a412277c5d69c3b39fd998fe2e5de21a16",
+      "bytes": 799
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/render.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "1395994ab7c25233895c92a5c0e2d0a559bcedc05059589e398f09d7bcf19e86",
+      "bytes": 1466
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/verify.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "23411eb17bc76f4b67519e1c78f3a49a709f9c758d493468adbf72d3eef9574a",
+      "bytes": 3997
+    },
+    {
+      "path": "gpt/PA-1231-parking-composition/visible_art_groups.py",
+      "source_archive": "PA-1231-PA154-默港停放街景组合-相对链接.zip",
+      "source_archive_sha256": "1538cbad3faba27119008be7d04106365ab9dd421813e025f72f09dd0abe4429",
+      "sha256": "59d615b5eda6b8bf1eb507109945b652626972391349bcc4645c8d7a8a1dddec",
+      "bytes": 1850
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/dependencies.json",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "7ef69a976719c0216284951c042db541175c55db9f4930c66c743512a4757571",
+      "bytes": 4662
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/prepare.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "43a1bfcbf0fec73d77bf30761d1f163f20beaf7e3c1d02563189d3479fdfc792",
+      "bytes": 2890
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/build.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "0e76a9bcecb717751ea2546adfea93cc73c62d0d54784f8c06e343fe5f4eae6d",
+      "bytes": 19734
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/contact_probe.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "2bbecf5ccbb9989e28dfc2e194558dbb3eeb39c936cd0e0ca17f40d2efa4257c",
+      "bytes": 875
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/refine.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "640904979ff22aec895d5a3f3700920ab37f34edb3ebcfe6e9a41b8a96c3919f",
+      "bytes": 9215
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/final_views.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "b3bd8df7d4191bffbf659aa973b7a5cce3a201850b295cad7f5c8c60db0eabf4",
+      "bytes": 4731
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/verify.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "2b16c59ca91ba41a2097c50ba897d742d42353e5a301257c5985d5692d73ee66",
+      "bytes": 5094
+    },
+    {
+      "path": "gpt/PA-1231-terrace-art/contact.py",
+      "source_archive": "PA-155-Terrace-Courtyard.zip",
+      "source_archive_sha256": "cb6c751ba744e50edba4abf4764a043aa1b660c6f98169cdca2c021da1a24552",
+      "sha256": "46df1f78c7f5f1b4bd1a323e5cddde04beacb9f167b64ad7c2b4c5ac4ab6ff91",
+      "bytes": 1343
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/index.html",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "9fb3b55b417516661c1ff3c4b084413bd4cc5b95b4a2f6bba7dc898d0219d45a",
+      "bytes": 4904
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/model.js",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "7d1bcea3714436e7180830af54da77bb25ad3de8ea6c7a5561c68467b0dd6826",
+      "bytes": 2548
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/prepare.py",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "feb5c46d3e8eca4ec90d51d501414262d6c7c418a3fdcb17ff56a5017e1cfd58",
+      "bytes": 13398
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/style.css",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "7af6e3a2557c74aeeaf11ab9b6d6e478218a646b15ce0b58cd84510e5d048148",
+      "bytes": 8399
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/verify.cjs",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "cfb248109d6f061a81d247e59bfe2e19a35ca61365b5466b8cedc74839ea07af",
+      "bytes": 8612
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/verify_local.py",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "5713c4415f31e998737a775200c75122236ec52dd5d0768814d28af3dc5442b6",
+      "bytes": 2548
+    },
+    {
+      "path": "gpt/PA-1231-searchable-atlas/viewer.js",
+      "source_archive": "PA-156-民用美术原图检索与对照图鉴.zip",
+      "source_archive_sha256": "9d5c3cb3a63b969a0cd770dcc85101b0231f20369a11e34af541acfbaac696bc",
+      "sha256": "14bc52505b4346f127ab57d8562c806e983081a5f26f263f95df5983b57c836b",
+      "bytes": 6977
+    },
+    {
+      "path": "gpt/PA-157-low-mist-art/work/make_mist_mask.py",
+      "source_archive": "PA-157-Farwater-Low-Mist-Art-Patch.zip",
+      "source_archive_sha256": "44e68a189b20721ac5fab463ccd940a3b9447cd432b8c3f13d6f2c5071048071",
+      "sha256": "0624fd44a606307ccc15f729e8c61e371edd6e8c654be844d997973cac9b1921",
+      "bytes": 2446
+    },
+    {
+      "path": "gpt/PA-157-low-mist-art/work/apply_low_mist.py",
+      "source_archive": "PA-157-Farwater-Low-Mist-Art-Patch.zip",
+      "source_archive_sha256": "44e68a189b20721ac5fab463ccd940a3b9447cd432b8c3f13d6f2c5071048071",
+      "sha256": "aba9aa40e7eaed1876c8553373e61fff79db2bca3085ac99c40c89fe4bba80ea",
+      "bytes": 6570
+    },
+    {
+      "path": "gpt/PA-157-low-mist-art/work/verify_render.py",
+      "source_archive": "PA-157-Farwater-Low-Mist-Art-Patch.zip",
+      "source_archive_sha256": "44e68a189b20721ac5fab463ccd940a3b9447cd432b8c3f13d6f2c5071048071",
+      "sha256": "15f6c151c8316fe44b8459893286840e226e659e7f446c344e9803f0abf68256",
+      "bytes": 3406
+    },
+    {
+      "path": "gpt/PA-157-low-mist-art/work/finish_review.py",
+      "source_archive": "PA-157-Farwater-Low-Mist-Art-Patch.zip",
+      "source_archive_sha256": "44e68a189b20721ac5fab463ccd940a3b9447cd432b8c3f13d6f2c5071048071",
+      "sha256": "01a41695168897aebee8add87ff6aeb8842e8ff06368cddb193c30558af1c2a8",
+      "bytes": 5151
+    }
+  ]
+}

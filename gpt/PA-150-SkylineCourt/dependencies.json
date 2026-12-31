@@ -1,0 +1,389 @@
+[
+  {
+    "key": "verde",
+    "title": "青折角 Verde Corner",
+    "archive_path": "PA-122-VerdeCorner/PA122-青折角L形混合用途楼.zip",
+    "archive_sha256": "95be38209e18d26ae0070170b1b9498b6cd64276d7b0047e385405cc17af1848",
+    "archive_bytes": 13017343,
+    "member": "VerdeCorner-Near.glb",
+    "glb_sha256": "52d12c6dba08b7017df577b581564c7839a2c859e70495c2cf64612d7892c746",
+    "glb_bytes": 4356052,
+    "model_role": "近",
+    "triangles": 56976,
+    "loc": [
+      -30,
+      -14,
+      -0.17
+    ],
+    "yaw": 0,
+    "grade": 0.17,
+    "rights": [
+      {
+        "member": "来源与筛选.md",
+        "file": "rights/verde/来源与筛选.md",
+        "sha256": "dff77e9b59a0b533dc68bd7c83c8c6d2e7317e0266431a3649b9fb25a727c188",
+        "bytes": 4764
+      },
+      {
+        "member": "说明.md",
+        "file": "rights/verde/说明.md",
+        "sha256": "88fca11af64a3d3cb58ff9052470dcbc9361c7fed40246e82a74389454a3b141",
+        "bytes": 3344
+      },
+      {
+        "member": "完成.txt",
+        "file": "rights/verde/完成.txt",
+        "sha256": "68da4e094d0f47c2e2d2b67ae9fb7d22f44b330d4b5690db37b613efe2c42a34",
+        "bytes": 697
+      },
+      {
+        "member": "LICENSE.txt",
+        "file": "rights/verde/LICENSE.txt",
+        "sha256": "8db374bb0bf571e1ab6323ab801391cd69987a899b9138894392e75de3f3feb5",
+        "bytes": 474
+      },
+      {
+        "member": "sources/CITATION.cff",
+        "file": "rights/verde/sources__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "sources/LICENSE",
+        "file": "rights/verde/sources__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      }
+    ]
+  },
+  {
+    "key": "prism",
+    "title": "棱镜塔 Prism",
+    "archive_path": "PA-1231-PrismTower/PA-30-PrismTower.zip",
+    "archive_sha256": "0949a7c1e6c1539c1a6fc4bba5ee2db6f2ed6af467226fb0898b54b2e0233059",
+    "archive_bytes": 4780861,
+    "member": "Prism-Near.glb",
+    "glb_sha256": "45518f612aeae6bfc1c531650b6e3e42c4c25c89e51c670d6f4971959141e229",
+    "glb_bytes": 882512,
+    "model_role": "近",
+    "triangles": 17288,
+    "loc": [
+      31,
+      -10,
+      -0.2
+    ],
+    "yaw": -8,
+    "grade": 0.2,
+    "rights": [
+      {
+        "member": "完成.txt",
+        "file": "rights/prism/完成.txt",
+        "sha256": "f7286fab31b69de8db12d2b7ff3d3feb6ac0f2b0037d1ff2e6766e38e579bb23",
+        "bytes": 2102
+      },
+      {
+        "member": "来源与筛选.md",
+        "file": "rights/prism/来源与筛选.md",
+        "sha256": "2682e48991c94b73637547d5981feb99c7c581f7a098c74c951209923657db29",
+        "bytes": 2288
+      },
+      {
+        "member": "sources/CITATION.cff",
+        "file": "rights/prism/sources__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "sources/LICENSE",
+        "file": "rights/prism/sources__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      }
+    ]
+  },
+  {
+    "key": "sable",
+    "title": "铜砂里 Sable Switch",
+    "archive_path": "PA-115-SableSwitch/PA115-铜砂里狭长混合用途楼.zip",
+    "archive_sha256": "86a6f29305f1e1f89b8846194476d75d1508cb21763c4aed55647dbbb879b5ad",
+    "archive_bytes": 8722246,
+    "member": "SableSwitch-Near.glb",
+    "glb_sha256": "d4754edbbcc589ef30f3af645e4ee7e852433a40480b0aee5c5c31fd8835baf3",
+    "glb_bytes": 3418440,
+    "model_role": "近",
+    "triangles": 43728,
+    "loc": [
+      3,
+      24,
+      -0.16
+    ],
+    "yaw": -5,
+    "grade": 0.16,
+    "rights": [
+      {
+        "member": "来源与筛选.md",
+        "file": "rights/sable/来源与筛选.md",
+        "sha256": "1b14a46cc29f26d7023594b8cd6b07be19392742d4457b8f8b18ebf7742ed586",
+        "bytes": 4075
+      },
+      {
+        "member": "说明.md",
+        "file": "rights/sable/说明.md",
+        "sha256": "0ae02373031585ee914c057e9de94358389f68cd9ba73c3293f9ce793a73894d",
+        "bytes": 3180
+      },
+      {
+        "member": "完成.txt",
+        "file": "rights/sable/完成.txt",
+        "sha256": "3c438c13a1c9b5c319ffa5c335392b8612a45951864b06ef87217893afa20470",
+        "bytes": 636
+      },
+      {
+        "member": "LICENSE.txt",
+        "file": "rights/sable/LICENSE.txt",
+        "sha256": "c6f7c98d08f3f47f1f874a2eeb3aa01ff2749cca6b3abb982f57f55c4d6f3166",
+        "bytes": 529
+      },
+      {
+        "member": "sources/CITATION.cff",
+        "file": "rights/sable/sources__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "sources/LICENSE",
+        "file": "rights/sable/sources__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      }
+    ]
+  },
+  {
+    "key": "quay",
+    "title": "港湾花庭 Quay Gardens",
+    "archive_path": "PA-1231-quaytower/PA-1231-quaytower.zip",
+    "archive_sha256": "2568d7f0f4150c0b6ac16963e6ac62d3c82860dba55967c69a5cde1a398ef09d",
+    "archive_bytes": 9764977,
+    "member": "QuayGardens-LOD1.glb",
+    "glb_sha256": "a7ba3ea4d86d9049df3282ae2f4003a33cf7e86865eaf3a21ba583375f49cdb4",
+    "glb_bytes": 3403544,
+    "model_role": "中远",
+    "triangles": 32978,
+    "loc": [
+      -65,
+      22,
+      0
+    ],
+    "yaw": 8,
+    "grade": 0,
+    "rights": [
+      {
+        "member": "README.md",
+        "file": "rights/quay/README.md",
+        "sha256": "760204bb798fe426e51b5c00d5bb3f81b704c84a488f30f602d4464aaab9664f",
+        "bytes": 5720
+      },
+      {
+        "member": "LICENSE.txt",
+        "file": "rights/quay/LICENSE.txt",
+        "sha256": "83ca740e0d5389c4f0d835d7ae269aa062bf4c04a1cee29366677857fafbb8e5",
+        "bytes": 465
+      },
+      {
+        "member": "sources/LICENSE",
+        "file": "rights/quay/sources__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      },
+      {
+        "member": "sources/CITATION.cff",
+        "file": "rights/quay/sources__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      }
+    ]
+  },
+  {
+    "key": "foldlight",
+    "title": "折光里 Foldlight",
+    "archive_path": "PA-1231-Foldlight-v2/PA-7-v2-Foldlight.zip",
+    "archive_sha256": "12c770a6d0b10c9e0c9267ae720f476061fe3e5302a9c708bfc6aa2a2ec52e76",
+    "archive_bytes": 8989151,
+    "member": "Foldlight-Far-v2.glb",
+    "glb_sha256": "be89379f7d9f88798a18af199c41a519772174f1ae403f615b4a83304f2e9389",
+    "glb_bytes": 774236,
+    "model_role": "中远",
+    "triangles": 14104,
+    "loc": [
+      60,
+      30,
+      -0.28
+    ],
+    "yaw": -8,
+    "grade": 0.28,
+    "rights": [
+      {
+        "member": "修订报告.md",
+        "file": "rights/foldlight/修订报告.md",
+        "sha256": "91cfff9b11a7972a45e2e158381f0ccdb1f57101655261dfb9900b89115d436c",
+        "bytes": 2934
+      },
+      {
+        "member": "搜索与授权.md",
+        "file": "rights/foldlight/搜索与授权.md",
+        "sha256": "cf35bffaa74d72530c2af530cc0b7a3e5affc4db7afecea8ad527c0cc0bcc54c",
+        "bytes": 2477
+      },
+      {
+        "member": "source/CITATION.cff",
+        "file": "rights/foldlight/source__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "source/LICENSE",
+        "file": "rights/foldlight/source__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      }
+    ]
+  },
+  {
+    "key": "arcstep",
+    "title": "弧汀 Arcstep",
+    "archive_path": "PA-1231-office-v2/PA-11-v2-Arcstep.zip",
+    "archive_sha256": "a0e00968d33f58217a04d1fd276cdd7f7427dec90ddcc1b64a2aa4087a95ec2b",
+    "archive_bytes": 5300811,
+    "member": "Arcstep-Far-v2.glb",
+    "glb_sha256": "c308339997026b7fde4329a784c2ed4dcb249dc52fbdef256da3c85e53f5bebe",
+    "glb_bytes": 728404,
+    "model_role": "中远",
+    "triangles": 13564,
+    "loc": [
+      -32,
+      62,
+      -0.18
+    ],
+    "yaw": 4,
+    "grade": 0.18,
+    "rights": [
+      {
+        "member": "来源与检索.md",
+        "file": "rights/arcstep/来源与检索.md",
+        "sha256": "c8f0f6ba9fa7785940e8b80de26030d759bdfa186041625b4c9f810a7806ed5e",
+        "bytes": 2401
+      },
+      {
+        "member": "sources/CITATION.cff",
+        "file": "rights/arcstep/sources__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "sources/LICENSE-CC0.txt",
+        "file": "rights/arcstep/sources__LICENSE-CC0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      }
+    ]
+  },
+  {
+    "key": "vesper",
+    "title": "暮星酒店 Vesper",
+    "archive_path": "PA-141-Vesper-window/PA141-暮星酒店夜窗远档精修.zip",
+    "archive_sha256": "3fca0265eba94a58005f46777fb1a94a140b1d9c8b6a410cd6e331b1a2bf40cf",
+    "archive_bytes": 7742161,
+    "member": "Vesper-Far-v2.glb",
+    "glb_sha256": "be1cd01697a69793f727f60b99b81bce858701833677fef49608daf6945fc9b0",
+    "glb_bytes": 917132,
+    "model_role": "中远",
+    "triangles": 17432,
+    "loc": [
+      21,
+      67,
+      0
+    ],
+    "yaw": -7,
+    "grade": 0,
+    "rights": [
+      {
+        "member": "修订与选用.md",
+        "file": "rights/vesper/修订与选用.md",
+        "sha256": "ea9ab7a007f51e60cf9b0a406afc2c96a89265e7d61e6740df2cc32a95a6219a",
+        "bytes": 5950
+      },
+      {
+        "member": "完成.txt",
+        "file": "rights/vesper/完成.txt",
+        "sha256": "bb4a7bb3a654b8124a032d3b41a98184f0684947034808ed2ea7d78942085d9f",
+        "bytes": 823
+      },
+      {
+        "member": "rights/licenses__CITATION.cff",
+        "file": "rights/vesper/rights__licenses__CITATION.cff",
+        "sha256": "d036cc24e2891fad4b8af777ee49f558344e09ff5b88c0a1990d953672cc335d",
+        "bytes": 1087
+      },
+      {
+        "member": "rights/licenses__LICENSE",
+        "file": "rights/vesper/rights__licenses__LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "bytes": 7048
+      },
+      {
+        "member": "rights/完成.txt",
+        "file": "rights/vesper/rights__完成.txt",
+        "sha256": "ecca6f2b33e2c072d06c9814328186c172ec1429f2e222decafa270bce68d5b7",
+        "bytes": 2323
+      },
+      {
+        "member": "rights/来源和鸣谢.md",
+        "file": "rights/vesper/rights__来源和鸣谢.md",
+        "sha256": "210c55b5922c7293a73a7f3f73c1417782da0863577938095c4a2cd68ba71806",
+        "bytes": 2339
+      }
+    ]
+  },
+  {
+    "key": "maple",
+    "title": "Existing Maple exterior foliage",
+    "archive_path": "PA-1231-treecanopy/PA-1231-treecanopy.zip",
+    "archive_sha256": "2f0bfb42f2dd901967865ba2e854d51df471e1eaff3e630cee240a35ed8001bc",
+    "archive_bytes": 24854861,
+    "member": "Maple-LOD1.glb",
+    "glb_sha256": "5c28e6579e844861eb365732bf7c519cf97093bb8740215e40ba11b88d0bce33",
+    "glb_bytes": 2459092,
+    "rights": [
+      {
+        "member": "README.md",
+        "file": "rights/maple/README.md",
+        "sha256": "50422804a70d3ce928b8b5a942a364ec3ee5ad332d228cf63d414337ffcea2ae",
+        "bytes": 4663
+      },
+      {
+        "member": "licenses/来源与修改.md",
+        "file": "rights/maple/来源与修改.md",
+        "sha256": "93233d621072a4e599f8e7046b0a7031a2f32745e54e6d09cf11faa2579acd36",
+        "bytes": 3460
+      },
+      {
+        "member": "licenses/author-license-confirmation.json",
+        "file": "rights/maple/author-license-confirmation.json",
+        "sha256": "8a4d4c0289364691a55e6ea80f4b9d99582ba898ac34f0322dff68224e3ff825",
+        "bytes": 1491
+      },
+      {
+        "member": "source-files.json",
+        "file": "rights/maple/source-files.json",
+        "sha256": "68c471e1a808110c5ad7d3d83704e889e74eb9f07cca9ecb938b73d9bb86d0f8",
+        "bytes": 6578
+      },
+      {
+        "member": "verification.json",
+        "file": "rights/maple/verification.json",
+        "sha256": "513a63415e8347d17fd80f253f175b7c073f9c190adbfaa3ebfa9e85c6ae7c4b",
+        "bytes": 9549
+      }
+    ]
+  }
+]

@@ -43,6 +43,7 @@ import {apronPaint,pierBollard,pierDressing,craneFinish,containerDoors,hangarFro
 import {carrierFor} from '../carrierPractice';
 import { CityArt, fitTownWindows } from './cityArt';
 import { MetroTowers } from './metroTowers';
+import { MetroBlocks } from './metroBlocks';
 import {junctionTexture,junctionUniform,junctionLookup,worldJunction,junctionAsphalt} from './metroCrossings';
 import {isPacificWharf,pacificDeck,pacificDeckUV,pierFinish} from './pacificQuay';
 import {PacificAccess} from './pacificAccess';
@@ -189,6 +190,7 @@ export class Environment3D {
   readonly district:District;
   private city?:CityArt;
   readonly towers?: MetroTowers;
+  readonly midrise?: MetroBlocks;
   constructor(public w: World, public gfx: Graphics, public night = false, localMap?:World, dockPreview=false) {
     half = w.half; NT = Math.ceil((half * 2) / TILE);
     if(dockPreview&&!localMap&&gfx.effects!=='low')this.dockCraneBuilding=metroCraneDemoSite(w);
@@ -197,7 +199,8 @@ export class Environment3D {
     this.airbaseArt = createAirbaseArt(w, gfx.effects === 'low', night);
     if (this.airbaseArt) this.materials.push(this.airbaseArt.concrete, ...Object.values(this.airbaseArt.walls));
     if(w.def.id==='metro')this.city=new CityArt(gfx.effects==='low',night,this.district.reserve);
-    if (w.def.id === 'metro') { this.towers = new MetroTowers(night, gfx.effects === 'low', gfx.effects === 'high', gfx.shadows > 0); this.group.add(this.towers.group); }
+    if (w.def.id === 'metro') { this.towers = new MetroTowers(night, gfx.effects === 'low', gfx.effects === 'high', gfx.shadows > 0); this.group.add(this.towers.group);
+      this.midrise = new MetroBlocks(w.buildings, night, gfx.effects !== 'low', gfx.shadows > 0, gfx.effects === 'low'); this.group.add(this.midrise.group); }
     this.buildBuildings();
     this.forest = Forest.create(w, gfx);
     if (this.forest) this.group.add(this.forest.group);
@@ -310,6 +313,7 @@ export class Environment3D {
     };
     for (const b of this.w.buildings) {
       if (this.towers?.claim(b)) { const t = this.towers; this.district.blocks?.standin(b, (part) => t.stand(b, part)); continue; }
+      if (this.midrise?.claim(b)) { const t = this.midrise; this.district.blocks?.standin(b, (part) => t.stand(b, part)); continue; }
       if(b!==this.dockCraneBuilding){this.building(b,add,r);continue;}
       const fixed:THREE.BufferGeometry[]=[];
       craneFinish(b,(k,g,c)=>add(b,k,g,c,.016),Math.abs(Math.round(b.x/115+b.z/58))%4,true,(_k,g,c)=>{
@@ -324,7 +328,7 @@ export class Environment3D {
     if (this.gfx.effects!=='low') for(const front of desertStorefronts(this.w)){
       desertStorefrontArt(front,(g,ink)=>add(front.house,'plain',g,ink,0));
     }
-    this.towers?.build();
+    this.towers?.build(); this.midrise?.build();
     this.addTiled(B, mats, this.gfx.shadows > 0);
     this.buildFreightFronts();
   }
@@ -1069,7 +1073,7 @@ export class Environment3D {
     this.forest?.update(cam);
     this.time.value = t;
     const vd = this.gfx.viewDistance;
-    this.towers?.update(cam, vd);
+    this.towers?.update(cam, vd); this.midrise?.update(cam, vd);
     this.pacificAccess?.update(cam,zoom,vd);
     for(const e of this.entrances.values())for(const gate of e.groups)
       gate.visible=gate.position.distanceToSquared(cam)<(Math.min(vd,1450*zoom))**2;
@@ -1189,7 +1193,7 @@ export class Environment3D {
     this.resetEntrances();
     this.forest?.dispose();
     this.city?.dispose();
-    this.towers?.dispose();
+    this.towers?.dispose(); this.midrise?.dispose();
     this.district.dispose();
     this.dockCrane?.dispose();
     this.junctions?.dispose();

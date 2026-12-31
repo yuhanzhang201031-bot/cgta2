@@ -1,3 +1,4 @@
+V180 | V179 + GPT's modelled mid-rise blocks and shopping streets in the city (gpt/ready-v179-0101)
 V179 | V178 + Duet's week (radar search/track/lock rules, AI radar pilots, own flight data for every aircraft, AI landings, map fit), cockpit view and board radar, new aircraft page
 V178 | V177 + compact battle screen (key N), nose no longer nods after take-off, twelve modelled office towers in the city (G4), Pacific volcano and coast (B2)
 V177 | was V175M20; V175M19 + B4 alpine slopes, village, railway and cable car, B8 light for dawn, day, dusk and night

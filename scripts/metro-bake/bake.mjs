@@ -1,0 +1,7 @@
+import {createRequire} from 'module';import fs from 'fs';const r=createRequire('/home/claude/merged4/');const pw=r('playwright-core');
+const O='/home/claude/merged5/src/client/render/metroModels/';fs.mkdirSync(O,{recursive:true});
+const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});const all={};
+for(const [id,dir,ppm,cell] of [['sable','SableSwitch',9,1],['meridian','pa33-meridian-hall',8,1.1],['library','tidemark-library',7,1.1],['aster','pa39-aster',15,.55],['harbor','pa39-harbor',15,.55],['loom','pa39-loom',15,.55],['rill','pa39-rill',15,.55]]){const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,300)));await p.goto('http://127.0.0.1:8123/index.html');
+const o=await p.evaluate(a=>window.bake(...a),[id,`ready/${dir}/near.glb`,`ready/${dir}/far.glb`,ppm,cell]);fs.writeFileSync(O+id+'.bin',Buffer.from(o.bin,'base64'));for(const k of ['color','glow'])fs.writeFileSync(O+id+(k==='glow'?'-glow':'')+'.webp',Buffer.from(o[k].split(',')[1],'base64'));
+all[id]={head:o.head,far:o.far};console.log(id,JSON.stringify(o.tris),'far tris',o.far.i.length/3,'levels',o.levels.join(),o.pw+'x'+o.ph);await p.close()}
+fs.writeFileSync(O+'models.json',JSON.stringify(all));await b.close();

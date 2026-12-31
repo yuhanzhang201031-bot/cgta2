@@ -1,0 +1,27 @@
+Meridian Hall 百货商场
+
+八层中层零售建筑。
+本目录收录《和平之翼》V179 项目委托制作的原创静态美术。项目方授权在本项目中公开交接原有原创部分。此处仅记录交接范围，不授予额外的通用开源许可。
+
+原创归属依据原包所附创作说明。项目原创部分依据项目方本次公开交接授权，原包未另授独立的公众商用许可。
+项目原始资料
+  licenses/018-来源与筛选.md  ←  PA-33-Meridian-Hall.zip / 来源与筛选.md
+
+第三方原件仅适用各自许可。
+Kit Cidade Low Poly · Kayque Rotondo、Cláudia Dias Roxinol · CC0 1.0 Universal
+许可全文及作者记录见 licenses/kit-cidade-LICENSE.txt 和 licenses/CITATION.cff。
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/LICENSE
+https://github.com/kayquer/kit-cidade-lowpoly/blob/7936e2e069c0dee5804eff67b023a3f982af415d/models/mobiliario/poste_luz.glb
+上游原件 SHA-256  6187c15c04bc8d4883bd1a27a1d9789d98aa7c2599531dca77b9b58e7bf3d61f
+
+文件与贴图
+两档共用同一物件位置，择一显示。原始 GLB 仅改文件名，保留原字节。
+near.glb  23,600 三角面，材质参数及网格配色，无图像纹理。
+PA-33-Meridian-Hall.zip / Meridian-Near.glb
+ZIP SHA-256  60983223ec20602e09ef28b6d978072e5cdae06e220919c8111d0caad84ec628
+GLB SHA-256  73e9b48a572c19f838cc69facec761efc358cfee02a77ced3f2375b52a678582
+far.glb  13,640 三角面，材质参数及网格配色，无图像纹理。
+PA-33-Meridian-Hall.zip / Meridian-Far.glb
+ZIP SHA-256  60983223ec20602e09ef28b6d978072e5cdae06e220919c8111d0caad84ec628
+GLB SHA-256  60e89adf2afb3850245cd34e0de39da2c65d6a1c1e2758ce738d63dbfbb14d39
+两档均无外部图像或缓冲区依赖。原包没有独立 WebP 贴图。

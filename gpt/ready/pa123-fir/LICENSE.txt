@@ -1,0 +1,13 @@
+冷杉 · Christmas tree 2
+
+PA123 把作者给出的 LOD0 与 LOD2 原始 glTF 封装成 GLB，保留网格、UV、纹理像素与变换，添加署名。
+本包沿用原版模型字节，仅按近远档重命名。项目原创及适配部分按项目权利人的授权公开交接。下列第三方许可各自适用于对应的原素材。
+
+Realistic fir trees pack (LODS, gameready) — LOLIPOP (@lolipop_1707)
+https://sketchfab.com/lolipop_1707
+https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7
+3D tree models by LOLIPOP (sketchfab.com/lolipop_1707), licensed under CC BY 4.0.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+可商用、改编及再分发。请保留作者、原作链接、许可链接和修改说明，注明后续修改，不暗示作者背书。

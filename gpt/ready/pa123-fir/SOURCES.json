@@ -1,0 +1,108 @@
+{
+  "id": "pa123-fir",
+  "name": "冷杉 · Christmas tree 2",
+  "changes": "PA123 把作者给出的 LOD0 与 LOD2 原始 glTF 封装成 GLB，保留网格、UV、纹理像素与变换，添加署名。",
+  "original_sources": [
+    {
+      "artist_license_record": {
+        "uid": "f58e8b6d733e4b0586e5b7db847b89e7",
+        "name": "Realistic fir trees pack (LODS, gameready)",
+        "license": {
+          "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+          "label": "CC Attribution",
+          "fullName": "Creative Commons Attribution",
+          "requirements": "Author must be credited. Commercial use is allowed.",
+          "url": "http://creativecommons.org/licenses/by/4.0/",
+          "slug": "by"
+        },
+        "viewerUrl": "https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7",
+        "author": {
+          "displayName": "LOLIPOP",
+          "username": "lolipop_1707",
+          "profileUrl": "https://sketchfab.com/lolipop_1707"
+        }
+      },
+      "upstream": "https://github.com/milnet01/Vestige/blob/8eb6f5deb43ef94384571f6e690d36f7ee43c0e2/ASSET_LICENSES.md",
+      "fixed_commit": "8eb6f5deb43ef94384571f6e690d36f7ee43c0e2"
+    },
+    {
+      "original_gltf": "https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7",
+      "original_unchanged_images_from_author": true
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "SEARCH-AND-LICENSE.md",
+      "bytes": 5197,
+      "sha256": "856dccdcd23541db05427420da41fab1cc68ba147b9d15781d746b7714a830ab"
+    },
+    {
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "source-proof/sketchfab-author-api.json",
+      "bytes": 6587,
+      "sha256": "01ef36344cab908b26a05af1adb2e4c9ec5c7445c0053bda915802826c0d2b1d"
+    },
+    {
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "source-proof/Vestige-ASSET_LICENSES.md",
+      "bytes": 19120,
+      "sha256": "6ca9f91c0f9b2eb58792e9eb8f8bb4de12ba50288ad1c8baf998600b9b5e0ff6"
+    },
+    {
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "source-files-and-exact-pack.json",
+      "bytes": 11075,
+      "sha256": "8dc5caa36fd9a27868dfcb1efbb7ec6a33ed933616a2b02c5bbd996b9bfa2246"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 5737552,
+      "sha256": "6574f63b645d308c8911ebb59faea6523eab2e33867f1c07aa7fe69307f9a814",
+      "meshes": 2,
+      "instances": 2,
+      "triangles_unique": 6813,
+      "triangles_instanced": 6813,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "PA123-Fir-LOD0.glb",
+      "sha_record": {
+        "archive": "PA123-Fir-AuthorLOD.zip",
+        "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+        "member": "source-files-and-exact-pack.json",
+        "bytes": 11075,
+        "sha256": "8dc5caa36fd9a27868dfcb1efbb7ec6a33ed933616a2b02c5bbd996b9bfa2246"
+      }
+    },
+    "far.glb": {
+      "bytes": 5578480,
+      "sha256": "f64f0937a4e8c281a60c4fc4c92008108fe7d0bc49f20a767f811b832dc79d23",
+      "meshes": 2,
+      "instances": 2,
+      "triangles_unique": 2278,
+      "triangles_instanced": 2278,
+      "zero_area_unique": 0,
+      "embedded_images": 6,
+      "external_refs": 0,
+      "archive": "PA123-Fir-AuthorLOD.zip",
+      "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+      "member": "PA123-Fir-LOD2.glb",
+      "sha_record": {
+        "archive": "PA123-Fir-AuthorLOD.zip",
+        "archive_sha256": "8f521b1605b7043bdce5c391b7626bb62d131adea18b3b13aac41d38fac5bb8e",
+        "member": "source-files-and-exact-pack.json",
+        "bytes": 11075,
+        "sha256": "8dc5caa36fd9a27868dfcb1efbb7ec6a33ed933616a2b02c5bbd996b9bfa2246"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

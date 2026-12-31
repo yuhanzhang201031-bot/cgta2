@@ -1,0 +1,14 @@
+FAIL 'gbu39' has 2 different definitions (f15ex/Strike | EXTRA_AIR_STORES)
+FAIL 'agm65' has 2 different definitions (f15ex/Strike f16c/Strike fa18e/Strike | f4e/Strike)
+FAIL 'gbu12' has 2 different definitions (f16c/Strike f14d/Bombcat | f4e/Strike)
+FAIL 'kab500' has 2 different definitions (su57/Strike | su34/weapons su34/Strike)
+FAIL 'ls6' has 2 different definitions (j20/Strike | j10c/Strike)
+FAIL armory store 'agm65' differs from the client's copy
+FAIL armory store 'gbu12' differs from the client's copy
+FAIL armory store 'kab500' differs from the client's copy
+FAIL armory store 'ls6' differs from the client's copy
+FAIL j10c/Strike: 'ls6' is LS-6 glide bomb in the preset but LS-6 glide bomb via the armory
+FAIL su34/Strike: 'kab500' is KAB-500Kr in the preset but KAB-500S via the armory
+FAIL f4e/Strike: 'agm65' is AGM-65D in the preset but AGM-65 Maverick via the armory
+FAIL f4e/Strike: 'gbu12' is GBU-12 in the preset but GBU-12 Paveway II via the armory
+61 missile ids, 42 armory stores: 13 failure(s)

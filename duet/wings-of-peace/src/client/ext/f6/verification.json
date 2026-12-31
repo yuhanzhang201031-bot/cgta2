@@ -1,0 +1,264 @@
+{
+  "revision": "186",
+  "counts": [
+    {
+      "id": "fa18c",
+      "tier": "near",
+      "triangles": 33004,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "fa18c",
+      "tier": "mid",
+      "triangles": 11792,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "fa18c",
+      "tier": "far",
+      "triangles": 1856,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 5
+    },
+    {
+      "id": "ea18g",
+      "tier": "near",
+      "triangles": 34540,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "ea18g",
+      "tier": "mid",
+      "triangles": 12696,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "ea18g",
+      "tier": "far",
+      "triangles": 1908,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 5
+    },
+    {
+      "id": "f16v",
+      "tier": "near",
+      "triangles": 27032,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "f16v",
+      "tier": "mid",
+      "triangles": 10524,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 6
+    },
+    {
+      "id": "f16v",
+      "tier": "far",
+      "triangles": 1828,
+      "zeroArea": 0,
+      "invalid": 0,
+      "meshes": 5
+    }
+  ],
+  "stability": [
+    {
+      "id": "fa18c",
+      "view": "俯视",
+      "near_mid": 0.99918,
+      "near_far": 0.99377
+    },
+    {
+      "id": "fa18c",
+      "view": "侧面",
+      "near_mid": 0.99754,
+      "near_far": 0.99205
+    },
+    {
+      "id": "fa18c",
+      "view": "斜前",
+      "near_mid": 0.99783,
+      "near_far": 0.99447
+    },
+    {
+      "id": "ea18g",
+      "view": "俯视",
+      "near_mid": 0.99832,
+      "near_far": 0.99463
+    },
+    {
+      "id": "ea18g",
+      "view": "侧面",
+      "near_mid": 0.99719,
+      "near_far": 0.9943
+    },
+    {
+      "id": "ea18g",
+      "view": "斜前",
+      "near_mid": 0.99821,
+      "near_far": 0.99657
+    },
+    {
+      "id": "f16v",
+      "view": "俯视",
+      "near_mid": 0.99901,
+      "near_far": 0.99397
+    },
+    {
+      "id": "f16v",
+      "view": "侧面",
+      "near_mid": 0.99776,
+      "near_far": 0.9936
+    },
+    {
+      "id": "f16v",
+      "view": "斜前",
+      "near_mid": 0.99681,
+      "near_far": 0.993
+    }
+  ],
+  "pairs": [
+    {
+      "a": "fa18c",
+      "b": "ea18g",
+      "top": 0.78282,
+      "side": 0.8331,
+      "front": 0.79955
+    },
+    {
+      "a": "fa18c",
+      "b": "f16v",
+      "top": 0.82915,
+      "side": 0.70155,
+      "front": 0.78156
+    },
+    {
+      "a": "ea18g",
+      "b": "f16v",
+      "top": 0.72476,
+      "side": 0.76904,
+      "front": 0.70247
+    }
+  ],
+  "switches": [
+    {
+      "id": "fa18c",
+      "distance": 9,
+      "active": 0
+    },
+    {
+      "id": "fa18c",
+      "distance": 31,
+      "active": 1
+    },
+    {
+      "id": "fa18c",
+      "distance": 75,
+      "active": 2
+    },
+    {
+      "id": "fa18c",
+      "distance": 57,
+      "active": 2
+    },
+    {
+      "id": "fa18c",
+      "distance": 45,
+      "active": 1
+    },
+    {
+      "id": "fa18c",
+      "distance": 25,
+      "active": 1
+    },
+    {
+      "id": "fa18c",
+      "distance": 18,
+      "active": 0
+    },
+    {
+      "id": "ea18g",
+      "distance": 9,
+      "active": 0
+    },
+    {
+      "id": "ea18g",
+      "distance": 31,
+      "active": 1
+    },
+    {
+      "id": "ea18g",
+      "distance": 75,
+      "active": 2
+    },
+    {
+      "id": "ea18g",
+      "distance": 57,
+      "active": 2
+    },
+    {
+      "id": "ea18g",
+      "distance": 45,
+      "active": 1
+    },
+    {
+      "id": "ea18g",
+      "distance": 25,
+      "active": 1
+    },
+    {
+      "id": "ea18g",
+      "distance": 18,
+      "active": 0
+    },
+    {
+      "id": "f16v",
+      "distance": 9,
+      "active": 0
+    },
+    {
+      "id": "f16v",
+      "distance": 31,
+      "active": 1
+    },
+    {
+      "id": "f16v",
+      "distance": 75,
+      "active": 2
+    },
+    {
+      "id": "f16v",
+      "distance": 57,
+      "active": 2
+    },
+    {
+      "id": "f16v",
+      "distance": 45,
+      "active": 1
+    },
+    {
+      "id": "f16v",
+      "distance": 25,
+      "active": 1
+    },
+    {
+      "id": "f16v",
+      "distance": 18,
+      "active": 0
+    }
+  ],
+  "failures": []
+}

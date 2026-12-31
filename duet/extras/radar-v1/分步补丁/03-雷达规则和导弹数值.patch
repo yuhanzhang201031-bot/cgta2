@@ -1,0 +1,386 @@
+diff --git a/src/shared/aamSpecs.ts b/src/shared/aamSpecs.ts
+new file mode 100644
+index 0000000..3ba08a2
+--- /dev/null
++++ b/src/shared/aamSpecs.ts
+@@ -0,0 +1,85 @@
++// 空空导弹：把 data/airMissiles.ts 里的公开参数换成游戏里的数。换算都在这一个文件。
++// 射程和雷达用同一套换算（radar.ts），伤害按战斗部重量，转弯按过载上限，抗干扰按年代。
++import type { MissileRole, MissileSpec } from './missiles';
++import { MISSILE_DATA } from './data/airMissiles';
++import { gameRange, irRange } from './radar';
++
++/** ir 红外；sarh 半主动，要一直照到命中；beam 驾束，还要机头对着目标；arh 主动，进了自导距离就不用管 */
++export type AamKind = 'ir' | 'sarh' | 'beam' | 'arh';
++export interface AamInfo {
++  kind: AamKind; year: number;
++  /** 红外弹只能从后面打 */
++  rear: boolean;
++  /** 发射前导引头能偏离机头多少（弧度） */
++  look: number;
++  /** 导引头自己能看多远（米）：红外弹是找热源的距离，主动雷达弹是末段自导距离，半主动弹是 0 */
++  seeker: number;
++  /** 最近发射距离（米）：没飞够这么远引信不响 */
++  min: number;
++  /** 过载上限（g）和超过上限时散架的快慢（老弹没有限制器，更容易散） */
++  g: number; brittle: number;
++  /** 要多快才能点火（马赫），没有限制是 0 */
++  ignite: number;
++  /** 发动机停了以后的减速（每秒） */
++  drag: number;
++}
++export const SMALL_HALF = 5120;
++/** 点火要速度的三种：R-37M、AIM-174B、PL-17 */
++const IGNITE: Record<string, number> = { r37: 0.85, aim174: 0.8, pl17: 0.85 };
++/** 头盔瞄准具能带着导引头看很大角度的弹 */
++const WIDE: Record<string, number> = { r73: 0.75, r74: 0.9, python4: 0.8, aam3: 0.6, pl9: 0.5, pl8: 0.45, python3: 0.45 };
++
++/** 射程（米） */
++const rangeOf = (d: { guidance: string; rangeKm: { v: number | null } }, half: number) => (d.guidance === 'ir' ? irRange : gameRange)(d.rangeKm.v ?? 10, half);
++/** 伤害：AIM-120 的 20.5 千克大约 110，和改之前一样 */
++export const warheadDamage = (kg: number) => Math.round(38 + 16 * Math.sqrt(kg));
++/** 引信作用距离（米） */
++export const warheadRadius = (kg: number) => Math.round((6.5 + 1.5 * Math.sqrt(kg)) * 10) / 10;
++
++/** 一种空空导弹在这张图上的数。half 是地图半边长。 */
++export function aamStats(id: string, half = SMALL_HALF): Omit<MissileSpec, 'id' | 'targets'> & { role: MissileRole; aam: AamInfo } {
++  const d = MISSILE_DATA[id];
++  if (!d) throw new Error('unknown air-to-air missile ' + id);
++  const kind: AamKind = d.guidance, ir = kind === 'ir', year = d.year, mass = d.massKg.v ?? 150;
++  const role: MissileRole = mass > 400 ? 'lrAAM' : ir && mass < 180 ? 'srAAM' : 'mrAAM';
++  const range = Math.round(rangeOf(d, half) / 50) * 50;
++  const mach = d.maxMach.v ?? 3, g = d.gLimit.v ?? 20, kg = d.warheadKg.v ?? 20;
++  // 小图上导弹放慢，留出躲的时间；大图上接近真实速度
++  const big = Math.max(0, Math.min(1, (half - SMALL_HALF) / 95000));
++  const small = 480 + 70 * mach, speed = Math.round(small + (Math.max(small, 290 * mach) - small) * big);
++  // 发动机烧到四成射程，冲压和双脉冲烧得更久；后面靠惯性滑，到最大射程时还剩差不多一半速度
++  const burn = d.motor === 'ramjet' ? 0.75 : d.motor === 'dual-pulse' ? 0.55 : 0.4;
++  const boost = range * burn, motor = Math.max(1.6, boost / speed + 0.35);
++  const reach = range * 1.2, coast = Math.max(500, reach - boost), drag = Math.min(0.06, (0.55 * speed) / coast);
++  const life = motor + -Math.log(1 - Math.min(0.75, (coast * drag) / speed)) / drag;
++  const loal = d.lockAfterLaunch && ir, modern = Math.max(0, year - 1956);
++  const seekerKm = Math.min(d.rangeKm.v ?? 10, year < 1970 ? 8 : year < 1990 ? 15 : 25);
++  return {
++    name: d.name, role, guidance: ir ? 'ir' : 'radar', nation: d.nation,
++    range, speed, motor, life, dmg: warheadDamage(kg), radius: warheadRadius(kg), pen: 100,
++    turn: Math.round(((9.81 * g * 1.25) / small) * 1000) / 1000,
++    lockTime: ir ? (year < 1970 ? 0.9 : 0.5) : 1.4, cone: ir ? 0.3 : 1,
++    cmResist: Math.round((ir ? (loal ? 0.7 : Math.min(0.62, 0.22 + modern * 0.0125)) : Math.min(0.6, 0.22 + modern * 0.006)) * 100) / 100,
++    size: Math.round((0.75 + Math.min(1, mass / 600)) * 100) / 100,
++    cost: role === 'srAAM' ? 1 : role === 'lrAAM' ? (mass > 520 ? 5 : 4) : Math.max(1.5, Math.round((mass / 125) * 2) / 2),
++    env: [d.lengthM.v ?? 3.5, d.diameterM.v ?? 0.18, role === 'srAAM' ? 0.45 : role === 'lrAAM' ? 0.92 : (d.diameterM.v ?? 0.18) > 0.21 ? 0.8 : 0.53],
++    aam: {
++      kind, year, rear: d.aspect === 'rear', look: ir ? WIDE[id] ?? (loal ? 0.95 : d.aspect === 'rear' ? 0.2 : 0.32) : 1,
++      seeker: Math.round(ir ? irRange(seekerKm, half) : kind === 'arh' ? irRange(d.activeKm?.v ?? 12, half) : 0),
++      min: Math.round(Math.min(range / 4, 90 + 60 * (d.minRangeKm.v ?? 1) + (half > 20000 ? 250 * (d.minRangeKm.v ?? 1) : 0))),
++      g, brittle: year < 1970 ? 0.9 : year < 1985 ? 0.4 : 0.1, ignite: IGNITE[id] ?? 0, drag,
++    },
++  };
++}
++
++const cache = new Map<string, MissileSpec>();
++/** 同一种导弹在大图上的规格；小图和不是空空导弹的原样返回。 */
++export function aamFor(sp: MissileSpec, half: number): MissileSpec {
++  if (!sp.aam || half <= SMALL_HALF * 1.5) return sp;
++  const key = sp.id + ':' + half;
++  let s = cache.get(key);
++  if (!s) cache.set(key, (s = { ...sp, ...aamStats(sp.id, half) }));
++  return s;
++}
++/** 空空导弹在这张图上的射程（米） */
++export const aamRange = (sp: MissileSpec, half: number) => aamFor(sp, half).range;
+diff --git a/src/shared/data/airMissiles.ts b/src/shared/data/airMissiles.ts
+index 521efe1..ff21bcf 100644
+--- a/src/shared/data/airMissiles.ts
++++ b/src/shared/data/airMissiles.ts
+@@ -41,30 +41,30 @@ export const AIR_MISSILES: AirMissile[] = [
+   m('aim9l', 'AIM-9L', 'usa', 1977, 'all', [18, 0.5, 2.5, 32, 9.4, 85, 2.85, 0.127]),
+   m('aim9m', 'AIM-9M', 'usa', 1982, 'all', [18, 0.5, 2.5, 35, 9.4, 86, 2.85, 0.127]),
+   m('aim9x', 'AIM-9X', 'usa', 2003, 'all', [35, 0.4, 2.7, 50, 9.4, 85, 3.02, 0.127]),
+-  m('aim4a', 'AIM-4A 猎鹰', 'usa', 1956, 'sarh', [8, 1.2, 2.8, 15, 3.4, 50, 1.98, 0.163]),
+-  m('aim4d', 'AIM-4D 猎鹰', 'usa', 1963, 'rear', [9.7, 1, 3, 16, 3.4, 61, 2.02, 0.163], 'Rb_28'),
+-  m('aim4f', 'AIM-4F 超猎鹰', 'usa', 1960, 'sarh', [11, 1.2, 4, 16, 13, 68, 2.18, 0.168]),
+-  m('aim4g', 'AIM-4G 超猎鹰', 'usa', 1960, 'rear', [11, 1, 4, 16, 13, 66, 2.06, 0.168]),
+-  m('aim7c', 'AIM-7C 麻雀', 'usa', 1958, 'sarh', [11, 1.5, 4, 15, 29.5, 172, 3.66, 0.203]),
+-  m('aim7e', 'AIM-7E 麻雀', 'usa', 1963, 'sarh', [30, 1.5, 4, 18, 29.5, 197, 3.66, 0.203], 'AIM-7'),
+-  m('aim7f', 'AIM-7F 麻雀', 'usa', 1976, 'sarh', [70, 1.2, 4, 22, 39, 231, 3.66, 0.203], 'AIM-7'),
+-  m('aim7', 'AIM-7M 麻雀', 'usa', 1982, 'sarh', [70, 1, 4, 25, 40, 231, 3.66, 0.203], 'AIM-7'),
+-  m('aim47', 'AIM-47A 猎鹰', 'usa', 1963, 'sarh', [160, 5, 4, 12, 45, 371, 3.81, 0.343], '', 'solid', '试验型，只在 YF-12 上打过；真弹末段是半主动'),
+-  m('aim54a', 'AIM-54A 不死鸟', 'usa', 1974, 18, [135, 4, 4.3, 16, 60, 447, 4.01, 0.38]),
+-  m('aim54', 'AIM-54C 不死鸟', 'usa', 1986, 20, [184, 4, 5, 18, 61, 463, 4.01, 0.38]),
++  m('aim4a', 'AIM-4A Falcon', 'usa', 1956, 'sarh', [8, 1.2, 2.8, 15, 3.4, 50, 1.98, 0.163]),
++  m('aim4d', 'AIM-4D Falcon', 'usa', 1963, 'rear', [9.7, 1, 3, 16, 3.4, 61, 2.02, 0.163], 'Rb_28'),
++  m('aim4f', 'AIM-4F Super Falcon', 'usa', 1960, 'sarh', [11, 1.2, 4, 16, 13, 68, 2.18, 0.168]),
++  m('aim4g', 'AIM-4G Super Falcon', 'usa', 1960, 'rear', [11, 1, 4, 16, 13, 66, 2.06, 0.168]),
++  m('aim7c', 'AIM-7C', 'usa', 1958, 'sarh', [11, 1.5, 4, 15, 29.5, 172, 3.66, 0.203]),
++  m('aim7e', 'AIM-7E', 'usa', 1963, 'sarh', [30, 1.5, 4, 18, 29.5, 197, 3.66, 0.203], 'AIM-7'),
++  m('aim7f', 'AIM-7F', 'usa', 1976, 'sarh', [70, 1.2, 4, 22, 39, 231, 3.66, 0.203], 'AIM-7'),
++  m('aim7', 'AIM-7M', 'usa', 1982, 'sarh', [70, 1, 4, 25, 40, 231, 3.66, 0.203], 'AIM-7'),
++  m('aim47', 'AIM-47A Falcon', 'usa', 1963, 'sarh', [160, 5, 4, 12, 45, 371, 3.81, 0.343], '', 'solid', '试验型，只在 YF-12 上打过；真弹末段是半主动'),
++  m('aim54a', 'AIM-54A Phoenix', 'usa', 1974, 18, [135, 4, 4.3, 16, 60, 447, 4.01, 0.38]),
++  m('aim54', 'AIM-54C Phoenix', 'usa', 1986, 20, [184, 4, 5, 18, 61, 463, 4.01, 0.38]),
+   m('aim120a', 'AIM-120A', 'usa', 1991, 15, [75, 1, 4, 30, 23, 157, 3.66, 0.178]),
+   m('aim120c', 'AIM-120C', 'usa', 1996, 16, [105, 1, 4, 35, 20.5, 161, 3.66, 0.178]),
+   m('aim120', 'AIM-120D', 'usa', 2015, 18, [160, 1, 4, 38, 20.5, 162, 3.66, 0.178]),
+   m('aim174', 'AIM-174B', 'usa', 2024, 28, [370, 6, 5, 25, 64, 860, 4.72, 0.343], '', 'solid', HYPER),
+   // ---- 苏联、俄罗斯
+-  m('rs2us', 'RS-2US（K-5）', 'russia', 1957, 'beam', [6, 1.5, 2.4, 10, 13, 83, 2.5, 0.2]),
++  m('rs2us', 'RS-2US', 'russia', 1957, 'beam', [6, 1.5, 2.4, 10, 13, 83, 2.5, 0.2]),
+   m('r3s', 'R-3S', 'russia', 1960, 'rear', [8, 1, 2.2, 12, 11.3, 75, 2.84, 0.127]),
+   m('r3r', 'R-3R', 'russia', 1966, 'sarh', [9, 1.2, 2.2, 14, 11.3, 84, 3.42, 0.127]),
+   m('r13m', 'R-13M', 'russia', 1974, 'rear', [15, 0.9, 2.5, 18, 11.3, 90, 2.87, 0.127]),
+   m('r60', 'R-60', 'russia', 1974, 'rear', [8, 0.3, 2.7, 30, 3, 43.5, 2.09, 0.12], 'R-60_(missile)'),
+   m('r60m', 'R-60M', 'russia', 1982, 'all', [8, 0.3, 2.7, 30, 3.5, 45, 2.14, 0.12], 'R-60_(missile)'),
+   m('r73', 'R-73', 'russia', 1984, 'all', [30, 0.3, 2.5, 40, 7.4, 105, 2.9, 0.17]),
+-  m('r74', 'R-74M', 'russia', 2012, 'all', [40, 0.3, 2.5, 45, 8, 106, 2.92, 0.17]),
++  m('r74', 'R-74M2', 'russia', 2012, 'all', [40, 0.3, 2.5, 45, 8, 106, 2.92, 0.17]),
+   m('r98r', 'R-98R', 'russia', 1965, 'sarh', [24, 2.5, 2, 12, 40, 292, 4.27, 0.28]),
+   m('r98t', 'R-98T', 'russia', 1965, 'rear', [15, 2, 2, 12, 40, 272, 4.0, 0.28]),
+   m('r4r', 'R-4R', 'russia', 1965, 'sarh', [25, 3, 1.8, 10, 53, 492, 5.45, 0.31], 'R-4_(missile)'),
+@@ -81,7 +81,7 @@ export const AIR_MISSILES: AirMissile[] = [
+   m('r27et', 'R-27ET', 'russia', 1990, 'all', [120, 0.8, 4.5, 30, 39, 343, 4.5, 0.26], 'AA-10', 'solid', '射程是对大目标迎头的数，红外导引头自己看不到这么远'),
+   m('r33', 'R-33', 'russia', 1981, 'sarh', [120, 3, 4.5, 16, 47, 490, 4.15, 0.38]),
+   m('r37', 'R-37M', 'russia', 2019, 30, [300, 6, 6, 22, 60, 510, 4.06, 0.38], '', 'solid', HYPER),
+-  m('r77e', 'RVV-AE（R-77）', 'russia', 1994, 14, [80, 0.5, 4, 35, 22.5, 175, 3.6, 0.2]),
++  m('r77e', 'RVV-AE', 'russia', 1994, 14, [80, 0.5, 4, 35, 22.5, 175, 3.6, 0.2]),
+   m('r77', 'R-77-1', 'russia', 2015, 15, [110, 0.5, 4, 35, 22.5, 190, 3.71, 0.2]),
+   m('r77m', 'R-77M', 'russia', 2022, 18, [190, 0.6, 5, 35, 22.5, 210, 3.95, 0.2], '', DUAL),
+   // ---- 中国
+@@ -99,31 +99,31 @@ export const AIR_MISSILES: AirMissile[] = [
+   m('r530', 'R.530', 'france', 1962, 'sarh', [18, 1.5, 2.7, 14, 27, 192, 3.28, 0.263]),
+   m('s530f', 'Super 530F', 'france', 1979, 'sarh', [25, 1.2, 4.6, 20, 30, 245, 3.54, 0.263]),
+   m('s530d', 'Super 530D', 'france', 1987, 'sarh', [40, 1.2, 5, 25, 30, 270, 3.8, 0.263]),
+-  m('magic1', 'R.550 魔术 I', 'france', 1976, 'rear', [10, 0.4, 2.7, 30, 13, 89, 2.72, 0.157]),
+-  m('magic', 'R.550 魔术 II', 'france', 1986, 'all', [15, 0.4, 2.7, 35, 13, 89, 2.75, 0.157]),
+-  m('micaem', '米卡（雷达）', 'france', 1996, 12, [70, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
+-  m('micair', '米卡（红外）', 'france', 2000, 'all', [60, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
++  m('magic1', 'Magic I', 'france', 1976, 'rear', [10, 0.4, 2.7, 30, 13, 89, 2.72, 0.157]),
++  m('magic', 'Magic II', 'france', 1986, 'all', [15, 0.4, 2.7, 35, 13, 89, 2.75, 0.157]),
++  m('micaem', 'MICA EM', 'france', 1996, 12, [70, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
++  m('micair', 'MICA IR', 'france', 2000, 'all', [60, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
+   // ---- 欧洲、英国
+-  m('firestreak', '火光', 'uk', 1958, 'rear', [6.4, 1.2, 3, 15, 22.7, 136, 3.19, 0.223]),
+-  m('redtop', '红头', 'uk', 1964, 'rear', [12, 1, 3.2, 18, 31, 154, 3.32, 0.23]),
+-  m('skyflash', '天空闪光', 'uk', 1978, 'sarh', [45, 1, 4, 25, 39.5, 193, 3.68, 0.203]),
++  m('firestreak', 'Firestreak', 'uk', 1958, 'rear', [6.4, 1.2, 3, 15, 22.7, 136, 3.19, 0.223]),
++  m('redtop', 'Red Top', 'uk', 1964, 'rear', [12, 1, 3.2, 18, 31, 154, 3.32, 0.23]),
++  m('skyflash', 'Skyflash', 'uk', 1978, 'sarh', [45, 1, 4, 25, 39.5, 193, 3.68, 0.203]),
+   m('asraam', 'ASRAAM', 'uk', 1998, 'all', [25, 0.3, 3, 50, 10, 88, 2.9, 0.166]),
+   m('irist', 'IRIS-T', 'europe', 2005, 'all', [25, 0.3, 3, 60, 11.4, 87.4, 2.94, 0.127]),
+-  m('meteor', '流星', 'europe', 2016, 18, [200, 1.5, 4, 35, 25, 190, 3.7, 0.178], '', RAMJET),
++  m('meteor', 'Meteor', 'europe', 2016, 18, [200, 1.5, 4, 35, 25, 190, 3.7, 0.178], '', RAMJET),
+   // ---- 以色列
+-  m('shafrir2', '蜻蜓 2', 'israel', 1969, 'rear', [5, 0.5, 2.5, 20, 11, 93, 2.5, 0.16]),
+-  m('python3', '怪蛇 3', 'israel', 1978, 'all', [15, 0.5, 3.5, 35, 11, 120, 2.95, 0.16]),
+-  m('python4', '怪蛇 4', 'israel', 1993, 'all', [15, 0.5, 3.5, 50, 11, 120, 3.0, 0.16]),
+-  m('python5', '怪蛇 5', 'israel', 2007, 'all', [20, 0.4, 4, 55, 11, 105, 3.1, 0.16]),
+-  m('derby', '德比', 'israel', 2001, 13, [50, 0.8, 4, 35, 23, 118, 3.62, 0.16]),
++  m('shafrir2', 'Shafrir 2', 'israel', 1969, 'rear', [5, 0.5, 2.5, 20, 11, 93, 2.5, 0.16]),
++  m('python3', 'Python 3', 'israel', 1978, 'all', [15, 0.5, 3.5, 35, 11, 120, 2.95, 0.16]),
++  m('python4', 'Python 4', 'israel', 1993, 'all', [15, 0.5, 3.5, 50, 11, 120, 3.0, 0.16]),
++  m('python5', 'Python 5', 'israel', 2007, 'all', [20, 0.4, 4, 55, 11, 105, 3.1, 0.16]),
++  m('derby', 'Derby', 'israel', 2001, 13, [50, 0.8, 4, 35, 23, 118, 3.62, 0.16]),
+   // ---- 印度、日本、台湾地区、南非
+-  m('astra', '阿斯特拉 Mk1', 'india', 2019, 13, [110, 1, 4.5, 38, 15, 154, 3.84, 0.178]),
+-  m('aam1', '69 式（AAM-1）', 'japan', 1969, 'rear', [7, 1, 1.7, 14, 4.5, 76, 2.6, 0.127]),
+-  m('aam3', '90 式（AAM-3）', 'japan', 1990, 'all', [13, 0.4, 2.5, 40, 15, 91, 3.02, 0.127]),
+-  m('aam4', '99 式（AAM-4）', 'japan', 1999, 15, [100, 1, 4.5, 32, 25, 222, 3.67, 0.203]),
+-  m('aam5', '04 式（AAM-5）', 'japan', 2004, 'all', [35, 0.4, 3, 50, 12, 95, 2.86, 0.126]),
+-  m('tc1', '天剑一型', 'taiwan', 1991, 'all', [8, 0.5, 2.5, 35, 9, 90, 2.87, 0.127]),
+-  m('tc2', '天剑二型', 'taiwan', 1996, 13, [60, 1, 4, 30, 22, 183, 3.6, 0.203]),
++  m('astra', 'Astra Mk1', 'india', 2019, 13, [110, 1, 4.5, 38, 15, 154, 3.84, 0.178]),
++  m('aam1', 'AAM-1', 'japan', 1969, 'rear', [7, 1, 1.7, 14, 4.5, 76, 2.6, 0.127]),
++  m('aam3', 'AAM-3', 'japan', 1990, 'all', [13, 0.4, 2.5, 40, 15, 91, 3.02, 0.127]),
++  m('aam4', 'AAM-4', 'japan', 1999, 15, [100, 1, 4.5, 32, 25, 222, 3.67, 0.203]),
++  m('aam5', 'AAM-5', 'japan', 2004, 'all', [35, 0.4, 3, 50, 12, 95, 2.86, 0.126]),
++  m('tc1', 'TC-1', 'taiwan', 1991, 'all', [8, 0.5, 2.5, 35, 9, 90, 2.87, 0.127]),
++  m('tc2', 'TC-2', 'taiwan', 1996, 13, [60, 1, 4, 30, 22, 183, 3.6, 0.203]),
+ ];
+ 
+ /** 按 id 查，没有就是 undefined */
+diff --git a/src/shared/missiles.ts b/src/shared/missiles.ts
+index b80e8d0..e14fafa 100644
+--- a/src/shared/missiles.ts
++++ b/src/shared/missiles.ts
+@@ -2,6 +2,9 @@
+ // A named missile = its class (role) defaults + a few per-missile overrides + its origin label.
+ // All numbers are game balance values for this arcade game, not claims about real weapon performance.
+ 
++import { AamInfo, aamStats } from './aamSpecs';
++import { AIR_MISSILES } from './data/airMissiles';
++
+ export type Guidance = 'ir' | 'radar' | 'agm' | 'gbu' | 'ashm' | 'sam' | 'saclos' | 'lockon' | 'torp' | 'none';
+ export type TargetKind = 'air' | 'ground' | 'sea' | 'surface' | 'any';
+ 
+@@ -31,6 +34,8 @@ export interface MissileSpec {
+   nation?: string;
+   /** armory overrides for this store: capacity cost per round, stores per station, size envelope (len, dia, span m) */
+   cost?: number; perStation?: number; env?: [number, number, number];
++  /** air-to-air missiles: how it is guided, by type and era (see aamSpecs.ts) */
++  aam?: AamInfo;
+ }
+ 
+ /** Aircraft station kinds a store can hang from. wingIn = the innermost (heavy) wing station of each side. */
+@@ -184,15 +189,12 @@ export function storeInfo(sp: MissileSpec) {
+ 
+ // ------------------------------------------------------------------------------------------ catalogue
+ // Air-to-air
+-const IR = (id: string, name: string, cmResist: number, turn = 0.95, range = 3800) => missile('srAAM', id, name, { cmResist, turn, range });
+-const RAD = (id: string, name: string, range = 8500, speed = 760, turn = 0.5, cmResist = 0.5) => missile('mrAAM', id, name, { range, speed, turn, cmResist });
+-const LR = (id: string, name: string, range: number, speed: number, turn: number, cmResist: number) => missile('lrAAM', id, name, { range, speed, turn, cmResist });
++/** Every air-to-air missile comes from data/airMissiles.ts; aamStats turns the published figures into game values. */
++const A2A = (id: string) => { const { role, ...o } = aamStats(id); return missile(role, id, o.name, o); };
+ export const AAM = {
+-  AIM9X: IR('aim9x', 'AIM-9X', 0.72), AIM9M: IR('aim9m', 'AIM-9M', 0.55, 0.85, 3500), IRIST: IR('irist', 'IRIS-T', 0.7), R74: IR('r74', 'R-74M2', 0.68),
+-  R73: IR('r73', 'R-73', 0.55, 0.9), PL10: IR('pl10', 'PL-10', 0.7), MICAIR: IR('micair', 'MICA IR', 0.65, 0.9), MAGIC: IR('magic', 'Magic II', 0.45, 0.85, 3200),
+-  AIM120: RAD('aim120', 'AIM-120D'), METEOR: RAD('meteor', 'Meteor', 9500, 820, 0.48, 0.6), R77: RAD('r77', 'R-77-1', 8000, 740), R77M: RAD('r77m', 'R-77M', 9000, 780, 0.5, 0.58),
+-  PL15: RAD('pl15', 'PL-15', 9500, 800, 0.47, 0.55), MICAEM: RAD('micaem', 'MICA EM', 7000, 720, 0.6, 0.5), AIM7: RAD('aim7', 'AIM-7M', 6500, 700, 0.45, 0.3),
+-  AIM54: LR('aim54', 'AIM-54C Phoenix', 12000, 820, 0.35, 0.4), R37: LR('r37', 'R-37M', 13000, 880, 0.32, 0.45),
++  AIM9X: A2A('aim9x'), AIM9M: A2A('aim9m'), IRIST: A2A('irist'), R74: A2A('r74'), R73: A2A('r73'), PL10: A2A('pl10'), MICAIR: A2A('micair'), MAGIC: A2A('magic'),
++  AIM120: A2A('aim120'), METEOR: A2A('meteor'), R77: A2A('r77'), R77M: A2A('r77m'), PL15: A2A('pl15'), MICAEM: A2A('micaem'), AIM7: A2A('aim7'),
++  AIM54: A2A('aim54'), R37: A2A('r37'),
+ };
+ // Air-to-ground and anti-ship stores
+ export const AGM = (id: string, name: string, dmg = 260, pen = 700) => missile('pgm', id, name, { dmg, pen });
+@@ -212,4 +214,6 @@ export const SDB = GBU('gbu39', 'GBU-39 SDB', 300, 14, { cost: 0.7, perStation:
+ export const EXTRA_AIR_STORES: MissileSpec[] = [
+   HEAVY_AIR('lrasm', 'AGM-158C LRASM'),
+   FAST_AIR('yj12', 'YJ-12'),
++  // the rest of the air-to-air catalogue, by nation and era
++  ...AIR_MISSILES.filter((x) => !Object.values(AAM).some((s) => s.id === x.id)).map((x) => A2A(x.id)),
+ ];
+diff --git a/src/shared/radar.ts b/src/shared/radar.ts
+new file mode 100644
+index 0000000..c7c45e5
+--- /dev/null
++++ b/src/shared/radar.ts
+@@ -0,0 +1,129 @@
++// 机载雷达的规则：只有纯函数和数据，不依赖 three、DOM 或对局代码，服务器和客户端用同一份。
++// 规则来自手写计划：雷达由六项决定（扫描方式、功率、有没有多普勒、天线口径、散热、雷达罩），按年代区分；
++// 以机头为中心，合起来最多 180 度；200×200 千米的图上按真实距离的一半，图越小再按比例缩。
++import { HISTORY_BY_ID } from './data/airHistory';
++import type { AirHistory, RadarData } from './data/types';
++import type { ScanKind } from './radarWire';
++
++/** 一部雷达在游戏里的样子 */
++export interface Radar {
++  name: string; scan: ScanKind; doppler: boolean;
++  /** 对 5 平方米目标的真实探测距离，千米 */
++  km5: number;
++  /** 左右、上下各能扫多少度 */
++  halfAz: number; halfEl: number;
++  /** 最多同时跟踪几个 */
++  tracks: number;
++  /** 扫一遍的秒数、锁定要的秒数 */
++  frame: number; lockTime: number;
++  /** 下视时目标的接近速度低于这个就看不见（米每秒），没有多普勒的不用 */
++  notch: number;
++  /** 距离是查到的还是估算的 */
++  est: boolean;
++}
++
++const SCAN: Record<RadarData['scan'], ScanKind> = { mechanical: 0, pesa: 1, aesa: 2, ranging: 3 };
++export const REF_RCS = 5;
++
++/**
++ * 没查到公开距离时，用六项估算（千米，对 5 平方米目标）。
++ * 平均功率的四次方根 × 天线直径 × 体制 × 散热 × 雷达罩；系数按有公开距离的雷达（APG-68、N001、APG-82、N011M 等）凑出来的。
++ */
++export function estimateKm(r: RadarData): number {
++  const d = r.antennaM.v ?? 0.6, peak = r.peakKW.v ?? 10;
++  const pulse = !r.doppler && r.scan !== 'aesa';
++  const avg = peak * (pulse ? 0.001 : r.scan === 'aesa' ? 0.2 : 0.25);
++  const mode = { mechanical: pulse ? 0.85 : 1, pesa: 1.7, aesa: 2.2, ranging: 0.1 }[r.scan];
++  const cooling = r.cooling === 'liquid' ? 1 : r.cooling === 'air' ? 0.93 : 0.96;
++  const radome = r.radome.includes('进气锥') ? 0.85 : r.radome.includes('隐身') ? 0.95 : 0.97;
++  return Math.min(400, 92 * d * Math.pow(Math.max(0.01, avg), 0.25) * mode * cooling * radome);
++}
++
++function build(h: AirHistory): Radar | null {
++  const r = h.radar;
++  if (!r) return null;
++  const scan = SCAN[r.scan], year = h.inService ?? h.firstFlight;
++  const est = r.detectKm.v === null;
++  const km5 = est ? estimateKm(r) : r.detectKm.v! * Math.pow(REF_RCS / (r.detectRcsM2 ?? REF_RCS), 0.25);
++  const halfAz = Math.min(90, (r.azimuthDeg.v ?? 120) / 2);
++  return {
++    name: r.name, scan, doppler: r.doppler, km5, est, halfAz, halfEl: Math.min(60, halfAz),
++    // 老的机械雷达一次只盯一个；八十年代起的多普勒雷达能边扫边跟；相控阵多得多
++    tracks: scan === 3 ? 0 : scan === 2 ? 12 : scan === 1 ? 8 : !r.doppler ? 1 : year < 1980 ? 1 : year < 1990 ? 2 : 4,
++    frame: scan === 2 ? 0.6 : scan === 1 ? 1.2 : r.doppler ? 2.4 : 3.2,
++    lockTime: scan === 2 ? 0.6 : scan === 1 ? 0.9 : r.doppler ? 1.4 : 2.4,
++    notch: scan === 2 ? 32 : scan === 1 ? 40 : 50,
++  };
++}
++
++/** 数据表里没有的飞机（虚构教练机、以后新加的）用这一部：普通的机械多普勒雷达。 */
++export const DEFAULT_RADAR: Radar = { name: 'Radar', scan: 0, doppler: true, km5: 80, halfAz: 60, halfEl: 60, tracks: 2, frame: 2.4, lockTime: 1.4, notch: 50, est: true };
++
++const cache = new Map<string, Radar | null>();
++/** 这个型号的雷达，没有就是 null。table 只给自检用（数据表空着也要能玩）。 */
++export function radarOf(id: string, table: Readonly<Record<string, AirHistory>> = HISTORY_BY_ID): Radar | null {
++  if (table !== HISTORY_BY_ID) return table[id] ? build(table[id]) : DEFAULT_RADAR;
++  let r = cache.get(id);
++  if (r === undefined) cache.set(id, (r = table[id] ? build(table[id]) : DEFAULT_RADAR));
++  return r;
++}
++
++// ---------------------------------------------------------------------------------------------- 距离
++/**
++ * 真实千米换成游戏里的米。half 是地图半边长（米）。
++ * 大图按计划：200 千米宽的图乘 1/2，更窄的按宽度再缩。10 千米的小图如果也这样缩，雷达只剩几千米，
++ * 还分不出年代，所以小图改用压缩曲线：25 千米的老雷达约 4.8 千米，120 千米约 8.4 千米，400 千米约 13 千米。
++ */
++export function gameRange(km: number, half: number): number {
++  if (!(km > 0)) return 0;
++  return Math.max(500 * km * Math.min(1, (half * 2) / 200000), 1500 * Math.pow(km, 0.36));
++}
++/** 红外弹用的换算：小图上再近一些，保持和雷达弹的差距。 */
++export function irRange(km: number, half: number): number {
++  if (!(km > 0)) return 0;
++  return Math.max(500 * km * Math.min(1, (half * 2) / 200000), 1500 * Math.pow(km, 0.27));
++}
++
++// ---------------------------------------------------------------------------------------------- 反射面积
++/** 弹舱状态。0 没有弹舱，1 关着，2 开着 */
++export type BayState = 0 | 1 | 2;
++/** 没有数据的飞机按 5 平方米算；def.stealth 是旧的隐身系数，换成差不多的面积 */
++export function rcsOf(id: string, bay: BayState, external: number, stealth = 0, table: Readonly<Record<string, AirHistory>> = HISTORY_BY_ID): number {
++  const h = table[id], clean = h?.rcs.clean.v ?? REF_RCS * Math.pow(1 - stealth, 4);
++  // 外面挂一件就按“带外挂”的数算；没有弹舱的飞机本来就挂在外面，每件加一点
++  let s = clean;
++  if (h?.rcs.external?.v) { if (external > 0) s = Math.max(s, h.rcs.external.v * (0.7 + 0.1 * Math.min(6, external))); }
++  else s += 0.12 * Math.min(8, external);
++  if (bay === 2) s = Math.max(s, h?.rcs.bayOpen?.v ?? clean * 3);
++  return s;
++}
++/** 反射面积对探测距离的影响：四次方根。再隐身也留两成，不会完全看不见。 */
++export const rcsFactor = (rcs: number) => Math.max(0.2, Math.pow(Math.max(1e-6, rcs) / REF_RCS, 0.25));
++
++/** 对这么大的目标，这部雷达在这张图上能看多远（米） */
++export const detectRange = (r: Radar, half: number, rcs = REF_RCS) => (r.scan === 3 ? 0 : gameRange(r.km5, half) * rcsFactor(rcs));
++
++// ---------------------------------------------------------------------------------------------- 看不看得见
++/** 目标背后有没有地面：从雷达往目标看过去，再往后延一段会撞地，就算有。 */
++export function groundBehind(dirY: number, targetAgl: number, half: number): boolean {
++  return dirY < 0 && targetAgl + dirY * (half > 20000 ? 15000 : 4000) < 0;
++}
++export type Unseen = 'range' | 'fov' | 'clutter' | 'notch' | null;
++/**
++ * 一部雷达现在扫不扫得到一个目标，不算地形遮挡。
++ * offNose 是目标偏离机头的角度（度）；closing 是目标自己沿视线朝雷达飞的速度（米每秒，绝对值）。
++ */
++export function scanTarget(r: Radar, half: number, o: { dist: number; azDeg: number; elDeg: number; rcs: number; ground: boolean; closing: number }): Unseen {
++  if (r.scan === 3 || o.dist > detectRange(r, half, o.rcs)) return 'range';
++  if (Math.abs(o.azDeg) > r.halfAz || Math.abs(o.elDeg) > r.halfEl) return 'fov';
++  if (o.ground) {
++    // 没有多普勒的往下看全是地面回波；有多普勒的能往下看，但横着飞的目标和地面分不开
++    if (!r.doppler) return 'clutter';
++    if (Math.abs(o.closing) < r.notch) return 'notch';
++  }
++  return null;
++}
++/** 会不会让对方的告警器响。有源相控阵功率分散、频率一直变，要近得多才听得出来。 */
++export const searchHeard = (r: Radar, dist: number, half: number) => dist < detectRange(r, half) * (r.scan === 2 ? 0.35 : 1.4);
++/** 这架飞机有没有雷达告警器。六十年代末以前的没有；数据表里没有的当作有。 */
++export const hasRwr = (id: string) => { const h = HISTORY_BY_ID[id]; return !h || (h.inService ?? h.firstFlight) >= 1967; };

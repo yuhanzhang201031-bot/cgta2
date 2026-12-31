@@ -1,0 +1,401 @@
+{
+  "browser": "138.0.7204.0",
+  "pages": [
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 269780,
+      "edge": 93,
+      "id": "f12-tu95/near",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 128058,
+      "edge": 77,
+      "id": "f12-tu95/near",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 125317,
+      "edge": 93,
+      "id": "f12-tu95/near",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 201037,
+      "edge": 124,
+      "id": "f12-tu95/near",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 205436,
+      "edge": 132,
+      "id": "f12-tu95/near",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 261309,
+      "edge": 93,
+      "id": "f12-tu95/far",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 127498,
+      "edge": 77,
+      "id": "f12-tu95/far",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 120781,
+      "edge": 93,
+      "id": "f12-tu95/far",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 195765,
+      "edge": 120,
+      "id": "f12-tu95/far",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 200106,
+      "edge": 133,
+      "id": "f12-tu95/far",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 338699,
+      "edge": 119,
+      "id": "f12-vulcan/near",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 221893,
+      "edge": 77,
+      "id": "f12-vulcan/near",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 146772,
+      "edge": 93,
+      "id": "f12-vulcan/near",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 289291,
+      "edge": 119,
+      "id": "f12-vulcan/near",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 299817,
+      "edge": 141,
+      "id": "f12-vulcan/near",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 336481,
+      "edge": 119,
+      "id": "f12-vulcan/far",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 221541,
+      "edge": 77,
+      "id": "f12-vulcan/far",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 145766,
+      "edge": 93,
+      "id": "f12-vulcan/far",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 288270,
+      "edge": 117,
+      "id": "f12-vulcan/far",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 1435,
+      "h": 853,
+      "occupied": 297633,
+      "edge": 142,
+      "id": "f12-vulcan/far",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 16639,
+      "edge": 23,
+      "id": "f12-tu95/near",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 17891,
+      "edge": 23,
+      "id": "f12-tu95/near",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 7690,
+      "edge": 23,
+      "id": "f12-tu95/near",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 13705,
+      "edge": 23,
+      "id": "f12-tu95/near",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 16943,
+      "edge": 23,
+      "id": "f12-tu95/near",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 23082,
+      "edge": 23,
+      "id": "f12-vulcan/near",
+      "pose": "46,29,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 35519,
+      "edge": 23,
+      "id": "f12-vulcan/near",
+      "pose": "180,90,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 9005,
+      "edge": 23,
+      "id": "f12-vulcan/near",
+      "pose": "90,0,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 19250,
+      "edge": 23,
+      "id": "f12-vulcan/near",
+      "pose": "142,23,1",
+      "error": 0,
+      "overflow": false
+    },
+    {
+      "w": 354,
+      "h": 716,
+      "occupied": 23764,
+      "edge": 23,
+      "id": "f12-vulcan/near",
+      "pose": "46,-32,1",
+      "error": 0,
+      "overflow": false
+    }
+  ],
+  "three": [
+    {
+      "id": "f12-tu95",
+      "lod": "near",
+      "meshes": 12,
+      "tris": 24424,
+      "calls": 12,
+      "error": 0,
+      "liveGeometries": 0,
+      "liveTextures": 0
+    },
+    {
+      "id": "f12-tu95",
+      "lod": "far",
+      "meshes": 9,
+      "tris": 1948,
+      "calls": 9,
+      "error": 0,
+      "liveGeometries": 0,
+      "liveTextures": 0
+    },
+    {
+      "id": "f12-vulcan",
+      "lod": "near",
+      "meshes": 10,
+      "tris": 20916,
+      "calls": 10,
+      "error": 0,
+      "liveGeometries": 0,
+      "liveTextures": 0
+    },
+    {
+      "id": "f12-vulcan",
+      "lod": "far",
+      "meshes": 8,
+      "tris": 1576,
+      "calls": 8,
+      "error": 0,
+      "liveGeometries": 0,
+      "liveTextures": 0
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "coverage": {
+    "views": [
+      [
+        46,
+        29
+      ],
+      [
+        180,
+        90
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        142,
+        23
+      ],
+      [
+        46,
+        -32
+      ]
+    ],
+    "results": [
+      {
+        "id": "f12-tu95",
+        "near": 24424,
+        "far": 1948,
+        "overlap": [
+          0.968,
+          0.9966,
+          0.965,
+          0.9614,
+          0.9735
+        ]
+      },
+      {
+        "id": "f12-vulcan",
+        "near": 20916,
+        "far": 1576,
+        "overlap": [
+          0.989,
+          0.9959,
+          0.9882,
+          0.9864,
+          0.9919
+        ]
+      }
+    ],
+    "distinct": 0.4234
+  },
+  "threeVersion": "0.180.0"
+}

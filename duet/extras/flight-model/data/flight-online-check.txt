@@ -1,0 +1,10 @@
+PASS server keeps the flown path during a cobra - nose up to 101° off the path, server path error 0.00°
+PASS other players receive the velocity in the snapshot - 140 of 140 snapshots
+PASS other players receive the nozzle angles (thrust vectoring art) - 140 snapshots, client nozzle up to 12.7°, snapshot up to 12.7°
+PASS older 18-field client still accepted
+PASS forged velocity capped - 969 m/s ≤ 969
+all checks passed
+PASS su35: nozzles follow the flight model's angle - stick -18.6°, real 12° shows 12.0° / yaw 5.0°, real 0° at full stick shows -0.0°
+PASS su57: nozzles follow the flight model's angle - stick -18.6°, real 12° shows 12.0° / yaw 5.0°, real 0° at full stick shows -0.0°
+PASS f22: nozzles follow the flight model's angle - stick -20.0°, real 12° shows 12.0°, real 0° at full stick shows -0.0°
+all checks passed

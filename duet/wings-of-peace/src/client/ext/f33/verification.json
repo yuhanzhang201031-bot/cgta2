@@ -1,0 +1,266 @@
+{
+  "frames": [
+    {
+      "shot": "00-controls",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "dd4f5b7833cd2903f044d15239dd708ba8664df9356b9d9b8730dcd6eb5a8fc2"
+    },
+    {
+      "shot": "01-kenney-base",
+      "level": 0,
+      "triangles": 47348,
+      "rendered": 93438,
+      "samples": 45,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "9701581e6437e0f8ff97fb1564a89368669e913910524f1f2c9d5e7269382f37"
+    },
+    {
+      "shot": "02-yaowan",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "42df0a10e9852fbaf1b8488c7aa33e7a407b9fd409de36a6dc7d9657a0c64785"
+    },
+    {
+      "shot": "03-dusk",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "e06466aa75a8974e6bce2ab6dac768116592f124410a8fc5581bf4e1ce59458b"
+    },
+    {
+      "shot": "04-air",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 49,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "b84560b8b2c6f1958830194c68fc4f820b6c5dc69b0ab413979c95f144407ddc"
+    },
+    {
+      "shot": "05-gate",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 50,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "840ae911a612f73980f7c0ebfc81c03319343626b534f6a7df802177015e969f"
+    },
+    {
+      "shot": "06-street",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 50,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "a4b5a5d478f94664af051a827e531b5fa563ed328ef2b584d52c4c2e8cdaa50d"
+    },
+    {
+      "shot": "07-promenade",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 52,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "3e3c685a9e569a8119b70b7df33cc7b5fee4f786bfcdf673eb7e93c24c6f0a14"
+    },
+    {
+      "shot": "08-back",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 47,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "f71cb862ef8e4262c89f0a100e3338cd447ae3b9be79ccd2bc167d0cb7827764"
+    },
+    {
+      "shot": "09-lod1",
+      "level": 1,
+      "triangles": 25276,
+      "rendered": 49702,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "8d5fd3be44e1add6d2d24d36a75b9b540f5aef26b0da6ec7441a14493b2dded7"
+    },
+    {
+      "shot": "09-lod2",
+      "level": 2,
+      "triangles": 2726,
+      "rendered": 5428,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "cab03c2138fa80757dfac0c42fe800b54adb4c075dc5750d23852f248be4d12b"
+    },
+    {
+      "shot": "09-lod0",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 48,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "42df0a10e9852fbaf1b8488c7aa33e7a407b9fd409de36a6dc7d9657a0c64785"
+    },
+    {
+      "shot": "10-auto-far",
+      "level": 2,
+      "triangles": 2726,
+      "rendered": 5428,
+      "samples": 33,
+      "glError": 0,
+      "width": 1728,
+      "height": 1080,
+      "sha256": "b931132797e3287d53d26c90619db19bea6b8b010b440c100aaaec6c81807a3b"
+    },
+    {
+      "shot": "11-mobile-controls",
+      "level": 0,
+      "triangles": 106308,
+      "rendered": 209870,
+      "samples": 47,
+      "glError": 0,
+      "width": 390,
+      "height": 844,
+      "sha256": "82a4a1ace3d8895d3133141de952f939b780a1a49d8022b39d2c792e62e58fb3"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x534005c9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x534005c9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x534005c9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x534005c9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "chromium": "138.0.7204.0",
+  "dragWheelMid": true,
+  "resetNear": true,
+  "geometry": {
+    "revision": "186",
+    "levels": [
+      {
+        "distance": 0,
+        "hysteresis": 0,
+        "meshCount": 7,
+        "tris": 106308,
+        "invalid": 0,
+        "kit": {
+          "C": 2,
+          "E": 2
+        },
+        "bounds": [
+          [
+            -141,
+            -2.5999999046325684,
+            -98.49500274658203
+          ],
+          [
+            141,
+            201.2135009765625,
+            98.49500274658203
+          ]
+        ]
+      },
+      {
+        "distance": 490,
+        "hysteresis": 0.08,
+        "meshCount": 7,
+        "tris": 25276,
+        "invalid": 0,
+        "kit": {
+          "C": 0,
+          "E": 0
+        },
+        "bounds": [
+          [
+            -141,
+            -2.5999999046325684,
+            -98
+          ],
+          [
+            141,
+            201.2135009765625,
+            98
+          ]
+        ]
+      },
+      {
+        "distance": 1000,
+        "hysteresis": 0.08,
+        "meshCount": 7,
+        "tris": 2726,
+        "invalid": 0,
+        "kit": {
+          "C": 0,
+          "E": 0
+        },
+        "bounds": [
+          [
+            -141,
+            -2.5999999046325684,
+            -98
+          ],
+          [
+            141,
+            200.86349487304688,
+            98
+          ]
+        ]
+      }
+    ],
+    "switches": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    "geometryDisposals": 21,
+    "detached": true
+  },
+  "requests": [
+    "/architecture.js",
+    "/finishes.js",
+    "/index.js",
+    "/kenney.js",
+    "/mesh.js",
+    "/node_modules/three/build/three.core.js",
+    "/node_modules/three/build/three.module.js",
+    "/preview.html",
+    "/preview.js",
+    "/stage.js",
+    "/street.js"
+  ]
+}

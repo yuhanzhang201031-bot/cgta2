@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瑶湾 · F33 高层城市楼群</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f7f7ef;background:#192f3a;font:14px/1.45 system-ui,sans-serif;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,nav{position:fixed;left:24px;background:#11232ad9;border:1px solid #ffffff32;box-shadow:0 5px 25px #0002;backdrop-filter:blur(12px);border-radius:12px}
+header{top:22px;padding:14px 19px;pointer-events:none}
+h1{font-size:19px;letter-spacing:.055em;margin:0 0 4px}
+small{font-size:12px;color:#c4d3d4}
+nav{bottom:22px;max-width:calc(100% - 48px);display:flex;align-items:center;gap:8px;padding:9px;flex-wrap:wrap}
+button,select{background:#32484e;color:inherit;border:1px solid #78929670;border-radius:7px;padding:7px 10px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#e3d5ac}
+button[aria-pressed=true]{background:#e0c295;color:#142329}
+#status{padding:0 6px;font:12px ui-monospace,monospace}
+[hidden]{display:none}
+@media(max-width:660px){header,nav{left:12px}nav{max-width:calc(100% - 24px);bottom:10px}button,select{font-size:12px;padding:5px}header{top:10px}small{font-size:11px}}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<body>
+<canvas id="view" aria-label="瑶湾高层楼群三维预览"></canvas>
+<header><h1>瑶湾 · 高层街区</h1><small>F33　拖动旋转　滚轮缩放　H 隐藏面板</small></header>
+<nav aria-label="预览控制">
+<select id="shot" aria-label="机位">
+<option value="bay">隔湾全景</option><option value="air">空中俯瞰</option>
+<option value="gate">双塔花园</option><option value="street">步行街</option>
+<option value="promenade">海滨小广场</option><option value="back">背面</option>
+<option value="far">远空</option>
+</select>
+<button id="night" aria-pressed="false">暮色</button>
+<button id="before" aria-pressed="false">底模对照</button>
+<select id="lod" aria-label="细节等级">
+<option value="auto">自动 LOD</option><option value="0">近 · 0</option>
+<option value="1">中 · 1</option><option value="2">远 · 2</option>
+</select>
+<button id="reset">复位</button><span id="status" role="status">准备中…</span>
+</nav>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>

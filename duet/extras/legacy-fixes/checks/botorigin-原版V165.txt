@@ -1,0 +1,7 @@
+FOREIGN fa18e R-77M
+FOREIGN fa18e KD-88
+FOREIGN typhoon R-74M2
+FOREIGN j16 AIM-9M
+FOREIGN j16 R-77M
+FOREIGN f16c Magic II
+132 aircraft spawns checked, 75 foreign stores

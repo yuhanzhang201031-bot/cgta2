@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nyp",
+    "name": "Ryan NYP",
+    "year": 1927,
+    "repository": "FGMEMBERS/Ryan-SoSL",
+    "revision": "56232896a54bb4c80a9ad908547757122573e32e",
+    "path": "Models/ryan-sosl.ac",
+    "blob": "aeb72b000a0ef6b19f5b90ba628ee53d058694d6",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "dox",
+    "name": "Dornier Do X",
+    "year": 1929,
+    "repository": "FGMEMBERS/DO-X",
+    "revision": "51c7fd14f19a5c6ce1dab55c16ca767487ebe174",
+    "path": "Models/dox.ac",
+    "blob": "33397d742ac1d0ad5a21cdcb04e55e3bed48f8a4",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "hp42",
+    "name": "Handley Page H.P.42",
+    "year": 1930,
+    "repository": "FGMEMBERS/HP-42",
+    "revision": "b341946e4f91a3350428fd0ac9ea2f411cb4cf64",
+    "path": "Models/hp42.ac",
+    "blob": "86a08a7fea1a2a08cec608587a0ed31a3c8fcdb6",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "mc72",
+    "name": "Macchi M.C.72",
+    "year": 1931,
+    "repository": "FGMEMBERS/Macchi-Castoldi-MC72",
+    "revision": "44f32304047ca939848bb2bea0f8caaf82dd52cf",
+    "path": "Models/mc72.ac",
+    "blob": "262745b17c3728fc7640648461f42e6b85f0f392",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "geebee",
+    "name": "Gee Bee R-1",
+    "year": 1932,
+    "repository": "FGMEMBERS/Gee-Bee",
+    "revision": "75c89a5f4ca36d958606eb44e5782e1b50dc7c1f",
+    "path": "Models/geebee.ac",
+    "blob": "5d30f52b4bc16419251acfc7bc464d628506bba5",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "beech17",
+    "name": "Beechcraft Model 17 Staggerwing",
+    "year": 1932,
+    "repository": "FGMEMBERS/Beechcraft-Staggerwing",
+    "revision": "ecbee042e95846ba17a5b3b4d365317e9d804243",
+    "path": "Models/model17.ac",
+    "blob": "9fb390c35e6e262086209aa1c00bc36b00997414",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "dh88",
+    "name": "de Havilland DH.88 Comet",
+    "year": 1934,
+    "repository": "FGMEMBERS/DH-88",
+    "revision": "ae1b9f178e8cee485d9da109d7537eabe586df78",
+    "path": "Models/dh88.ac",
+    "blob": "be6e2921b96a2e49d9169a54f1e828ba99b8ff39",
+    "licenseBlob": "60549be514af76c5db0c17ce6bbe01b2f81e2d9e"
+  },
+  {
+    "id": "electra",
+    "name": "Lockheed Model 10 Electra",
+    "year": 1934,
+    "repository": "FGMEMBERS/Lockheed-Model10",
+    "revision": "b192ab8c7ad237d9ee5d65dd5cdd02b35d90a055",
+    "path": "Models/Electra10.ac",
+    "blob": "91e3849c730b167c6f56ed7c09d8c7fb38535ac6",
+    "licenseBlob": "d60c31a97a544b53039088d14fe9114583c0efc3"
+  }
+]

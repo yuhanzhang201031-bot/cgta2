@@ -1,0 +1,16 @@
+PASS A created room UMMK8
+PASS B sees room in public list
+PASS room list carries the time of day
+PASS B joined by code, team 1 vs A team 0
+PASS joining player gets the time of day
+PASS spawned A=3 B=4
+PASS A sees B entity in snapshots
+PASS B sees A entity in snapshots
+PASS skins synced: B sees A in scheme #2 (winter), A sees B in #0 (factory after an invalid id)
+PASS B sees A move (-2801.0 -> -2791.46)
+PASS ping rtt 4ms
+PASS snapshots flowing A=45 B=39
+PASS messages compressed (extensions: "permessage-deflate")
+PASS B reconnected to same room with same player
+PASS B2 still controls its tank and sees A
+snapshot size ~1426 bytes, entities 9

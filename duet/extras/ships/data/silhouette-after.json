@@ -1,0 +1,534 @@
+{
+ "iowa": {
+  "side": {
+   "proxy": 0.901,
+   "far": 0.984
+  },
+  "quarter": {
+   "proxy": 0.965,
+   "far": 0.99
+  },
+  "bow": {
+   "proxy": 0.898,
+   "far": 0.966
+  },
+  "high": {
+   "proxy": 0.98,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "yamato": {
+  "side": {
+   "proxy": 0.905,
+   "far": 0.986
+  },
+  "quarter": {
+   "proxy": 0.964,
+   "far": 0.995
+  },
+  "bow": {
+   "proxy": 0.865,
+   "far": 0.955
+  },
+  "high": {
+   "proxy": 0.981,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "burke": {
+  "side": {
+   "proxy": 0.933,
+   "far": 0.977
+  },
+  "quarter": {
+   "proxy": 0.938,
+   "far": 0.982
+  },
+  "bow": {
+   "proxy": 0.817,
+   "far": 0.94
+  },
+  "high": {
+   "proxy": 0.969,
+   "far": 0.991
+  },
+  "proxyTris": 1408
+ },
+ "type055": {
+  "side": {
+   "proxy": 0.969,
+   "far": 0.993
+  },
+  "quarter": {
+   "proxy": 0.97,
+   "far": 0.996
+  },
+  "bow": {
+   "proxy": 0.927,
+   "far": 0.981
+  },
+  "high": {
+   "proxy": 0.982,
+   "far": 0.997
+  },
+  "proxyTris": 1264
+ },
+ "type45": {
+  "side": {
+   "proxy": 0.957,
+   "far": 0.986
+  },
+  "quarter": {
+   "proxy": 0.947,
+   "far": 0.989
+  },
+  "bow": {
+   "proxy": 0.876,
+   "far": 0.965
+  },
+  "high": {
+   "proxy": 0.973,
+   "far": 0.993
+  },
+  "proxyTris": 1408
+ },
+ "bismarck": {
+  "side": {
+   "proxy": 0.897,
+   "far": 0.989
+  },
+  "quarter": {
+   "proxy": 0.958,
+   "far": 0.994
+  },
+  "bow": {
+   "proxy": 0.862,
+   "far": 0.974
+  },
+  "high": {
+   "proxy": 0.98,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "richelieu": {
+  "side": {
+   "proxy": 0.925,
+   "far": 0.989
+  },
+  "quarter": {
+   "proxy": 0.962,
+   "far": 0.993
+  },
+  "bow": {
+   "proxy": 0.887,
+   "far": 0.97
+  },
+  "high": {
+   "proxy": 0.976,
+   "far": 0.994
+  },
+  "proxyTris": 1408
+ },
+ "kgv": {
+  "side": {
+   "proxy": 0.92,
+   "far": 0.99
+  },
+  "quarter": {
+   "proxy": 0.964,
+   "far": 0.993
+  },
+  "bow": {
+   "proxy": 0.875,
+   "far": 0.974
+  },
+  "high": {
+   "proxy": 0.976,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "sodak": {
+  "side": {
+   "proxy": 0.918,
+   "far": 0.985
+  },
+  "quarter": {
+   "proxy": 0.967,
+   "far": 0.992
+  },
+  "bow": {
+   "proxy": 0.89,
+   "far": 0.974
+  },
+  "high": {
+   "proxy": 0.986,
+   "far": 0.994
+  },
+  "proxyTris": 1408
+ },
+ "vanguard": {
+  "side": {
+   "proxy": 0.924,
+   "far": 0.99
+  },
+  "quarter": {
+   "proxy": 0.966,
+   "far": 0.994
+  },
+  "bow": {
+   "proxy": 0.907,
+   "far": 0.974
+  },
+  "high": {
+   "proxy": 0.982,
+   "far": 0.996
+  },
+  "proxyTris": 1408
+ },
+ "littorio": {
+  "side": {
+   "proxy": 0.894,
+   "far": 0.986
+  },
+  "quarter": {
+   "proxy": 0.959,
+   "far": 0.993
+  },
+  "bow": {
+   "proxy": 0.912,
+   "far": 0.969
+  },
+  "high": {
+   "proxy": 0.981,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "montana": {
+  "side": {
+   "proxy": 0.922,
+   "far": 0.994
+  },
+  "quarter": {
+   "proxy": 0.969,
+   "far": 0.995
+  },
+  "bow": {
+   "proxy": 0.892,
+   "far": 0.974
+  },
+  "high": {
+   "proxy": 0.982,
+   "far": 0.996
+  },
+  "proxyTris": 1408
+ },
+ "h39": {
+  "side": {
+   "proxy": 0.913,
+   "far": 0.987
+  },
+  "quarter": {
+   "proxy": 0.965,
+   "far": 0.994
+  },
+  "bow": {
+   "proxy": 0.889,
+   "far": 0.98
+  },
+  "high": {
+   "proxy": 0.981,
+   "far": 0.995
+  },
+  "proxyTris": 1408
+ },
+ "kirov": {
+  "side": {
+   "proxy": 0.956,
+   "far": 0.988
+  },
+  "quarter": {
+   "proxy": 0.951,
+   "far": 0.99
+  },
+  "bow": {
+   "proxy": 0.9,
+   "far": 0.963
+  },
+  "high": {
+   "proxy": 0.977,
+   "far": 0.994
+  },
+  "proxyTris": 1556
+ },
+ "atago": {
+  "side": {
+   "proxy": 0.931,
+   "far": 0.982
+  },
+  "quarter": {
+   "proxy": 0.93,
+   "far": 0.986
+  },
+  "bow": {
+   "proxy": 0.867,
+   "far": 0.948
+  },
+  "high": {
+   "proxy": 0.969,
+   "far": 0.991
+  },
+  "proxyTris": 1408
+ },
+ "fremm": {
+  "side": {
+   "proxy": 0.973,
+   "far": 0.993
+  },
+  "quarter": {
+   "proxy": 0.958,
+   "far": 0.996
+  },
+  "bow": {
+   "proxy": 0.923,
+   "far": 0.973
+  },
+  "high": {
+   "proxy": 0.973,
+   "far": 0.997
+  },
+  "proxyTris": 1240
+ },
+ "sh_sundog": {
+  "side": {
+   "proxy": 0.947,
+   "far": 0.979
+  },
+  "quarter": {
+   "proxy": 0.935,
+   "far": 0.989
+  },
+  "bow": {
+   "proxy": 0.886,
+   "far": 0.972
+  },
+  "high": {
+   "proxy": 0.974,
+   "far": 0.993
+  },
+  "proxyTris": 1408
+ },
+ "sh_petrel": {
+  "side": {
+   "proxy": 0.947,
+   "far": 0.982
+  },
+  "quarter": {
+   "proxy": 0.941,
+   "far": 0.991
+  },
+  "bow": {
+   "proxy": 0.874,
+   "far": 0.966
+  },
+  "high": {
+   "proxy": 0.971,
+   "far": 0.993
+  },
+  "proxyTris": 1408
+ },
+ "sh_solace": {
+  "side": {
+   "proxy": 0.956,
+   "far": 0.986
+  },
+  "quarter": {
+   "proxy": 0.963,
+   "far": 0.994
+  },
+  "bow": {
+   "proxy": 0.918,
+   "far": 0.981
+  },
+  "high": {
+   "proxy": 0.976,
+   "far": 0.996
+  },
+  "proxyTris": 1408
+ },
+ "sh_vesper": {
+  "side": {
+   "proxy": 0.957,
+   "far": 0.981
+  },
+  "quarter": {
+   "proxy": 0.951,
+   "far": 0.991
+  },
+  "bow": {
+   "proxy": 0.87,
+   "far": 0.969
+  },
+  "high": {
+   "proxy": 0.974,
+   "far": 0.992
+  },
+  "proxyTris": 1556
+ },
+ "sh_tico": {
+  "side": {
+   "proxy": 0.899,
+   "far": 0.971
+  },
+  "quarter": {
+   "proxy": 0.926,
+   "far": 0.975
+  },
+  "bow": {
+   "proxy": 0.884,
+   "far": 0.927
+  },
+  "high": {
+   "proxy": 0.949,
+   "far": 0.98
+  },
+  "proxyTris": 1552
+ },
+ "sh_sejong": {
+  "side": {
+   "proxy": 0.93,
+   "far": 0.99
+  },
+  "quarter": {
+   "proxy": 0.94,
+   "far": 0.987
+  },
+  "bow": {
+   "proxy": 0.844,
+   "far": 0.951
+  },
+  "high": {
+   "proxy": 0.973,
+   "far": 0.992
+  },
+  "proxyTris": 1408
+ },
+ "sh_sachsen": {
+  "side": {
+   "proxy": 0.951,
+   "far": 0.977
+  },
+  "quarter": {
+   "proxy": 0.96,
+   "far": 0.991
+  },
+  "bow": {
+   "proxy": 0.91,
+   "far": 0.98
+  },
+  "high": {
+   "proxy": 0.972,
+   "far": 0.99
+  },
+  "proxyTris": 1408
+ },
+ "sh_auriga": {
+  "side": {
+   "proxy": 0.943,
+   "far": 0.978
+  },
+  "quarter": {
+   "proxy": 0.941,
+   "far": 0.99
+  },
+  "bow": {
+   "proxy": 0.885,
+   "far": 0.965
+  },
+  "high": {
+   "proxy": 0.973,
+   "far": 0.992
+  },
+  "proxyTris": 1408
+ },
+ "sh_headland": {
+  "side": {
+   "proxy": 0.953,
+   "far": 0.988
+  },
+  "quarter": {
+   "proxy": 0.958,
+   "far": 0.993
+  },
+  "bow": {
+   "proxy": 0.92,
+   "far": 0.983
+  },
+  "high": {
+   "proxy": 0.977,
+   "far": 0.996
+  },
+  "proxyTris": 1408
+ },
+ "sh_ternlight": {
+  "side": {
+   "proxy": 0.9,
+   "far": 0.971
+  },
+  "quarter": {
+   "proxy": 0.923,
+   "far": 0.99
+  },
+  "bow": {
+   "proxy": 0.942,
+   "far": 0.985
+  },
+  "high": {
+   "proxy": 0.958,
+   "far": 0.992
+  },
+  "proxyTris": 808
+ },
+ "sh_lanternreef": {
+  "side": {
+   "proxy": 0.905,
+   "far": 0.967
+  },
+  "quarter": {
+   "proxy": 0.925,
+   "far": 0.986
+  },
+  "bow": {
+   "proxy": 0.873,
+   "far": 0.97
+  },
+  "high": {
+   "proxy": 0.962,
+   "far": 0.993
+  },
+  "proxyTris": 1000
+ },
+ "sh_borealis": {
+  "side": {
+   "proxy": 0.956,
+   "far": 0.989
+  },
+  "quarter": {
+   "proxy": 0.961,
+   "far": 0.991
+  },
+  "bow": {
+   "proxy": 0.951,
+   "far": 0.99
+  },
+  "high": {
+   "proxy": 0.979,
+   "far": 0.994
+  },
+  "proxyTris": 1004
+ }
+}

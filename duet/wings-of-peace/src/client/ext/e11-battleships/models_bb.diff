@@ -1,0 +1,25 @@
+--- a/src/client/render/models_bb.ts
++++ b/src/client/render/models_bb.ts
+@@ -3,4 +3,7 @@
+ import { hullNumber } from './shipFinish';
+ import { hullTrim } from './plating';
++import { bridge as e11Bridge } from '../ext/e11-battleships/bridge';
++import { finishHull as e11Finish } from '../ext/e11-battleships/hull';
++import { teak as e11Teak } from '../ext/e11-battleships/deck';
+ // Battleship models: a fine lofted hull (visual proportions are fitted separately from gameplay) with belt, bilge keels,
+ // shafts, screws and rudders; planked decks; layered superstructures with bridges, conning towers, directors,
+@@ -182,4 +185,5 @@
+   if (o.roof !== false) c.p.add(c.camo, block(w + 0.5 - 2 * h * (o.lean ?? 0.02), d + 0.5 - 2 * h * (o.lean ?? 0.02), 0.22, (o.cf ?? 0) * 0.9, (o.cb ?? 0) * 0.9, 0).translate(x, top - 0.02, z), 0xd8d8d8);
+   if (o.win) {
++    e11Bridge(c, x, top, z, w, d, h, o.cf ?? 0, o.cb ?? 0, o.lean ?? 0.02);
+     const n = Math.max(2, Math.floor((w - 2 * (o.cf ?? 0)) / 1.15));
+     for (let k = 0; k < n; k++) c.p.add(MAT.lens(), tr(box(0.75, 0.75, 0.06), x - (n - 1) * 0.575 + k * 1.15, top - 0.95, z + d / 2 - h * (o.lean ?? 0.02) + 0.02));
+@@ -408,6 +412,7 @@
+   rememberMid(hull,mid.hull);rememberMid(deck,mid.deck);
+   hullTrim(c);hullNumber(c);
++  e11Finish(c);
+   c.p.add(c.camo, hull);
+-  c.p.add(BMAT.planks(), deck);
++  c.p.add(e11Teak(c, BMAT.planks), deck);
+   // armour belt: a slight step along the waterline over the citadel
+   for (const sx of [-1, 1]) {

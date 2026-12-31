@@ -1,0 +1,2307 @@
+{
+  "build": "E9 · v0 · 2026-12-26",
+  "entry": "src/client/ext/newjets/buildJet.js",
+  "signature": "buildJet(spec)",
+  "base": {
+    "name": "Wings-of-Peace-Merged-Source.zip",
+    "version": 0,
+    "bytes": 21972211,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "libraryId": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+    "fileId": "file_00000000a7c09211ba12b1843fbc60a1"
+  },
+  "ZIP_CRC": "1018 members OK",
+  "geometricChecks": {
+    "models": 30,
+    "otherIds": [
+      "mig144",
+      "su47",
+      "mig29",
+      "a10",
+      "av8b",
+      "tornado",
+      "f117",
+      "f5e",
+      "viggen",
+      "kf21"
+    ],
+    "distinctOutlines": 30,
+    "distinctNear": 30,
+    "distinctFar": 30
+  },
+  "visualPipeline": "Three.js 0.186.1 / Playwright / Chromium 141 / WebGL 2 SwiftShader, RoomEnvironment, ACES, applyAirframeDetail, original poses, factory paint, 3 close views and 1 far view, equal camera per pair",
+  "pixelOrder": [
+    "three-quarter",
+    "side",
+    "opposite detail",
+    "far"
+  ],
+  "pairs": 120,
+  "imageArchive": {
+    "file": "Wings-of-Peace-E9-ColdWar-30-Comparisons.zip",
+    "bytes": 7068258,
+    "sha256": "fab3e62970bd3cc4d2c3e44cabf1252e6cd46a61e5a0597afa6d36ff89524c71"
+  },
+  "farSheets": {
+    "LOD_01.webp": "d69a13e3eba88eadcf58dd88eac1824d2333a09f588f94a6e826c7e72ff412e4",
+    "LOD_02.webp": "61b5323851bc380481ac20e04ba84d2ac9934f24d085687007c19dd171141774",
+    "LOD_03.webp": "3e68915c95ecd93e20e13d7b63bd0524d93904c1775a690f6ecb182afebc46a6",
+    "LOD_04.webp": "204837d7739bd7bace6ee928d92a8716781b72807b6ea15be3dff7fd048879a4",
+    "LOD_05.webp": "14b385588fc6da59f496a43989166a36683d2a243c93db2d54b1eda6235e6361",
+    "LOD_06.webp": "4698bcf071b462f86fbc48feb4dd5f943957ad76fe98bf3da4b4ef8a36d07c49"
+  },
+  "nonTargets": "10 IDs matched original mesh names, transforms sampled, geometry attribute bytes and indices in the two art catalogs.",
+  "validationBoundary": "Isolated exterior only. No full client, network, play test, post-assembly canopy, custom livery, dynamic switching, cross-team integration or on-device frame timing.",
+  "records": [
+    {
+      "id": "mig15",
+      "file": "01_mig15.webp",
+      "sha256": "c01af414f4cfe1217fde60e0aeca0145b8441500e3eba10d9b0b3aaec7535c6a",
+      "geometry": {
+        "id": "mig15",
+        "near": {
+          "hash": "33b6b1c453f44a1c94606ee2a0cfcb8fbb02d65af1a85fda70f10077de8d615c",
+          "triangles": 11704,
+          "moved": 4520,
+          "protectedVertices": 513,
+          "maxShiftInPercentOfArtLength": 0.833
+        },
+        "far": {
+          "hash": "622ca10dd2f6a51ff5793a364ef281e104d2f45eb0c1946275d1c6dac70ed72a",
+          "triangles": 656,
+          "moved": 259,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.833
+        }
+      },
+      "cost": {
+        "id": "mig15",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7832,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 308,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig15",
+        "detail": true,
+        "triangles": 11704,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          21,
+          22
+        ],
+        "diff": [
+          [
+            60052,
+            4346985
+          ],
+          [
+            74626,
+            4909817
+          ],
+          [
+            316824,
+            19914209
+          ],
+          [
+            27387,
+            1952612
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig17",
+      "file": "02_mig17.webp",
+      "sha256": "5db6074d3ce43668c2e1476713230855cfb42dcfef3bbfe0237c57fec540717d",
+      "geometry": {
+        "id": "mig17",
+        "near": {
+          "hash": "585b0ab6f5d3bce254e92253a37ce387a1f7cbd21aff07e4584793811eb082b0",
+          "triangles": 11704,
+          "moved": 4612,
+          "protectedVertices": 532,
+          "maxShiftInPercentOfArtLength": 0.57
+        },
+        "far": {
+          "hash": "a0f7dcafac3543ed4bf17608026b94d648c7e29f8a0486875463dd3424487c60",
+          "triangles": 656,
+          "moved": 268,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.567
+        }
+      },
+      "cost": {
+        "id": "mig17",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7832,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 308,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig17",
+        "detail": true,
+        "triangles": 11704,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          19,
+          20
+        ],
+        "diff": [
+          [
+            69119,
+            5539489
+          ],
+          [
+            71441,
+            5003395
+          ],
+          [
+            289312,
+            20949979
+          ],
+          [
+            27405,
+            2140143
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig19",
+      "file": "03_mig19.webp",
+      "sha256": "acaea7e07a6cbf8aef9a66013306b816893a33e2245657bd138316e11b9f34a6",
+      "geometry": {
+        "id": "mig19",
+        "near": {
+          "hash": "8d71e4190447b1acff19524975eb4ca4d9b1d7047232052c0c10a39b59b48afb",
+          "triangles": 11648,
+          "moved": 4844,
+          "protectedVertices": 494,
+          "maxShiftInPercentOfArtLength": 0.635
+        },
+        "far": {
+          "hash": "c6f1ef890135ddb5be960f2741b3f48cc8bde92a19a129feec7fdb006f3d65db",
+          "triangles": 640,
+          "moved": 280,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.596
+        }
+      },
+      "cost": {
+        "id": "mig19",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig19",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          39,
+          40,
+          39,
+          40,
+          19,
+          20
+        ],
+        "diff": [
+          [
+            82095,
+            5484236
+          ],
+          [
+            67839,
+            4368904
+          ],
+          [
+            230019,
+            14813387
+          ],
+          [
+            24597,
+            1596430
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su7",
+      "file": "04_su7.webp",
+      "sha256": "bd7ee8dc904ec8b24fe9af4fe407bc0aaa0f46a7f2a0a09eeeca255dc22080b2",
+      "geometry": {
+        "id": "su7",
+        "near": {
+          "hash": "435531e01f3ff625d518ffeeccfac88c12c234ac95485cfeaac8bbd5fb1ae9aa",
+          "triangles": 11648,
+          "moved": 4783,
+          "protectedVertices": 456,
+          "maxShiftInPercentOfArtLength": 0.941
+        },
+        "far": {
+          "hash": "0fb42c7dd1958db6ff986101f7db7d70293945be436242ead4786341cba49f49",
+          "triangles": 640,
+          "moved": 258,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.94
+        }
+      },
+      "cost": {
+        "id": "su7",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su7",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          13,
+          14
+        ],
+        "diff": [
+          [
+            75965,
+            5902624
+          ],
+          [
+            62981,
+            4161911
+          ],
+          [
+            196242,
+            13300246
+          ],
+          [
+            25315,
+            1766912
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su9",
+      "file": "05_su9.webp",
+      "sha256": "5abdbd5252a463c461506556b257bc915c07e0728490326f0d9071c516481b95",
+      "geometry": {
+        "id": "su9",
+        "near": {
+          "hash": "603c71d3dc39b2a9ff1d814096cd92438ce3babe9b709a5718c5489a7015d25f",
+          "triangles": 11648,
+          "moved": 4828,
+          "protectedVertices": 418,
+          "maxShiftInPercentOfArtLength": 0.7
+        },
+        "far": {
+          "hash": "e778fbb3e561b5eaaac0cc3e44c211074608b11e14e8ea86de485cb43bebcb35",
+          "triangles": 640,
+          "moved": 272,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.695
+        }
+      },
+      "cost": {
+        "id": "su9",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su9",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          13,
+          14
+        ],
+        "diff": [
+          [
+            72759,
+            5466855
+          ],
+          [
+            60785,
+            3774907
+          ],
+          [
+            190405,
+            12253698
+          ],
+          [
+            23779,
+            1609650
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig21",
+      "file": "06_mig21.webp",
+      "sha256": "97079c7e545b752e5053d8109e4ed19daaf6a95c29f5204c9f07fecce6055b11",
+      "geometry": {
+        "id": "mig21",
+        "near": {
+          "hash": "cc980f293398d3635dca049d7635f9bdeb8ade946304466e45e65c7a222d98e6",
+          "triangles": 11648,
+          "moved": 4730,
+          "protectedVertices": 494,
+          "maxShiftInPercentOfArtLength": 0.839
+        },
+        "far": {
+          "hash": "741660e6936b0df0546d117ec403b1e51e6008afd032e2eb74a70642d76261f1",
+          "triangles": 640,
+          "moved": 267,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.824
+        }
+      },
+      "cost": {
+        "id": "mig21",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig21",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          19,
+          20
+        ],
+        "diff": [
+          [
+            61841,
+            4756890
+          ],
+          [
+            47007,
+            2979399
+          ],
+          [
+            187013,
+            11915405
+          ],
+          [
+            17049,
+            1215371
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su15",
+      "file": "07_su15.webp",
+      "sha256": "eabf4498aea8e1e4af3a6517b5a86e0c2d62146ca4532286a88bf38248f727c9",
+      "geometry": {
+        "id": "su15",
+        "near": {
+          "hash": "ad7186123f6d29de36898aaa014bacebfd6c2afb8084f85fb29d044005694a8e",
+          "triangles": 11760,
+          "moved": 4865,
+          "protectedVertices": 380,
+          "maxShiftInPercentOfArtLength": 0.512
+        },
+        "far": {
+          "hash": "10d25b25098c3be0cab92261d897276b48cc24fa776fdc23e28c57ed15ff2f2e",
+          "triangles": 672,
+          "moved": 269,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.511
+        }
+      },
+      "cost": {
+        "id": "su15",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su15",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            47192,
+            2730314
+          ],
+          [
+            33665,
+            2012496
+          ],
+          [
+            66658,
+            3362048
+          ],
+          [
+            15811,
+            928580
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "tu128",
+      "file": "08_tu128.webp",
+      "sha256": "e9b6df8f3d5fa731cebeeb34bbd479077ae0158cf0edae1156ae540e7ed938f3",
+      "geometry": {
+        "id": "tu128",
+        "near": {
+          "hash": "f8a1ed035b33633db07dd55506e517222a15203e1b8aef676753c9a5c84157a2",
+          "triangles": 11760,
+          "moved": 4879,
+          "protectedVertices": 456,
+          "maxShiftInPercentOfArtLength": 0.599
+        },
+        "far": {
+          "hash": "d9636e7f5e8f687a98010fa09f70dbf91380e06af54f0a3e140fa1050535e968",
+          "triangles": 672,
+          "moved": 285,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.597
+        }
+      },
+      "cost": {
+        "id": "tu128",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "tu128",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          40,
+          41,
+          40,
+          41,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            53027,
+            3456162
+          ],
+          [
+            35050,
+            2277177
+          ],
+          [
+            88995,
+            5778906
+          ],
+          [
+            15520,
+            1058904
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig25",
+      "file": "09_mig25.webp",
+      "sha256": "1d0a9c0e92a60dcefe7684930f3c273f0174ec96aee816d33a30c2e96c5b5f68",
+      "geometry": {
+        "id": "mig25",
+        "near": {
+          "hash": "65a400d37925514df06900dd8843867b86be0b2d07022f3a3d40dbac95ac2b06",
+          "triangles": 11760,
+          "moved": 4817,
+          "protectedVertices": 380,
+          "maxShiftInPercentOfArtLength": 0.721
+        },
+        "far": {
+          "hash": "57049e66dcb0eaa515237cb1f592cc53a83c4d2ef63355b4759d2bcb5adcda6b",
+          "triangles": 672,
+          "moved": 275,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.702
+        }
+      },
+      "cost": {
+        "id": "mig25",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig25",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          43,
+          44,
+          43,
+          44,
+          13,
+          14
+        ],
+        "diff": [
+          [
+            27382,
+            1622996
+          ],
+          [
+            17127,
+            1236586
+          ],
+          [
+            70922,
+            4825135
+          ],
+          [
+            11586,
+            747236
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig23",
+      "file": "10_mig23.webp",
+      "sha256": "6fda51eb166a8dded68968b213ebf2373b245ab17731850865b545c885e9f51d",
+      "geometry": {
+        "id": "mig23",
+        "near": {
+          "hash": "37e5783c6256d95247bcae6dd09c6bb7bbb4015442c8dbc6b7e4595c90375554",
+          "triangles": 11760,
+          "moved": 4776,
+          "protectedVertices": 456,
+          "maxShiftInPercentOfArtLength": 0.72
+        },
+        "far": {
+          "hash": "5240f819d26a8e4a140c2b64fbbde0a398222df5ec8f01686f07af2fc4e90218",
+          "triangles": 672,
+          "moved": 269,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.721
+        }
+      },
+      "cost": {
+        "id": "mig23",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig23",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          15,
+          16
+        ],
+        "diff": [
+          [
+            42818,
+            2054585
+          ],
+          [
+            48220,
+            2254827
+          ],
+          [
+            93402,
+            3736591
+          ],
+          [
+            18961,
+            968295
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mig27",
+      "file": "11_mig27.webp",
+      "sha256": "eb400661d5e7b063dfea8342cf051a4358b09ea233e13173ac4a1c01a0b8df2b",
+      "geometry": {
+        "id": "mig27",
+        "near": {
+          "hash": "d9a79d68c46715b66b41dfee9c33c0d156525d8118635c4c480219349181a913",
+          "triangles": 11760,
+          "moved": 4808,
+          "protectedVertices": 418,
+          "maxShiftInPercentOfArtLength": 0.589
+        },
+        "far": {
+          "hash": "41ec4d20400eac323c49460e4e290242bf1334e3a3de6b4bdcd054ba376e6462",
+          "triangles": 672,
+          "moved": 284,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.583
+        }
+      },
+      "cost": {
+        "id": "mig27",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "mig27",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          39,
+          40,
+          39,
+          40,
+          16,
+          17
+        ],
+        "diff": [
+          [
+            41217,
+            2337691
+          ],
+          [
+            45966,
+            2547295
+          ],
+          [
+            103211,
+            5945767
+          ],
+          [
+            19573,
+            1077959
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su17",
+      "file": "12_su17.webp",
+      "sha256": "aabdb72525528f44c0850a6295205c35cdf0fa25b11deaed131e8a52c1d2c134",
+      "geometry": {
+        "id": "su17",
+        "near": {
+          "hash": "3b0f2d2693093148215788c42c6b51dc0633f87d313b67467408d6a1560204d5",
+          "triangles": 11648,
+          "moved": 4924,
+          "protectedVertices": 437,
+          "maxShiftInPercentOfArtLength": 1.355
+        },
+        "far": {
+          "hash": "a8513a4a2b632cb791d884ef8d71d276e433791be9cf8a97c686f19f36454b2b",
+          "triangles": 640,
+          "moved": 274,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 1.353
+        }
+      },
+      "cost": {
+        "id": "su17",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su17",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            54603,
+            2530970
+          ],
+          [
+            56933,
+            2661585
+          ],
+          [
+            137017,
+            5832778
+          ],
+          [
+            22427,
+            1394284
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su24",
+      "file": "13_su24.webp",
+      "sha256": "86788026befd55ba03b38ae034b5d2006d94ecb11649f80951c1e13bf15928f5",
+      "geometry": {
+        "id": "su24",
+        "near": {
+          "hash": "7b0992181356eb2b1c70632635695f27256cffa125b157eaaabc76b53a8647bf",
+          "triangles": 11760,
+          "moved": 4927,
+          "protectedVertices": 399,
+          "maxShiftInPercentOfArtLength": 0.507
+        },
+        "far": {
+          "hash": "db2a5aa78e75aa1b6d83c8f70d39f821bac275b4ed729d5289e87c75edcc01b5",
+          "triangles": 672,
+          "moved": 274,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.473
+        }
+      },
+      "cost": {
+        "id": "su24",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su24",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          42,
+          43,
+          42,
+          43,
+          15,
+          16
+        ],
+        "diff": [
+          [
+            44943,
+            2271753
+          ],
+          [
+            38209,
+            1945123
+          ],
+          [
+            81664,
+            4598022
+          ],
+          [
+            16130,
+            792146
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "yak38",
+      "file": "14_yak38.webp",
+      "sha256": "66211e52fb144ec73f5776380d5acaf0f36a708d6cc8a17c33daff80f7d913c5",
+      "geometry": {
+        "id": "yak38",
+        "near": {
+          "hash": "22de53caddcb8069393ee75a5eb8eb0880a62cfd7106a1a33936c0492a06df7b",
+          "triangles": 11760,
+          "moved": 4889,
+          "protectedVertices": 418,
+          "maxShiftInPercentOfArtLength": 0.763
+        },
+        "far": {
+          "hash": "f8047828ac105800eb0c2f675f18a5b70336fba9e527d6e561aee6e778ca54f3",
+          "triangles": 672,
+          "moved": 277,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.763
+        }
+      },
+      "cost": {
+        "id": "yak38",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "yak38",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          39,
+          40,
+          39,
+          40,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            61778,
+            3844172
+          ],
+          [
+            50858,
+            3176540
+          ],
+          [
+            126069,
+            7066175
+          ],
+          [
+            21231,
+            1525735
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "su25",
+      "file": "15_su25.webp",
+      "sha256": "cb3884f837fe24fc4422fca64cf76153b504dd3098bbed0fb38458cc7fe2b836",
+      "geometry": {
+        "id": "su25",
+        "near": {
+          "hash": "0d851d9dd8602f1ee4df472305e47c25d79e640c7a1813ae8f6059bbfd159ca7",
+          "triangles": 11760,
+          "moved": 4883,
+          "protectedVertices": 418,
+          "maxShiftInPercentOfArtLength": 0.624
+        },
+        "far": {
+          "hash": "13b5990828d90c88f49aff622d0dafe76a3fce56dd3ae4079eed86202d6b3956",
+          "triangles": 672,
+          "moved": 275,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.607
+        }
+      },
+      "cost": {
+        "id": "su25",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "su25",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          17,
+          18
+        ],
+        "diff": [
+          [
+            29359,
+            1877378
+          ],
+          [
+            26582,
+            1557204
+          ],
+          [
+            112804,
+            6081806
+          ],
+          [
+            11701,
+            763517
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f86",
+      "file": "16_f86.webp",
+      "sha256": "eb4a20113950bfd8357655b8525d4c3b8ab431885ed8c3e8a78f9052b44fb71f",
+      "geometry": {
+        "id": "f86",
+        "near": {
+          "hash": "6b911bf5a9a121ff4459be9ae3824d75e3d1bd1e9817c2a840a5b94d193eaca7",
+          "triangles": 11648,
+          "moved": 4733,
+          "protectedVertices": 589,
+          "maxShiftInPercentOfArtLength": 0.537
+        },
+        "far": {
+          "hash": "81f468b0bb3cbd8d3ac81b799a683ba2aa0534017904117f7ac4ce210d7f9516",
+          "triangles": 640,
+          "moved": 264,
+          "protectedVertices": 59,
+          "maxShiftInPercentOfArtLength": 0.537
+        }
+      },
+      "cost": {
+        "id": "f86",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7808,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 304,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f86",
+        "detail": true,
+        "triangles": 11648,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          21,
+          22
+        ],
+        "diff": [
+          [
+            64192,
+            5083310
+          ],
+          [
+            88300,
+            6366306
+          ],
+          [
+            303143,
+            22259001
+          ],
+          [
+            27749,
+            2064828
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f100",
+      "file": "17_f100.webp",
+      "sha256": "2f9bff3561edd6209be86ac2f79fc7e38e57ea5bda6e61afecd621bab0b8a09d",
+      "geometry": {
+        "id": "f100",
+        "near": {
+          "hash": "90a41ed854225cde8149c811ba19112d35879e56bd072103a13cd1435faf0d81",
+          "triangles": 12038,
+          "moved": 5041,
+          "protectedVertices": 494,
+          "maxShiftInPercentOfArtLength": 0.827
+        },
+        "far": {
+          "hash": "c71b38cfd5f9c62b1ae99013bf75004a0b8fcaf310e4c30246f04accb8d80d3a",
+          "triangles": 718,
+          "moved": 277,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.823
+        }
+      },
+      "cost": {
+        "id": "f100",
+        "control": false,
+        "near": {
+          "additionalTriangles": 8198,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 382,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f100",
+        "detail": true,
+        "triangles": 12038,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          14,
+          15
+        ],
+        "diff": [
+          [
+            49600,
+            2822711
+          ],
+          [
+            59809,
+            2983659
+          ],
+          [
+            154771,
+            8626470
+          ],
+          [
+            24073,
+            1384374
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f101",
+      "file": "18_f101.webp",
+      "sha256": "c0b07c0920fe092b96adb5a2e86a7ded721419e6260350fbd993fa5f41277e6d",
+      "geometry": {
+        "id": "f101",
+        "near": {
+          "hash": "256e0ce382eec5895a8af24701095aad3e8a9c423dd392b15eb03b8ada48e5a4",
+          "triangles": 11760,
+          "moved": 4704,
+          "protectedVertices": 532,
+          "maxShiftInPercentOfArtLength": 0.473
+        },
+        "far": {
+          "hash": "a9315462d5cae210c088b02eb466be1e81481a025d0a2edbeeba629f13f93192",
+          "triangles": 672,
+          "moved": 261,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.473
+        }
+      },
+      "cost": {
+        "id": "f101",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f101",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          17,
+          18
+        ],
+        "diff": [
+          [
+            44103,
+            2459414
+          ],
+          [
+            44366,
+            2373661
+          ],
+          [
+            147387,
+            7675104
+          ],
+          [
+            17004,
+            991545
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f102",
+      "file": "19_f102.webp",
+      "sha256": "4753bd6f1f3c128c3f9a8e1debd883094ec23fe590386f0c993087f342ccc789",
+      "geometry": {
+        "id": "f102",
+        "near": {
+          "hash": "b685898fd1c0a7aeedff410a181371d5d9657a7981ca44379ddcc5291368c11a",
+          "triangles": 11760,
+          "moved": 4654,
+          "protectedVertices": 380,
+          "maxShiftInPercentOfArtLength": 0.449
+        },
+        "far": {
+          "hash": "6b547598871c8ac8d1de66d27f31e4a5c28f73d8d4f36e470390dd3f2db38545",
+          "triangles": 672,
+          "moved": 265,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.432
+        }
+      },
+      "cost": {
+        "id": "f102",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f102",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          34,
+          35,
+          34,
+          35,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            36496,
+            2284077
+          ],
+          [
+            34803,
+            2218457
+          ],
+          [
+            81312,
+            5152093
+          ],
+          [
+            14292,
+            976295
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f104",
+      "file": "20_f104.webp",
+      "sha256": "885e805f4710e92bb35848c574ab29b38f1a54558329863a3747d6dbaaf1436c",
+      "geometry": {
+        "id": "f104",
+        "near": {
+          "hash": "92894ff7e8e31a4e9fdf9ea1282b322dcaac1e21c97ce1ba10a79d2c83f40da8",
+          "triangles": 11704,
+          "moved": 4457,
+          "protectedVertices": 418,
+          "maxShiftInPercentOfArtLength": 0.286
+        },
+        "far": {
+          "hash": "920b8a2c8ccd9630e0e98ad86920971d62a79762345af98aca9882569c18dee5",
+          "triangles": 656,
+          "moved": 254,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.284
+        }
+      },
+      "cost": {
+        "id": "f104",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7832,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 308,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f104",
+        "detail": true,
+        "triangles": 11704,
+        "skin": true,
+        "calls": [
+          37,
+          38,
+          37,
+          38,
+          21,
+          22
+        ],
+        "diff": [
+          [
+            61090,
+            5028116
+          ],
+          [
+            46198,
+            3550271
+          ],
+          [
+            143506,
+            9545590
+          ],
+          [
+            17568,
+            1342925
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f105",
+      "file": "21_f105.webp",
+      "sha256": "33b3825e593d95b52b5c8d820d7d0a5f608fde98e218c393ff0ad62f0480670d",
+      "geometry": {
+        "id": "f105",
+        "near": {
+          "hash": "a111cdbdb4dce7309c026bdaed68e5f6d9d73e4273b24dce887ea78078754da1",
+          "triangles": 11760,
+          "moved": 4779,
+          "protectedVertices": 437,
+          "maxShiftInPercentOfArtLength": 0.666
+        },
+        "far": {
+          "hash": "3d2dfeed7594b6a143332609cf07309eeb383ff97221b3ec74422f482d37e4d2",
+          "triangles": 672,
+          "moved": 260,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.653
+        }
+      },
+      "cost": {
+        "id": "f105",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f105",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          14,
+          15
+        ],
+        "diff": [
+          [
+            56629,
+            2914605
+          ],
+          [
+            53433,
+            2828824
+          ],
+          [
+            171977,
+            8645576
+          ],
+          [
+            23635,
+            1600961
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f106",
+      "file": "22_f106.webp",
+      "sha256": "ff52c512d5fd3e70e9e1acb8c1230461e8bd8436a02be11c40dbbe9b9b227b7a",
+      "geometry": {
+        "id": "f106",
+        "near": {
+          "hash": "be8244323e310ca81cfe755195f69422e18ea043fcf8342e50a614893becc897",
+          "triangles": 11760,
+          "moved": 4907,
+          "protectedVertices": 361,
+          "maxShiftInPercentOfArtLength": 0.381
+        },
+        "far": {
+          "hash": "22a9dcae40541248cc5e65cb5cfb243f88b38d62b2f2313296a3273aad88b0dd",
+          "triangles": 672,
+          "moved": 276,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.361
+        }
+      },
+      "cost": {
+        "id": "f106",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f106",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          34,
+          35,
+          34,
+          35,
+          12,
+          13
+        ],
+        "diff": [
+          [
+            41587,
+            2345047
+          ],
+          [
+            34811,
+            1962079
+          ],
+          [
+            85953,
+            5030525
+          ],
+          [
+            15671,
+            901240
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f8",
+      "file": "23_f8.webp",
+      "sha256": "dbe4ee2dd61eb04a3c99945c713621cc6c1fb8d5bca44625f72692017a18f8f8",
+      "geometry": {
+        "id": "f8",
+        "near": {
+          "hash": "ac52201b5cdef9ef860b0b19ce35af561979514755c7ba1b0ab7ef481b183d18",
+          "triangles": 11760,
+          "moved": 4773,
+          "protectedVertices": 456,
+          "maxShiftInPercentOfArtLength": 0.969
+        },
+        "far": {
+          "hash": "795f04c1e76cd375502f2d78ab307e29caba162f18a442ce44e8eaae51acc1ce",
+          "triangles": 672,
+          "moved": 271,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.969
+        }
+      },
+      "cost": {
+        "id": "f8",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f8",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          14,
+          15
+        ],
+        "diff": [
+          [
+            45123,
+            2479232
+          ],
+          [
+            52029,
+            2743844
+          ],
+          [
+            132001,
+            6987098
+          ],
+          [
+            19045,
+            1109410
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "a4",
+      "file": "24_a4.webp",
+      "sha256": "89eb54a42beed1fe3e9d99966b36d79f76a39f475590d28569a8aff90a103888",
+      "geometry": {
+        "id": "a4",
+        "near": {
+          "hash": "ad299704ddd7a7dfaec7cb0a7397d0f684f8425f61018b63ae48a8d2788def81",
+          "triangles": 11760,
+          "moved": 4752,
+          "protectedVertices": 494,
+          "maxShiftInPercentOfArtLength": 1.716
+        },
+        "far": {
+          "hash": "4875d7d84968e8ffba6c15339854e140ee0083e359af4669dbb0821511fff929",
+          "triangles": 672,
+          "moved": 269,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 1.62
+        }
+      },
+      "cost": {
+        "id": "a4",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "a4",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          15,
+          16
+        ],
+        "diff": [
+          [
+            41554,
+            2669789
+          ],
+          [
+            55872,
+            3449491
+          ],
+          [
+            117755,
+            6636151
+          ],
+          [
+            24827,
+            1537507
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "a6",
+      "file": "25_a6.webp",
+      "sha256": "cd424074453237882f25339080310f6ac294008eb6858189609d652f4b869fc2",
+      "geometry": {
+        "id": "a6",
+        "near": {
+          "hash": "1e0afe805380c0338257dd6433e839b66a85382aba1460973da0b6b9fc694d34",
+          "triangles": 11760,
+          "moved": 4771,
+          "protectedVertices": 532,
+          "maxShiftInPercentOfArtLength": 0.598
+        },
+        "far": {
+          "hash": "7b28534320da9534e7d3136c477e17c362431566b9203db887e5b170265cfa96",
+          "triangles": 672,
+          "moved": 258,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.585
+        }
+      },
+      "cost": {
+        "id": "a6",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "a6",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          16,
+          17
+        ],
+        "diff": [
+          [
+            50466,
+            2920619
+          ],
+          [
+            44045,
+            2565053
+          ],
+          [
+            104615,
+            6812713
+          ],
+          [
+            18565,
+            1337113
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "a7",
+      "file": "26_a7.webp",
+      "sha256": "8ac7df8094ccf5165b9891809112efddf0c21a413551ecac492adbfa6f1d3586",
+      "geometry": {
+        "id": "a7",
+        "near": {
+          "hash": "0d4093b9428b41ecd10a5b5107cb9170b6b0ab35fcb9fa958ba741b9c8be9de3",
+          "triangles": 11760,
+          "moved": 4756,
+          "protectedVertices": 475,
+          "maxShiftInPercentOfArtLength": 0.991
+        },
+        "far": {
+          "hash": "5d8c0318f24069c77852ff8715ea58c56617d36a332d9e16767508a9e8db3c91",
+          "triangles": 672,
+          "moved": 267,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.992
+        }
+      },
+      "cost": {
+        "id": "a7",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "a7",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          36,
+          37,
+          36,
+          37,
+          15,
+          16
+        ],
+        "diff": [
+          [
+            49507,
+            2780458
+          ],
+          [
+            64015,
+            3448789
+          ],
+          [
+            190544,
+            10360080
+          ],
+          [
+            24696,
+            1479814
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f111",
+      "file": "27_f111.webp",
+      "sha256": "e082d94f94a5f5c6f0702c98e57bd637324deba663fea30bac84ae6de8607504",
+      "geometry": {
+        "id": "f111",
+        "near": {
+          "hash": "404daf15b91ae63623ab058186a1f4fa0aca9a344c01ba4c20b616a5c26bbcee",
+          "triangles": 11760,
+          "moved": 4946,
+          "protectedVertices": 399,
+          "maxShiftInPercentOfArtLength": 0.517
+        },
+        "far": {
+          "hash": "dcaf839f66ea7d746b0f0cb24d14fd3563c04bca8b7550b38a02f86824b90a28",
+          "triangles": 672,
+          "moved": 278,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.486
+        }
+      },
+      "cost": {
+        "id": "f111",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f111",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          42,
+          43,
+          42,
+          43,
+          17,
+          18
+        ],
+        "diff": [
+          [
+            51533,
+            2639239
+          ],
+          [
+            45371,
+            2372189
+          ],
+          [
+            153183,
+            7043486
+          ],
+          [
+            19678,
+            1262222
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "yf12",
+      "file": "28_yf12.webp",
+      "sha256": "9e695af785e37fe8fe5ad9af07ecabc4415e53b522e774c67484317287a96402",
+      "geometry": {
+        "id": "yf12",
+        "near": {
+          "hash": "0c30e8fea1b62bd7772380d190a44434915590465a12feb5fca8e8194d543b43",
+          "triangles": 11760,
+          "moved": 4824,
+          "protectedVertices": 380,
+          "maxShiftInPercentOfArtLength": 0.329
+        },
+        "far": {
+          "hash": "c091b3522bf514aa1ef75e0503300a494fdc2974b316b978d4f1efea21bdd09e",
+          "triangles": 672,
+          "moved": 270,
+          "protectedVertices": 49,
+          "maxShiftInPercentOfArtLength": 0.328
+        }
+      },
+      "cost": {
+        "id": "yf12",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "yf12",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          44,
+          45,
+          44,
+          45,
+          14,
+          15
+        ],
+        "diff": [
+          [
+            37617,
+            2655102
+          ],
+          [
+            13778,
+            932262
+          ],
+          [
+            73524,
+            3802203
+          ],
+          [
+            10075,
+            618118
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "f20",
+      "file": "29_f20.webp",
+      "sha256": "13b00adb4cd0a7030c7c0e9075b0895f1e1d050bd083c0fcc19a84c5e1647a10",
+      "geometry": {
+        "id": "f20",
+        "near": {
+          "hash": "2f15fb5a80b87beffa0affa37b37d1654696e4ec2b0eb1f03659d627fa976fc5",
+          "triangles": 11760,
+          "moved": 4612,
+          "protectedVertices": 494,
+          "maxShiftInPercentOfArtLength": 0.505
+        },
+        "far": {
+          "hash": "c07d857829e7b5f9c8e29dec82a789eb7e3c751252622c3e357ddd13deaf391e",
+          "triangles": 672,
+          "moved": 261,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.503
+        }
+      },
+      "cost": {
+        "id": "f20",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "f20",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          38,
+          39,
+          38,
+          39,
+          18,
+          19
+        ],
+        "diff": [
+          [
+            55156,
+            3741262
+          ],
+          [
+            45806,
+            2942082
+          ],
+          [
+            135538,
+            7057813
+          ],
+          [
+            18881,
+            1317492
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "yf23",
+      "file": "30_yf23.webp",
+      "sha256": "9a721aa25d619cd1b76aa8e101bd78800ccb821eb9a0925535aa62ba391dcb13",
+      "geometry": {
+        "id": "yf23",
+        "near": {
+          "hash": "a48c535d1ba6cbe89b3a543c79b621be94dc1f9f70671c03414b44cd03d00271",
+          "triangles": 11760,
+          "moved": 4709,
+          "protectedVertices": 532,
+          "maxShiftInPercentOfArtLength": 0.299
+        },
+        "far": {
+          "hash": "40aebfe60c665a04651ab7ff7b797c1659832a3f9c28a806ca54e9acc10b8b9b",
+          "triangles": 672,
+          "moved": 262,
+          "protectedVertices": 54,
+          "maxShiftInPercentOfArtLength": 0.298
+        }
+      },
+      "cost": {
+        "id": "yf23",
+        "control": false,
+        "near": {
+          "additionalTriangles": 7856,
+          "additionalMeshes": 1
+        },
+        "far": {
+          "additionalTriangles": 312,
+          "additionalMeshes": 1
+        }
+      },
+      "render": {
+        "id": "yf23",
+        "detail": true,
+        "triangles": 11760,
+        "skin": true,
+        "calls": [
+          37,
+          38,
+          37,
+          38,
+          14,
+          15
+        ],
+        "diff": [
+          [
+            32937,
+            1428503
+          ],
+          [
+            20986,
+            982401
+          ],
+          [
+            76644,
+            3030308
+          ],
+          [
+            14128,
+            694466
+          ]
+        ],
+        "webgl": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

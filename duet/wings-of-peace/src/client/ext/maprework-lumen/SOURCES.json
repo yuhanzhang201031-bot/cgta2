@@ -1,0 +1,529 @@
+{
+  "base": {
+    "name": "Wings-of-Peace-Merged-Source.zip",
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "readOnly": {
+      "src/client/render/big/scenery.ts": "c701a1d1d0b942368f9b472e1a0240e06d80d6cd6effcefaaca1472abd366ee2",
+      "src/client/render/big/terrain.ts": "4cf85cf9fb858169c2a309dc93cbcac8a5ddf85f6839c4c4fc5e2624b449429c",
+      "src/shared/big/format.ts": "34aefbb164cb50b58cafb3bf2918e97b051fb869302f7a282bca030c92da9cb7",
+      "package.json": "50d2a92ba670856bebc34b93c71df9cdf57ca5f9d26bc8d5dffe309f4ba253ff"
+    },
+    "id": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+    "version": 0
+  },
+  "three": {
+    "source": "https://registry.npmjs.org/three/-/three-0.160.1.tgz",
+    "commit": "02d4c5aa091ea8b6137db5bf1ad38819308246e3",
+    "version": "0.160.1",
+    "tarball_sha256": "d462f9bb4a53d0a75f5ebba49ec1c69847f166cd1bd6cbfdd98ce0b5b7988609",
+    "integrity": "sha512-Bgl2wPJypDOZ1stAxwfWAcJ0WQf7QzlptsxkjYiURPz+n5k4RBDLsq+6f9Y75TYxn6aHLcWz+JNmwTOXWrQTBQ==",
+    "embedded_three.min.js_sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+    "license": "MIT",
+    "copyright": "2010–2023 three.js authors"
+  },
+  "polyhaven": [
+    {
+      "asset": "modular_urban_apartments_facade",
+      "title": "Modular Urban Apartments Facade",
+      "author": {
+        "James Ray Cock": "All"
+      },
+      "page": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/modular_urban_apartments_facade",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。平面灰泥墙按原开孔轮廓重组三角形。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_1k.gltf",
+          "originalBytes": 270799,
+          "md5": "81f4252c7816d0e93149c1ca814134ff",
+          "sha256": "1a5a17dffd27fb9e1236dea7e51c4e0393a9d88ed0885a0621e67a37f80b27eb"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_urban_apartments_facade/modular_urban_apartments_facade.bin",
+          "originalBytes": 8168772,
+          "md5": "e54b1de59041da0f44db64efb8bda8f6",
+          "sha256": "f041e71b6bd31864f20dd64d3a82519454a603c300686161e0349ff44f838bf2"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_objects_diff_1k.jpg",
+          "originalBytes": 576336,
+          "md5": "f37a2e4d64b5d31e35c95b96f1346472",
+          "sha256": "038083f96e63d92e6a30685f1a7f5b5b01a6448118dfecd6ed364d31088db7df"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_trim_01_diff_1k.jpg",
+          "originalBytes": 553769,
+          "md5": "065bcc1f7e4e9bb0cd79573f7cd6b5f3",
+          "sha256": "62510c9e167363da1ff101b03d0c7705c74cb0e20bb02fc7bc0596f9da26ac8c"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_trim_02_diff_1k.jpg",
+          "originalBytes": 499399,
+          "md5": "6541ee4a6a9877338a54e70834ee620e",
+          "sha256": "10097392fa107eb3723fff229f1f9522dedd2f91e4bdc3eaac884325d42ddf8e"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_plaster_diff_1k.jpg",
+          "originalBytes": 519200,
+          "md5": "04dc48f9569357117f07dcd811dffe99",
+          "sha256": "aac6cb79d9a3f73ad360077a439e1b81b1e919d6ace658a27225b20858bcad3c"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_urban_apartments_facade/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg",
+          "originalBytes": 1003277,
+          "md5": "17cd57b1af85612484e1d5c04f3ae98c",
+          "sha256": "79cebca9b98dcb62efc5474a2d236c98a34b7260b58a65db24e501acf60de66c"
+        }
+      ],
+      "nodes": [
+        "door_centered_small_01",
+        "door_centered_large_01",
+        "door_window_small_01",
+        "cornice_standard_standard_01",
+        "crown_standard_standard_01",
+        "dado_door_centered_large_01",
+        "dado_door_centered_small_01",
+        "dado_door_window_small_01",
+        "dado_standard_standard_01",
+        "wall_door_centered_large_01",
+        "wall_window_centered_large_01",
+        "wall_window_centered_double_01",
+        "wall_door_centered_small_01",
+        "wall_window_centered_small_01",
+        "wall_door_window_small_01",
+        "window_centered_large_01",
+        "window_centered_double_01",
+        "window_centered_small_01"
+      ]
+    },
+    {
+      "asset": "modular_factory_facade",
+      "title": "Modular Factory Facade",
+      "author": {
+        "James Ray Cock": "All"
+      },
+      "page": "https://polyhaven.com/a/modular_factory_facade",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/modular_factory_facade",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_factory_facade/modular_factory_facade_1k.gltf",
+          "originalBytes": 372666,
+          "md5": "0633b294fcc02eac73cfd7be32ab5dce",
+          "sha256": "41ff58b722f9cb3e9db8bcacae3163946603ae99a1d42bb6f9045d7c4ec0f179"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade.bin",
+          "originalBytes": 6269260,
+          "md5": "225eee006759007851584344b0b22847",
+          "sha256": "12702fb065a838695e0621e1aac3947af92d32c439fb965c8b0563ad691fed70"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_trim_01_diff_1k.jpg",
+          "originalBytes": 617348,
+          "md5": "c7a15377b393f037443e3d7887a29774",
+          "sha256": "beff49832938c5493a4b5bbb82eeabd138c29c6523e5228e006f702859bbc87f"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_windows_diff_1k.jpg",
+          "originalBytes": 619613,
+          "md5": "6017facba3275e6d0903fea05834f9df",
+          "sha256": "d361dacbd23095dacf1d82eb5a509a305c44b007f8adfb221dc2e5efe56180e0"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_garage_diff_1k.jpg",
+          "originalBytes": 588149,
+          "md5": "792087136344341d1f7e9d84ea7c7ed4",
+          "sha256": "d1cf6239c7364900b02279600937a4c9bf0a21d315efabf18f16d5637020e39f"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_brick_diff_1k.jpg",
+          "originalBytes": 1115986,
+          "md5": "4feceecc0de80a7a918da3d978a3ce43",
+          "sha256": "852b01c61efc07fd8e60e59767657ef51112bf65f5eaf184f02c27ea5170582d"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_brick_nor_gl_1k.jpg",
+          "originalBytes": 1052229,
+          "md5": "83e7a81d1c675db96b7cdfb2d0ff7cfe",
+          "sha256": "1168796e949c5ce3957142e86bce1d09531466aaea90dc46cbc3f3225cbdd78e"
+        }
+      ],
+      "nodes": [
+        "cornice02_standard_standard_01",
+        "window_tall_large_01",
+        "window_centered_large_01",
+        "dado_standard_standard_01",
+        "dado_garage_centered_01",
+        "crown_standard_standard_01",
+        "wall_window_centered_large_01",
+        "wall_window_tall_large_01",
+        "wall_door_garage_centered_01",
+        "door_garage_centered_01"
+      ]
+    },
+    {
+      "asset": "outdoor_table_chair_set_01",
+      "title": "Outdoor Table Chair Set 01",
+      "author": {
+        "James Ray Cock": "All"
+      },
+      "page": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/outdoor_table_chair_set_01",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.gltf",
+          "originalBytes": 6826,
+          "md5": "e5f81fc86b52135f5a5897a51b859b07",
+          "sha256": "1b718deb56a9f07b260a5f95926fb7caa5fd27918cacca283414c840e46415f2"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/outdoor_table_chair_set_01/outdoor_table_chair_set_01.bin",
+          "originalBytes": 456856,
+          "md5": "8596ca40855bc417ac5248a54bd85990",
+          "sha256": "d62458c79c6c902d1195bff875e42bf7579c6b309c6b96f9cd7543af43170220"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_chair_diff_1k.jpg",
+          "originalBytes": 155372,
+          "md5": "cb6d4004ad957a6b89aabe4c8dddd6fd",
+          "sha256": "60ed02a2c36098069235ad82937b2602e8940346f1d6a75c6386e78e03dbacb3"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/outdoor_table_chair_set_01/outdoor_table_chair_set_01_table_diff_1k.jpg",
+          "originalBytes": 151897,
+          "md5": "afd8871dffcad88170a27b5fce6e3c7d",
+          "sha256": "7743a55a3a646ebdd9969e72594cb8b94e318d38956f2172a5e6934609a68bf4"
+        }
+      ],
+      "nodes": [
+        "outdoor_table_chair_set_01_chair_01",
+        "outdoor_table_chair_set_01_table",
+        "outdoor_table_chair_set_01_chair_02"
+      ]
+    },
+    {
+      "asset": "painted_wooden_bench",
+      "title": "Painted Wooden Bench",
+      "author": {
+        "Kirill Sannikov": "All"
+      },
+      "page": "https://polyhaven.com/a/painted_wooden_bench",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/painted_wooden_bench",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+          "originalBytes": 2835,
+          "md5": "784a49250144aa5299a93c1f3b6968d7",
+          "sha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+          "originalBytes": 25444,
+          "md5": "ed331b50f955852f007313c1a75c2e2d",
+          "sha256": "5799bcb20924105cccd6424de8cdb8e67eb57fddc19c395befeac634a7b2e013"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+          "originalBytes": 545216,
+          "md5": "60c7d0f34f52b1003345d318e35f468d",
+          "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c"
+        }
+      ],
+      "nodes": [
+        "painted_wooden_bench"
+      ]
+    },
+    {
+      "asset": "planter_box_03",
+      "title": "Planter Box 03",
+      "author": {
+        "James Ray Cock": "All"
+      },
+      "page": "https://polyhaven.com/a/planter_box_03",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/planter_box_03",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/planter_box_03/planter_box_03_1k.gltf",
+          "originalBytes": 2790,
+          "md5": "c95c3eae7e3c3fb91c4261287571f384",
+          "sha256": "56a1a36abdfcbdec20e379392c0c3d5d9ba0fff1003cf8f3858fdb58ef9ba9e5"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/planter_box_03/planter_box_03.bin",
+          "originalBytes": 420144,
+          "md5": "e039dd4123eb4d991f10a6716e4a678a",
+          "sha256": "ef816549229850ba3015ca8df20c8df6a076c594575d4dc4d952e71e518fd70d"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_03/planter_box_03_diff_1k.jpg",
+          "originalBytes": 643298,
+          "md5": "90cf87584d2d2d0cfa9ecd4d1c729ab6",
+          "sha256": "0cb9ed4e292860bce7f1fcb65820f8292d331d5b654ac09904028c149b5bb4a0"
+        }
+      ],
+      "nodes": [
+        "planter_box_03"
+      ]
+    },
+    {
+      "asset": "street_lamp_02",
+      "title": "Street Lamp 02",
+      "author": {
+        "Josh Dean": "All"
+      },
+      "page": "https://polyhaven.com/a/street_lamp_02",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/street_lamp_02",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/street_lamp_02/street_lamp_02_1k.gltf",
+          "originalBytes": 6429,
+          "md5": "94023fbd7e6392d9276d91ca36c00144",
+          "sha256": "3a8a42486c5dc4538a8b44aeeef502c64a1c9d0d42fa5610e37886c355337ff8"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/street_lamp_02/street_lamp_02.bin",
+          "originalBytes": 530092,
+          "md5": "5c89269a65d65cdb33d018012f003ef7",
+          "sha256": "e544c04855dcf728ff2724f691f6784690b8ba3ac323a9a332e56b271ffe1d7c"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/street_lamp_02/street_lamp_02_diff_1k.jpg",
+          "originalBytes": 303714,
+          "md5": "381097a4c700b86b1c8f7e0d115b1a0a",
+          "sha256": "19882567313dd43fef60f9fa41a4c55f81a957f9fee539e931fc36a32e386b6c"
+        }
+      ],
+      "nodes": [
+        "street_lamp_02"
+      ]
+    },
+    {
+      "asset": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "author": {
+        "James Ray Cock": "All"
+      },
+      "page": "https://polyhaven.com/a/wooden_crate_01",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/wooden_crate_01",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_01/wooden_crate_01_1k.gltf",
+          "originalBytes": 5612,
+          "md5": "33df4d2ae00186d4b64e878466c9e22e",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_01/wooden_crate_01.bin",
+          "originalBytes": 189408,
+          "md5": "8318f76b0c24b5538ce23051dbcb79a0",
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_diff_1k.jpg",
+          "originalBytes": 711292,
+          "md5": "266e0462d06e77c5745f66e89820544f",
+          "sha256": "16653f4abaf4c1d9bca94bde3bd8c54d0ea9a5298d1648abcf57de1f7ecc34cc"
+        }
+      ],
+      "nodes": [
+        "wooden_crate_01_lid",
+        "wooden_crate_01",
+        "wooden_crate_01_latch"
+      ]
+    },
+    {
+      "asset": "industrial_storage_cart",
+      "title": "Industrial Storage Cart",
+      "author": {
+        "Jule Bielitz": "All"
+      },
+      "page": "https://polyhaven.com/a/industrial_storage_cart",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/industrial_storage_cart",
+      "usage": "1K glTF · 保留所选节点和 UV，合批实例化，贴图转 WebP。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_storage_cart/industrial_storage_cart_1k.gltf",
+          "originalBytes": 2878,
+          "md5": "00a94d9dff97c2c18c7c37764f812d6c",
+          "sha256": "f420b66b2e56513542b9598f038eb5f5ce120746735997807e58552049884043"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_storage_cart/industrial_storage_cart.bin",
+          "originalBytes": 664580,
+          "md5": "22c80526ee820188a193b4ea0b91fc2f",
+          "sha256": "ae46bc3aceda8234515054b3b4595db14e7eb72148100b5c2cafe1de7393410c"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_diff_1k.jpg",
+          "originalBytes": 553691,
+          "md5": "ed9ac3076458572e50418a76b8742e9f",
+          "sha256": "7e779d7f7385307ebb332aec41bafff10c21972aaf92382f30cacb16957e7d37"
+        }
+      ],
+      "nodes": [
+        "industrial_storage_cart"
+      ]
+    },
+    {
+      "asset": "asphalt_02",
+      "title": "Asphalt 02",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/asphalt_02",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+          "originalBytes": 731707,
+          "md5": "fa19772d4817754c3efab708c651f5a8",
+          "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+          "originalBytes": 1240122,
+          "md5": "338da8de636ea36133170578cac82e8e",
+          "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+        }
+      ]
+    },
+    {
+      "asset": "clay_roof_tiles_02",
+      "title": "Clay Roof Tiles 02",
+      "author": {
+        "Amal Kumar": "All"
+      },
+      "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/clay_roof_tiles_02",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+          "originalBytes": 903929,
+          "md5": "43c45fa3ac4c68ffb28aa813cec32608",
+          "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25"
+        }
+      ]
+    },
+    {
+      "asset": "cobblestone_floor_08",
+      "title": "Cobblestone Floor 08",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/cobblestone_floor_08",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/cobblestone_floor_08",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_diff_1k.jpg",
+          "originalBytes": 585727,
+          "md5": "bb640125356d18e3ad8515b9d5bfccef",
+          "sha256": "ec131f7a99a1e7f9df25d4725609c55a6dad1df487630685e9a66ecbf41ec33a"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_08/cobblestone_floor_08_nor_gl_1k.jpg",
+          "originalBytes": 1002410,
+          "md5": "7a90780c7c49a1307e928d4d32c4773c",
+          "sha256": "26bfff70b266a4e86983814c7e56a9b48daf93cd34dcdc16a5db13e4fabcfbb6"
+        }
+      ]
+    },
+    {
+      "asset": "concrete_pavement",
+      "title": "Concrete Pavement",
+      "author": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/concrete_pavement",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/concrete_pavement",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg",
+          "originalBytes": 926197,
+          "md5": "b7a0d071a3406d55a1c3e9a73a06df03",
+          "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4"
+        },
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_nor_gl_1k.jpg",
+          "originalBytes": 1184345,
+          "md5": "025a1d4e910cf3e5b3d63ada43a791d8",
+          "sha256": "a5009e409ff0f7b2d19e1316fe5e2b2b4f28e4a6b79990a664be69d4e8a0e690"
+        }
+      ]
+    },
+    {
+      "asset": "concrete_wall_004",
+      "title": "Concrete Wall 004",
+      "author": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "Photography"
+      },
+      "page": "https://polyhaven.com/a/concrete_wall_004",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/concrete_wall_004",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_diff_1k.jpg",
+          "originalBytes": 531968,
+          "md5": "49abd471d18a8526908d8ac9176278d8",
+          "sha256": "446261c8d9ae49e5ca9858fe590a71a53cbd3c3b5fcf54f6adcc5c14a649c14f"
+        }
+      ]
+    },
+    {
+      "asset": "aerial_grass_rock",
+      "title": "Aerial Grass Rock",
+      "author": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/aerial_grass_rock",
+      "license": "CC0-1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "api": "https://api.polyhaven.com/files/aerial_grass_rock",
+      "usage": "原生 1K 纹理转 WebP，城市道路、铺装、屋面或坡地重复贴图。",
+      "files": [
+        {
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+          "originalBytes": 666655,
+          "md5": "e920ce36afd0abff000b8366d3d768d3",
+          "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"
+        }
+      ]
+    }
+  ]
+}

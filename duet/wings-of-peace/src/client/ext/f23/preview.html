@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103343">
+<link rel="icon" href="data:,">
+<title>和平之翼 · F23 海上图鉴</title>
+<style>
+:root{color-scheme:dark;font:14px/1.4 'Noto Sans CJK SC',sans-serif;background:#123d4b;color:#f6f5ed}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden}
+canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%}
+canvas:active{cursor:grabbing}
+header,footer{position:absolute;inset:0;pointer-events:none;padding:clamp(20px,3.5vw,70px);
+  background:linear-gradient(#061f3392,transparent 30%,transparent 65%,#031723d9)}
+footer{top:auto;background:none;display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,.tools{pointer-events:auto;display:flex;gap:8px;align-items:center}
+.brand,small,#stat,aside,.english{font:600 12px/1.2 'DejaVu Sans Mono',monospace;letter-spacing:.14em}
+.brand{display:flex;gap:12px;align-items:center;letter-spacing:.18em}
+.brand svg{width:40px;fill:#ffca77}
+.brand i{display:block;width:1px;height:15px;background:#f7faf7a1;margin:0 2px}
+h1{font-size:clamp(33px,3.2vw,68px);line-height:1.18;letter-spacing:.045em;margin:.45em 0 .28em}
+.english{font-weight:400;display:flex;gap:18px;align-items:center;text-transform:uppercase;color:#cff3f7}
+.english b{font-size:13px;letter-spacing:.19em;color:#ffce85}
+aside{position:absolute;right:3.5vw;top:3.5vw;text-align:right}
+aside strong{display:block;font-size:clamp(24px,2.4vw,42px);letter-spacing:0}
+aside small{font-size:11px;color:#b7d7df}
+button{font:inherit;border:1px solid #e4fcf952;background:#092b39ab;border-radius:5px;padding:12px 16px;color:#f3f6ef;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#faf6e9;border-color:#faf6e9;color:#092a38;font-weight:700}
+button:hover{border-color:white}
+button:focus-visible{outline:3px solid #fbb46e}
+button span{margin-right:10px;opacity:.77;font:12px 'DejaVu Sans Mono',monospace}
+#stat{margin-bottom:14px;letter-spacing:.09em;color:#cee7ec;font-size:11px}
+.tools{justify-content:right;flex-wrap:wrap}
+.tools button{padding:9px 13px;font-size:13px}
+.tools i{display:block;width:1px;height:20px;background:#fff5;margin:0 6px}
+#hint{font-size:12px;color:#d8e9ee;letter-spacing:.07em;text-align:right;margin-bottom:13px}
+body.clean>header,body.clean>footer{display:none}
+[role=alert]{position:absolute;top:46%;text-align:center;width:100%}
+@media(max-width:900px){footer{justify-content:center}#stat,#hint{display:none}nav,.tools{gap:5px;justify-content:center}
+button,.tools button{padding:9px 10px;font-size:12px}button span{display:none}.tools i{margin:0}
+footer{padding:16px 6px}aside{top:24px;right:18px}.brand{font-size:10px;gap:7px}.english{font-size:10px}.brand svg{width:25px}}
+@media(max-height:520px){header{padding:12px 19px}.brand,aside,#hint,.english{display:none}
+h1{margin:0;font-size:23px}footer{padding:8px 6px;gap:6px}button,.tools button{padding:6px 9px}}
+</style>
+<canvas id="stage" aria-label="可拖动旋转和缩放的舰船模型"></canvas>
+<header>
+  <div class="brand"><svg viewBox="0 0 50 24"><path d="M0 0L25 24 50 0 30 7 25 19 20 7ZM4 10L19 21 13 14ZM46 10L31 21 37 14Z"/></svg>和平之翼<i></i>F23 &nbsp; / &nbsp; 海上图鉴</div>
+  <h1 id="title"></h1><div class="english"><b id="kind"></b><span id="english"></span></div>
+  <aside><strong id="num"></strong><small>OF 03</small></aside>
+</header>
+<footer>
+  <div><div id="stat"></div><nav id="ships" aria-label="舰船选择"></nav></div>
+  <div><div id="hint">拖动旋转 &nbsp; · &nbsp; 滚轮缩放 &nbsp; · &nbsp; 双击复位</div>
+  <div class="tools" aria-label="视角及细节">
+    <button data-view="bow">斜视</button><button data-view="side">侧视</button>
+    <button data-view="plan">俯视</button><button data-view="stern">舰尾</button>
+    <i></i><button data-level="near">近景</button><button data-level="far">远景</button>
+  </div></div>
+</footer>
+<div role="alert" hidden></div>
+<script type="module" src="./studio.mjs"></script>
+</html>

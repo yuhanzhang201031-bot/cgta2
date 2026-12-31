@@ -1,0 +1,54 @@
+{
+  "node": "v24.24.0",
+  "three": "186",
+  "results": [
+    {
+      "id": "f23-gorshkov",
+      "near": {
+        "triangles": 6945,
+        "meshes": 3,
+        "sha256": "5f7d7b6da5e791dbf35c08ec455e128e0285ae0a57bee8b3e77290b52addc3ac"
+      },
+      "far": {
+        "triangles": 628,
+        "meshes": 1,
+        "sha256": "a74f28a3e89e09cb54db602aabed6893efcc495d697223b38273de528640dc5a"
+      },
+      "sideOverlapPct": 98.24,
+      "planOverlapPct": 98.61,
+      "removedPct": 90.96
+    },
+    {
+      "id": "f23-kuznetsov",
+      "near": {
+        "triangles": 12021,
+        "meshes": 3,
+        "sha256": "e2c5a6119bfb0c5e313c9bf20fa49f05c3a68b8119f28fbd289d02e0e6de34f0"
+      },
+      "far": {
+        "triangles": 820,
+        "meshes": 1,
+        "sha256": "aef889014fff27fee788592e36c0461699bcd18c2e980497f32dc5b6c440f6c2"
+      },
+      "sideOverlapPct": 99.43,
+      "planOverlapPct": 99.1,
+      "removedPct": 93.18
+    },
+    {
+      "id": "f23-slava",
+      "near": {
+        "triangles": 9257,
+        "meshes": 3,
+        "sha256": "bda6aff97bff9cf5a31f44eb70c75fac60c21ecd2e146c534ae0a54f40664111"
+      },
+      "far": {
+        "triangles": 1124,
+        "meshes": 1,
+        "sha256": "79a45eec9541a446400cb14e686404651d90407ffd3462c764e1501d93f213f4"
+      },
+      "sideOverlapPct": 97.41,
+      "planOverlapPct": 98.69,
+      "removedPct": 87.86
+    }
+  ]
+}

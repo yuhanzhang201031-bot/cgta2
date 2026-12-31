@@ -1,0 +1,392 @@
+diff --git a/src/client/airLock.ts b/src/client/airLock.ts
+new file mode 100644
+index 0000000..d6b84e2
+--- /dev/null
++++ b/src/client/airLock.ts
+@@ -0,0 +1,63 @@
++// 客户端的空战锁定：谁能选作目标、选哪个、弹舱机型怎么切武器、屏幕上那几句最少的提示。
++// 判断都用服务器发来的雷达数据（me.rdr），规则和服务器是同一份（shared/radar.ts、shared/aamSpecs.ts）。
++// 雷达屏的样子不在这里，由 radarScope.ts 画。
++import type { MissileSpec } from '../shared/missiles';
++import type { Slot, VehicleDef } from '../shared/vehicles';
++import { airframe } from '../shared/armory';
++import { aamFor } from '../shared/aamSpecs';
++import { RadarContact, RadarView, decodeRadar } from '../shared/radarWire';
++import { HISTORY_BY_ID } from '../shared/data/airHistory';
++import { t } from './i18n';
++
++let last: any, view: RadarView | null = null;
++/** 每个快照只解一次 */
++export function radarView(me: any): RadarView | null { if (me !== last) { last = me; view = decodeRadar(me); } return view; }
++export const contactOf = (me: any, id: number): RadarContact | undefined => radarView(me)?.contacts.find((c) => c.id === id);
++
++/** 用空空导弹时能选多远、偏机头多少（弧度）的目标。雷达弹看自己的雷达，红外弹看导引头。 */
++export function aamGate(me: any, spec: MissileSpec, half: number): { range: number; cone: number } {
++  const sp = aamFor(spec, half);
++  if (sp.guidance === 'ir') return { range: Math.min(sp.range, sp.aam!.seeker) * 1.05, cone: sp.aam!.look };
++  const v = radarView(me);
++  return v?.fitted ? { range: v.rangeM * 2.2, cone: (v.halfAzDeg * Math.PI) / 180 } : { range: 0, cone: 0 };
++}
++/** 雷达弹的目标一定要在雷达里（断了以后服务器还会记 3 秒） */
++export const aamSees = (me: any, spec: MissileSpec, id: number) => spec.guidance === 'ir' || !!contactOf(me, id);
++/** 自动选目标时先不换：正在锁、已经锁住，或者有自己的导弹靠它照射 */
++export function holdLock(me: any, spec: MissileSpec | null, id: number): boolean {
++  const v = radarView(me);
++  if (!v || !spec?.aam || spec.guidance === 'ir') return false;
++  return v.missiles.some((m) => m.target === id && (m.state === 1 || m.state === 2)) || !!v.contacts.find((c) => c.id === id && c.state >= 2 && Math.abs(c.azDeg) < 35 && Math.abs(c.elDeg) < 35);
++}
++
++/** 主武器藏在弹舱里的飞机：平时关着舱门，选了导弹才开 */
++export const bayJet = (def: VehicleDef | null | undefined, look?: string) => !!def && (!!airframe(def).bay || !!HISTORY_BY_ID[look ?? '']?.rcs.bayOpen);
++/** 机炮选着的时候也让雷达盯住目标：用第一种雷达弹（没有就第一种空空弹）来选 */
++export function standbyAam(weapons: Slot[]): MissileSpec | null {
++  const all = weapons.filter((w): w is Extract<Slot, { kind: 'missile' }> => w.kind === 'missile' && !!w.missile.aam);
++  return (all.find((w) => w.missile.guidance === 'radar') ?? all[0])?.missile ?? null;
++}
++
++/** 屏幕中间那一两句：速度不够点不着火、自己的导弹还要不要照射。name 把弹种 id 变成名字。 */
++export function radarHints(me: any, name: (id: string) => string, max: number): { text: string; bad: boolean }[] {
++  const v = radarView(me), out: { text: string; bad: boolean }[] = [];
++  if (!v) return out;
++  if (v.weapon && !v.weapon.ignites) out.push({ text: t('rdrs.slow', { m: v.weapon.igniteMach.toFixed(2) }), bad: true });
++  const rank = [3, 1, 0, 2, 4];
++  for (const m of [...v.missiles].sort((a, b) => rank[a.state] - rank[b.state] || (a.etaS ?? 99) - (b.etaS ?? 99))) {
++    if (out.length >= max) break;
++    const w = name(m.spec), s = Math.max(0, Math.ceil(m.state === 1 ? m.supportS : m.etaS ?? 0));
++    if (m.state === 2) out.push({ text: t('rdrs.cut', { w }), bad: true });
++    else if (m.state === 1) out.push({ text: t(m.etaS !== null && Math.abs(m.supportS - m.etaS) < 0.06 ? 'rdrs.supHit' : 'rdrs.sup', { w, s }), bad: false });
++    else if (m.state === 3) out.push({ text: t('rdrs.self', { w, s }), bad: false });
++    else if (m.state === 0) out.push({ text: t('rdrs.find', { w }), bad: false });
++  }
++  return out;
++}
++/** 锁定框下面的字：看见、跟踪、锁定，和射程够不够 */
++export function lockLabel(me: any, id: number, locked: boolean): string {
++  const v = radarView(me), c = v?.contacts.find((x) => x.id === id);
++  let s = locked ? t('hud.lock') : c ? t(c.state >= 2 ? 'rdrs.track' : 'rdrs.seen') : '';
++  if (v?.weapon && v.weapon.inRange === false && c) s += (s ? ' · ' : '') + t(c.distM > v.weapon.maxM ? 'rdrs.far' : 'rdrs.near');
++  return s;
++}
+diff --git a/src/client/ext/missiles/missileSpecs.js b/src/client/ext/missiles/missileSpecs.js
+index b797683..cc32d84 100644
+--- a/src/client/ext/missiles/missileSpecs.js
++++ b/src/client/ext/missiles/missileSpecs.js
+@@ -210,6 +210,14 @@ export const MISSILES = {
+     surfaces: [fin(.3, .38, .08, .2, .28), fin(3.75, .5, .4, .45, .1, { t: .025 })],
+     seams: [.85, 3.55], stencil: 'BGL-1000', motor: 'none' },
+ };
++// Older and foreign air-to-air missiles that have no drawing of their own borrow the closest shape in this table (same
++// family, or a licence copy) with their own name on the side. The rest (R-4, R-23, R-27, R-40, R-60, AIM-4, Firestreak
++// and so on) keep the plain catalogue look, because nothing here resembles them.
++for (const [base, paint, ids] of [
++  ['aim9m', null, 'aim9b aim9d aim9e aim9j aim9p aim9l aam1 aam3 tc1'], ['aim9m', RUS, 'r3s r3r r13m'], ['aim9m', CHN, 'pl2 pl5b pl5e pl9'],
++  ['aim7', null, 'aim7c aim7e aim7f skyflash'], ['aim7', CHN, 'pl11'], ['aim54', null, 'aim54a'], ['aim120', null, 'aim120a aim120c derby astra aam4 tc2'],
++  ['r77', null, 'r77e'], ['r37', null, 'r33'], ['pl15', null, 'pl12'], ['magic', null, 'magic1'], ['irist', null, 'aam5'],
++]) for (const id of ids.split(' ')) MISSILES[id] = { ...MISSILES[base], name: id.toUpperCase(), stencil: id.toUpperCase().replace(/^(AIM|AAM|PL|TC|R)/, '$1-'), ...(paint ? { paint } : {}) };
+ 
+ // Smoke / exhaust behaviour per motor type (visual only).
+ //  density: opacity of fresh smoke; width: fresh trail width in body diameters;
+diff --git a/src/client/game.ts b/src/client/game.ts
+index 7004603..e20bf13 100644
+--- a/src/client/game.ts
++++ b/src/client/game.ts
+@@ -50,6 +50,7 @@ import { animateAir } from './render/airanim';
+ import { flightModel } from './render/stores';
+ import { MISSILES as MISSILE_ART, MissileFX, createMissileVisual, pumpSkinBakes, setSkinBaking, type MissileVisual } from './ext/missiles/index.js';
+ import { AIR_STORES, Item, customWeapons, itemsFromCode } from '../shared/armory';
++import { aamGate, aamSees, bayJet, contactOf, holdLock, standbyAam } from './airLock';
+ import { SkySystem } from './render/sky';
+ import { GLOW, addNavGlows } from './render/glow';
+ import { installSoloRelief } from './render/hollows';
+@@ -189,6 +190,8 @@ export class Game {
+   custom: Item[] | null = null;
+   alive = false; local: PhysState | null = null; kindKey: 'air' | 'ground' | 'ship' = 'ground';
+   weapons: Slot[] = []; ws = 0; shellIdx = 0;
++  /** aircraft with internal bays: the store the missile trigger brings back while the doors are shut (guns selected) */
++  private bayWs = 1;
+   lockTarget = -1; manualLock = false;
+   aimDir = new THREE.Vector3(0, 0, 1); aimPoint = new THREE.Vector3(); aimDist = -1;
+   torpLead: THREE.Vector3 | null = null;
+@@ -588,6 +591,7 @@ export class Game {
+     else {
+       this.ws = this.weapons.findIndex((w, i) => i > 0 && !(w.kind === 'gun' && w.auto) && w.kind !== 'battery');
+       if (this.ws < 0) this.ws = this.weapons.length > 1 ? 1 : 0;
++      if (this.kindKey === 'air') { this.bayWs = this.ws; if (bayJet(def, this.lastSpawn?.[6])) this.ws = 0; } // bay doors shut until a store is selected
+     }
+     this.blk.clear();
+     this.adAuto = true; this.adPri = 0;
+@@ -912,6 +916,9 @@ export class Game {
+     for (let k = 1; k <= n; k++) {
+       const i = (this.ws + k) % n;
+       const w = this.weapons[i];
++      if (i === 0 && this.kindKey === 'air' && this.ws !== 0 && bayJet(this.myDef, this.lastSpawn?.[6])) {
++        this.ws = 0; audio.click(); this.hud.note(t('rdrs.guns')); return; // guns only: the bay doors close
++      }
+       if (i === 0 || (w.kind === 'gun' && w.auto) || w.kind === 'battery') continue;
+       this.ws = i; audio.click();
+       this.hud.note(t('n.selected', { w: w.name }));
+@@ -1123,6 +1130,9 @@ export class Game {
+ 
+   private sendState(fresh = 0) {
+     const s = this.local;
++    // missile trigger with the bay doors shut: select the last store, the server opens the doors and then launches
++    if (this.kindKey === 'air' && this.ws > 0) this.bayWs = this.ws;
++    else if (this.kindKey === 'air' && this.input.c.fire2 && s && this.alive && !this.paused && this.weapons[this.bayWs] && bayJet(this.myDef, this.lastSpawn?.[6])) this.ws = this.bayWs;
+     const trig = this.trigMask();
+     if (s && this.alive && !this.paused && this.kindKey === 'ship') this.salvo = this.input.c.fire2;
+     if (!s || !this.alive) { this.transport.send({ t: 'st', d: null, trig: 0, ws: this.ws }); return; }
+@@ -1375,6 +1385,7 @@ export class Game {
+   private lockSpec(): MissileSpec | null {
+     const w = this.weapons[this.ws];
+     if (!w) return null;
++    if (this.kindKey === 'air' && w.kind === 'gun') return standbyAam(this.weapons); // the radar keeps its target with guns selected
+     if (w.kind === 'missile' || w.kind === 'bomb') return w.missile;
+     if (w.kind === 'torpedo') return w.spec;
+     if (w.kind === 'ad') {
+@@ -1388,6 +1399,7 @@ export class Game {
+   private candidateOk(r: Remote, spec: MissileSpec) {
+     if (!r.alive || r.team === this.team || !r.spotted || r.id === this.myEnt) return false;
+     const air = isAir(r.def.cls);
++    if (spec.aam && this.kindKey === 'air') return (air || r.vid === 'drone') && aamSees(this.me, spec, r.id);
+     if (spec.targets === 'air') return air;
+     if (spec.targets === 'sea') return isNaval(r.def.cls);
+     if (spec.targets === 'surface' || spec.targets === 'ground') return !air;
+@@ -1400,8 +1412,9 @@ export class Game {
+     const laser = this.weapons[0]?.kind === 'laser' ? this.weapons[0] : null;
+     if (!spec && !laser) { if (manual) this.hud.note(t('n.noLockWpn')); return; }
+     const ref = this.kindKey === 'air' && spec && (spec.guidance === 'ir' || spec.guidance === 'radar') ? forwardOf(s.q, new THREE.Vector3()) : this.viewDir();
+-    const range = spec ? spec.range * 1.05 : (laser as any).range;
+-    const cone = spec ? (spec.guidance === 'ir' ? 0.32 : spec.guidance === 'radar' ? 1.0 : Math.max(0.1, Math.min(spec.cone, 1.2))) : 0.3;
++    const gate = spec?.aam && this.kindKey === 'air' ? aamGate(this.me, spec, this.world.half) : null;
++    const range = gate ? gate.range : spec ? spec.range * 1.05 : (laser as any).range;
++    const cone = gate ? gate.cone : spec ? (spec.guidance === 'ir' ? 0.32 : spec.guidance === 'radar' ? 1.0 : Math.max(0.1, Math.min(spec.cone, 1.2))) : 0.3;
+     let best: Remote | null = null, bestA = manual ? Math.max(cone, 0.5) : cone;
+     for (const r of this.remotes.values()) {
+       if (spec ? !this.candidateOk(r, spec) : (!r.alive || r.team === this.team || !isAir(r.def.cls) && r.vid !== 'drone')) continue;
+@@ -1421,7 +1434,7 @@ export class Game {
+     const r = this.remotes.get(this.lockTarget);
+     if (this.lockTarget >= 0 && (!r || !r.alive || (spec && !this.candidateOk(r, spec)))) { this.lockTarget = -1; this.manualLock = false; }
+     this.lockTimer -= dt;
+-    if (this.lockTimer <= 0 && !this.manualLock) { this.lockTimer = 0.25; if (spec && spec.guidance !== 'saclos') this.pickLock(false); else if (this.weapons[0]?.kind !== 'laser') this.lockTarget = -1; }
++    if (this.lockTimer <= 0 && !this.manualLock) { this.lockTimer = 0.25; if (this.lockTarget >= 0 && this.kindKey === 'air' && holdLock(this.me, spec, this.lockTarget)) return; if (spec && spec.guidance !== 'saclos') this.pickLock(false); else if (this.weapons[0]?.kind !== 'laser') this.lockTarget = -1; }
+   }
+ 
+   // ----------------------------------------------------------------------- spotting
+@@ -1435,7 +1448,8 @@ export class Game {
+       const d = Math.hypot(r.pos.x - ox, r.pos.y - oy, r.pos.z - oz);
+       const air = isAir(r.def.cls), naval = isNaval(r.def.cls);
+       const firing = this.t - r.lastFire < 4;
+-      const maxD = naval ? 16000 : air ? (this.kindKey === 'air' ? 9000 : 6000) : this.kindKey === 'air' ? 3500 : firing ? 3500 : 2200;
++      const maxD = naval ? 16000 : air ? (this.kindKey === 'air' ? 5000 : 6000) : this.kindKey === 'air' ? 3500 : firing ? 3500 : 2200;
++      if (air && this.kindKey === 'air' && contactOf(this.me, r.id)) { r.spotted = true; continue; } // held on our own radar
+       if (d > maxD) { r.spotted = r.id === this.lockTarget && d < maxD * 1.5; continue; }
+       if (naval || d < 120) { r.spotted = true; continue; }
+       const blocked = this.world.raycast(ox, oy, oz, r.pos.x, r.pos.y + (air ? 0 : 1.8), r.pos.z, 20) >= 0;
+@@ -2439,6 +2453,7 @@ export class Game {
+         else if (ev.a === 'noField') this.hud.note(t('lr.noField'), 'warn');
+       } break;
+       case 'nolock': if (ev.e === this.myEnt) { this.hud.note(t('n.nolock'), 'warn'); audio.warn(); } break;
++      case 'brk': if (ev.s === this.myEnt) this.hud.note(t('rdrs.brk'), 'warn'); break;
+       case 'blk': if (ev.e === this.myEnt) {
+         // the server explains why the weapon did not fire
+         this.blk.set(ev.w, [this.t, ev.r]);
+diff --git a/src/client/hud.ts b/src/client/hud.ts
+index c9341fb..ad705a5 100644
+--- a/src/client/hud.ts
++++ b/src/client/hud.ts
+@@ -1,3 +1,5 @@
++import { RadarScope } from './radarScope';
++import { lockLabel, radarHints, radarView } from './airLock';
+ import {lookName,extraLook} from './formalAirLooks';
+ import {confirmedManifest,manifestIdentity,snapshotCount} from './manifestView';
+ import { aircraftStatus } from './air-status';
+@@ -20,6 +22,7 @@ import { MiniTiles } from './big/minimap';
+ import { AD_SYSTEMS, slotGroup } from '../shared/naval';
+ import { machAt } from '../shared/physics';
+ import { getLang, t, td } from './i18n';
++import { STORE_BY_ID } from '../shared/armory';
+ import { settings } from './settings';
+ 
+ const el = (tag: string, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+@@ -31,7 +34,7 @@ export class Hud {
+   readonly deck:DeckHud;
+   ctx: CanvasRenderingContext2D;
+   top = el('div', 'h-top'); caps = el('div', 'h-caps'); feed = el('div', 'h-feed'); msgs = el('div', 'h-msgs'); net = el('div', 'h-net');
+-  weapons = el('div', 'h-weapons'); status = el('div', 'h-status'); center = el('div', 'h-center'); warn = el('div', 'h-warn'); flight = el('div', 'h-flight');
++  weapons = el('div', 'h-weapons'); status = el('div', 'h-status'); center = el('div', 'h-center'); warn = el('div', 'h-warn'); rdrHint = el('div', 'h-rdr'); flight = el('div', 'h-flight');
+   /** landing repair countdown ring (landRepair.ts) */
+   repair = el('div', 'h-repair'); private lastRepair = '';
+   board = el('div', 'h-board'); help = el('div', 'h-help'); notes = el('div', 'h-notes');
+@@ -57,6 +60,8 @@ export class Hud {
+   private lastWeapons = ''; private lastStatus = ''; private lastTop = ''; private lastCaps = '';
+   helpOn = false;
+ 
++  /** the radar screen (radarScope.ts) */
++  private scope: RadarScope;
+   constructor(root: HTMLElement, public overlay: HTMLCanvasElement, public game: Game) {
+     this.root = root;
+     root.innerHTML = '';
+@@ -65,7 +70,8 @@ export class Hud {
+     this.miniCtx = this.mini.getContext('2d')!;
+     this.miniBg = this.renderMiniBg();
+     this.deck = new DeckHud(game);root.appendChild(this.deck.panel);
+-    for (const e of [this.top, this.caps, this.feed, this.msgs, this.net, this.weapons, this.status, this.repair, this.center, this.warn, this.flight, this.board, this.help, this.notes, this.mini, this.wbar]) root.appendChild(e);
++    for (const e of [this.top, this.caps, this.feed, this.msgs, this.net, this.weapons, this.status, this.repair, this.center, this.warn, this.rdrHint, this.flight, this.board, this.help, this.notes, this.mini, this.wbar]) root.appendChild(e);
++    this.scope = new RadarScope(root);
+     this.manifestBody.append(this.manifestName,this.manifestList,this.manifestNote,this.practiceDeck);
+     this.manifest.append(this.manifestTitle,this.manifestBody);
+     this.manifest.hidden=true;root.append(this.manifest);
+@@ -171,6 +177,7 @@ export class Hud {
+     this.updateRepair();
+     this.drawOverlay();
+     this.drawMini();
++    this.scope.update(g.kindKey === 'air' && g.alive ? radarView(g.me) : null, dt, g.input.touchActive);
+     this.board.style.display = g.showBoard ? 'block' : 'none';
+     if (g.showBoard) this.updateBoard();
+   }
+@@ -508,6 +515,8 @@ export class Hud {
+     // missiles incoming
+     for (const m of g.missiles.values()) {
+       if (m.target !== g.myEnt || g.myEnt < 0) continue;
++      // an active-radar missile still guided by its launcher gives no warning yet
++      if (m.spec?.aam && g.me?.rdr && !g.me.rdr.w?.some((w: number[]) => w[0] === 3 && w[1] === m.id)) continue;
+       const [x, y, ok] = this.project(m.pos.x, m.pos.y, m.pos.z);
+       c.strokeStyle = '#ff3030';
+       if (ok && x > 0 && x < W && y > 0 && y < H) { c.beginPath(); c.arc(x, y, 9 * dpr, 0, Math.PI * 2); c.stroke(); c.fillStyle = '#ff3030'; c.fillText('MSL', x, y - 14 * dpr); }
+@@ -529,7 +538,9 @@ export class Hud {
+         c.strokeStyle = locked ? '#ff4040' : '#ffd040'; c.lineWidth = 2 * dpr;
+         const r = (locked ? 16 : 26 - p * 10) * dpr;
+         c.strokeRect(x - r, y - r, r * 2, r * 2);
+-        if (locked) { c.fillStyle = '#ff4040'; c.fillText(t('hud.lock'), x, y + r + 14 * dpr); }
++        // seen, tracked and locked read differently (word, box size and colour), with a range remark
++        const label = g.kindKey === 'air' ? lockLabel(g.me, lt.id, locked) : locked ? t('hud.lock') : '';
++        if (label) { c.fillStyle = locked ? '#ff4040' : '#ffd040'; c.fillText(label, x, y + r + 14 * dpr); }
+         c.lineWidth = 1.5 * dpr;
+       }
+     }
+@@ -554,13 +565,17 @@ export class Hud {
+       if (g.me?.las) { const L = g.me.las; c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(cx + 30 * dpr, cy - 25 * dpr, 6 * dpr, 50 * dpr); c.fillStyle = L[2] ? '#ff3030' : '#ffb040'; c.fillRect(cx + 30 * dpr, cy + 25 * dpr - 50 * dpr * L[0], 6 * dpr, 50 * dpr * L[0]); c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(cx + 40 * dpr, cy - 25 * dpr, 6 * dpr, 50 * dpr); c.fillStyle = '#60c0ff'; c.fillRect(cx + 40 * dpr, cy + 25 * dpr - 50 * dpr * L[1], 6 * dpr, 50 * dpr * L[1]); }
+     }
+     // warnings
+-    const warn: string[] = [];
++    const warn: string[] = []; let searched = false;
+     if (g.me?.mws) warn.push(t('warn.missile'));
+     if (g.me?.tw) warn.push(t('warn.torpedo'));
+     if (g.me?.rwr) warn.push(t('warn.radar'));
++    else if (!g.me?.mws && g.me?.rdr?.w?.some((w: number[]) => w[0] === 1)) searched = true;
+     if (g.me?.lw) warn.push(t('warn.laser'));
+-    const wh = warn.map((w) => `<span>${w}</span>`).join('');
++    const wh = warn.map((w) => `<span>${w}</span>`).join('') + (searched ? `<span class="soft">${t('rdrs.search')}</span>` : '');
+     if (this.warn.innerHTML !== wh) this.warn.innerHTML = wh;
++    const hints = g.kindKey === 'air' ? radarHints(g.me, (id) => td(STORE_BY_ID.get(id)?.name ?? id), g.input.touchActive ? 1 : 2) : [];
++    const hh = hints.map((h) => `<span class="${h.bad ? 'bad' : ''}">${esc(h.text)}</span>`).join('');
++    if (this.rdrHint.innerHTML !== hh) this.rdrHint.innerHTML = hh;
+     this.drawHit(cx, cy);
+   }
+ 
+diff --git a/src/client/lang/en.ts b/src/client/lang/en.ts
+index 4e58e18..7944064 100644
+--- a/src/client/lang/en.ts
++++ b/src/client/lang/en.ts
+@@ -88,6 +88,7 @@ export const EN: Record<string, string> = {
+   'ui.salvo': 'salvo of {n}', 'ui.automatic': 'automatic', 'ui.rotate': 'Rotate your device to landscape to play.', 'u.kn': 'kn', 'g.sep': ', ',
+   // nations
+   'nat.usa': 'United States', 'nat.europe': 'Europe', 'nat.france': 'France', 'nat.sweden': 'Sweden', 'nat.russia': 'Russia', 'nat.china': 'China',
++  'nat.india': 'India', 'nat.taiwan': 'Taiwan',
+   'nat.germany': 'Germany', 'nat.uk': 'United Kingdom', 'nat.japan': 'Japan', 'nat.korea': 'South Korea', 'nat.israel': 'Israel', 'nat.italy': 'Italy',
+   // vehicle classes
+   'cls.jet': 'Jets', 'cls.tank': 'Tanks', 'cls.atgm': 'Tank destroyers', 'cls.laser': 'Laser AA', 'cls.battleship': 'Battleships', 'cls.cruiser': 'Cruisers', 'cls.destroyer': 'Destroyers', 'cls.frigate': 'Frigates',
+@@ -441,6 +442,8 @@ export const EN: Record<string, string> = {
+   'button.cool': 'Cooldown · {s}s',
+   'button.submitted': 'Input sent',
+   'n.dc': 'Damage control teams working', 'n.crewRepair': 'Crew repairing — stay still', 'n.gearDown': 'Gear down', 'n.gearUp': 'Gear up',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': 'SEEN', 'rdrs.track': 'TRACKING', 'rdrs.far': 'too far', 'rdrs.near': 'too close', 'rdrs.slow': 'Too slow: the motor needs M{m} to light', 'rdrs.sup': '{w}: keep the radar on, {s} s', 'rdrs.supHit': '{w}: hold the lock to impact, {s} s', 'rdrs.cut': '{w}: guidance lost, turn back to the target', 'rdrs.self': '{w}: on its own, {s} s', 'rdrs.find': '{w}: searching', 'rdrs.search': 'RADAR SEARCH', 'rdrs.brk': 'Missile broke up: turned too hard', 'rdrs.guns': 'Guns only, bay doors closing',
+   'n.noLockWpn': 'Selected weapon does not lock', 'n.noTarget': 'No target in seeker view', 'n.damaged': 'Damaged: {m}', 'n.repaired': 'Repairs complete', 'n.rearmed': 'Repaired and rearmed',
+   'n.overheat': 'Laser overheated — cooling down', 'n.intercepted': 'Missile intercepted',
+   'hit.pen': 'Penetration', 'hit.nopen': 'Non-penetration', 'hit.ricochet': 'Ricochet', 'hit.hit': 'Hit', 'hit.protected': 'Target has spawn protection', 'hit.dmg': '{d} dmg',
+diff --git a/src/client/lang/ja.ts b/src/client/lang/ja.ts
+index 60acac1..d35ebe2 100644
+--- a/src/client/lang/ja.ts
++++ b/src/client/lang/ja.ts
+@@ -88,6 +88,7 @@ const UI: Record<string, string> = {
+   // general
+   'ui.salvo': '{n}発斉射', 'ui.automatic': '自動', 'ui.rotate': '端末を横向きにしてプレイしてください。', 'u.kn': 'ノット', 'g.sep': '、',
+   'nat.usa': 'アメリカ', 'nat.europe': 'ヨーロッパ', 'nat.france': 'フランス', 'nat.sweden': 'スウェーデン', 'nat.russia': 'ロシア', 'nat.china': '中国',
++  'nat.india': 'インド', 'nat.taiwan': '台湾',
+   'nat.germany': 'ドイツ', 'nat.uk': 'イギリス', 'nat.japan': '日本', 'nat.korea': '韓国', 'nat.israel': 'イスラエル', 'nat.italy': 'イタリア',
+   'cls.jet': 'ジェット機', 'cls.tank': '戦車', 'cls.atgm': '駆逐戦車', 'cls.laser': 'レーザー防空', 'cls.battleship': '戦艦', 'cls.cruiser': '巡洋艦', 'cls.destroyer': '駆逐艦', 'cls.frigate': 'フリゲート',
+   'st.speed': '最高速度', 'st.hp': '耐久力', 'st.armour': '装甲', 'st.belt': '舷側装甲', 'st.turn': '機動性', 'st.roll': 'ロール率', 'st.radar': 'レーダー', 'st.stealth': 'ステルス',
+@@ -438,6 +439,8 @@ const UI: Record<string, string> = {
+   'button.cool': '再使用まで {s} 秒',
+   'button.submitted': '入力を送信',
+   'n.dc': 'ダメコン班が作業中', 'n.crewRepair': '乗員が修理中 — 停止したままで', 'n.gearDown': '脚下げ', 'n.gearUp': '脚上げ',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': '探知', 'rdrs.track': '追尾中', 'rdrs.far': '遠すぎる', 'rdrs.near': '近すぎる', 'rdrs.slow': '速度不足：点火には M{m} が必要', 'rdrs.sup': '{w}：あと {s} 秒照射', 'rdrs.supHit': '{w}：命中まで照射、あと {s} 秒', 'rdrs.cut': '{w}：照射が途切れた、機首を戻して', 'rdrs.self': '{w}：自動追尾中、あと {s} 秒', 'rdrs.find': '{w}：目標を捜索中', 'rdrs.search': 'レーダー捜索を受信', 'rdrs.brk': 'ミサイルが急旋回で分解', 'rdrs.guns': '機関砲のみ、弾倉扉を閉鎖',
+   'n.noLockWpn': '選択中の武装はロックできません', 'n.noTarget': 'シーカー視野に目標なし', 'n.damaged': '損傷：{m}', 'n.repaired': '修理完了', 'n.rearmed': '修理・補給完了',
+   'n.overheat': 'レーザー過熱 — 冷却中', 'n.intercepted': 'ミサイル迎撃',
+   'hit.pen': '貫通', 'hit.nopen': '非貫通', 'hit.ricochet': '跳弾', 'hit.hit': '命中', 'hit.protected': '目標はスポーン保護中', 'hit.dmg': '{d} ダメージ',
+diff --git a/src/client/lang/zh.ts b/src/client/lang/zh.ts
+index 85f7691..5124593 100644
+--- a/src/client/lang/zh.ts
++++ b/src/client/lang/zh.ts
+@@ -88,6 +88,7 @@ const UI: Record<string, string> = {
+   // general
+   'ui.salvo': '{n} 发齐射', 'ui.automatic': '自动', 'ui.rotate': '请将设备横屏以进行游戏。', 'u.kn': '节', 'g.sep': '、',
+   'nat.usa': '美国', 'nat.europe': '欧洲', 'nat.france': '法国', 'nat.sweden': '瑞典', 'nat.russia': '俄罗斯', 'nat.china': '中国',
++  'nat.india': '印度', 'nat.taiwan': '台湾地区',
+   'nat.germany': '德国', 'nat.uk': '英国', 'nat.japan': '日本', 'nat.korea': '韩国', 'nat.israel': '以色列', 'nat.italy': '意大利',
+   'cls.jet': '喷气机', 'cls.tank': '坦克', 'cls.atgm': '坦克歼击车', 'cls.laser': '激光防空', 'cls.battleship': '战列舰', 'cls.cruiser': '巡洋舰', 'cls.destroyer': '驱逐舰', 'cls.frigate': '护卫舰',
+   'st.speed': '最高速度', 'st.hp': '耐久', 'st.armour': '装甲', 'st.belt': '舷侧装甲带', 'st.turn': '机动性', 'st.roll': '滚转率', 'st.radar': '雷达', 'st.stealth': '隐身',
+@@ -438,6 +439,8 @@ const UI: Record<string, string> = {
+   'button.cool': '冷却中 · {s} 秒',
+   'button.submitted': '已提交操作',
+   'n.dc': '损管队正在工作', 'n.crewRepair': '乘员维修中——请保持静止', 'n.gearDown': '起落架放下', 'n.gearUp': '起落架收起',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': '看见', 'rdrs.track': '跟踪中', 'rdrs.far': '太远', 'rdrs.near': '太近', 'rdrs.slow': '速度不够，要到 M{m} 才点得着火', 'rdrs.sup': '{w} 还要照射 {s} 秒', 'rdrs.supHit': '{w} 要一直照着，还有 {s} 秒', 'rdrs.cut': '{w} 照射断了，快把机头转回去', 'rdrs.self': '{w} 自己追踪，{s} 秒后到', 'rdrs.find': '{w} 正在找目标', 'rdrs.search': '被雷达搜索', 'rdrs.brk': '导弹转得太急，散架了', 'rdrs.guns': '只用机炮，弹舱关上',
+   'n.noLockWpn': '当前武器无法锁定', 'n.noTarget': '导引头视场内没有目标', 'n.damaged': '受损：{m}', 'n.repaired': '维修完成', 'n.rearmed': '已维修并补给',
+   'n.overheat': '激光过热——冷却中', 'n.intercepted': '已拦截导弹',
+   'hit.pen': '击穿', 'hit.nopen': '未击穿', 'hit.ricochet': '跳弹', 'hit.hit': '命中', 'hit.protected': '目标处于出生保护', 'hit.dmg': '{d} 伤害',
+diff --git a/src/client/style.css b/src/client/style.css
+index 7582ba0..9378341 100644
+--- a/src/client/style.css
++++ b/src/client/style.css
+@@ -197,6 +197,12 @@ h3.ally, .bt.ally h3 { color: var(--ally); } h3.enemy, .bt.enemy h3 { color: var
+ .h-warn { top: 22%; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+ .h-warn span { color: #fff; background: rgba(220, 30, 30, 0.75); padding: 4px 12px; border-radius: 4px; font-weight: 800; letter-spacing: 0.12em; animation: blink2 0.35s infinite alternate; }
+ @keyframes blink2 { to { opacity: 0.45; } }
++.h-warn span.soft { background: rgba(150, 110, 20, 0.72); animation: none; font-weight: 600; letter-spacing: 0.04em; }
++/* own missiles in flight: still needs the radar, or on its own */
++.h-rdr { top: calc(22% + 34px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
++.h-rdr span { color: #dff5e4; background: rgba(0, 0, 0, 0.42); padding: 2px 9px; border-radius: 3px; font-size: 13px; white-space: nowrap; }
++.h-rdr span.bad { color: #fff; background: rgba(200, 70, 20, 0.8); font-weight: 700; }
++body.touch .h-rdr { top: calc(22% + 28px); } body.touch .h-rdr span { font-size: 11px; padding: 1px 7px; }
+ .h-flight { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 14px; text-shadow: 0 1px 2px #000; }
+ .h-flight .fl { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+ .h-flight .fl b { font-size: 18px; font-variant-numeric: tabular-nums; }
+diff --git a/src/client/ui.ts b/src/client/ui.ts
+index 119eecf..e9e74e2 100644
+--- a/src/client/ui.ts
++++ b/src/client/ui.ts
+@@ -41,6 +41,8 @@ import { privateReady, privateOn, setPrivateOn, ownSkin, redeem, importBundle }
+ import { drawLiveryArt } from './render/liveryArt';
+ import { skinSwatch } from './render/skins';
+ import { TOP_MACH_ALT, atmosphere, gearHeight } from '../shared/physics';
++import { detectRange, radarOf, rcsFactor, rcsOf } from '../shared/radar';
++import { SMALL_HALF } from '../shared/aamSpecs';
+ import { AIR_STORES, Item, STORE_BY_ID, add as addItem, airframe, assignStations, customWeapons, itemsCode, loadCost, lookLoadout, originsOf, presetItems, validLoadout, whyNot } from '../shared/armory';
+ import { MissileRole, ROLES, StationKind, roleOf, storeInfo } from '../shared/missiles';
+ 
+@@ -131,8 +133,10 @@ function statBars(def: VehicleDef) {
+   if (def.armor) rows.push([naval ? t('st.belt') : t('st.armour'), `${naval ? def.armor.side : def.armor.turretFront} mm`, Math.min(1, (naval ? def.armor.side : def.armor.turretFront) / (naval ? 420 : 900))]);
+   if (naval) rows.push([t('st.turn'), `${Math.round(def.turn * 1000)}`, Math.min(1, def.turn / 0.07)]);
+   if (air) rows.push([t('st.roll'), `${Math.round((def.rollRate ?? 3) * 57)}°/s`, (def.rollRate ?? 3) / 4.5]);
+-  if (air && def.radar) rows.push([t('st.radar'), `${(def.radar / 1000).toFixed(1)} km`, def.radar / 12500]);
+-  if (def.stealth) rows.push([t('st.stealth'), `${Math.round(def.stealth * 100)}%`, def.stealth]);
++  // radar: what it reaches on the 10 km maps against a 5 m² target; stealth: frontal radar signature with the doors shut
++  const rdr = air && def.radar !== 0 ? radarOf(def.id) : null, reach = rdr ? detectRange(rdr, SMALL_HALF) : 0;
++  if (reach) rows.push([t('st.radar'), `${(reach / 1000).toFixed(1)} km`, reach / 13500]);
++  if (air && def.stealth) { const q = rcsOf(def.id, 1, 0, def.stealth); rows.push([t('st.stealth'), `${q} m²`, 1.2 - rcsFactor(q)]); }
+   return rows.map(([k, v, f]) => `<div class="stat"><span>${esc(k)}</span><div class="sbar"><i style="width:${Math.min(100, f * 100)}%"></i></div><b>${v}</b></div>`).join('');
+ }
+ 

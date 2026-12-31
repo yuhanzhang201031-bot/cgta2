@@ -1,0 +1,65 @@
+diff --git a/src/client/render/models_air.ts b/src/client/render/models_air.ts
+index e30a732..6d9ae45 100644
+--- a/src/client/render/models_air.ts
++++ b/src/client/render/models_air.ts
+@@ -1884,7 +1884,6 @@ function landingGear(c: Ctx) {
+  */
+ function seats(c: Ctx, def: VehicleDef): Seat[] {
+   const s = c.s;
+-  if (s.stealth) return [];
+   const hp = AIR_HP[def.shape.kind as string] ?? s.hp;
+   const wings = hp.filter((h) => h.kind === 'wing');
+   const inner = wings.length ? wings.reduce((a, b) => (b.x < a.x ? b : a)) : null;
+diff --git a/src/shared/armory.ts b/src/shared/armory.ts
+index f331f75..2614575 100644
+--- a/src/shared/armory.ts
++++ b/src/shared/armory.ts
+@@ -11,7 +11,11 @@ import { AIRCRAFT, Slot, VehicleDef, air } from './vehicles';
+ export interface HP { x: number; zf: number; y?: number; kind: 'tip' | 'wing' | 'fus' | 'belly' }
+ export const AIR_HP: Record<string, HP[]> = {
+   f16: [{ x: 4.95, zf: 10.6, kind: 'tip' }, { x: 3.9, zf: 9.7, kind: 'wing' }, { x: 2.9, zf: 9.2, kind: 'wing' }, { x: 1.95, zf: 8.8, kind: 'wing' }, { x: 0, zf: 8.4, kind: 'belly' }],
+-  f22: [], f35: [], su57: [], j20: [],
++  // stealth jets: external wing pylons, used only when the internal bays are full (each store out here ruins the radar signature)
++  f22: [{ x: 4.5, zf: 12.0, kind: 'wing' }, { x: 3.2, zf: 11.6, kind: 'wing' }],
++  f35: [{ x: 3.9, zf: 10.3, kind: 'wing' }, { x: 2.8, zf: 10.2, kind: 'wing' }],
++  su57: [{ x: 5.0, zf: 14.3, kind: 'wing' }, { x: 3.6, zf: 13.6, kind: 'wing' }],
++  j20: [{ x: 4.5, zf: 16.2, kind: 'wing' }, { x: 3.3, zf: 15.7, kind: 'wing' }],
+   // F-15: wing pylons with side launch rails, four fuselage stations and two conformal-tank stations
+   // tandem stations sit 4.4 m apart and the two rows 0.7 m apart, so the longest missiles clear each other (dev/storeshots.ts)
+   f15: [{ x: 3.85, zf: 11.0, kind: 'wing' }, { x: 3.0, zf: 11.0, kind: 'wing' }, { x: 1.35, zf: 8.8, y: -.95, kind: 'fus' }, { x: 1.35, zf: 13.2, y: -.95, kind: 'fus' }, { x: 2.05, zf: 9.2, y: -.75, kind: 'fus' }, { x: 2.05, zf: 13.6, y: -.75, kind: 'fus' }, { x: 0, zf: 10.6, kind: 'belly' }],
+@@ -41,8 +45,8 @@ const BAYS: Record<string, { bay: number; side: number; env: [number, number, nu
+ };
+ /** Payload capacity in game units (about one unit per 150-200 kg of stores), at least what the factory presets carry. */
+ const CAPACITY: Record<string, number> = {
+-  f22: 12, f35a: 16, f15ex: 30, f16c: 18, fa18e: 22, f14d: 22, typhoon: 22, rafale: 24, gripen: 20, m2000: 15,
+-  su57: 16, su35: 26, mig31: 24, j20: 14, j16: 30, j10c: 18, su34: 30, f4e: 20,
++  f22: 20, f35a: 22, f15ex: 30, f16c: 18, fa18e: 22, f14d: 22, typhoon: 22, rafale: 24, gripen: 20, m2000: 15,
++  su57: 22, su35: 26, mig31: 24, j20: 20, j16: 30, j10c: 18, su34: 30, f4e: 20,
+ };
+ /** Guidance types an airframe cannot use in this game, with the reason shown to the player. */
+ const NO_GUIDANCE: Record<string, { g: string[]; why: string; k: string }> = {
+@@ -137,16 +141,19 @@ export function assignStations(af: Airframe, items: Item[]): StationKind[][] | n
+   // most constrained first, then augmenting paths so an earlier choice can move to make room
+   const order = units.map((_, i) => i).sort((a, b) => units[a].kinds.length - units[b].kinds.length);
+   const slots: { kind: StationKind; owner: number }[] = [];
+-  for (const k of Object.keys(free) as StationKind[]) for (let i = 0; i < free[k]; i++) slots.push({ kind: k, owner: -1 });
+-  const tryUnit = (u: number, seen: Set<number>): boolean => {
+-    for (let s = 0; s < slots.length; s++) {
++  // internal bays fill up before the wing pylons of a stealth jet
++  const kindOrder = (Object.keys(free) as StationKind[]).sort((a, b) => Number(b === 'bay' || b === 'side') - Number(a === 'bay' || a === 'side'));
++  for (const k of kindOrder) for (let i = 0; i < free[k]; i++) slots.push({ kind: k, owner: -1 });
++  const tryUnit = (u: number, seen: Set<number>, end: number): boolean => {
++    for (let s = 0; s < end; s++) {
+       if (seen.has(s) || !units[u].kinds.includes(slots[s].kind)) continue;
+       seen.add(s);
+-      if (slots[s].owner < 0 || tryUnit(slots[s].owner, seen)) { slots[s].owner = u; return true; }
++      if (slots[s].owner < 0 || tryUnit(slots[s].owner, seen, end)) { slots[s].owner = u; return true; }
+     }
+     return false;
+   };
+-  for (const u of order) if (!tryUnit(u, new Set())) return null;
++  const inside = af.bay ? free.bay + free.side : 0;
++  for (const u of order) if (!(inside && tryUnit(u, new Set(), inside)) && !tryUnit(u, new Set(), slots.length)) return null;
+   const out: StationKind[][] = items.map(() => []);
+   for (const s of slots) if (s.owner >= 0) out[units[s.owner].item].push(s.kind);
+   return out;

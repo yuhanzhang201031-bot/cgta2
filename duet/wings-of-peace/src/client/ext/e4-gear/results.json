@@ -1,0 +1,286 @@
+{
+  "f14d": {
+    "near": {
+      "id": "f14d",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        -0.00092,
+        8e-05,
+        8e-05
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 33,
+      "active": "near",
+      "wheels": 4,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "error": 2.0147510104706612e-08,
+      "poses": 222,
+      "counts": [
+        {
+          "triangles": 38616,
+          "meshes": 33
+        },
+        {
+          "triangles": 1656,
+          "meshes": 15
+        }
+      ],
+      "disposal": 48
+    },
+    "far": {
+      "id": "f14d",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        -0.0001,
+        -0.00013,
+        -0.00013
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 15,
+      "active": "far",
+      "wheels": 4,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "sealed": 0
+  },
+  "su35": {
+    "near": {
+      "id": "su35",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        0.395,
+        0.026,
+        0.026
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 25,
+      "active": "near",
+      "wheels": 4,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "error": 1.0421124851944796e-08,
+      "poses": 222,
+      "counts": [
+        {
+          "triangles": 39544,
+          "meshes": 25
+        },
+        {
+          "triangles": 1576,
+          "meshes": 11
+        }
+      ],
+      "disposal": 38
+    },
+    "far": {
+      "id": "su35",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        -0.05941,
+        0.05316,
+        0.05316
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 11,
+      "active": "far",
+      "wheels": 4,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "sealed": 18
+  },
+  "av8b": {
+    "near": {
+      "id": "av8b",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        0.00713,
+        -0.00132,
+        -0.00089,
+        -0.00089
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 36,
+      "active": "near",
+      "wheels": 5,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "error": 2.9299753290246144e-08,
+      "poses": 222,
+      "counts": [
+        {
+          "triangles": 43220,
+          "meshes": 36
+        },
+        {
+          "triangles": 2064,
+          "meshes": 16
+        }
+      ],
+      "disposal": 52
+    },
+    "far": {
+      "id": "av8b",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        0.02492,
+        0.002,
+        -0.00089,
+        -0.00089
+      ],
+      "gaps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 16,
+      "active": "far",
+      "wheels": 5,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "sealed": 0
+  },
+  "f117": {
+    "near": {
+      "id": "f117",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        -0.00048,
+        0.00086,
+        0.00086
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 33,
+      "active": "near",
+      "wheels": 3,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "error": 1.6918945933142027e-07,
+      "poses": 222,
+      "counts": [
+        {
+          "triangles": 31104,
+          "meshes": 33
+        },
+        {
+          "triangles": 1432,
+          "meshes": 15
+        }
+      ],
+      "disposal": 48
+    },
+    "far": {
+      "id": "f117",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        -0.00048,
+        0.00086,
+        0.00086
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 15,
+      "active": "far",
+      "wheels": 3,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "sealed": 0
+  },
+  "mig21": {
+    "near": {
+      "id": "mig21",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        0.01714,
+        -0.00038,
+        -0.00038
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 33,
+      "active": "near",
+      "wheels": 3,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "error": 6.042695233077211e-10,
+      "poses": 222,
+      "counts": [
+        {
+          "triangles": 32368,
+          "meshes": 33
+        },
+        {
+          "triangles": 1432,
+          "meshes": 15
+        }
+      ],
+      "disposal": 48
+    },
+    "far": {
+      "id": "mig21",
+      "view": "main",
+      "clear": 9,
+      "seams": [
+        0.03627,
+        0.00316,
+        0.00316
+      ],
+      "gaps": [
+        0,
+        0,
+        0
+      ],
+      "sealed": 0,
+      "visibleMeshes": 15,
+      "active": "far",
+      "wheels": 3,
+      "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "sealed": 0
+  }
+}

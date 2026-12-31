@@ -1,0 +1,173 @@
+{
+  "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+  "bytes": 21972211,
+  "files": 974,
+  "directories": 44,
+  "existing_f6": [],
+  "mesh_files": [],
+  "label_files": [
+    "src/shared/vehicles.ts",
+    "src/shared/skins.ts",
+    "src/shared/liveries.ts",
+    "src/client/formalAirLooks.ts",
+    "src/client/privateSkin.ts",
+    "src/client/heavyCatalog.ts",
+    "src/client/flightRoster.ts",
+    "src/client/heritageCatalog.ts",
+    "src/client/i18n.ts",
+    "src/client/render/practiceExterior.ts",
+    "src/client/render/models_air.ts",
+    "src/client/render/models.ts",
+    "src/client/render/airMouthArt.ts",
+    "src/client/render/airFinish.ts",
+    "src/client/render/decals.ts",
+    "src/client/render/airGroundStudy.ts",
+    "src/client/render/liveryArt.ts",
+    "src/client/render/models_modern.ts",
+    "src/client/render/skins.ts",
+    "src/client/render/register.ts",
+    "src/client/render/heritageArt.ts",
+    "src/client/render/airframeSkin.ts",
+    "src/client/render/airStudyMesh.ts",
+    "src/client/lobbyExhibit.ts",
+    "src/client/airframeInspection.ts",
+    "src/client/airViewArt.ts",
+    "src/client/ext/coldwar/kit.js",
+    "src/client/ext/coldwar/shape.js",
+    "src/client/ext/coldwar/specs.js",
+    "src/client/ext/airframe/detailChunk.js",
+    "src/client/ext/airframe/airframeDetail.js",
+    "src/client/ext/newjets/ussr22.js",
+    "src/client/ext/newjets/world.js",
+    "src/client/ext/newjets/profiles25.js",
+    "src/client/ext/newjets/studies.js",
+    "src/client/ext/newjets/ussr.js",
+    "src/client/ext/newjets/ussr21.js",
+    "src/client/ext/newjets/us22.js",
+    "src/client/ext/newjets/contours.js",
+    "src/client/ext/newjets/us.js",
+    "src/client/ext/newjets/world22.js",
+    "src/client/ext/newjets/finish.js",
+    "src/client/ext/newjets/buildJet.js",
+    "src/client/ext/newjets/specs.js",
+    "src/client/ext/newjets/profiles24.js",
+    "src/client/ext/newjets/world21.js",
+    "src/client/ext/newjets/us21.js",
+    "src/client/manifestView.ts",
+    "src/client/restoredJets.ts"
+  ],
+  "hits": {
+    "fa18c": {},
+    "ea18g": {},
+    "f16v": {},
+    "family": {
+      "src/shared/vehicles.ts": {
+        "f16c": 3,
+        "fa18e": 3,
+        "F-16C": 1,
+        "Fighting Falcon": 1,
+        "f16": 1,
+        "F/A-18E": 1,
+        "Hornet": 1,
+        "f18": 1
+      },
+      "src/shared/skins.ts": {
+        "kestrel": 4,
+        "Kestrel": 2,
+        "f16c": 1,
+        "fa18e": 1
+      },
+      "src/shared/liveries.ts": {
+        "F-16A": 3,
+        "F-16C": 3,
+        "f16c": 3,
+        "f16a": 3,
+        "f16b": 3,
+        "f16d": 3,
+        "F/A-18E": 2,
+        "fa18e": 3
+      },
+      "src/client/formalAirLooks.ts": {
+        "f16c": 1,
+        "f16a": 1,
+        "f16b": 1,
+        "f16d": 1
+      },
+      "src/client/flightRoster.ts": {
+        "f16c": 12,
+        "kestrel": 3,
+        "Kestrel": 1,
+        "ternjet": 4,
+        "fa18e": 2,
+        "f16a": 3,
+        "F-16A": 1,
+        "Fighting Falcon": 3,
+        "f16b": 3,
+        "F-16B": 1,
+        "f16d": 3,
+        "F-16D": 1
+      },
+      "src/client/render/models_air.ts": {
+        "F16": 16,
+        "F18": 7,
+        "F/A-18E": 1,
+        "F-16": 3,
+        "f18": 2,
+        "f16": 2,
+        "kestrel": 3,
+        "ternjet": 3,
+        "f16a": 1,
+        "f16b": 1,
+        "f16d": 1,
+        "Kestrel": 2,
+        "fa18e": 1
+      },
+      "src/client/render/models.ts": {
+        "Kestrel": 4,
+        "kestrel": 7
+      },
+      "src/client/render/airMouthArt.ts": {
+        "F-16": 1,
+        "f16": 2,
+        "f18": 1
+      },
+      "src/client/render/airFinish.ts": {
+        "f16": 1,
+        "f18": 1
+      },
+      "src/client/render/airGroundStudy.ts": {
+        "kestrel": 6,
+        "Kestrel": 1,
+        "ternjet": 1,
+        "f16a": 1,
+        "f16b": 1,
+        "f16c": 1,
+        "f16d": 1
+      },
+      "src/client/render/skins.ts": {
+        "kestrel": 1,
+        "Kestrel": 1
+      },
+      "src/client/render/airStudyMesh.ts": {
+        "f16a": 1,
+        "f16b": 1,
+        "f16c": 2,
+        "f16d": 1,
+        "kestrel": 2,
+        "ternjet": 1,
+        "Kestrel": 1
+      },
+      "src/client/lobbyExhibit.ts": {
+        "kestrel": 1,
+        "ternjet": 1
+      },
+      "src/client/airViewArt.ts": {
+        "Kestrel": 2,
+        "kestrel": 1
+      },
+      "src/client/ext/newjets/buildJet.js": {
+        "f16": 1
+      }
+    }
+  }
+}

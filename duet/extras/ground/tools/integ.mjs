@@ -1,0 +1,30 @@
+// Smoke test of the real wiring: V165 world + Environment3D + District + Blocks + BuildingCollapse in Node.
+import './stubdom.mjs';
+import * as THREE from 'three';
+const W=process.env.SRC||'/tmp/gw/work/src';
+const {buildWorld}=await import(W+'/shared/world.ts');
+const {MAP_BY_ID}=await import(W+'/shared/maps.ts');
+const {Environment3D}=await import(W+'/client/render/env.ts');
+const {PRESETS}=await import(W+'/client/settings.ts').catch(()=>({}));
+const mapId=process.argv[2]||'metro', fx=process.argv[3]||'medium';
+const t0=Date.now();
+const world=buildWorld(MAP_BY_ID[mapId],true), room=buildWorld(MAP_BY_ID[mapId],false);
+const gfx={effects:fx,renderScale:1,antialias:false,shadows:0,waterReflections:'sky',viewDistance:5000,treeDensity:.3,particles:1500,clouds:.3,terrainDetail:2,detailNormals:false};
+const env=new Environment3D(world,gfx,false,room);
+console.log('env built in',Date.now()-t0,'ms; buildings',world.buildings.length);
+const d=env.district, blocks=d.blocks, col=d.collapse;
+const cand=world.buildings.map((b,i)=>[b,i]).filter(([b])=>b.type===(process.env.BT||'apartment')&&blocks.eligible(b)).slice(0,3);
+console.log('eligible apartments with spans', cand.length, 'collapse', !!col, col?.budget?.pieces);
+const [b,i]=cand[0]; const hBefore=room.buildings[i].h;
+// a hit on the +x face, 1.6 m up
+const x=b.x+(b.w/2)*b.cos, z=b.z-(b.w/2)*b.sin;
+for(let k=0;k<(+process.env.N||1);k++)blocks.cue(x-k*1.5*b.cos,b.y+1.6,z+k*1.5*b.sin,500,9);
+const cam=new THREE.PerspectiveCamera(); cam.position.set(b.x+60,b.y+30,b.z+60);
+await col['loading'];
+for(let f=0;f<600;f++) d.update(1/60,cam,new THREE.Frustum(),[]);
+const span=blocks['spans'].get(b)[0]; const a=span.geo.getAttribute('position').array;
+console.log('hidden lot vertex == lot base:', a[span.offset]===Math.fround(b.x) && a[span.offset+1]===Math.fround(b.y), '| collapse stats', JSON.stringify(col.stats), '| room h', hBefore.toFixed(1),'->',room.buildings[i].h.toFixed(1),'render h',b.h.toFixed(1));
+const lot=[...col['lots'].values()][0];
+console.log('DEBUG lot', lot?.b===b, 'pieces',lot?.s.pieces.length,'intact',lot?.s.intactCount(),'hits',lot?.s.hits,'hidden',blocks['hidden'].size,'b',JSON.stringify({w:b.w,d:b.d,h:b.h,rot:b.rot,type:b.type}));
+d.reset();
+console.log('after reset: restored vertex', a[span.offset]!==Math.fround(b.x) || a[span.offset+1]!==Math.fround(b.y), 'room h', room.buildings[i].h.toFixed(1), 'instances', col.stats.instances, 'mesh count', col.group.children.map(m=>m.count).join(','));

@@ -1,0 +1,150 @@
+{
+  "three": "186",
+  "checked": 24,
+  "result": [
+    {
+      "id": "f18-do335",
+      "level": "near",
+      "triangles": 13334,
+      "meshes": 3
+    },
+    {
+      "id": "f18-do335",
+      "level": "mid",
+      "triangles": 3146,
+      "meshes": 2
+    },
+    {
+      "id": "f18-do335",
+      "level": "far",
+      "triangles": 876,
+      "meshes": 2
+    },
+    {
+      "id": "f18-bv222",
+      "level": "near",
+      "triangles": 31026,
+      "meshes": 3
+    },
+    {
+      "id": "f18-bv222",
+      "level": "mid",
+      "triangles": 6358,
+      "meshes": 2
+    },
+    {
+      "id": "f18-bv222",
+      "level": "far",
+      "triangles": 1988,
+      "meshes": 2
+    },
+    {
+      "id": "f18-ar232",
+      "level": "near",
+      "triangles": 26708,
+      "meshes": 3
+    },
+    {
+      "id": "f18-ar232",
+      "level": "mid",
+      "triangles": 6584,
+      "meshes": 3
+    },
+    {
+      "id": "f18-ar232",
+      "level": "far",
+      "triangles": 2012,
+      "meshes": 2
+    },
+    {
+      "id": "f18-hvii",
+      "level": "near",
+      "triangles": 10834,
+      "meshes": 3
+    },
+    {
+      "id": "f18-hvii",
+      "level": "mid",
+      "triangles": 2862,
+      "meshes": 2
+    },
+    {
+      "id": "f18-hvii",
+      "level": "far",
+      "triangles": 696,
+      "meshes": 2
+    },
+    {
+      "id": "f18-he219",
+      "level": "near",
+      "triangles": 15752,
+      "meshes": 3
+    },
+    {
+      "id": "f18-he219",
+      "level": "mid",
+      "triangles": 3964,
+      "meshes": 2
+    },
+    {
+      "id": "f18-he219",
+      "level": "far",
+      "triangles": 1000,
+      "meshes": 2
+    },
+    {
+      "id": "f18-me323",
+      "level": "near",
+      "triangles": 29178,
+      "meshes": 3
+    },
+    {
+      "id": "f18-me323",
+      "level": "mid",
+      "triangles": 6710,
+      "meshes": 3
+    },
+    {
+      "id": "f18-me323",
+      "level": "far",
+      "triangles": 2120,
+      "meshes": 2
+    },
+    {
+      "id": "f18-si204",
+      "level": "near",
+      "triangles": 17046,
+      "meshes": 3
+    },
+    {
+      "id": "f18-si204",
+      "level": "mid",
+      "triangles": 3446,
+      "meshes": 2
+    },
+    {
+      "id": "f18-si204",
+      "level": "far",
+      "triangles": 1040,
+      "meshes": 2
+    },
+    {
+      "id": "f18-ju352",
+      "level": "near",
+      "triangles": 18850,
+      "meshes": 3
+    },
+    {
+      "id": "f18-ju352",
+      "level": "mid",
+      "triangles": 3780,
+      "meshes": 2
+    },
+    {
+      "id": "f18-ju352",
+      "level": "far",
+      "triangles": 1026,
+      "meshes": 2
+    }
+  ]
+}

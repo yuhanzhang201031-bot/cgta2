@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>F39 · 断翼与断尾 | 和平之翼</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="43" height="32" viewBox="0 0 43 32" aria-hidden="true"><path d="M0 8h17l5 6 5-6h16L30 19h-4l-4 8-5-8h-4z" fill="currentColor"/><path d="M11 8h6l5 6 5-6h5L22 20z" fill="#f4f5ee"/><circle cx="22" cy="6" r="4.4" fill="#f36040"/></svg>
+      和平之翼<span>外观展台</span>
+    </div>
+    <div class="serial">F39 &nbsp; / &nbsp; AIRFRAME STUDY</div>
+  </header>
+  <div class="bench">
+    <section class="stage" aria-label="独立模型预览">
+      <svg class="guide" viewBox="-300 -300 600 600" aria-hidden="true">
+        <circle r="253"/><circle r="261" stroke-dasharray="1 9"/><circle r="182" stroke-dasharray="2 7"/>
+        <path d="M0-249v-20 M0 249v20 M249 0h20 M-249 0h-20"/>
+      </svg>
+      <canvas tabindex="0" id="view" aria-label="小飞机样件，拖动或用方向键旋转视角"></canvas>
+      <div class="corners"><span class="dot"></span><b id="phase">分离展示</b></div>
+      <div class="viewTools" role="group" aria-label="预设视角">
+        <button data-view="main" aria-pressed="true">斜视</button>
+        <button data-view="top" aria-pressed="false">俯视</button>
+        <button data-view="back" aria-pressed="false">后视</button>
+      </div>
+      <div class="hint"><svg width="19" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 13C-3 11 0 4 11 4s14 7 4 9l2-3m-2 3 3 2"/></svg>拖动旋转 · 方向键微调</div>
+      <div id="detail">近景</div>
+    </section>
+    <section class="panel" aria-label="分离效果控制">
+      <div class="heading">
+        <div class="eyebrow">F39 &nbsp; / &nbsp; 部件动画</div>
+        <h1>断翼与断尾</h1>
+        <p>选择要分离的部件，拖动进度查看变化。</p>
+      </div>
+      <div class="section">
+        <div class="line"><h2>分离部件</h2><button id="all">取消全选</button></div>
+        <div class="parts" role="group" aria-label="可多选">
+          <button data-part="left" aria-pressed="true">
+            <svg viewBox="0 0 60 48" aria-hidden="true"><use href="#plane"/><path d="M23 13 3 19v7l20-2z"/></svg>左翼
+          </button>
+          <button data-part="right" aria-pressed="true">
+            <svg viewBox="0 0 60 48" aria-hidden="true"><use href="#plane"/><path d="M37 13l20 6v7l-20-2z"/></svg>右翼
+          </button>
+          <button data-part="tail" aria-pressed="true">
+            <svg viewBox="0 0 60 48" aria-hidden="true"><use href="#plane"/><path d="M27 33h6l.5 3L43 39v4l-11-1-2 4-2-4-11 1v-4l9.5-3z"/></svg>尾段
+          </button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="line"><h2>动画进度</h2><output for="scrub" id="progress">58%</output></div>
+        <input id="scrub" aria-label="动画进度" type="range" min="0" max="100" value="58">
+        <div class="steps"><button data-time="0">完整</button><button data-time="58">分离</button><button data-time="100">隐藏</button></div>
+        <div class="actions">
+          <button id="play"><span aria-hidden="true" class="triangle"></span><span id="actionText">播放动画</span></button>
+          <button id="reset">复位</button>
+        </div>
+      </div>
+      <div class="line quality"><h2>细节层级</h2>
+        <div class="lod" role="group" aria-label="细节层级">
+          <button data-lod="near" aria-pressed="true">近景</button>
+          <button data-lod="far" aria-pressed="false">远景</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><span>独立美术预览 · 仅展示部件显隐和材质变化</span>
+    <span>改编自 <a href="https://poly.pizza/m/7cvx6ex-xfL" target="_blank" rel="noopener noreferrer">Small Airplane</a> · Vojtěch Balák · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></span>
+  </footer>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="plane" fill="currentColor">
+    <path d="M30 2q5 1 5 9v13l-2 9h-6l-2-9V11q0-8 5-9"/>
+    <path d="M23 13 3 19v7l20-2zM37 13l20 6v7l-20-2zM27 33h6l.5 3L43 39v4l-11-1-2 4-2-4-11 1v-4l9.5-3z"/>
+  </g>
+</defs></svg>
+<script src="swatch.js"></script>
+<script src="separation.js"></script>
+<script src="studio.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

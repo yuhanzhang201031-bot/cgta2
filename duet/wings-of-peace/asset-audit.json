@@ -1,0 +1,3553 @@
+{
+ "schema_version": 1,
+ "generated": "2026-11-07T19:31:42.265Z",
+ "generator": "dev/assetaudit.ts (reads project data and the evidence folder)",
+ "baseline": {
+  "source_checkpoint": "0a4bda0 (project as received, 2026-11-01 build)",
+  "tank_count": 15,
+  "ship_count": 16,
+  "aircraft_count": 18,
+  "map_count": 4,
+  "other_ground_vehicles": [
+   "m3a3",
+   "bmp2m",
+   "wheeled_atgm",
+   "laser_aa"
+  ]
+ },
+ "allowed_implementation_states": [
+  "not_started",
+  "in_progress",
+  "rebuilt",
+  "blocked"
+ ],
+ "allowed_verification_states": [
+  "not_tested",
+  "partial",
+  "passed",
+  "failed"
+ ],
+ "summary": {
+  "tanks": {
+   "rebuilt": 15,
+   "passed": 0,
+   "partial": 15,
+   "openOnlySilhouette": 13
+  },
+  "ships": {
+   "rebuilt": 0,
+   "not_started": 16,
+   "passed": 0,
+   "partial": 16
+  },
+  "aircraft": {
+   "rebuilt": 0,
+   "in_progress": 1,
+   "not_started": 17,
+   "passed": 0,
+   "partial": 18
+  },
+  "maps": {
+   "targetedFixes": 2,
+   "unchanged": 2,
+   "passed": 4
+  }
+ },
+ "tanks": [
+  {
+   "asset_id": "m1a2",
+   "exact_variant": "M1A2 SEP v2 Abrams",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [
+    "https://www.army.mil/article/229437/tank_maintainer_we_ensure_aps_5_strategic_options_are_viable"
+   ],
+   "reference_note": "Links are the ones listed in the brief's public reference register; they could not be opened from the build container in this session, so no reference image was inspected.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.93 m, width 3.66 m, height 2.44 m, length gun forward 9.83 m); stated basis: US Army M1A2 fact data; TACOM drawings; army.mil/article/229437 turret photos. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.93,
+    "width": 3.66,
+    "height": 2.44,
+    "overall": 9.85,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0,
+     "overall": 0.2
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.085,
+    "roadWheels": 7,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "m1a2",
+     "forward": "9.2",
+     "reverseSpeed": "-2.53",
+     "pivotYaw": "0.30",
+     "turretTy": "-0.10",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.00"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 80,
+     "errors": []
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/m1a2.jpg",
+    "evidence/compare/tanks/m1a2-clay.jpg",
+    "evidence/after/tanks/m1a2.jpg",
+    "evidence/after/tanks/m1a2-grey.jpg",
+    "evidence/baseline/tanks/m1a2.jpg",
+    "evidence/after/drive/m1a2-1-spawn.jpg",
+    "evidence/after/drive/m1a2-3-traversed.jpg",
+    "evidence/after/drive/m1a2-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "leo2a7",
+   "exact_variant": "Leopard 2A7 (L55A1)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.72 m, width 3.75 m, height 2.48 m, length gun forward 10.97 m); stated basis: KMW published data; Bundeswehr 2A7 photo sets; 2A5/2A6 turret drawings. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.72,
+    "width": 3.75,
+    "height": 2.44,
+    "overall": 11.03,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": -1.6,
+     "overall": 0.5
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.078,
+    "roadWheels": 7,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "leo2a7",
+     "forward": "12.8",
+     "reverseSpeed": "-3.27",
+     "pivotYaw": "0.57",
+     "turretTy": "-0.33",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.08"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 83,
+     "errors": []
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/leo2a7.jpg",
+    "evidence/compare/tanks/leo2a7-clay.jpg",
+    "evidence/after/tanks/leo2a7.jpg",
+    "evidence/after/tanks/leo2a7-grey.jpg",
+    "evidence/baseline/tanks/leo2a7.jpg",
+    "evidence/after/drive/leo2a7-1-spawn.jpg",
+    "evidence/after/drive/leo2a7-3-traversed.jpg",
+    "evidence/after/drive/leo2a7-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "chally2",
+   "exact_variant": "Challenger 2 (L30A1 rifled gun)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 8.33 m, width 3.52 m, height 2.49 m, length gun forward 11.55 m); stated basis: British Army Challenger 2 data; Tank Museum CR2 photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 8.33,
+    "width": 3.52,
+    "height": 2.5,
+    "overall": 11.46,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0.4,
+     "overall": -0.8
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.024,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "chally2",
+     "forward": "13.4",
+     "reverseSpeed": "-5.48",
+     "pivotYaw": "0.41",
+     "turretTy": "-0.27",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.09"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 98,
+     "errors": []
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/chally2.jpg",
+    "evidence/compare/tanks/chally2-clay.jpg",
+    "evidence/after/tanks/chally2.jpg",
+    "evidence/after/tanks/chally2-grey.jpg",
+    "evidence/baseline/tanks/chally2.jpg",
+    "evidence/after/drive/chally2-1-spawn.jpg",
+    "evidence/after/drive/chally2-3-traversed.jpg",
+    "evidence/after/drive/chally2-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "leclerc",
+   "exact_variant": "Leclerc (CN120-26/52)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 6.88 m, width 3.71 m, height 2.53 m, length gun forward 9.87 m); stated basis: Nexter Leclerc data sheet; French Army photo library. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 6.88,
+    "width": 3.71,
+    "height": 2.53,
+    "overall": 9.91,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0,
+     "overall": 0.4
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.137,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "leclerc",
+     "forward": "18.2",
+     "reverseSpeed": "-5.18",
+     "pivotYaw": "0.51",
+     "turretTy": "-0.25",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.09"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 96,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/leclerc.jpg",
+    "evidence/compare/tanks/leclerc-clay.jpg",
+    "evidence/after/tanks/leclerc.jpg",
+    "evidence/after/tanks/leclerc-grey.jpg",
+    "evidence/baseline/tanks/leclerc.jpg",
+    "evidence/after/drive/leclerc-1-spawn.jpg",
+    "evidence/after/drive/leclerc-3-traversed.jpg",
+    "evidence/after/drive/leclerc-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "t90m",
+   "exact_variant": "T-90M Proryv",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 6.86 m, width 3.78 m, height 2.23 m, length gun forward 9.63 m); stated basis: UVZ published data; 2020+ T-90M photographs (welded turret, Relikt, new bustle). The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 6.86,
+    "width": 3.78,
+    "height": 2.19,
+    "overall": 9.8,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": -1.8,
+     "overall": 1.8
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.131,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "t90m",
+     "forward": "15.0",
+     "reverseSpeed": "-4.48",
+     "pivotYaw": "0.27",
+     "turretTy": "0.05",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.07"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 93,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/t90m.jpg",
+    "evidence/compare/tanks/t90m-clay.jpg",
+    "evidence/after/tanks/t90m.jpg",
+    "evidence/after/tanks/t90m-grey.jpg",
+    "evidence/baseline/tanks/t90m.jpg",
+    "evidence/after/drive/t90m-1-spawn.jpg",
+    "evidence/after/drive/t90m-3-traversed.jpg",
+    "evidence/after/drive/t90m-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "t80bvm",
+   "exact_variant": "T-80BVM (2017)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.01 m, width 3.58 m, height 2.2 m, length gun forward 9.65 m); stated basis: Omsktransmash data; T-80BVM parade photographs (Relikt, rubber-tyred wheels). The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.01,
+    "width": 3.58,
+    "height": 2.2,
+    "overall": 9.65,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0,
+     "overall": 0
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.087,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "t80bvm",
+     "forward": "14.6",
+     "reverseSpeed": "-4.22",
+     "pivotYaw": "0.90",
+     "turretTy": "-0.57",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.09"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 87,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/t80bvm.jpg",
+    "evidence/compare/tanks/t80bvm-clay.jpg",
+    "evidence/after/tanks/t80bvm.jpg",
+    "evidence/after/tanks/t80bvm-grey.jpg",
+    "evidence/baseline/tanks/t80bvm.jpg",
+    "evidence/after/drive/t80bvm-1-spawn.jpg",
+    "evidence/after/drive/t80bvm-3-traversed.jpg",
+    "evidence/after/drive/t80bvm-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "t72b3",
+   "exact_variant": "T-72B3 (2016 model, Kontakt-5)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 6.86 m, width 3.59 m, height 2.19 m, length gun forward 9.53 m); stated basis: UVZ T-72B3 data; Army-2016/2018 photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 6.86,
+    "width": 3.59,
+    "height": 2.2,
+    "overall": 9.55,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0.5,
+     "overall": 0.2
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.005,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "t72b3",
+     "forward": "10.5",
+     "reverseSpeed": "-1.99",
+     "pivotYaw": "0.77",
+     "turretTy": "-0.65",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.08"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 83,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/t72b3.jpg",
+    "evidence/compare/tanks/t72b3-clay.jpg",
+    "evidence/after/tanks/t72b3.jpg",
+    "evidence/after/tanks/t72b3-grey.jpg",
+    "evidence/baseline/tanks/t72b3.jpg",
+    "evidence/after/drive/t72b3-1-spawn.jpg",
+    "evidence/after/drive/t72b3-3-traversed.jpg",
+    "evidence/after/drive/t72b3-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "type99a",
+   "exact_variant": "ZTZ-99A",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.6 m, width 3.5 m, height 2.37 m, length gun forward 11 m); stated basis: PLA Daily / CCTV ZTZ-99A photographs; 2015 parade imagery (arrowhead ERA, dazzler). The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.6,
+    "width": 3.5,
+    "height": 2.38,
+    "overall": 10.68,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0.4,
+     "overall": -2.9
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.166,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "type99a",
+     "forward": "12.7",
+     "reverseSpeed": "-5.59",
+     "pivotYaw": "0.51",
+     "turretTy": "-0.37",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.11"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 91,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/type99a.jpg",
+    "evidence/compare/tanks/type99a-clay.jpg",
+    "evidence/after/tanks/type99a.jpg",
+    "evidence/after/tanks/type99a-grey.jpg",
+    "evidence/baseline/tanks/type99a.jpg",
+    "evidence/after/drive/type99a-1-spawn.jpg",
+    "evidence/after/drive/type99a-3-traversed.jpg",
+    "evidence/after/drive/type99a-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "type96b",
+   "exact_variant": "ZTZ-96B",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 6.6 m, width 3.37 m, height 2.3 m, length gun forward 9.9 m); stated basis: PLA ZTZ-96B photographs (Tank Biathlon 2016-2019). The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 6.6,
+    "width": 3.37,
+    "height": 2.27,
+    "overall": 9.7,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": -1.3,
+     "overall": -2
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.008,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "type96b",
+     "forward": "11.3",
+     "reverseSpeed": "-4.39",
+     "pivotYaw": "0.57",
+     "turretTy": "-0.34",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.05"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 88,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/type96b.jpg",
+    "evidence/compare/tanks/type96b-clay.jpg",
+    "evidence/after/tanks/type96b.jpg",
+    "evidence/after/tanks/type96b-grey.jpg",
+    "evidence/baseline/tanks/type96b.jpg",
+    "evidence/after/drive/type96b-1-spawn.jpg",
+    "evidence/after/drive/type96b-3-traversed.jpg",
+    "evidence/after/drive/type96b-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "type10",
+   "exact_variant": "Type 10",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 6.91 m, width 3.24 m, height 2.3 m, length gun forward 9.42 m); stated basis: JGSDF / MHI Type 10 data and photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 6.91,
+    "width": 3.24,
+    "height": 2.31,
+    "overall": 9.49,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0.4,
+     "overall": 0.7
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.071,
+    "roadWheels": 5,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "type10",
+     "forward": "9.3",
+     "reverseSpeed": "-5.31",
+     "pivotYaw": "0.49",
+     "turretTy": "-0.27",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.03"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 84,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/type10.jpg",
+    "evidence/compare/tanks/type10-clay.jpg",
+    "evidence/after/tanks/type10.jpg",
+    "evidence/after/tanks/type10-grey.jpg",
+    "evidence/baseline/tanks/type10.jpg",
+    "evidence/after/drive/type10-1-spawn.jpg",
+    "evidence/after/drive/type10-3-traversed.jpg",
+    "evidence/after/drive/type10-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "type90",
+   "exact_variant": "Type 90",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.5 m, width 3.4 m, height 2.34 m, length gun forward 9.8 m); stated basis: JGSDF / MHI Type 90 data and photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.5,
+    "width": 3.4,
+    "height": 2.35,
+    "overall": 9.76,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0.4,
+     "overall": -0.4
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.115,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "type90",
+     "forward": "13.0",
+     "reverseSpeed": "-1.00",
+     "pivotYaw": "1.21",
+     "turretTy": "-0.96",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.00"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 85,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/type90.jpg",
+    "evidence/compare/tanks/type90-clay.jpg",
+    "evidence/after/tanks/type90.jpg",
+    "evidence/after/tanks/type90-grey.jpg",
+    "evidence/baseline/tanks/type90.jpg",
+    "evidence/after/drive/type90-1-spawn.jpg",
+    "evidence/after/drive/type90-3-traversed.jpg",
+    "evidence/after/drive/type90-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "k2",
+   "exact_variant": "K2 Black Panther (CN08 L55)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.5 m, width 3.6 m, height 2.4 m, length gun forward 10.8 m); stated basis: Hyundai Rotem K2 data; ROK Army photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.5,
+    "width": 3.6,
+    "height": 2.4,
+    "overall": 10.98,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0,
+     "overall": 1.7
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.052,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "k2",
+     "forward": "13.4",
+     "reverseSpeed": "-2.55",
+     "pivotYaw": "0.44",
+     "turretTy": "-0.20",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.00"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 76,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/k2.jpg",
+    "evidence/compare/tanks/k2-clay.jpg",
+    "evidence/after/tanks/k2.jpg",
+    "evidence/after/tanks/k2-grey.jpg",
+    "evidence/baseline/tanks/k2.jpg",
+    "evidence/after/drive/k2-1-spawn.jpg",
+    "evidence/after/drive/k2-3-traversed.jpg",
+    "evidence/after/drive/k2-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "merkava4",
+   "exact_variant": "Merkava Mk 4",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.6 m, width 3.72 m, height 2.66 m, length gun forward 9.04 m); stated basis: IDF / MANTAK Merkava 4 data; Yad La-Shiryon photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.6,
+    "width": 3.72,
+    "height": 2.48,
+    "overall": 9.08,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": -6.8,
+     "overall": 0.4
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.113,
+    "roadWheels": 6,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "merkava4",
+     "forward": "13.0",
+     "reverseSpeed": "-5.32",
+     "pivotYaw": "0.70",
+     "turretTy": "-0.49",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.04"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 100,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/merkava4.jpg",
+    "evidence/compare/tanks/merkava4-clay.jpg",
+    "evidence/after/tanks/merkava4.jpg",
+    "evidence/after/tanks/merkava4-grey.jpg",
+    "evidence/baseline/tanks/merkava4.jpg",
+    "evidence/after/drive/merkava4-1-spawn.jpg",
+    "evidence/after/drive/merkava4-3-traversed.jpg",
+    "evidence/after/drive/merkava4-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "measured dimensions differ from the target figures by more than 3%: {\"L\":0,\"W\":0,\"H\":-6.8,\"overall\":0.4}",
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "proportions",
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "ariete",
+   "exact_variant": "C1 Ariete",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.59 m, width 3.61 m, height 2.5 m, length gun forward 9.67 m); stated basis: Esercito Italiano Ariete data; Oto Melara/Iveco publicity photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.59,
+    "width": 3.61,
+    "height": 2.5,
+    "overall": 9.72,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": 0,
+     "overall": 0.5
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.1,
+    "roadWheels": 7,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "ariete",
+     "forward": "13.7",
+     "reverseSpeed": "-4.65",
+     "pivotYaw": "0.43",
+     "turretTy": "0.19",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.33"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 90,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/ariete.jpg",
+    "evidence/compare/tanks/ariete-clay.jpg",
+    "evidence/after/tanks/ariete.jpg",
+    "evidence/after/tanks/ariete-grey.jpg",
+    "evidence/baseline/tanks/ariete.jpg",
+    "evidence/after/drive/ariete-1-spawn.jpg",
+    "evidence/after/drive/ariete-3-traversed.jpg",
+    "evidence/after/drive/ariete-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette",
+    "collision"
+   ]
+  },
+  {
+   "asset_id": "strv122",
+   "exact_variant": "Stridsvagn 122 (Leopard 2A5 derivative, L44)",
+   "original_asset_path": "src/client/render/models_tank.ts (baseline commit 0a4bda0)",
+   "new_asset_path": "src/shared/tankgeo.ts (per-variant geometry data) + src/client/render/models_tank.ts (builder)",
+   "reference_urls": [],
+   "reference_note": "No register link exists for this variant; basis recorded in dimension_basis.",
+   "dimension_basis": "Target figures in tankgeo.ts (hull length 7.72 m, width 3.75 m, height 2.5 m, length gun forward 9.97 m); stated basis: Swedish Army Strv 122 data; Leopard 2A5 drawings; Strv 122 roof-armour photographs. The figures are approximate public values and were not re-checked against a document in this session.",
+   "measured": {
+    "hullL": 7.72,
+    "width": 3.75,
+    "height": 2.44,
+    "overall": 9.71,
+    "deviationPct": {
+     "L": 0,
+     "W": 0,
+     "H": -2.4,
+     "overall": -2.6
+    }
+   },
+   "implementation_state": "rebuilt",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "muzzleErr": 0,
+    "barrelClearanceM": 0.021,
+    "roadWheels": 7,
+    "recoilAlongAxis": true,
+    "drive": {
+     "vid": "strv122",
+     "forward": "14.0",
+     "reverseSpeed": "-1.63",
+     "pivotYaw": "0.78",
+     "turretTy": "-0.54",
+     "hullAboveGround": {
+      "min": "0.00",
+      "max": "0.07"
+     },
+     "cameraInsideFrames": 0,
+     "frames": 82,
+     "errors": [],
+     "attempt": 1
+    }
+   },
+   "evidence_paths": [
+    "evidence/compare/tanks/strv122.jpg",
+    "evidence/compare/tanks/strv122-clay.jpg",
+    "evidence/after/tanks/strv122.jpg",
+    "evidence/after/tanks/strv122-grey.jpg",
+    "evidence/baseline/tanks/strv122.jpg",
+    "evidence/after/drive/strv122-1-spawn.jpg",
+    "evidence/after/drive/strv122-3-traversed.jpg",
+    "evidence/after/drive/strv122-4-fire.jpg",
+    "evidence/after/tankcheck.json",
+    "evidence/after/drive/drive.jsonl",
+    "evidence/after/maps/routedrive.json"
+   ],
+   "known_issues": [
+    "Silhouette and turret outlines are estimates from commonly published figures; they were not compared against reference images in this session (the register lists only the M1A2 maintenance series, which could not be opened)."
+   ],
+   "next_action": "Compare silhouettes against front/side/top reference images of the exact variant and adjust outlines.",
+   "open_checks": [
+    "silhouette"
+   ]
+  }
+ ],
+ "ships": [
+  {
+   "asset_id": "iowa",
+   "exact_variant": "Iowa-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 270 m, B 33 m, draft 11 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 275.4,
+    "beam": 33.64,
+    "acrossGuns": 33.64,
+    "height": 60.46,
+    "lengthDevPct": 2,
+    "beamDevPct": 1.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.22,
+     "worstDirErrDeg": 0.83
+    },
+    "camera": {
+     "views": {
+      "rear": {
+       "aim": 0.08,
+       "cover": 0.036,
+       "top": 0.38,
+       "inside": false,
+       "camH": 73.9,
+       "dist": 217
+      },
+      "rear-down": {
+       "aim": 0.08,
+       "cover": 0.028,
+       "top": 0.33,
+       "inside": false,
+       "camH": 107.2,
+       "dist": 216
+      },
+      "side": {
+       "aim": 0,
+       "cover": 0.053,
+       "top": 0.38,
+       "inside": false,
+       "camH": 70.3,
+       "dist": 217
+      },
+      "elev": {
+       "aim": 0,
+       "cover": 0.016,
+       "top": 0.22,
+       "inside": false,
+       "camH": 156.6,
+       "dist": 250
+      },
+      "aim": {
+       "aim": 0,
+       "cover": 0,
+       "top": 0,
+       "inside": false,
+       "camH": 82.3,
+       "dist": 77
+      },
+      "aim-aft": {
+       "aim": 0,
+       "cover": 0,
+       "top": 0,
+       "inside": false,
+       "camH": 33.9,
+       "dist": 133
+      },
+      "turning": {
+       "aim": 0,
+       "cover": 0.047,
+       "top": 0.38,
+       "inside": false,
+       "camH": 73.8,
+       "dist": 217
+      },
+      "firing": {
+       "aim": 0.08,
+       "cover": 0.052,
+       "top": 0.38,
+       "inside": false,
+       "camH": 58.3,
+       "dist": 217
+      }
+     },
+     "headingChangeFromCameraTurn": 0,
+     "maxAimBlock": 0.08,
+     "cameraInsideShip": false,
+     "ok": true
+    },
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/iowa.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "yamato",
+   "exact_variant": "Yamato-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 263 m, B 38.9 m, draft 11 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 269.51,
+    "beam": 39.54,
+    "acrossGuns": 39.54,
+    "height": 52.38,
+    "lengthDevPct": 2.5,
+    "beamDevPct": 1.6
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.24,
+     "worstDirErrDeg": 0.79
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/yamato.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "burke",
+   "exact_variant": "Arleigh Burke-class Destroyer",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 155 m, B 20 m, draft 6.3 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 157.32,
+    "beam": 20.37,
+    "acrossGuns": 20.37,
+    "height": 51.7,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": true
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.07,
+     "worstDirErrDeg": 0.59
+    },
+    "camera": {
+     "views": {
+      "rear": {
+       "aim": 0.08,
+       "cover": 0.025,
+       "top": 0.33,
+       "inside": false,
+       "camH": 61.8,
+       "dist": 137
+      },
+      "rear-down": {
+       "aim": 0.08,
+       "cover": 0.019,
+       "top": 0.28,
+       "inside": false,
+       "camH": 81,
+       "dist": 136
+      },
+      "side": {
+       "aim": 0,
+       "cover": 0.045,
+       "top": 0.28,
+       "inside": false,
+       "camH": 59.8,
+       "dist": 137
+      },
+      "elev": {
+       "aim": 0,
+       "cover": 0.009,
+       "top": 0.22,
+       "inside": false,
+       "camH": 107,
+       "dist": 150
+      },
+      "aim": {
+       "aim": 0,
+       "cover": 0,
+       "top": 0,
+       "inside": false,
+       "camH": 62.1,
+       "dist": 48
+      },
+      "aim-aft": {
+       "aim": 0,
+       "cover": 0,
+       "top": 0,
+       "inside": false,
+       "camH": 31.3,
+       "dist": 79
+      },
+      "turning": {
+       "aim": 0,
+       "cover": 0.033,
+       "top": 0.33,
+       "inside": false,
+       "camH": 61.5,
+       "dist": 137
+      },
+      "firing": {
+       "aim": 0,
+       "cover": 0.056,
+       "top": 0.33,
+       "inside": false,
+       "camH": 51.7,
+       "dist": 137
+      }
+     },
+     "headingChangeFromCameraTurn": 0,
+     "maxAimBlock": 0.08,
+     "cameraInsideShip": false,
+     "ok": true
+    },
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/burke.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette"
+   ]
+  },
+  {
+   "asset_id": "type055",
+   "exact_variant": "Type 055 Destroyer",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 180 m, B 22 m, draft 6.6 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 182.7,
+    "beam": 22.37,
+    "acrossGuns": 22.37,
+    "height": 52.45,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.7
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.03,
+     "worstDirErrDeg": 0.22
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/type055.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "type45",
+   "exact_variant": "Type 45 Destroyer",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 152 m, B 21 m, draft 5.7 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 154.28,
+    "beam": 21.37,
+    "acrossGuns": 21.37,
+    "height": 46.4,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.07,
+     "worstDirErrDeg": 0.78
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/type45.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "bismarck",
+   "exact_variant": "Bismarck-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 251 m, B 36 m, draft 9.3 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 256.02,
+    "beam": 37.4,
+    "acrossGuns": 43.32,
+    "height": 49.14,
+    "lengthDevPct": 2,
+    "beamDevPct": 3.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.15,
+     "worstDirErrDeg": 0.83
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/bismarck.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 43.32 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "richelieu",
+   "exact_variant": "Richelieu-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 248 m, B 33 m, draft 9.6 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 252.96,
+    "beam": 33.64,
+    "acrossGuns": 33.64,
+    "height": 50.08,
+    "lengthDevPct": 2,
+    "beamDevPct": 1.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.22,
+     "worstDirErrDeg": 0.87
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/richelieu.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "kgv",
+   "exact_variant": "King George V-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 227 m, B 31.4 m, draft 9.9 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 231.54,
+    "beam": 32.04,
+    "acrossGuns": 37.33,
+    "height": 49.41,
+    "lengthDevPct": 2,
+    "beamDevPct": 2
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.17,
+     "worstDirErrDeg": 0.75
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/kgv.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 37.33 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "sodak",
+   "exact_variant": "South Dakota-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 207 m, B 33 m, draft 10.7 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 217.59,
+    "beam": 33.64,
+    "acrossGuns": 33.64,
+    "height": 49.39,
+    "lengthDevPct": 5.1,
+    "beamDevPct": 1.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.21,
+     "worstDirErrDeg": 0.8
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/sodak.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "overall length 217.59 m vs hull data 207 m (5.1%), beam 33.64 m vs 33 m (1.9%)"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "vanguard",
+   "exact_variant": "HMS Vanguard",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 248 m, B 32.9 m, draft 10.9 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 252.96,
+    "beam": 33.54,
+    "acrossGuns": 37.33,
+    "height": 52.85,
+    "lengthDevPct": 2,
+    "beamDevPct": 1.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.21,
+     "worstDirErrDeg": 0.89
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/vanguard.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 37.33 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "littorio",
+   "exact_variant": "Littorio-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 238 m, B 32.8 m, draft 9.6 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 242.91,
+    "beam": 33.46,
+    "acrossGuns": 37.86,
+    "height": 47.2,
+    "lengthDevPct": 2.1,
+    "beamDevPct": 2
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.25,
+     "worstDirErrDeg": 0.9
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/littorio.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 37.86 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "montana",
+   "exact_variant": "Montana-class Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 281 m, B 36.9 m, draft 11.3 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 286.62,
+    "beam": 37.54,
+    "acrossGuns": 40.78,
+    "height": 60.56,
+    "lengthDevPct": 2,
+    "beamDevPct": 1.7
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.22,
+     "worstDirErrDeg": 0.75
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/montana.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 40.78 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "h39",
+   "exact_variant": "H-39 Battleship",
+   "original_asset_path": "src/client/render/models_bb.ts + models_bb_ships.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 277 m, B 37 m, draft 10.2 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 282.54,
+    "beam": 37.64,
+    "acrossGuns": 44.32,
+    "height": 52.04,
+    "lengthDevPct": 2,
+    "beamDevPct": 1.7
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.21,
+     "worstDirErrDeg": 0.69
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/h39.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it.",
+    "secondary barrels at their stowed bearing overhang the side: 44.32 m across the guns"
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "kirov",
+   "exact_variant": "Kirov-class Battlecruiser",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 252 m, B 28.5 m, draft 9.1 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 255.8,
+    "beam": 28.87,
+    "acrossGuns": 28.87,
+    "height": 56.63,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.3
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.07,
+     "worstDirErrDeg": 0.54
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/kirov.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "atago",
+   "exact_variant": "Atago-class Destroyer",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 165 m, B 21 m, draft 6.2 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 167.47,
+    "beam": 21.37,
+    "acrossGuns": 21.37,
+    "height": 59,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.06,
+     "worstDirErrDeg": 0.54
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/atago.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "fremm",
+   "exact_variant": "FREMM-class Frigate",
+   "original_asset_path": "src/client/render/models_modern.ts + models_naval.ts",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No ship references are listed in the register.",
+   "dimension_basis": "Hull form data in src/shared/vehicles.ts (L 142 m, B 19.7 m, draft 5 m), shared by the drawn hull and the hit tests (src/shared/hull.ts).",
+   "measured": {
+    "length": 144.13,
+    "beam": 20.06,
+    "acrossGuns": 20.06,
+    "height": 40.6,
+    "lengthDevPct": 1.5,
+    "beamDevPct": 1.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": true,
+    "camera": false
+   },
+   "checks_detail": {
+    "turretSweepIntersections": 0,
+    "muzzle": {
+     "aims": 4,
+     "worstMuzzleErrM": 0.05,
+     "worstDirErrDeg": 0.77
+    },
+    "camera": null,
+    "navaltest": "all checks passed (shared naval simulation)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/ships/fremm.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/ships/sweepaudit.log",
+    "evidence/after/ships/muzzlecheck.log",
+    "evidence/after/ships/navaltest.log"
+   ],
+   "known_issues": [
+    "Hull, superstructure and weapons are the existing procedural model; this pass audited and tested it but did not rebuild it."
+   ],
+   "next_action": "Rebuild hull lines and superstructure massing class by class, starting with one gun ship and one missile ship, then re-run the sweep, muzzle and camera checks.",
+   "open_checks": [
+    "silhouette",
+    "camera"
+   ]
+  }
+ ],
+ "aircraft": [
+  {
+   "asset_id": "f22",
+   "exact_variant": "F-22 Raptor",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f22)",
+   "new_asset_path": "src/client/render/models_air.ts (f22Nozzle: articulated paired 2D nozzles)",
+   "reference_urls": [
+    "https://www.dvidshub.net/image/9081638/f-22-raptor-front-orthographic-view",
+    "https://www.dvidshub.net/image/9081643/f-22-raptor-left-side-orthographic-view",
+    "https://www.dvidshub.net/image/9081649/f-22-raptor-top-orthographic-view",
+    "https://www.dvidshub.net/image/9081641/f-22-raptor-back-orthographic-view",
+    "https://www.jble.af.mil/About-Us/Fact-Sheets/show/Article/164347/f-22a-raptor/",
+    "https://www.dvidshub.net/image/2781983/f-22-raptor-provides-refuge-honey-bees"
+   ],
+   "reference_note": "Links are the ones listed in the brief's public reference register; they could not be opened from the build container in this session, so no reference image was inspected. The F-22 overall figures (18.9 m length, 13.6 m span, 5.1 m height) are quoted in the brief from the USAF fact sheet.",
+   "dimension_basis": "Listed length 18.9 m and span 13.6 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 18.96,
+    "lengthWithPitot": 19.76,
+    "span": 13.72,
+    "heightGearDown": 4.93,
+    "lengthDevPct": 0.3,
+    "spanDevPct": 0.9
+   },
+   "implementation_state": "in_progress",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": true
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f22.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f22-preset0.jpg",
+    "evidence/after/stores/f22-mixed.jpg",
+    "evidence/after/f22/0-clay-no-exhaust.jpg",
+    "evidence/after/f22/1-no-exhaust.jpg",
+    "evidence/after/f22/2-normal-thrust.jpg",
+    "evidence/after/f22/3-afterburner.jpg",
+    "evidence/after/f22/4-vector-nose-up.jpg",
+    "evidence/after/f22/5-vector-nose-down.jpg",
+    "evidence/after/f22/f22-vectoring.gif",
+    "evidence/after/f22/nozzle-info.json",
+    "evidence/compare/f22/f22-1-no-exhaust.jpg"
+   ],
+   "known_issues": [
+    "Airframe (nose, canopy, intakes, wings, fins) is the existing model; only the exhaust nozzles were rebuilt in this pass.",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Compare the airframe against the four DVIDS orthographic views and correct nose, canopy, intake and fin geometry.",
+   "open_checks": [
+    "silhouette",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "f35a",
+   "exact_variant": "F-35A Lightning II",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f35)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 15.7 m and span 10.7 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 16.5,
+    "lengthWithPitot": 17.3,
+    "span": 10.86,
+    "heightGearDown": 4.78,
+    "lengthDevPct": 5.1,
+    "spanDevPct": 1.5
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f35a.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f35a-preset0.jpg",
+    "evidence/after/stores/f35a-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 16.5 m long vs 15.7 m listed (5.1%), span 10.86 m vs 10.7 m (1.5%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "f15ex",
+   "exact_variant": "F-15EX Eagle II",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f15)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 19.4 m and span 13.05 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 20.2,
+    "lengthWithPitot": 21,
+    "span": 13.16,
+    "heightGearDown": 5.36,
+    "lengthDevPct": 4.1,
+    "spanDevPct": 0.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f15ex.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f15ex-preset0.jpg",
+    "evidence/after/stores/f15ex-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 20.2 m long vs 19.4 m listed (4.1%), span 13.16 m vs 13.05 m (0.8%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "f16c",
+   "exact_variant": "F-16C Fighting Falcon",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f16)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 15 m and span 9.96 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 15.71,
+    "lengthWithPitot": 16.51,
+    "span": 10.25,
+    "heightGearDown": 4.94,
+    "lengthDevPct": 4.7,
+    "spanDevPct": 2.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": true
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f16c.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f16c-preset0.jpg",
+    "evidence/after/stores/f16c-mixed.jpg",
+    "evidence/after/maps/client/pacific-air.jpg",
+    "evidence/after/mixedfire/mixedfire.json"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 15.71 m long vs 15 m listed (4.7%), span 10.25 m vs 9.96 m (2.9%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision"
+   ]
+  },
+  {
+   "asset_id": "fa18e",
+   "exact_variant": "F/A-18E Super Hornet",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f18)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 18.3 m and span 13.6 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 19.04,
+    "lengthWithPitot": 19.84,
+    "span": 13.45,
+    "heightGearDown": 5.15,
+    "lengthDevPct": 4,
+    "spanDevPct": -1.1
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/fa18e.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/fa18e-preset0.jpg",
+    "evidence/after/stores/fa18e-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 19.04 m long vs 18.3 m listed (4%), span 13.45 m vs 13.6 m (-1.1%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "f14d",
+   "exact_variant": "F-14D Tomcat",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f14)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 19.1 m and span 19.5 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 19.84,
+    "lengthWithPitot": 20.64,
+    "span": 19.5,
+    "heightGearDown": 5.35,
+    "lengthDevPct": 3.9,
+    "spanDevPct": 0
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f14d.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f14d-preset0.jpg",
+    "evidence/after/stores/f14d-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 19.84 m long vs 19.1 m listed (3.9%), span 19.5 m vs 19.5 m (0%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "typhoon",
+   "exact_variant": "Eurofighter Typhoon",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec typhoon)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 15.96 m and span 10.95 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 16.64,
+    "lengthWithPitot": 17.44,
+    "span": 11.15,
+    "heightGearDown": 5.28,
+    "lengthDevPct": 4.3,
+    "spanDevPct": 1.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/typhoon.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/typhoon-preset0.jpg",
+    "evidence/after/stores/typhoon-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 16.64 m long vs 15.96 m listed (4.3%), span 11.15 m vs 10.95 m (1.8%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "rafale",
+   "exact_variant": "Rafale M",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec rafale)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 15.27 m and span 10.8 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 15.95,
+    "lengthWithPitot": 16.75,
+    "span": 10.85,
+    "heightGearDown": 5.06,
+    "lengthDevPct": 4.5,
+    "spanDevPct": 0.5
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/rafale.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/rafale-preset0.jpg",
+    "evidence/after/stores/rafale-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 15.95 m long vs 15.27 m listed (4.5%), span 10.85 m vs 10.8 m (0.5%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "gripen",
+   "exact_variant": "JAS 39 Gripen",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec gripen)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 14.1 m and span 8.4 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 14.75,
+    "lengthWithPitot": 15.55,
+    "span": 8.65,
+    "heightGearDown": 4.94,
+    "lengthDevPct": 4.6,
+    "spanDevPct": 3
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/gripen.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/gripen-preset0.jpg",
+    "evidence/after/stores/gripen-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 14.75 m long vs 14.1 m listed (4.6%), span 8.65 m vs 8.4 m (3%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "m2000",
+   "exact_variant": "Mirage 2000-5",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec m2000)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 14.36 m and span 9.13 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 15.07,
+    "lengthWithPitot": 15.87,
+    "span": 9.26,
+    "heightGearDown": 5.26,
+    "lengthDevPct": 4.9,
+    "spanDevPct": 1.4
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/m2000.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/m2000-preset0.jpg",
+    "evidence/after/stores/m2000-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 15.07 m long vs 14.36 m listed (4.9%), span 9.26 m vs 9.13 m (1.4%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "su57",
+   "exact_variant": "Su-57",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec su57)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 20.1 m and span 14.1 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 21.34,
+    "lengthWithPitot": 22.14,
+    "span": 14.26,
+    "heightGearDown": 4.38,
+    "lengthDevPct": 6.2,
+    "spanDevPct": 1.1
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/su57.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/su57-preset0.jpg",
+    "evidence/after/stores/su57-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 21.34 m long vs 20.1 m listed (6.2%), span 14.26 m vs 14.1 m (1.1%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "su35",
+   "exact_variant": "Su-35S",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec su35)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 21.9 m and span 15.3 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 21.9,
+    "lengthWithPitot": 22.7,
+    "span": 15.45,
+    "heightGearDown": 5.61,
+    "lengthDevPct": 0,
+    "spanDevPct": 1
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/su35.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/su35-preset0.jpg",
+    "evidence/after/stores/su35-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "mig31",
+   "exact_variant": "MiG-31BM",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec mig31)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 22.7 m and span 13.5 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 23.63,
+    "lengthWithPitot": 24.43,
+    "span": 13.62,
+    "heightGearDown": 5.88,
+    "lengthDevPct": 4.1,
+    "spanDevPct": 0.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/mig31.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/mig31-preset0.jpg",
+    "evidence/after/stores/mig31-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 23.63 m long vs 22.7 m listed (4.1%), span 13.62 m vs 13.5 m (0.9%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "j20",
+   "exact_variant": "J-20",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec j20)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 20.4 m and span 13 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 21.2,
+    "lengthWithPitot": 22,
+    "span": 13.16,
+    "heightGearDown": 4.48,
+    "lengthDevPct": 3.9,
+    "spanDevPct": 1.2
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/j20.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/j20-preset0.jpg",
+    "evidence/after/stores/j20-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 21.2 m long vs 20.4 m listed (3.9%), span 13.16 m vs 13 m (1.2%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "j16",
+   "exact_variant": "J-16",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec j16)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 21.9 m and span 14.7 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 21.9,
+    "lengthWithPitot": 22.7,
+    "span": 15.45,
+    "heightGearDown": 5.61,
+    "lengthDevPct": 0,
+    "spanDevPct": 5.1
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/j16.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/j16-preset0.jpg",
+    "evidence/after/stores/j16-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 21.9 m long vs 21.9 m listed (0%), span 15.45 m vs 14.7 m (5.1%)",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "j10c",
+   "exact_variant": "J-10C",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec j10c)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 16.9 m and span 9.75 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 17.64,
+    "lengthWithPitot": 18.44,
+    "span": 9.56,
+    "heightGearDown": 5.36,
+    "lengthDevPct": 4.4,
+    "spanDevPct": -1.9
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/j10c.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/j10c-preset0.jpg",
+    "evidence/after/stores/j10c-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 17.64 m long vs 16.9 m listed (4.4%), span 9.56 m vs 9.75 m (-1.9%); the nozzles are mounted behind the full listed fuselage length",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "su34",
+   "exact_variant": "Su-34",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec su34)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 23.3 m and span 14.7 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 23.34,
+    "lengthWithPitot": 24.14,
+    "span": 15.55,
+    "heightGearDown": 5.61,
+    "lengthDevPct": 0.2,
+    "spanDevPct": 5.8
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": false,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/su34.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/su34-preset0.jpg",
+    "evidence/after/stores/su34-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "airframe without the nose pitot is 23.34 m long vs 23.3 m listed (0.2%), span 15.55 m vs 14.7 m (5.8%)",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "proportions",
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  },
+  {
+   "asset_id": "f4e",
+   "exact_variant": "F-4E Phantom II",
+   "original_asset_path": "src/client/render/models_air.ts (airframe spec f4e)",
+   "new_asset_path": null,
+   "reference_urls": [],
+   "reference_note": "No register link exists for this aircraft.",
+   "dimension_basis": "Listed length 19.2 m and span 11.7 m in src/shared/vehicles.ts (project data, not re-verified).",
+   "measured": {
+    "lengthNoPitot": 19.3,
+    "lengthWithPitot": 20.1,
+    "span": 11.85,
+    "heightGearDown": 5.71,
+    "lengthDevPct": 0.5,
+    "spanDevPct": 1.3
+   },
+   "implementation_state": "not_started",
+   "verification_state": "partial",
+   "geometry_checks": {
+    "proportions": true,
+    "silhouette": false,
+    "moving_parts": false
+   },
+   "integration_checks": {
+    "active_in_game": true,
+    "hardpoints": true,
+    "collision": false,
+    "camera": false
+   },
+   "checks_detail": {
+    "stores": "factory presets and a mixed loadout rendered on the stations (store sheet)",
+    "flight": "airbottest/machtest/energytest fly every jet with the shared flight model (see regression logs)"
+   },
+   "evidence_paths": [
+    "evidence/baseline/aircraft/f4e.jpg",
+    "evidence/after/audit/dims.json",
+    "evidence/after/stores/f4e-preset0.jpg",
+    "evidence/after/stores/f4e-mixed.jpg"
+   ],
+   "known_issues": [
+    "Airframe is the existing parametric model; this pass audited it (dimensions, stores) but did not rebuild it.",
+    "A thin 0.8 m nose pitot is drawn on every type, including types that may not carry a nose boom; it is excluded from the length comparison."
+   ],
+   "next_action": "Rebuild nose, canopy, intakes, wings and tails against reference three-views; move nozzles so the exit sits at the listed length.",
+   "open_checks": [
+    "silhouette",
+    "moving_parts",
+    "collision",
+    "camera"
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "asset_id": "pacific",
+   "exact_variant": "Pacific Island",
+   "original_asset_path": "src/shared/maps.ts + src/shared/world.ts (procedural)",
+   "new_asset_path": "src/shared/maps.ts + src/shared/world.ts",
+   "implementation_state": "in_progress",
+   "changes": "Airfields re-seated on graded platforms with wider blend so the runways no longer sit in a trench.",
+   "verification_state": "passed",
+   "checks": {
+    "buildMs": 185,
+    "landSpawnsClear": true,
+    "captureReachShare": [
+     "A:1 B:1 C:1",
+     "A:1 B:1 C:1"
+    ],
+    "routeDrives": "12/12 arrived (chally2 and wheeled_atgm from both team spawns to every land capture, with reverse and pivot at the start)",
+    "naval": {
+     "connected": true,
+     "spawnsClearForLargestShip": true,
+     "jitterAground": "0/720"
+    },
+    "air": {
+     "skyAboveHighestTerrainM": 5258,
+     "spawnsAGL": [
+      [
+       1539,
+       1733
+      ],
+      [
+       1534,
+       1742
+      ]
+     ]
+    },
+    "client": {
+     "ground": {
+      "vehicle": "chally2",
+      "loadMs": 10145,
+      "fps": 0.6,
+      "camAboveGround": 4.6,
+      "vehicleAboveGround": 0,
+      "drawCalls": 1037,
+      "triangles": 739736
+     },
+     "naval": {
+      "vehicle": "burke",
+      "loadMs": 9225,
+      "fps": 1,
+      "camAboveGround": 72.5,
+      "vehicleAboveGround": 141.38,
+      "drawCalls": 738,
+      "triangles": 377982
+     },
+     "air": {
+      "vehicle": "f16c",
+      "loadMs": 11674,
+      "fps": 1.1,
+      "camAboveGround": 1407.1,
+      "vehicleAboveGround": 1541.17,
+      "drawCalls": 1016,
+      "triangles": 462420
+     }
+    },
+    "repeatedLoads": [
+     {
+      "round": 1,
+      "geometries": 921,
+      "textures": 40,
+      "heapMB": 319.9
+     },
+     {
+      "round": 2,
+      "geometries": 877,
+      "textures": 39,
+      "heapMB": 340.8
+     }
+    ]
+   },
+   "evidence_paths": [
+    "evidence/after/maps/reach-pacific.png",
+    "evidence/after/maps/client/pacific-ground.jpg",
+    "evidence/after/maps/client/pacific-ground-back.jpg",
+    "evidence/after/maps/client/pacific-naval.jpg",
+    "evidence/after/maps/client/pacific-naval-back.jpg",
+    "evidence/after/maps/client/pacific-air.jpg",
+    "evidence/after/maps/mapaudit.json",
+    "evidence/after/maps/mapaudit-before.json",
+    "evidence/after/maps/routedrive.json",
+    "evidence/after/maps/client/mapclient-3.json"
+   ],
+   "known_issues": []
+  },
+  {
+   "asset_id": "desert",
+   "exact_variant": "Desert Frontier",
+   "original_asset_path": "src/shared/maps.ts + src/shared/world.ts (procedural)",
+   "new_asset_path": "src/shared/maps.ts + src/shared/world.ts",
+   "implementation_state": "not_started",
+   "changes": "No layout change needed by the audit.",
+   "verification_state": "passed",
+   "checks": {
+    "buildMs": 208,
+    "landSpawnsClear": true,
+    "captureReachShare": [
+     "A:1 B:1 C:0.98",
+     "A:1 B:1 C:0.98"
+    ],
+    "routeDrives": "12/12 arrived (chally2 and wheeled_atgm from both team spawns to every land capture, with reverse and pivot at the start)",
+    "naval": {
+     "connected": true,
+     "spawnsClearForLargestShip": true,
+     "jitterAground": "0/720"
+    },
+    "air": {
+     "skyAboveHighestTerrainM": 5744,
+     "spawnsAGL": [
+      [
+       1457,
+       1662
+      ],
+      [
+       1440,
+       1661
+      ]
+     ]
+    },
+    "client": {
+     "ground": {
+      "vehicle": "chally2",
+      "loadMs": 10319,
+      "fps": 0.9,
+      "camAboveGround": 4.6,
+      "vehicleAboveGround": 0,
+      "drawCalls": 1057,
+      "triangles": 482484
+     },
+     "naval": {
+      "vehicle": "burke",
+      "loadMs": 8082,
+      "fps": 1.1,
+      "camAboveGround": 72.8,
+      "vehicleAboveGround": 100.19,
+      "drawCalls": 722,
+      "triangles": 352454
+     },
+     "air": {
+      "vehicle": "f16c",
+      "loadMs": 14585,
+      "fps": 1.1,
+      "camAboveGround": 1666.8,
+      "vehicleAboveGround": 1661.38,
+      "drawCalls": 926,
+      "triangles": 374180
+     }
+    },
+    "repeatedLoads": [
+     {
+      "round": 1,
+      "geometries": 1140,
+      "textures": 43,
+      "heapMB": 339.7
+     },
+     {
+      "round": 2,
+      "geometries": 808,
+      "textures": 40,
+      "heapMB": 349.7
+     }
+    ]
+   },
+   "evidence_paths": [
+    "evidence/after/maps/reach-desert.png",
+    "evidence/after/maps/client/desert-ground.jpg",
+    "evidence/after/maps/client/desert-ground-back.jpg",
+    "evidence/after/maps/client/desert-naval.jpg",
+    "evidence/after/maps/client/desert-naval-back.jpg",
+    "evidence/after/maps/client/desert-air.jpg",
+    "evidence/after/maps/mapaudit.json",
+    "evidence/after/maps/mapaudit-before.json",
+    "evidence/after/maps/routedrive.json",
+    "evidence/after/maps/client/mapclient-3.json"
+   ],
+   "known_issues": []
+  },
+  {
+   "asset_id": "alpine",
+   "exact_variant": "Alpine Coast",
+   "original_asset_path": "src/shared/maps.ts + src/shared/world.ts (procedural)",
+   "new_asset_path": "src/shared/maps.ts + src/shared/world.ts",
+   "implementation_state": "in_progress",
+   "changes": "Town and church moved off the pass; harbour, pass and western roads re-graded (max grade 15-22%); capture D re-sited so it can be reached by tracked and wheeled vehicles.",
+   "verification_state": "passed",
+   "checks": {
+    "buildMs": 264,
+    "landSpawnsClear": true,
+    "captureReachShare": [
+     "A:1 B:1 C:0.99 D:0.88",
+     "A:1 B:1 C:0.99 D:0.88"
+    ],
+    "routeDrives": "16/16 arrived (chally2 and wheeled_atgm from both team spawns to every land capture, with reverse and pivot at the start)",
+    "naval": {
+     "connected": true,
+     "spawnsClearForLargestShip": true,
+     "jitterAground": "0/720"
+    },
+    "air": {
+     "skyAboveHighestTerrainM": 4615,
+     "spawnsAGL": [
+      [
+       1700,
+       1788
+      ],
+      [
+       1750,
+       1882
+      ]
+     ]
+    },
+    "client": {
+     "ground": {
+      "vehicle": "chally2",
+      "loadMs": 11045,
+      "fps": 1.1,
+      "camAboveGround": 4.6,
+      "vehicleAboveGround": 0,
+      "drawCalls": 795,
+      "triangles": 447402
+     },
+     "naval": {
+      "vehicle": "burke",
+      "loadMs": 10273,
+      "fps": 0.9,
+      "camAboveGround": 73.1,
+      "vehicleAboveGround": 86.88,
+      "drawCalls": 910,
+      "triangles": 408938
+     },
+     "air": {
+      "vehicle": "f16c",
+      "loadMs": 6852,
+      "fps": 1.4,
+      "camAboveGround": 1645.2,
+      "vehicleAboveGround": 1635.86,
+      "drawCalls": 657,
+      "triangles": 324090
+     }
+    },
+    "repeatedLoads": [
+     {
+      "round": 1,
+      "geometries": 551,
+      "textures": 38,
+      "heapMB": 332.3
+     },
+     {
+      "round": 2,
+      "geometries": 551,
+      "textures": 36,
+      "heapMB": 342.2
+     }
+    ]
+   },
+   "evidence_paths": [
+    "evidence/after/maps/reach-alpine.png",
+    "evidence/after/maps/client/alpine-ground.jpg",
+    "evidence/after/maps/client/alpine-ground-back.jpg",
+    "evidence/after/maps/client/alpine-naval.jpg",
+    "evidence/after/maps/client/alpine-naval-back.jpg",
+    "evidence/after/maps/client/alpine-air.jpg",
+    "evidence/after/maps/mapaudit.json",
+    "evidence/after/maps/mapaudit-before.json",
+    "evidence/after/maps/routedrive.json",
+    "evidence/after/maps/client/mapclient-3.json"
+   ],
+   "known_issues": [
+    "Capture D reach share 0.88 for tracked vehicles (steep ground around the pass is excluded by the slope limit)."
+   ]
+  },
+  {
+   "asset_id": "metro",
+   "exact_variant": "Coastal Metropolis",
+   "original_asset_path": "src/shared/maps.ts + src/shared/world.ts (procedural)",
+   "new_asset_path": "src/shared/maps.ts + src/shared/world.ts",
+   "implementation_state": "not_started",
+   "changes": "No layout change needed by the audit.",
+   "verification_state": "passed",
+   "checks": {
+    "buildMs": 177,
+    "landSpawnsClear": true,
+    "captureReachShare": [
+     "A:1 B:1 C:1 D:1",
+     "A:1 B:1 C:1 D:1"
+    ],
+    "routeDrives": "16/16 arrived (chally2 and wheeled_atgm from both team spawns to every land capture, with reverse and pivot at the start)",
+    "naval": {
+     "connected": true,
+     "spawnsClearForLargestShip": true,
+     "jitterAground": "0/720"
+    },
+    "air": {
+     "skyAboveHighestTerrainM": 5544,
+     "spawnsAGL": [
+      [
+       1492,
+       1623
+      ],
+      [
+       1553,
+       1754
+      ]
+     ]
+    },
+    "client": {
+     "ground": {
+      "vehicle": "chally2",
+      "loadMs": 12487,
+      "fps": 0.6,
+      "camAboveGround": 4.6,
+      "vehicleAboveGround": 0,
+      "drawCalls": 862,
+      "triangles": 651492
+     },
+     "naval": {
+      "vehicle": "burke",
+      "loadMs": 6858,
+      "fps": 0.8,
+      "camAboveGround": 72.5,
+      "vehicleAboveGround": 55.19,
+      "drawCalls": 794,
+      "triangles": 596240
+     },
+     "air": {
+      "vehicle": "f16c",
+      "loadMs": 9583,
+      "fps": 0.8,
+      "camAboveGround": 1676,
+      "vehicleAboveGround": 1668.95,
+      "drawCalls": 954,
+      "triangles": 565306
+     }
+    },
+    "repeatedLoads": [
+     {
+      "round": 1,
+      "geometries": 752,
+      "textures": 41,
+      "heapMB": 357.5
+     },
+     {
+      "round": 2,
+      "geometries": 879,
+      "textures": 42,
+      "heapMB": 370.7
+     }
+    ]
+   },
+   "evidence_paths": [
+    "evidence/after/maps/reach-metro.png",
+    "evidence/after/maps/client/metro-ground.jpg",
+    "evidence/after/maps/client/metro-ground-back.jpg",
+    "evidence/after/maps/client/metro-naval.jpg",
+    "evidence/after/maps/client/metro-naval-back.jpg",
+    "evidence/after/maps/client/metro-air.jpg",
+    "evidence/after/maps/mapaudit.json",
+    "evidence/after/maps/mapaudit-before.json",
+    "evidence/after/maps/routedrive.json",
+    "evidence/after/maps/client/mapclient-3.json"
+   ],
+   "known_issues": []
+  }
+ ]
+}

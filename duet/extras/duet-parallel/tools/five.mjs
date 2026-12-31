@@ -1,0 +1,37 @@
+// mine foe seed secs : one against one in the real client, off screen. My side is flown by this script through the mouse
+// and keyboard, and reads only what the radar screen, the warnings and the eyes give. Prints what happened, in order.
+import { duel } from './duel.mjs'; import { pilot } from './fly.mjs';
+const [,, mine, foe, seed, secs]=process.argv, repo=process.env.REPO??'/home/user/w', vid=(x)=>['f4e','f16c','su57','f22','j20','f35a'].includes(x)?x:'f16c';
+const H=await duel({ repo, look:mine, vid:vid(mine), seed:+seed, width:1280, height:720, form:{'#duel-diff':'hard','#duel-team':'2'} }); await H.run(1);
+const m=H.app.transport?.room?.match ?? H.app.game.transport.room.match; m.opts.teamSize=1; m.balanceBots();
+const sp=m.spawnPlayer.bind(m); m.spawnPlayer=(p,v,l,at,ad,skin,cl,look)=>{ if(!p.bot) return sp(p,vid(mine),0,'air',ad,skin,vid(mine)===mine?undefined:cl,vid(mine)===mine?undefined:mine); const e=sp(p,vid(foe),0,'air',ad,skin,undefined,vid(foe)===foe?undefined:foe); return e; };
+for(const e of [...m.ents.values()]) if(e.kind==='veh'){ const p=m.players.get(e.owner); if(p?.bot){ m.despawn(e); p.respawnAt=m.t+1; } } await H.run(5); H.click('#spawn'); await H.run(1);
+const P=pilot(H), log=[]; let t=0; const say=(s)=>log.push(t.toFixed(1).padStart(5)+' '+s); const st={}; const once=(k,v,s)=>{ if(st[k]!==v){ st[k]=v; if(s) say(s); } };
+const G=()=>H.app.game, slot=(g)=>G().weapons.findIndex(x=>x.kind==='missile'&&x.missile.guidance===g), foeEnt=()=>[...m.ents.values()].find(e=>e.kind==='veh'&&m.players.get(e.owner)?.bot), meEnt=()=>[...m.ents.values()].find(e=>e.kind==='veh'&&!m.players.get(e.owner)?.bot);
+let gapM=0,vM=0; const seen=new Set(), ended=new Set(); let shotAt=-9, beam=0, beamCd=0, side=1, lastSeen=null, flare=-9, k0=0,d0=0, rounds=0, maxLock=0; const tally={mine:0,foe:0,rad:0,ir:0,myHit:0,foeHit:0};
+const press=(b,d)=>H.w.document.querySelector('canvas')?.dispatchEvent(new H.w.MouseEvent(d?'mousedown':'mouseup',{button:b,bubbles:true}));
+for(let i=0;i<+secs*30;i++){ await H.frame(); t+=1/30; const g=G(), e=meEnt(), b=foeEnt(); if(!g.alive){ P.key('Space',false); once('alive',0,'我被击落'); if(st.alive===0&&!st.d){st.d=1;d0++;} lastSeen=null; const q=H.w.document.querySelector('#spawn'); if(q&&!q.disabled) H.click(q); continue; } if(st.alive!==1){ once('alive',1,'我起飞'); st.d=0; }
+ if(!b||!b.alive){ once('foe',0,'敌机没了'); } else if(st.foe!==b.id){ once('foe',b.id,'敌机（'+(b.look||b.def.id)+'，'+b.wpn.slice(1).map(x=>x.slot.name+'×'+x.ammo).join('、')+'）起飞，相距 '+Math.round(Math.hypot(b.s.x-e.s.x,b.s.y-e.s.y,b.s.z-e.s.z))+' 米'); }
+ const r=g.radarScreen, s=g.local; if(!r||!s||!e) continue; const sight=r.sightings.map(id=>g.remotes.get(id)).filter(q=>q?.alive), c=r.targets.slice().sort((a,b)=>a.distM-b.distM)[0];
+ gapM=Math.max(gapM,Math.hypot(e.s.x-s.x,e.s.y-s.y,e.s.z-s.z)); vM=Math.max(vM,s.speed);
+ const d=b?Math.round(Math.hypot(b.s.x-e.s.x,b.s.y-e.s.y,b.s.z-e.s.z)):0;
+ once('con',!!c,c?`我的雷达搜到它，${d} 米`:`我的雷达丢了它，${d} 米`); once('eye',sight.length>0,sight.length?`我看见它，${d} 米`:`我看不见它了，${d} 米`); once('lock',r.lockProgress>=1&&r.lockId>=0,r.lockProgress>=1?`我锁住了，${d} 米`:`我的锁定没了（${r.lostWhy||'松开'}），${d} 米`);
+ const W=k=>r.warnings.find(w=>w.kind===k), wl=W('lock'), wm=W('missile'); once('wl',!!wl,wl?`告警：被锁定，${wl.azDeg} 度，${wl.source||'不知道是谁'}`:'告警：锁定没了'); once('wm',!!wm,wm?`告警：导弹来袭，${wm.azDeg} 度，${wm.source||'不知道是什么'}`:'告警：导弹没了');
+ for(const x of m.miss){ if(x.spec.targets!=='air') continue; const my=x.shooter===e.id; if(!seen.has(x.id)){ seen.add(x.id); tally[my?'mine':'foe']++; say(`${my?'我':'敌机'}打出 ${x.spec.name}，${d} 米`); } if(x.lost&&!ended.has(x.id)){ ended.add(x.id); const v=m.ents.get(x.target); say(`${my?'我':'敌机'}的 ${x.spec.name} 失去目标${v?'，离目标 '+Math.round(Math.hypot(v.s.x-x.x,v.s.y-x.y,v.s.z-x.z))+' 米':''}`); } }
+ if(b){ const kn=m.radar.pilots.picture(b,e.id), bl=m.radar.core.lockOf(b.id).locked; once('bk',!!kn,kn?`敌机发现我，${d} 米`:`敌机不知道我在哪了，${d} 米`); once('bl',bl,bl?`敌机的雷达锁住我，${d} 米`:'敌机的锁定没了'); const bb=b.brain?.beamT>0; once('bb',bb,bb?'敌机横飞躲锁定':'敌机不躲了'); }
+ if(process.env.DBG&&b&&i%60===0){ const B=b.brain, w=b.wpn[B.ws]; say(`   [${b.wpn.map(x=>x.slot.name+x.ammo).join(',')}] 目标${B.target} 用${w?.slot.name} 锁${b.lockProgress.toFixed(1)} 雷达${m.radar.core.contactState(b.id,e.id)} 眼${m.radar.eyes.sees(b.id,e.id)?1:0} 躲${(B.beamT??0).toFixed(1)} 找${(B.seekT??0).toFixed(0)} 偏头${Math.round(Math.acos(((s.x-b.s.x)*2*(b.s.q.x*b.s.q.z+b.s.q.w*b.s.q.y)+(s.y-b.s.y)*2*(b.s.q.y*b.s.q.z-b.s.q.w*b.s.q.x)+(s.z-b.s.z)*(1-2*(b.s.q.x**2+b.s.q.y**2)))/d)*57)} 高${Math.round(b.s.y)} 速${Math.round(b.s.speed)}`); }
+ // ------- fly
+ const pos=sight[0]?sight[0].pos:c?{x:c.x,y:c.y,z:c.z}:null; if(pos) lastSeen={x:pos.x,y:pos.y,z:pos.z,t}; const near=pos?Math.hypot(pos.x-s.x,pos.y-s.y,pos.z-s.z):1e9; let gun=false;
+ const mineOut=m.miss.some(x=>x.shooter===e.id&&!x.lost);
+ if(wm){ const a=g.localYaw??Math.atan2(2*(s.q.x*s.q.z+s.q.w*s.q.y),1-2*(s.q.x**2+s.q.y**2)), z=a-(wm.azDeg-(wm.azDeg>0?90:-90))*Math.PI/180; P.steer(s.x+Math.sin(z)*3000,Math.max(500,s.y-250),s.z+Math.cos(z)*3000); if(t-flare>.9){ flare=t; await P.tap('KeyF'); } }
+ else { if(beamCd>0) beamCd-=1/30; if(beam>0) beam-=1/30; if(beam>1.5&&!wl) beam=1.5; if(wl&&beam<=0&&beamCd<=0&&near>3200&&!(r.lockProgress>=1)&&!mineOut){ beam=7;beamCd=14;side=wl.azDeg>0?90:-90; const a=Math.atan2(2*(s.q.x*s.q.z+s.q.w*s.q.y),1-2*(s.q.x**2+s.q.y**2)); st.bz=a-(wl.azDeg-side)*Math.PI/180; say('我横飞躲锁定'); }
+  if(beam>0) P.steer(s.x+Math.sin(st.bz)*3000,Math.max(450,s.y-900),s.z+Math.cos(st.bz)*3000);
+  else if(pos){ const v=sight[0]?.vel??{x:c?.vx??0,y:c?.vy??0,z:c?.vz??0}, k=near<1300?near/900:near/(s.speed+900); P.steer(pos.x+(v.x||0)*k,Math.max(350,pos.y+(v.y||0)*k),pos.z+(v.z||0)*k); if(near<900){ const q=s.q,fx=2*(q.x*q.z+q.w*q.y),fy=2*(q.y*q.z-q.w*q.x),fz=1-2*(q.x*q.x+q.y*q.y); gun=((pos.x+(v.x||0)*k-s.x)*fx+(pos.y+(v.y||0)*k-s.y)*fy+(pos.z+(v.z||0)*k-s.z)*fz)/near>.985; } }
+  else if(lastSeen&&t-lastSeen.t<15&&Math.hypot(lastSeen.x-s.x,lastSeen.z-s.z)>700) P.steer(lastSeen.x,Math.max(700,lastSeen.y),lastSeen.z);
+  else { lastSeen=null; const a=t*.12+(+seed), R=2500; P.steer(Math.sin(a)*R,1800,Math.cos(a)*R); } }
+ press(0,gun);
+ const rad=slot('radar'), ir=slot('ir'), use=near<2600&&sight.length&&ir>0&&(g.me?.am?.[ir]??1)>0?ir:rad>0&&(g.me?.am?.[rad]??1)>0?rad:ir; if(use>0&&g.ws!==use) await P.tap('Digit'+(use+1>9?9:use)); 
+ if(pos&&g.lockTarget<0&&i%15===0) await P.tap('KeyT'); const ready=(g.me?.lk?.[1]??0)>=1; if(ready&&t-shotAt>3.5&&!mineOut&&near<(use===ir?3300:7500)){ shotAt=t; P.key('Space'); await H.frame(); await H.frame(); P.key('Space',false); }
+ if(b&&b.hp!==st.hp){ if(st.hpid===b.id&&b.hp<st.hp-b.def.hp*.06) {tally.myHit++; say(`敌机挨打，剩 ${Math.round(b.hp/b.def.hp*100)}%`);} st.hp=b.hp; st.hpid=b.id; } if(e.hp!==st.mhp){ if(st.mid===e.id&&e.hp<st.mhp-e.def.hp*.06){tally.foeHit++; say(`我挨打，剩 ${Math.round(e.hp/e.def.hp*100)}%`);} st.mhp=e.hp; st.mid=e.id; }
+}
+const me=[...m.players.values()].find(p=>!p.bot), bo=[...m.players.values()].find(p=>p.bot); console.log(`== ${mine} 对 ${foe}，${secs} 秒：击落 ${me.kills}，被击落 ${bo.kills}；`+JSON.stringify(tally)); console.log('自己的位置和对局最多差 '+gapM.toFixed(0)+' 米，最快 '+vM.toFixed(0)+'，用的性能：'+(G().myDef?.flightData??G().myDef?.id)+'/'+(meEnt()?.def.flightData??meEnt()?.def.id)); console.log(log.join('\n')); console.log('ERR',JSON.stringify(H.errors.filter(e=>!/WebSocket/.test(e)).slice(0,3))); process.exit(0);

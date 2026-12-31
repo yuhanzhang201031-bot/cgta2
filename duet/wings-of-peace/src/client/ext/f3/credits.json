@@ -1,0 +1,52 @@
+{
+  "group": "F3",
+  "baseline": "Wings-of-Peace-Merged-Source.zip v0",
+  "notes": "LICENSES.md",
+  "items": [
+    {
+      "id": "j20s",
+      "name": "歼-20S",
+      "author": "和平之翼 F3 · Codex",
+      "origin": "original",
+      "assets": [
+        "models/j20s-near.glb",
+        "models/j20s-far.glb"
+      ],
+      "upstreamURL": null,
+      "upstreamCommit": null,
+      "thirdPartyModelLicense": null,
+      "thirdPartyObligations": [],
+      "licenseNote": "本次任务自制，未使用第三方模型。见 LICENSES.md。"
+    },
+    {
+      "id": "j35a",
+      "name": "歼-35A",
+      "author": "和平之翼 F3 · Codex",
+      "origin": "original",
+      "assets": [
+        "models/j35a-near.glb",
+        "models/j35a-far.glb"
+      ],
+      "upstreamURL": null,
+      "upstreamCommit": null,
+      "thirdPartyModelLicense": null,
+      "thirdPartyObligations": [],
+      "licenseNote": "本次任务自制，未使用第三方模型。见 LICENSES.md。"
+    },
+    {
+      "id": "j15t",
+      "name": "歼-15T",
+      "author": "和平之翼 F3 · Codex",
+      "origin": "original",
+      "assets": [
+        "models/j15t-near.glb",
+        "models/j15t-far.glb"
+      ],
+      "upstreamURL": null,
+      "upstreamCommit": null,
+      "thirdPartyModelLicense": null,
+      "thirdPartyObligations": [],
+      "licenseNote": "本次任务自制，未使用第三方模型。见 LICENSES.md。"
+    }
+  ]
+}

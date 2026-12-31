@@ -1,0 +1,326 @@
+{
+  "gallery": [
+    {
+      "id": "f20-c152",
+      "masks": {
+        "near/main": 140012,
+        "near/top": 89860,
+        "near/side": 129223,
+        "near/rear": 81437,
+        "near/bottom": 138152,
+        "far/main": 136182,
+        "far/top": 88483,
+        "far/side": 126508,
+        "far/rear": 79316,
+        "far/bottom": 135427,
+        "dusk": 140012
+      },
+      "iou": {
+        "main": 0.9724,
+        "top": 0.9835,
+        "side": 0.9783,
+        "rear": 0.9739,
+        "bottom": 0.9802
+      }
+    },
+    {
+      "id": "f20-da20",
+      "masks": {
+        "near/main": 101482,
+        "near/top": 85985,
+        "near/side": 124413,
+        "near/rear": 66028,
+        "near/bottom": 132379,
+        "far/main": 100863,
+        "far/top": 85880,
+        "far/side": 124143,
+        "far/rear": 65361,
+        "far/bottom": 131740,
+        "dusk": 101482
+      },
+      "iou": {
+        "main": 0.9932,
+        "top": 0.9988,
+        "side": 0.9978,
+        "rear": 0.9885,
+        "bottom": 0.9951
+      }
+    },
+    {
+      "id": "f20-p2006t",
+      "masks": {
+        "near/main": 146517,
+        "near/top": 75638,
+        "near/side": 132135,
+        "near/rear": 76471,
+        "near/bottom": 127008,
+        "far/main": 143662,
+        "far/top": 75143,
+        "far/side": 130092,
+        "far/rear": 76084,
+        "far/bottom": 125197,
+        "dusk": 146517
+      },
+      "iou": {
+        "main": 0.9802,
+        "top": 0.9931,
+        "side": 0.9845,
+        "rear": 0.9701,
+        "bottom": 0.9846
+      }
+    },
+    {
+      "id": "f20-ask21",
+      "masks": {
+        "near/main": 47586,
+        "near/top": 79109,
+        "near/side": 89848,
+        "near/rear": 30803,
+        "near/bottom": 66856,
+        "far/main": 46215,
+        "far/top": 77061,
+        "far/side": 88037,
+        "far/rear": 30073,
+        "far/bottom": 65239,
+        "dusk": 47586
+      },
+      "iou": {
+        "main": 0.9711,
+        "top": 0.9741,
+        "side": 0.9798,
+        "rear": 0.9763,
+        "bottom": 0.9758
+      }
+    },
+    {
+      "id": "f20-phantom4",
+      "masks": {
+        "near/main": 120174,
+        "near/top": 57034,
+        "near/side": 87758,
+        "near/rear": 109239,
+        "near/bottom": 72439,
+        "far/main": 117704,
+        "far/top": 56286,
+        "far/side": 86827,
+        "far/rear": 107095,
+        "far/bottom": 70222,
+        "dusk": 120174
+      },
+      "iou": {
+        "main": 0.9785,
+        "top": 0.9869,
+        "side": 0.9868,
+        "rear": 0.9779,
+        "bottom": 0.9693
+      }
+    },
+    {
+      "id": "f20-mm670",
+      "masks": {
+        "near/main": 125964,
+        "near/top": 50205,
+        "near/side": 95887,
+        "near/rear": 110468,
+        "near/bottom": 94771,
+        "far/main": 123512,
+        "far/top": 48304,
+        "far/side": 94746,
+        "far/rear": 108634,
+        "far/bottom": 92222,
+        "dusk": 125964
+      },
+      "iou": {
+        "main": 0.9802,
+        "top": 0.962,
+        "side": 0.9878,
+        "rear": 0.9831,
+        "bottom": 0.9729
+      }
+    },
+    {
+      "id": "f20-ingenuity",
+      "masks": {
+        "near/main": 83586,
+        "near/top": 58504,
+        "near/side": 63752,
+        "near/rear": 78097,
+        "near/bottom": 56703,
+        "far/main": 80678,
+        "far/top": 57282,
+        "far/side": 59944,
+        "far/rear": 75926,
+        "far/bottom": 55101,
+        "dusk": 83586
+      },
+      "iou": {
+        "main": 0.9634,
+        "top": 0.9791,
+        "side": 0.9357,
+        "rear": 0.9696,
+        "bottom": 0.9704
+      }
+    },
+    {
+      "id": "f20-helios",
+      "masks": {
+        "near/main": 30877,
+        "near/top": 60432,
+        "near/side": 109243,
+        "near/rear": 25115,
+        "near/bottom": 49817,
+        "far/main": 30958,
+        "far/top": 60361,
+        "far/side": 109616,
+        "far/rear": 24945,
+        "far/bottom": 49645,
+        "dusk": 30877
+      },
+      "iou": {
+        "main": 0.9771,
+        "top": 0.9988,
+        "side": 0.9959,
+        "rear": 0.9663,
+        "bottom": 0.9841
+      }
+    }
+  ],
+  "three": [
+    {
+      "id": "f20-c152",
+      "level": "near",
+      "triangles": 23047,
+      "draws": 4,
+      "painted": 37917,
+      "revision": "186"
+    },
+    {
+      "id": "f20-c152",
+      "level": "far",
+      "triangles": 4451,
+      "draws": 4,
+      "painted": 36886,
+      "revision": "186"
+    },
+    {
+      "id": "f20-da20",
+      "level": "near",
+      "triangles": 8046,
+      "draws": 4,
+      "painted": 29943,
+      "revision": "186"
+    },
+    {
+      "id": "f20-da20",
+      "level": "far",
+      "triangles": 3200,
+      "draws": 4,
+      "painted": 29740,
+      "revision": "186"
+    },
+    {
+      "id": "f20-p2006t",
+      "level": "near",
+      "triangles": 33832,
+      "draws": 4,
+      "painted": 37950,
+      "revision": "186"
+    },
+    {
+      "id": "f20-p2006t",
+      "level": "far",
+      "triangles": 6921,
+      "draws": 4,
+      "painted": 37238,
+      "revision": "186"
+    },
+    {
+      "id": "f20-ask21",
+      "level": "near",
+      "triangles": 21755,
+      "draws": 3,
+      "painted": 13101,
+      "revision": "186"
+    },
+    {
+      "id": "f20-ask21",
+      "level": "far",
+      "triangles": 4514,
+      "draws": 3,
+      "painted": 12713,
+      "revision": "186"
+    },
+    {
+      "id": "f20-phantom4",
+      "level": "near",
+      "triangles": 6320,
+      "draws": 4,
+      "painted": 57216,
+      "revision": "186"
+    },
+    {
+      "id": "f20-phantom4",
+      "level": "far",
+      "triangles": 2140,
+      "draws": 4,
+      "painted": 56090,
+      "revision": "186"
+    },
+    {
+      "id": "f20-mm670",
+      "level": "near",
+      "triangles": 6532,
+      "draws": 3,
+      "painted": 43304,
+      "revision": "186"
+    },
+    {
+      "id": "f20-mm670",
+      "level": "far",
+      "triangles": 2268,
+      "draws": 3,
+      "painted": 42479,
+      "revision": "186"
+    },
+    {
+      "id": "f20-ingenuity",
+      "level": "near",
+      "triangles": 10422,
+      "draws": 4,
+      "painted": 41138,
+      "revision": "186"
+    },
+    {
+      "id": "f20-ingenuity",
+      "level": "far",
+      "triangles": 3118,
+      "draws": 4,
+      "painted": 40013,
+      "revision": "186"
+    },
+    {
+      "id": "f20-helios",
+      "level": "near",
+      "triangles": 9932,
+      "draws": 4,
+      "painted": 10853,
+      "revision": "186"
+    },
+    {
+      "id": "f20-helios",
+      "level": "far",
+      "triangles": 3154,
+      "draws": 3,
+      "painted": 10878,
+      "revision": "186"
+    }
+  ],
+  "chromium": "138.0.7204.0",
+  "pageErrors": [],
+  "extraChecks": [
+    "8 baseline cards",
+    "8 phone width states",
+    "drag and reset",
+    "zero unapproved preview requests"
+  ]
+}

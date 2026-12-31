@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F20 · 飞行教室与科研无人机</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183646;background:#f8f9f7;font:15px/1.5 system-ui,sans-serif;--accent:#006761;--soft:#e1f0ed;--line:#d2dfe0}
+header,footer,.row,.group,nav{display:flex;align-items:center}header,footer,.row{justify-content:space-between}
+header{height:65px;padding:0 3.4%;border-bottom:1px solid var(--line);font-weight:650}
+.badge{font:700 14px monospace;color:white;background:#12424d;border-radius:5px;padding:6px 12px;margin-right:14px}
+.micro,small{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:#577383}
+main{display:grid;grid-template-columns:254px 1fr;height:calc(100dvh - 121px);min-height:560px}
+nav{display:block;border-right:1px solid var(--line);padding:12px 15px;background:#fcfcfb;overflow:auto}
+section{min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 55% 36%,#d4e5ea 0%,#c0d6df 53%,#a8c1ce 100%);padding:clamp(16px,2.7vw,49px);position:relative}
+section.night{background:radial-gradient(ellipse at 50% 50%,#3d566f,#101f34);color:#e8f6ff}
+.night .micro,.night #detail{color:#cbdae8}
+nav .micro{display:block;padding:13px 9px 6px}
+button{border:none;font:inherit;background:none;color:inherit;cursor:pointer;border-radius:6px}
+nav button{text-align:left;width:100%;display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 10px}
+nav b{display:block;font-size:14px}nav em{font:12px system-ui;color:#5c727a}
+button:hover{background:#e9f2f4;color:#11464f}
+nav button[aria-pressed=true]{background:var(--soft);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1{font-size:clamp(24px,3.3vw,48px);line-height:1.25;letter-spacing:-.04em;margin:7px 0 3px}
+#detail{color:#536e7a;font-size:14px}
+#stage{flex:1;position:relative;min-height:290px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#stage:before{content:"";position:absolute;bottom:0;left:9%;width:82%;height:9%;background:radial-gradient(ellipse,#29445126,transparent 65%);filter:blur(7px)}
+.group{background:#fff;color:#335260;padding:4px;border-radius:9px;box-shadow:0 2px 7px #163b4915;gap:2px;flex-wrap:wrap}
+.group button{font-size:14px;padding:7px 14px}
+.group button[aria-pressed=true]{background:#174751;color:white}
+.row{gap:9px;flex-wrap:wrap}footer{height:56px;padding:0 3.4%;font-size:13px;color:#4c6873;border-top:1px solid var(--line);gap:7px}
+a{color:var(--accent)}#stats{font-variant-numeric:tabular-nums}
+#before{position:absolute;inset:0;align-content:center;text-align:center}
+#before b{font-size:24px}#before p{padding:0 18px;font-size:15px;line-height:2}
+#before[hidden]{display:none}
+@media(max-width:840px){header{height:54px}header small{display:none}main{display:flex;flex-direction:column;min-height:590px;height:calc(100dvh - 125px)}nav{display:flex;flex:none;overflow-x:auto;padding:6px;min-height:70px;border-bottom:1px solid var(--line)}nav .micro{display:none}nav button{width:auto;flex:none;padding:5px 13px}nav b,nav em{white-space:nowrap}section{flex:1}#stage{min-height:240px}.group button{font-size:13px;padding:6px 9px}footer{height:auto;min-height:68px;font-size:12px;flex-wrap:wrap}#hint{display:none}#detail{font-size:13px}}
+</style>
+<header><div><span class="badge">F20</span>和平之翼　/　民用飞行图鉴</div><small>TRAINING & RESEARCH　 ·　 EXTERIORS</small></header>
+<main>
+<nav id="cards" aria-label="外观选择"></nav>
+<section id="studio">
+<div class="row"><div id="meta" class="micro"></div><div class="group"><button id="base">v0 查重</button><button id="after" aria-pressed="true">F20 外观</button></div></div>
+<h1 id="title"></h1><div id="detail"></div>
+<div id="stage"><canvas id="view" aria-label="可旋转的静态外观"></canvas><div id="before" hidden><b>v0 未发现对应完整外观</b><p>已核对名称、别名和美术几何。<br>无同型号原版画面可供展示。</p></div></div>
+<div class="row"><div class="group" id="angles"><button data-value="main">斜视</button><button data-value="top">俯视</button><button data-value="side">侧视</button><button data-value="rear">后视</button><button data-value="bottom">仰视</button></div>
+<div class="group" id="levels"><button data-value="near">近景</button><button data-value="far">远景</button></div><div class="group"><button id="light">暮色</button></div></div>
+</section>
+</main>
+<footer><span id="stats"></span><span id="hint">拖动旋转　·　滚轮缩放　·　双击复位</span><a href="LICENSES.md">素材与许可 ↗</a></footer>
+<script src="f20.js"></script>
+<script src="mesh/c152-near.js"></script>
+<script src="mesh/c152-far.js"></script>
+<script src="mesh/da20-near.js"></script>
+<script src="mesh/da20-far.js"></script>
+<script src="mesh/p2006t-near.js"></script>
+<script src="mesh/p2006t-far.js"></script>
+<script src="mesh/ask21-near.js"></script>
+<script src="mesh/ask21-far.js"></script>
+<script src="mesh/phantom4-near.js"></script>
+<script src="mesh/phantom4-far.js"></script>
+<script src="mesh/mm670-near.js"></script>
+<script src="mesh/mm670-far.js"></script>
+<script src="mesh/ingenuity-near.js"></script>
+<script src="mesh/ingenuity-far.js"></script>
+<script src="mesh/helios-near.js"></script>
+<script src="mesh/helios-far.js"></script>
+<script src="preview.js"></script>
+</html>

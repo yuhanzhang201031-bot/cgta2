@@ -1,0 +1,257 @@
+{
+  "source": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+  "files": 974,
+  "directories": 44,
+  "art_files_checked": 74,
+  "archive_mesh_paths": [],
+  "read_list": [
+    "dev/scenery-counter/aircraft-check.ts",
+    "dev/scenery-counter/island-su-aircraft.ts",
+    "dev/scenery-counter/northern-scenic-aircraft-check.ts",
+    "dev/scenery-counter/northern-scenic-aircraft.ts",
+    "dev/scenery-counter/scenic-aircraft.ts",
+    "public/exhibits/archive.html",
+    "public/exhibits/f4c.html",
+    "public/exhibits/me262.html",
+    "public/exhibits/models/britannia.html",
+    "public/exhibits/models/f104c.html",
+    "public/exhibits/models/f117.html",
+    "public/exhibits/models/j5.html",
+    "public/exhibits/models/mig15bis.html",
+    "src/client/airViewArt.ts",
+    "src/client/deck/ornament.ts",
+    "src/client/displayFormation.ts",
+    "src/client/ext/coldwar/kit.js",
+    "src/client/ext/coldwar/shape.js",
+    "src/client/ext/coldwar/specs.d.ts",
+    "src/client/ext/coldwar/specs.js",
+    "src/client/ext/newjets/bay12.js",
+    "src/client/ext/newjets/buildJet.d.ts",
+    "src/client/ext/newjets/buildJet.js",
+    "src/client/ext/newjets/contours.js",
+    "src/client/ext/newjets/finish.js",
+    "src/client/ext/newjets/gear11.js",
+    "src/client/ext/newjets/panel10.js",
+    "src/client/ext/newjets/profiles24.js",
+    "src/client/ext/newjets/profiles25.js",
+    "src/client/ext/newjets/specs.d.ts",
+    "src/client/ext/newjets/specs.js",
+    "src/client/ext/newjets/studies.d.ts",
+    "src/client/ext/newjets/studies.js",
+    "src/client/ext/newjets/us.js",
+    "src/client/ext/newjets/us21.js",
+    "src/client/ext/newjets/us22.js",
+    "src/client/ext/newjets/ussr.js",
+    "src/client/ext/newjets/ussr21.js",
+    "src/client/ext/newjets/ussr22.js",
+    "src/client/ext/newjets/world.js",
+    "src/client/ext/newjets/world21.js",
+    "src/client/ext/newjets/world22.js",
+    "src/client/flightRoster.ts",
+    "src/client/formalAirLooks.ts",
+    "src/client/heavyCatalog.ts",
+    "src/client/heritageCatalog.ts",
+    "src/client/lang/data_ja.ts",
+    "src/client/lang/data_zh.ts",
+    "src/client/lang/en.ts",
+    "src/client/lang/ja.ts",
+    "src/client/lang/zh.ts",
+    "src/client/lobbyExhibit.ts",
+    "src/client/privateSkin.ts",
+    "src/client/render/airFinish.ts",
+    "src/client/render/airStudyMesh.ts",
+    "src/client/render/airkit.ts",
+    "src/client/render/b1aPortrait.ts",
+    "src/client/render/galleryCabinColdWar.ts",
+    "src/client/render/galleryCabinNewJets.ts",
+    "src/client/render/galleryCabinSpecs.ts",
+    "src/client/render/heavyEast.ts",
+    "src/client/render/heavyWest.ts",
+    "src/client/render/heritageArt.ts",
+    "src/client/render/heronSculpt.ts",
+    "src/client/render/liveryArt.ts",
+    "src/client/render/models.ts",
+    "src/client/render/models_air.ts",
+    "src/client/render/practiceExterior.ts",
+    "src/client/render/practiceTailPaint.ts",
+    "src/client/render/register.ts",
+    "src/client/render/skins.ts",
+    "src/client/render/standins.ts",
+    "src/client/restoredJets.ts",
+    "src/client/rotorCraft.ts"
+  ],
+  "checks": {
+    "Ryan NYP": {
+      "year": 1927,
+      "aliases": [
+        "ryannyp",
+        "nyp",
+        "spiritofstlouis",
+        "spiritofsaintlouis",
+        "nx211",
+        "圣路易斯精神",
+        "圣路易精神",
+        "圣路易斯之魂",
+        "林白",
+        "ライアンNYP"
+      ],
+      "token_candidates": {}
+    },
+    "Dornier Do X": {
+      "year": 1929,
+      "aliases": [
+        "dornierdox",
+        "dox",
+        "多尼尔X",
+        "多尼尔DoX",
+        "ドルニエDoX",
+        "d1929"
+      ],
+      "token_candidates": {}
+    },
+    "Handley Page H.P.42": {
+      "year": 1930,
+      "aliases": [
+        "hp42",
+        "hp45",
+        "handleypage42",
+        "hannibal",
+        "heracles",
+        "汉德利佩奇",
+        "汉尼拔",
+        "ハンドレページ"
+      ],
+      "token_candidates": {}
+    },
+    "Macchi M.C.72": {
+      "year": 1931,
+      "aliases": [
+        "mc72",
+        "macchic72",
+        "macchi72",
+        "马基72",
+        "马基MC72",
+        "マッキMC72"
+      ],
+      "token_candidates": {}
+    },
+    "Gee Bee R-1": {
+      "year": 1932,
+      "aliases": [
+        "geebee",
+        "granville",
+        "super sportster",
+        "格兰维尔",
+        "吉比R1",
+        "ジービー",
+        "nr2100"
+      ],
+      "token_candidates": {}
+    },
+    "Beechcraft Model 17 Staggerwing": {
+      "year": 1932,
+      "aliases": [
+        "staggerwing",
+        "beech17",
+        "beechcraft17",
+        "beechmodel17",
+        "beechcraftmodel17",
+        "d17s",
+        "17r",
+        "比奇17",
+        "比奇歪翼",
+        "スタッガーウィング"
+      ],
+      "token_candidates": {}
+    },
+    "de Havilland DH.88 Comet": {
+      "year": 1934,
+      "aliases": [
+        "dh88",
+        "cometracer",
+        "gacss",
+        "gacsr",
+        "gacsp",
+        "grosvenorhouse",
+        "彗星赛车",
+        "德哈维兰彗星",
+        "デハビランドコメット"
+      ],
+      "token_candidates": {}
+    },
+    "Lockheed Model 10 Electra": {
+      "year": 1934,
+      "aliases": [
+        "lockheed10",
+        "lockheedmodel10",
+        "electra",
+        "l10e",
+        "nr16020",
+        "洛克希德10",
+        "伊莱克特拉",
+        "エレクトラ",
+        "洛克希德电星"
+      ],
+      "token_candidates": {}
+    }
+  },
+  "exhibit_titles": {
+    "public/exhibits/f4c.html": [
+      "F-4C · 鬼怪 II | Wings of Peace"
+    ],
+    "public/exhibits/models/britannia.html": [
+      "Britannia · 英国皇家游艇"
+    ],
+    "public/exhibits/models/j5.html": [
+      "歼-5 · 沈阳 / Aircraft Study 01"
+    ],
+    "public/exhibits/models/f117.html": [
+      "F-117A 夜鹰 · 历史装备图鉴"
+    ],
+    "public/exhibits/models/mig15bis.html": [
+      "米格-15比斯 · 金属机身研究 / Wings of Peace"
+    ],
+    "public/exhibits/models/f104c.html": [
+      "F-104C 星式 · 和平之翼外观展馆",
+      "F-104C Starfighter · PORT QUARTER",
+      "F-104C Starfighter · PROFILE",
+      "F-104C Starfighter · HIGH FRONT",
+      "F-104C Starfighter · OVERHEAD",
+      "F-104C Starfighter · AFT QUARTER",
+      "F-104C Starfighter · STARBOARD"
+    ],
+    "public/exhibits/archive.html": [
+      "历史装备图鉴 | Wings of Peace"
+    ],
+    "public/exhibits/me262.html": [
+      "Me 262 · 燕子 | Wings of Peace"
+    ]
+  },
+  "air_spec_keys": [
+    "F16",
+    "F22",
+    "F35",
+    "F15",
+    "F18",
+    "F14",
+    "TYPHOON",
+    "RAFALE",
+    "GRIPEN",
+    "M2000",
+    "SU57",
+    "SU35",
+    "MIG31",
+    "J20",
+    "J16",
+    "J10C",
+    "SU34",
+    "F4E",
+    "falconEarly",
+    "flankerEarly",
+    "flankerTwin",
+    "swan",
+    "horizon",
+    "heron",
+    "manta"
+  ]
+}

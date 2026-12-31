@@ -1,0 +1,26 @@
+--- a/src/client/render/workboats.ts
++++ b/src/client/render/workboats.ts
+@@ -1,5 +1,6 @@
+ /** Distinct fictional work vessels. No combat systems or weapon geometry. */
+ import * as T from 'three';
++import { addCivilFinish, hasCivilFinish } from '../ext/e12-other-vessels/workboats';
+ import { hullForm } from '../../shared/hull';
+ import type { VehicleDef } from '../../shared/vehicles';
+ import { hullGeometry, type ShipModel } from './models_naval';
+@@ -32,7 +33,7 @@
+   shape(white,0,by+7.6,bz+3.2,bw*.96,.43,bl*.56);
+   if(polar)shape(white,0,by+8.03,bz+1.2,bw*.6,2,bl*.28);
+   for(const side of [-1,1]){
+-    for(let i=0;i<(polar?11:8);i++){
++    if(!hasCivilFinish(id))for(let i=0;i<(polar?11:8);i++){
+       const zz=bz+(i-3.8)*bl*.105;
+       // window panes stand 3 cm proud of the leaning wall at their foot (on the broad Borealis house they sat inside it and flickered)
+       rect(dp,shaded,side*(bw*.5-.118),by+1.56,zz,.14,.95,bl*.068);
+@@ -315,6 +316,7 @@
+   tube(p,white,at(0,mast,bz+3),at(0,mast+5.2,bz+2),.21);
+   tube(dp,steel,at(-2.4,mast+3.1,bz+2.5),at(2.4,mast+3.1,bz+2.5),.088);
+   p.add(MAT.glow(),tr(cylY(.14,.14,.22,10),0,mast+5.27,bz+2));
++  addCivilFinish({id,L,B,dy,hb,p,dp,trim,by,bz,bw,bl});
+   p.build(root);detail.userData.role='lod';dp.build(detail);root.add(detail);
+   const bridge=new T.Object3D();bridge.position.set(0,by+7.19,bz+3.5+bl*.22);root.add(bridge);
+   return {root,bridge,mounts:[],radars:[]};

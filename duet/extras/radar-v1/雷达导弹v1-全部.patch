@@ -1,0 +1,2501 @@
+diff --git a/scripts/radar/battle.ts b/scripts/radar/battle.ts
+new file mode 100644
+index 0000000..01ca888
+--- /dev/null
++++ b/scripts/radar/battle.ts
+@@ -0,0 +1,28 @@
++// 电脑对电脑的空战统计：发射、命中、击落、弹种、步耗时。改前改后各跑一次就能比。
++// 用法：npx tsx scripts/radar/battle.ts [秒数=180] [地图=pacific] [每队几架=12] [种子=1000]
++import { performance } from 'node:perf_hooks';
++import { Match, TICK_HZ } from '../../src/shared/match';
++const secs = Number(process.argv[2] ?? 180), map = process.argv[3] ?? 'pacific', n = Number(process.argv[4] ?? 12), seed = Number(process.argv[5] ?? 1000);
++(globalThis as any).__matchSeed = seed;
++const shot: Record<string, number> = {}, hit: Record<string, number> = {}, kill: Record<string, number> = {}, brk: Record<string, number> = {}, spec = new Map<number, string>();
++let boomHit = 0;
++const m = new Match({ name: 't', map, mode: 'air', objective: 'tdm', isPublic: true, maxPlayers: n, teamSize: n, bots: true, difficulty: 'normal', timeLimit: 3600 } as any, (_p, msg: any) => {
++  if (msg.t !== 'snap') return;
++  for (const ev of msg.ev) {
++    if (ev.k === 'msl') { spec.set(ev.id, ev.sp); shot[ev.sp] = (shot[ev.sp] ?? 0) + 1; }
++    if (ev.k === 'kill') kill[ev.c] = (kill[ev.c] ?? 0) + 1;
++    if (ev.k === 'brk') { const s = spec.get(ev.id) ?? '?'; brk[s] = (brk[s] ?? 0) + 1; }
++  }
++});
++const note = m.noteDamage.bind(m); // 直接命中：同一步里 boom 带 mid，前面有 hit
++const event = m.event.bind(m); let lastHit = false;
++m.event = (e: any) => { if (e.k === 'hit') lastHit = true; if (e.k === 'boom' && e.mid !== undefined) { if (lastHit) { const s = spec.get(e.mid) ?? '?'; hit[s] = (hit[s] ?? 0) + 1; boomHit++; } lastHit = false; } if (e.k === 'msl') spec.set(e.id, e.sp); event(e); };
++m.noteDamage = note;
++m.addPlayer(1, 'Observer');
++const N = secs * TICK_HZ; let worst = 0; const t0 = performance.now(); let bad = 0;
++for (let i = 0; i < N; i++) { const a = performance.now(); m.step(1 / TICK_HZ); worst = Math.max(worst, performance.now() - a); for (const e of m.ents.values()) if (!Number.isFinite(e.s.x + e.s.y + e.s.z)) bad++; }
++const ms = (performance.now() - t0) / N, sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
++console.log(`${map} ${n}v${n} ${secs} 秒：每步 ${ms.toFixed(3)} ms，最慢 ${worst.toFixed(1)} ms，NaN ${bad}`);
++console.log(`  发射 ${sum(shot)}，直接命中 ${sum(hit)}（${((100 * sum(hit)) / Math.max(1, sum(shot))).toFixed(0)}%），散架 ${sum(brk)}，击落 ${sum(kill)}`);
++console.log('  每种弹 发射/命中：' + Object.keys(shot).sort((a, b) => shot[b] - shot[a]).map((k) => `${k} ${shot[k]}/${hit[k] ?? 0}`).join('  '));
++console.log('  击落原因：' + Object.entries(kill).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join('  '));
+diff --git a/scripts/radar/bigmap.ts b/scripts/radar/bigmap.ts
+new file mode 100644
+index 0000000..f6f7673
+--- /dev/null
++++ b/scripts/radar/bigmap.ts
+@@ -0,0 +1,17 @@
++// 200 千米宽的假地图（平地加丘陵），只看大图上的距离换算、步耗时和导弹能不能打到。真地图的瓦片不在源码包里。
++// 用法：npx tsx scripts/radar/bigmap.ts [秒数=120]
++import { Match, TICK_HZ } from '../../src/shared/match';
++import { MAPS } from '../../src/shared/maps';
++import { World } from '../../src/shared/world';
++import { BigWorld } from '../../src/shared/big/bigworld';
++class Hills extends World { override heightAt(x: number, z: number) { return 60 + 120 * Math.sin(x / 2300) * Math.cos(z / 3100); } override surfAt() { return 0 as any; } override groundAt(x: number, z: number) { return this.heightAt(x, z); } }
++void BigWorld;
++const w = new Hills(MAPS[0]); w.half = 100000;
++for (const t of [0, 1]) w.spawns[t].air = [-6000, 0, 6000].map((x) => ({ x, z: t ? 30000 : -30000, y: 5000, heading: t ? Math.PI : 0 })) as any;
++const secs = Number(process.argv[2] ?? 120), shot: Record<string, number> = {}, kill: Record<string, number> = {}; let far = 0;
++const m = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', isPublic: true, maxPlayers: 12, teamSize: 12, bots: true, difficulty: 'normal', timeLimit: 3600 } as any, (_p, msg: any) => { if (msg.t === 'snap') for (const e of msg.ev) { if (e.k === 'msl') shot[e.sp] = (shot[e.sp] ?? 0) + 1; if (e.k === 'kill') kill[e.c] = (kill[e.c] ?? 0) + 1; } }, w);
++m.addPlayer(1, 'Observer');
++const launch = m.launchMissile.bind(m); m.launchMissile = (e, sp, t, d, s) => { const o = m.ents.get(t); if (o) far = Math.max(far, Math.hypot(o.s.x - e.s.x, o.s.z - e.s.z)); launch(e, sp, t, d, s); };
++const t0 = performance.now(); let worst = 0; for (let i = 0; i < secs * TICK_HZ; i++) { const a = performance.now(); m.step(1 / TICK_HZ); worst = Math.max(worst, performance.now() - a); }
++console.log(`大图 ${secs} 秒：每步 ${((performance.now() - t0) / secs / TICK_HZ).toFixed(2)} ms，最慢 ${worst.toFixed(1)}，最远一次发射 ${(far / 1000).toFixed(1)} 千米`);
++console.log('发射', JSON.stringify(shot), '击落', JSON.stringify(kill));
+diff --git a/scripts/radar/data-check.ts b/scripts/radar/data-check.ts
+new file mode 100644
+index 0000000..b190f48
+--- /dev/null
++++ b/scripts/radar/data-check.ts
+@@ -0,0 +1,75 @@
++// 检查飞机历史、空空导弹、对面导弹的数据表。用法：npx tsx scripts/radar/data-check.ts air | missiles | strike
++import { GAME_AAMS, GAME_IDS, NEW_IDS } from './ids';
++const which = process.argv[2];
++const bad: string[] = [];
++const err = (s: string) => bad.push(s);
++const eraOf = (y: number) => y < 1925 ? '1910-1925' : y < 1940 ? '1925-1940' : y < 1955 ? '1940-1955' : y < 1970 ? '1955-1970' : y < 1985 ? '1970-1985' : '1985-';
++function sourced(where: string, s: any, lo: number, hi: number, nullable = true) {
++  if (!s || typeof s !== 'object') return err(`${where}：缺`);
++  if (typeof s.src !== 'string' || s.src.trim().length < 4) err(`${where}：没写来源`);
++  if (s.v === null) { if (!nullable) err(`${where}：不能为空`); return; }
++  if (typeof s.v !== 'number' || !Number.isFinite(s.v) || s.v < lo || s.v > hi) err(`${where}：${s.v} 不在 ${lo} 到 ${hi} 之间`);
++  if (!s.est && !/https?:\/\//.test(s.src)) err(`${where}：不是估计值就要写来源网址`);
++}
++function unique(ids: string[]) { const d = ids.filter((x, i) => ids.indexOf(x) !== i); if (d.length) err('id 重复：' + d.join(' ')); }
++async function main() {
++  if (which === 'air') {
++    const file = '../../src/shared/data/airHistory', { AIR_HISTORY } = await import(file) as { AIR_HISTORY: any[] };
++    unique(AIR_HISTORY.map((a) => a.id));
++    for (const id of [...GAME_IDS, ...NEW_IDS]) if (!AIR_HISTORY.some((a) => a.id === id)) err(`缺 ${id}`);
++    for (const a of AIR_HISTORY) {
++      const w = a.id;
++      if (!a.name || !a.nameZh || !a.nation) err(`${w}：缺名字或国家`);
++      if (!(a.firstFlight >= 1910 && a.firstFlight <= 2026)) err(`${w}：首飞年份不对`);
++      // 时代按服役年份，没服役的按首飞年份；苏-27UB 这类改型可以在 note 里说明例外
++      const y = a.inService ?? a.firstFlight; if (a.era !== eraOf(y) && !a.note) err(`${w}：时代 ${a.era} 和 ${y} 年对不上，又没写说明`);
++      sourced(`${w}.emptyKg`, a.emptyKg, 1000, 150000, false); sourced(`${w}.maxTakeoffKg`, a.maxTakeoffKg, 2000, 260000, false);
++      if (a.emptyKg?.v >= a.maxTakeoffKg?.v) err(`${w}：空重不小于最大起飞重量`);
++      sourced(`${w}.fuelKg`, a.fuelKg, 300, 150000); sourced(`${w}.ceilingM`, a.ceilingM, 5000, 30000); sourced(`${w}.maxMach`, a.maxMach, .5, 3.6, false);
++      sourced(`${w}.dryMach`, a.dryMach, .5, 3.6); sourced(`${w}.gLimit`, a.gLimit, 1.5, 12);
++      if (a.dryMach?.v > a.maxMach?.v) err(`${w}：不开加力比开加力还快`);
++      if (a.radar) {
++        const r = a.radar; if (!['mechanical', 'pesa', 'aesa', 'ranging'].includes(r.scan)) err(`${w}：扫描方式不对`);
++        sourced(`${w}.radar.antennaM`, r.antennaM, .1, 4); sourced(`${w}.radar.peakKW`, r.peakKW, .1, 10000); sourced(`${w}.radar.azimuthDeg`, r.azimuthDeg, 1, 180); sourced(`${w}.radar.detectKm`, r.detectKm, 1, 600);
++        if (r.detectKm?.v && !r.detectRcsM2) err(`${w}：探测距离没写是对多大的目标`);
++      } else if (a.radar !== null) err(`${w}：没有雷达请写 null`);
++      sourced(`${w}.rcs.clean`, a.rcs?.clean, .00001, 200); if (a.rcs?.bayOpen) sourced(`${w}.rcs.bayOpen`, a.rcs.bayOpen, .00001, 200); if (a.rcs?.external) sourced(`${w}.rcs.external`, a.rcs.external, .00001, 200);
++      if (!Array.isArray(a.aams)) err(`${w}：aams 要是数组`);
++    }
++    const has = (id: string, m: string) => AIR_HISTORY.find((a) => a.id === id)?.aams?.includes(m);
++    if (has('j10a', 'pl15')) err('歼-10A 不能有 PL-15'); if (has('j10c', 'pl12')) err('按计划歼-10C 不用 PL-12');
++    console.log(`${AIR_HISTORY.length} 架`);
++  } else if (which === 'missiles') {
++    const file = '../../src/shared/data/airMissiles', { AIR_MISSILES } = await import(file) as { AIR_MISSILES: any[] };
++    unique(AIR_MISSILES.map((m) => m.id));
++    for (const id of GAME_AAMS) if (!AIR_MISSILES.some((m) => m.id === id)) err(`缺 ${id}`);
++    if (AIR_MISSILES.length < 60) err(`只有 ${AIR_MISSILES.length} 种，至少 60 种`);
++    for (const m of AIR_MISSILES) {
++      const w = m.id; if (!/^[a-z0-9]+$/.test(w)) err(`${w}：id 只用小写字母和数字`);
++      if (!m.name || !m.nation || !(m.year >= 1945 && m.year <= 2026)) err(`${w}：缺名字、国家或年份`);
++      if (!['ir', 'sarh', 'arh', 'beam'].includes(m.guidance)) err(`${w}：制导方式不对`);
++      if (m.guidance === 'ir' && !m.aspect) err(`${w}：红外弹要写能打的角度`);
++      if (m.guidance === 'arh' && !m.activeKm) err(`${w}：主动雷达弹要写末段距离`);
++      sourced(`${w}.rangeKm`, m.rangeKm, 1, 500, false); sourced(`${w}.minRangeKm`, m.minRangeKm, .1, 20); sourced(`${w}.maxMach`, m.maxMach, 1, 8); sourced(`${w}.gLimit`, m.gLimit, 3, 80);
++      if (m.activeKm) sourced(`${w}.activeKm`, m.activeKm, 1, 100);
++      sourced(`${w}.warheadKg`, m.warheadKg, 1, 200); sourced(`${w}.massKg`, m.massKg, 30, 1200, false); sourced(`${w}.lengthM`, m.lengthM, 1, 8, false); sourced(`${w}.diameterM`, m.diameterM, .08, .6, false);
++    }
++    console.log(`${AIR_MISSILES.length} 种`);
++  } else if (which === 'strike') {
++    const file = '../../src/shared/data/strikeMissiles', { STRIKE_MISSILES } = await import(file) as { STRIKE_MISSILES: any[] };
++    unique(STRIKE_MISSILES.map((m) => m.id));
++    if (STRIKE_MISSILES.length < 60) err(`只有 ${STRIKE_MISSILES.length} 种，至少 60 种`);
++    if (STRIKE_MISSILES.filter((m) => m.id.startsWith('yj')).length < 6) err('鹰击系列少于 6 种');
++    for (const m of STRIKE_MISSILES) {
++      const w = m.id; if (!/^[a-z0-9]+$/.test(w)) err(`${w}：id 只用小写字母和数字`);
++      if (!m.name || !m.nameZh || !m.nation || !(m.year >= 1940 && m.year <= 2026)) err(`${w}：缺名字、国家或年份`);
++      if (!m.launch?.length || !m.targets?.length || !m.carriers?.length) err(`${w}：缺发射平台、目标或载机载舰`);
++      sourced(`${w}.rangeKm`, m.rangeKm, .5, 3000, false); sourced(`${w}.cruiseMach`, m.cruiseMach, .2, 12); sourced(`${w}.terminalMach`, m.terminalMach, .2, 15);
++      sourced(`${w}.warheadKg`, m.warheadKg, 2, 1500); sourced(`${w}.massKg`, m.massKg, 8, 8000, false); sourced(`${w}.lengthM`, m.lengthM, .8, 12, false); sourced(`${w}.diameterM`, m.diameterM, .08, 1.2, false);
++    }
++    console.log(`${STRIKE_MISSILES.length} 种`);
++  } else { console.log('用法：npx tsx scripts/radar/data-check.ts air | missiles | strike'); process.exit(2); }
++  if (bad.length) { console.log(bad.slice(0, 60).join('\n')); console.log(`不通过：${bad.length} 处`); process.exit(1); }
++  console.log('通过');
++}
++main().catch((e) => { console.log('读不到数据表：' + e.message.split('\n')[0]); process.exit(1); });
+diff --git a/scripts/radar/ids.ts b/scripts/radar/ids.ts
+new file mode 100644
+index 0000000..8a8c659
+--- /dev/null
++++ b/scripts/radar/ids.ts
+@@ -0,0 +1,5 @@
++/** 游戏里 81 架真实飞机的 id（虚构教练机不算），加上计划里点名、游戏还没有的 5 架。 */
++export const GAME_IDS = 'f22 f35a f15ex f16c fa18e f14d typhoon rafale gripen m2000 su57 su35 mig31 j20 j16 j10c su34 f4e t4 h6k h6n tu22m b1a b1b b2 b21 meteorf8 mirage3c j35 f16a f16b f16d f15a f15c f15e su27 su27ub su30sm su33 j11b j15 mig29 mig21 su25 a10 av8b tornado f117 f5e viggen kf21 mig15 mig17 mig19 mig23 mig25 mig27 su7 su9 su15 su17 su24 yak38 tu128 mig144 su47 f86 f100 f101 f102 f104 f105 f106 f111 f8 a4 a6 a7 yf12 yf23 f20'.split(' ');
++export const NEW_IDS = ['j10a', 'tejas', 'b52h', 'xb70', 'f35c'];
++/** 已在游戏里的空空导弹，id 不能改。 */
++export const GAME_AAMS = 'aim9x aim9m irist r74 r73 pl10 micair magic aim120 meteor r77 r77m pl15 micaem aim7 aim54 r37'.split(' ');
+diff --git a/scripts/radar/radar-check.ts b/scripts/radar/radar-check.ts
+new file mode 100644
+index 0000000..317d0fb
+--- /dev/null
++++ b/scripts/radar/radar-check.ts
+@@ -0,0 +1,159 @@
++// 雷达和空战导弹的自检。用法：npx tsx scripts/radar/radar-check.ts
++import { Euler, Quaternion } from 'three';
++import { Match, TICK_HZ } from '../../src/shared/match';
++import type { Ent } from '../../src/shared/entity';
++import { bayState, rcsNow, senseOf } from '../../src/shared/airRadar';
++import { DEFAULT_RADAR, detectRange, estimateKm, gameRange, irRange, radarOf, rcsFactor, rcsOf } from '../../src/shared/radar';
++import { AIR_HISTORY } from '../../src/shared/data/airHistory';
++import { AIR_MISSILES } from '../../src/shared/data/airMissiles';
++import { AAM, EXTRA_AIR_STORES } from '../../src/shared/missiles';
++import { SMALL_HALF, aamFor, aamStats } from '../../src/shared/aamSpecs';
++import { STORE_BY_ID, airframe, assignStations, lookLoadout, mixedLoadout, sanitizeLoadout, whyNot } from '../../src/shared/armory';
++import { fitsModel } from '../../src/shared/fits';
++import { VEHICLES } from '../../src/shared/vehicles';
++import { decodeRadar } from '../../src/shared/radarWire';
++let fails = 0;
++const check = (name: string, ok: boolean, info: unknown = '') => { console.log(`${ok ? '通过' : '不通过'}  ${name}${info === '' ? '' : '（' + info + '）'}`); if (!ok) fails++; };
++const DT = 1 / TICK_HZ;
++
++/** 两队真人玩家的飞机，位置和朝向由这里摆，服务器只跑雷达、开火和导弹 */
++class Rig {
++  m: Match; ev: any[] = []; snaps = new Map<number, any>(); fly = new Map<number, [number, number, number]>();
++  constructor(map = 'pacific') {
++    (globalThis as any).__matchSeed = 7;
++    this.m = new Match({ name: 't', map, mode: 'air', objective: 'tdm', isPublic: false, maxPlayers: 8, teamSize: 4, bots: false, difficulty: 'normal', timeLimit: 3600 } as any, (p, msg: any) => { if (msg.t === 'snap') { this.snaps.set(p, msg); this.ev.push(...msg.ev); } });
++  }
++  /** at：位置；yaw：朝向（度，0 是 +z）；v：速度 */
++  add(id: number, team: number, vid: string, at: [number, number, number], yaw = 0, v = 250, loadout: any = undefined, pitch = 0): Ent {
++    const p = this.m.addPlayer(id, 'P' + id, false); p.team = team;
++    const e = this.m.spawnPlayer(p, vid, 0, 'air')!;
++    if (!e) throw new Error('spawn ' + vid);
++    if (loadout) e.setCustom(loadout); // 直接挂上，不走按型号限制
++
++    p.ws = 0; this.place(e, at, yaw, v, pitch); e.protectUntil = 0; return e;
++  }
++  place(e: Ent, at: [number, number, number], yaw: number, v: number, pitch = 0) {
++    const s = e.s; [s.x, s.y, s.z] = at; s.q.copy(new Quaternion().setFromEuler(new Euler(-pitch * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ')));
++    const f = [Math.sin(yaw * Math.PI / 180) * Math.cos(pitch * Math.PI / 180), Math.sin(pitch * Math.PI / 180), Math.cos(yaw * Math.PI / 180) * Math.cos(pitch * Math.PI / 180)];
++    s.vx = f[0] * v; s.vy = f[1] * v; s.vz = f[2] * v; s.speed = v; s.yaw = yaw * Math.PI / 180; s.onGround = false; s.gear = false; s.ab = false;
++  }
++  /** 往前推 t 秒；move：飞机按自己的速度走 */
++  run(t: number, move = true, each?: () => void) { for (let i = 0; i < Math.round(t * TICK_HZ); i++) { if (move) for (const e of this.m.ents.values()) if (e.kind === 'veh' && e.alive) { e.s.x += e.s.vx * DT; e.s.y += e.s.vy * DT; e.s.z += e.s.vz * DT; } each?.(); this.m.step(DT); } }
++  player(e: Ent) { return this.m.players.get(e.owner)!; }
++  slot(e: Ent, id: string) { return e.wpn.findIndex((w) => w.slot.kind === 'missile' && w.slot.missile.id === id); }
++  fire(e: Ent, slot: number) { const p = this.player(e); p.ws = slot; p.trig = 1 << slot; this.run(0.05); p.trig = 0; }
++  kills() { return this.ev.filter((x) => x.k === 'kill'); }
++  sees(e: Ent, o: Ent) { return (senseOf(e).contacts.get(o.id)?.state ?? 0) > 0; }
++}
++const H = 3000;
++
++// ---- 数据和换算
++{
++  const small = (id: string) => detectRange(radarOf(id)!, SMALL_HALF), big = (id: string) => detectRange(radarOf(id)!, 100000);
++  const gen4 = ['f16c', 'f15c', 'su27', 'mig29', 'j11b', 'typhoon', 'su35', 'j16', 'f15ex'].map(small);
++  check('小图上四代机雷达 6 到 13 千米', gen4.every((d) => d >= 6000 && d <= 13000), gen4.map((d) => (d / 1000).toFixed(1)).join(' '));
++  check('大图上是真实距离的一半', Math.abs(big('f16c') - 40000) < 1, big('f16c'));
++  check('老雷达比新雷达近', small('mig21') < small('f4e') && small('f4e') < small('f15c') && small('f15c') < small('f22'));
++  check('方位合起来不超过 180 度', AIR_HISTORY.every((a) => (radarOf(a.id)?.halfAz ?? 0) <= 90));
++  check('数据表空着也能用', radarOf('f16c', {}) === DEFAULT_RADAR && rcsOf('f16c', 0, 0, 0, {}) === 5 && rcsOf('f22', 0, 0, 0.45, {}) < 1);
++  check('没有公开距离的用六项估算', AIR_HISTORY.filter((a) => a.radar && a.radar.detectKm.v === null).every((a) => { const k = estimateKm(a.radar!); return k > 10 && k <= 400; }));
++  const aams = [...Object.values(AAM), ...EXTRA_AIR_STORES].filter((s) => s.aam);
++  check('85 种空空导弹都进了弹药库', aams.length === AIR_MISSILES.length && AIR_MISSILES.every((x) => STORE_BY_ID.has(x.id)), aams.length);
++  check('射程至少是最近距离的 3 倍', aams.every((s) => s.range >= 3 * s.aam!.min && aamFor(s, 100000).range >= 3 * aamFor(s, 100000).aam!.min));
++  check('雷达弹射程和雷达同一套换算', Math.abs(aamStats('aim120').range - gameRange(160, SMALL_HALF)) <= 25 && Math.abs(aamStats('aim120', 100000).range - 80000) <= 25 && Math.abs(aamStats('aim9x').range - irRange(35, SMALL_HALF)) <= 25);
++  check('AIM-120 的伤害和以前一样', Math.abs(aamStats('aim120').dmg - 110) <= 5 && aamStats('r60').dmg < aamStats('aim9m').dmg && aamStats('aim9m').dmg < aamStats('aim54').dmg, [aamStats('r60').dmg, aamStats('aim9m').dmg, aamStats('aim120').dmg, aamStats('aim54').dmg].join(' '));
++  const f = rcsOf('f35a', 1, 0), o = rcsOf('f35a', 2, 0), x = rcsOf('f35a', 1, 4);
++  check('隐身机收起、开舱、外挂三档不同', rcsFactor(f) < rcsFactor(o) && rcsFactor(o) < rcsFactor(x), [f, o, x].join(' '));
++}
++// ---- 视场、下视、多普勒
++{
++  const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0]), b = r.add(2, 1, 'su35', [0, H, 4000], 180), c = r.add(3, 1, 'su35', [4500, H, -500], 180), d = r.add(4, 0, 'f15ex', [300, H, 2000]);
++  r.run(3.5, false);
++  check('机头前面的敌机看得见', r.sees(a, b)); check('视场外的看不见', !r.sees(a, c)); check('友机不进雷达', !r.sees(a, d));
++  const v = decodeRadar(r.snaps.get(1)!.me)!;
++  check('快照能解出雷达数据', v.fitted && v.name.includes('APG-68') && v.contacts.length === 1 && v.contacts[0].id === b.id && Math.abs(v.contacts[0].azDeg) < 1 && v.contacts[0].closingMs > 400, JSON.stringify(v.contacts[0]));
++  r.place(b, [-1500, H, 3000], 180, 250); r.run(3, false);
++  check('右边的目标方位是正数（+x 是左边）', decodeRadar(r.snaps.get(1)!.me)!.contacts[0]?.azDeg > 20, decodeRadar(r.snaps.get(1)!.me)!.contacts[0]?.azDeg);
++}
++const lookDown = (vid: string, yaw: number) => { const r = new Rig(), a = r.add(1, 0, vid, [0, 2600, 0], 0, 250, undefined, -25), b = r.add(2, 1, 'su35', [0, 500, 3500], yaw); r.run(4, false); return r.sees(a, b); };
++check('没有多普勒的老雷达往下看不见（F-4E）', !lookDown('f4e', 180));
++check('有多普勒的往下看得见（F-16C）', lookDown('f16c', 180));
++check('下视时横着飞能躲开多普勒', !lookDown('f16c', 90));
++{ const r = new Rig(), a = r.add(1, 0, 'f4e', [0, H, 0]), b = r.add(2, 1, 'su35', [0, H + 200, 4000], 180); r.run(4, false); check('老雷达平着看、往上看都行', r.sees(a, b)); }
++// ---- 弹舱
++{
++  const r = new Rig(), f22 = r.add(1, 0, 'f22', [0, H, 0]), su = r.add(2, 1, 'su35', [0, H, 4000], 180);
++  r.run(3, false);
++  const closed = rcsNow(f22), seenClosed = r.sees(su, f22);
++  r.player(f22).ws = r.slot(f22, 'aim120'); r.run(3, false);
++  check('选中弹舱里的弹，弹舱打开，反射面积变大', bayState(f22) === 2 && rcsNow(f22) > closed * 10, `${closed} → ${rcsNow(f22)}`);
++  check('4 千米外，关着看不见，打开就被看见', !seenClosed && r.sees(su, f22));
++  r.player(f22).ws = 0; r.run(0.8, false); const still = bayState(f22); r.run(1, false);
++  check('换到别的武器一秒后关上', still === 2 && bayState(f22) === 1);
++  r.ev.length = 0; r.fire(f22, r.slot(f22, 'aim120')); const early = r.m.miss.length; r.run(0.7, false);
++  check('门开了才离开弹舱，约半秒', early === 0 && r.m.miss.length === 1);
++}
++// ---- 半主动弹
++const lockOn = (r: Rig, a: Ent, b: Ent, slot: number, t = 5) => { a.lockTarget = b.id; r.player(a).ws = slot; r.run(t, false, () => { a.lockTarget = b.id; }); };
++const sarh = (gap: number) => {
++  const r = new Rig(), a = r.add(1, 0, 'f14d', [0, H, 0], 0, 250), b = r.add(2, 1, 'su35', [0, H, 5500], 180, 200), s = r.slot(a, 'aim7');
++  lockOn(r, a, b, s); r.fire(a, s); r.run(1.2);
++  const ms = r.m.miss[0], st1 = ms?.aa?.gs; let st2 = -1;
++  if (gap) { if (gap > 3) r.place(b, [b.s.x, b.s.y, b.s.z], 110, 250); r.place(a, [a.s.x, a.s.y, a.s.z], 180, 250); r.run(gap); st2 = ms.aa!.gs; r.place(a, [a.s.x, a.s.y, a.s.z], 0, 250); }
++  const hp = b.hp; r.run(9, true, () => { a.lockTarget = b.id; });
++  return { st1, st2, hit: b.hp < hp, lost: ms?.aa?.gs, lock: senseOf(a).lock };
++};
++{ const x = sarh(0); check('半主动弹一直照着能打中', x.st1 === 1 && x.hit, JSON.stringify(x)); }
++{ const x = sarh(0.7); check('断照不到 3 秒，重新照上接着追', x.st2 === 2 && x.hit, JSON.stringify(x)); }
++{ const x = sarh(4); check('断照超过 3 秒就丢了', !x.hit && x.lost === 4, JSON.stringify(x)); }
++// ---- 主动弹
++{
++  const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0], 0, 250), b = r.add(2, 1, 'su35', [0, H, 6500], 180, 200), s = r.slot(a, 'aim120');
++  lockOn(r, a, b, s); r.fire(a, s); const ms = r.m.miss[0]; const st0 = ms.aa!.gs; let warned = b.mws > 0;
++  r.run(9, true, () => { a.lockTarget = b.id; if (ms.aa!.gs === 1 && b.mws > 0) warned = true; if (ms.aa!.gs === 3 && a.alive) { r.m.kill(a, -1, 'test'); } });
++  check('主动弹自己追上以后，发射机没了也能打中', st0 === 1 && !a.alive && b.hp < b.maxHp, `状态 ${st0}，目标剩 ${Math.round(b.hp)}/${b.maxHp}`);
++  check('中段不给目标来袭告警，自己追踪时才给', !warned);
++}
++// ---- 没有目标也能发射
++{
++  const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0], 0, 250), b = r.add(2, 1, 'su35', [200, H, 3300], 0, 200), f = r.add(3, 0, 'f15ex', [-100, H, 1800], 0, 250), s = r.slot(a, 'aim120');
++  a.lockTarget = -1; r.fire(a, s); check('没有目标照样发射', r.m.miss.length === 1 && r.m.miss[0].target === -1 && !r.ev.some((e) => e.k === 'nolock'));
++  r.run(12); check('飞出去自己找最近的敌机，打中了', b.hp < b.maxHp); check('从友机旁边飞过，不打友机', f.hp === f.maxHp);
++}
++{
++  const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0], 0, 250), b = r.add(2, 1, 'su35', [150, H, 1900], 0, 200), s = r.slot(a, 'aim9x');
++  a.lockTarget = -1; r.fire(a, s); r.run(8); check('红外弹发射以后自己锁定，不用雷达', b.hp < b.maxHp);
++}
++{
++  const shot = (yaw: number) => { const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0], 0, 250, [['aim9b', 2]]), b = r.add(2, 1, 'su35', [yaw ? 290 : 0, H, yaw ? 1900 : 1200], yaw, 200), s = r.slot(a, 'aim9b'); lockOn(r, a, b, s, 1.5); const lp = a.lockProgress; r.fire(a, s); r.run(6); return { lp, hit: b.hp < b.maxHp }; };
++  const tail = shot(0), head = shot(180);
++  check('老红外弹从后面能锁能打，迎头锁不住也打不中', tail.lp >= 1 && tail.hit && head.lp < 1 && !head.hit, JSON.stringify([tail, head]));
++}
++// ---- 散架和点火
++{
++  const turnShot = (id: string) => { let brk = 0; for (const off of [25, -25, 32]) { const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0], 0, 250, [[id, 2]]), b = r.add(2, 1, 'su35', [Math.sin(off / 57.3) * 2400, H, Math.cos(off / 57.3) * 2400], off + (off > 0 ? 90 : -90), 300), s = r.slot(a, id); r.fire(a, s); const ms = r.m.miss[0]; ms.target = b.id; ms.aa!.gs = 3; ms.spec = { ...ms.spec, aam: { ...ms.spec.aam!, look: 2, rear: false } }; r.run(4); if (r.ev.some((e) => e.k === 'brk')) brk++; } return brk; };
++  const old = turnShot('aim9b'), now = turnShot('aim9x'); check('要转得太急，老弹会散架，新弹不会', old > 0 && now === 0, `AIM-9B ${old}/3，AIM-9X ${now}/3`);
++  const lit = (v: number) => { const r = new Rig(), a = r.add(1, 0, 'mig31', [0, H, 0], 0, v), s = r.slot(a, 'r37'); r.fire(a, s); const w = decodeRadar(r.snaps.get(1)!.me)!.weapon!; const ms = r.m.miss[0]; r.run(2); return { lit: ms.aa!.lit, y: ms.y, w: w.ignites }; };
++  const slow = lit(200), fast = lit(300); check('R-37M 要够快才点火，慢了会掉下去', !slow.lit && !slow.w && slow.y < H - 5 && fast.lit && fast.w, JSON.stringify([slow, fast]));
++}
++// ---- 告警
++{
++  const r = new Rig(), a = r.add(1, 0, 'f16c', [0, H, 0]), b = r.add(2, 1, 'su35', [0, H, 5000], 180);
++  r.run(4, false); const w1 = decodeRadar(r.snaps.get(2)!.me)!.warnings; lockOn(r, a, b, r.slot(a, 'aim120'), 3); const w2 = decodeRadar(r.snaps.get(2)!.me)!.warnings;
++  check('被搜索、被锁定是两种告警', w1.some((w) => w.kind === 1) && w2.some((w) => w.kind === 2) && b.rwr > 0, JSON.stringify([w1, w2]));
++  const r2 = new Rig(); r2.add(1, 0, 'f22', [0, H, 0]); const c = r2.add(2, 1, 'su35', [0, H, 6000], 180); r2.run(4, false);
++  check('有源相控阵在远处搜索不触发告警', r2.sees(r2.m.players.get(1)!.ent!, c) && !decodeRadar(r2.snaps.get(2)!.me)!.warnings.length);
++}
++// ---- 大图
++{ const sp = aamFor(STORE_BY_ID.get('aim120')!, 100000), af = airframe(VEHICLES.f35a); check('大图射程按比例放大', sp.range === 80000 && sp.speed > 1000 && !!assignStations(af, [['aim120', 4], ['aim9x', 2]])); }
++// ---- 按型号限制挂载
++{
++  const sp = (id: string) => STORE_BY_ID.get(id)!;
++  check('歼-10A 能用 PL-12，不能用 PL-15', fitsModel('j10a', sp('pl12')) && !fitsModel('j10a', sp('pl15')));
++  check('歼-10C 能用 PL-15，不能用 PL-12', !whyNot(VEHICLES.j10c, [], 'pl15') && whyNot(VEHICLES.j10c, [], 'pl12')?.code === 'model');
++  check('旧存档里不合规的挂载换回原厂配置', sanitizeLoadout(VEHICLES.su35, [['aim120', 4]]) === null && !!sanitizeLoadout(VEHICLES.su35, [['r77', 4]]));
++  const flanker = lookLoadout('su27')!.items.map((x) => x[0]); check('苏-27 外形带苏-27 自己的弹', flanker.every((x) => fitsModel('su27', sp(x))) && !flanker.includes('r77'), flanker.join(' '));
++  let k = 0; const ok = Object.values(VEHICLES).filter((v) => v.cls === 'jet' && v.loadouts).every((v) => Array.from({ length: 40 }, () => mixedLoadout(v, () => ((k = (k * 16807 + 11) % 2147483647) / 2147483647))).every((l) => !l || l.every(([id]) => fitsModel(v.id, sp(id)))));
++  check('电脑对手的随机挂载也按型号', ok);
++}
++console.log(fails ? `不通过 ${fails} 项` : '全部通过'); process.exit(fails ? 1 : 0);
+diff --git a/scripts/storecheck.ts b/scripts/storecheck.ts
+index a39561d..22b7bbc 100644
+--- a/scripts/storecheck.ts
++++ b/scripts/storecheck.ts
+@@ -1,7 +1,8 @@
+ // Store catalogue consistency check (headless). Every missile or bomb id must have exactly one definition, the client's
+ // missile lookup must know every store the armory can hang, and a factory preset must fly the same stores when it is
+ // picked in the armory. usage: npx tsx scripts/storecheck.ts
+-import { AIR_STORES, LOOK_BASE, STORE_BY_ID, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, presetItems, storeOrigins, validLoadout, whyNot } from '../src/shared/armory';
++import { AIR_STORES, LOOK_BASE, STORE_BY_ID, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, presetItems, sanitizeLoadout, storeOrigins, validLoadout, whyNot } from '../src/shared/armory';
++import { fitsModel, modelPair } from '../src/shared/fits';
+ import { RNG } from '../src/shared/noise';
+ import { EXTRA_AIR_STORES, MissileSpec } from '../src/shared/missiles';
+ import { AD_SYSTEMS } from '../src/shared/naval';
+@@ -37,7 +38,8 @@ for (const sp of AIR_STORES) if (!client.has(sp.id)) client.set(sp.id, sp);
+ for (const sp of AIR_STORES) {
+   if (sig(client.get(sp.id)!) !== sig(sp)) fail(`armory store '${sp.id}' differs from the client's copy`);
+   if (!sp.nation) fail(`armory store '${sp.id}' has no origin label`);
+-  if (!AIRCRAFT.some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
++  // an air-to-air missile whose only carriers are not flyable yet is fine: it waits in the catalogue
++  if (!(sp.aam && !AIRCRAFT.some((v) => fitsModel(v.id, sp))) && !AIRCRAFT.some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
+ }
+ 
+ // 3. a factory preset picked in the armory flies the same stores, rounds and salvos
+@@ -74,11 +76,16 @@ for (const v of AIRCRAFT) {
+ for (const look of ['su27', 'su27ub', 'su30sm', 'su33', 'j11b', 'j15', 'j35', 'f15c', 'mirage3c', 'meteorf8', 'h6k', 'tu22m', 'b2']) {
+   const l = lookLoadout(look);
+   if (!l) { fail(`no loadout for appearance ${look}`); continue; }
+-  if (!validLoadout(VEHICLES[LOOK_BASE], l.items)) fail(`appearance ${look} loadout ${itemsCode(l.items)} is not valid on ${LOOK_BASE}`);
++  if (!validLoadout(VEHICLES[LOOK_BASE], l.items, modelPair(look) ? look : '')) fail(`appearance ${look} loadout ${itemsCode(l.items)} is not valid on ${LOOK_BASE}`);
+   const bad = l.items.filter(([id]) => !ownSide(VEHICLES[LOOK_BASE], STORE_BY_ID.get(id)!, l.nation));
+   if (bad.length) fail(`appearance ${look} (${l.nation}) starts with foreign stores: ${itemsCode(bad)}`);
+ }
+-if (whyNot(VEHICLES.su35, [], 'aim120')) fail('the armory no longer lets a player hang an AIM-120 on the Su-35S');
++// 5. air-to-air missiles go by type
++if (whyNot(VEHICLES.su35, [], 'aim120')?.code !== 'model') fail('the armory lets a player hang an AIM-120 on the Su-35S');
++if (whyNot(VEHICLES.j10c, [], 'pl12')?.code !== 'model' || whyNot(VEHICLES.j10c, [], 'pl15')) fail('J-10C: PL-15 yes, PL-12 no');
++if (fitsModel('j10a', STORE_BY_ID.get('pl15')!) || !fitsModel('j10a', STORE_BY_ID.get('pl12')!)) fail('J-10A: PL-12 yes, PL-15 no');
++if (sanitizeLoadout(VEHICLES.su35, [['aim120', 4]]) !== null) fail('an old saved loadout with a foreign missile must fall back to the preset');
++if (whyNot(VEHICLES.su35, [], 'agm65')) fail('ground stores of other nations must still fit');
+ 
+ console.log(`${defs.size} missile ids, ${AIR_STORES.length} armory stores: ${fails.length ? fails.length + ' failure(s)' : 'all checks passed'}`);
+ if (fails.length) process.exit(1);
+diff --git a/src/client/airLock.ts b/src/client/airLock.ts
+new file mode 100644
+index 0000000..d6b84e2
+--- /dev/null
++++ b/src/client/airLock.ts
+@@ -0,0 +1,63 @@
++// 客户端的空战锁定：谁能选作目标、选哪个、弹舱机型怎么切武器、屏幕上那几句最少的提示。
++// 判断都用服务器发来的雷达数据（me.rdr），规则和服务器是同一份（shared/radar.ts、shared/aamSpecs.ts）。
++// 雷达屏的样子不在这里，由 radarScope.ts 画。
++import type { MissileSpec } from '../shared/missiles';
++import type { Slot, VehicleDef } from '../shared/vehicles';
++import { airframe } from '../shared/armory';
++import { aamFor } from '../shared/aamSpecs';
++import { RadarContact, RadarView, decodeRadar } from '../shared/radarWire';
++import { HISTORY_BY_ID } from '../shared/data/airHistory';
++import { t } from './i18n';
++
++let last: any, view: RadarView | null = null;
++/** 每个快照只解一次 */
++export function radarView(me: any): RadarView | null { if (me !== last) { last = me; view = decodeRadar(me); } return view; }
++export const contactOf = (me: any, id: number): RadarContact | undefined => radarView(me)?.contacts.find((c) => c.id === id);
++
++/** 用空空导弹时能选多远、偏机头多少（弧度）的目标。雷达弹看自己的雷达，红外弹看导引头。 */
++export function aamGate(me: any, spec: MissileSpec, half: number): { range: number; cone: number } {
++  const sp = aamFor(spec, half);
++  if (sp.guidance === 'ir') return { range: Math.min(sp.range, sp.aam!.seeker) * 1.05, cone: sp.aam!.look };
++  const v = radarView(me);
++  return v?.fitted ? { range: v.rangeM * 2.2, cone: (v.halfAzDeg * Math.PI) / 180 } : { range: 0, cone: 0 };
++}
++/** 雷达弹的目标一定要在雷达里（断了以后服务器还会记 3 秒） */
++export const aamSees = (me: any, spec: MissileSpec, id: number) => spec.guidance === 'ir' || !!contactOf(me, id);
++/** 自动选目标时先不换：正在锁、已经锁住，或者有自己的导弹靠它照射 */
++export function holdLock(me: any, spec: MissileSpec | null, id: number): boolean {
++  const v = radarView(me);
++  if (!v || !spec?.aam || spec.guidance === 'ir') return false;
++  return v.missiles.some((m) => m.target === id && (m.state === 1 || m.state === 2)) || !!v.contacts.find((c) => c.id === id && c.state >= 2 && Math.abs(c.azDeg) < 35 && Math.abs(c.elDeg) < 35);
++}
++
++/** 主武器藏在弹舱里的飞机：平时关着舱门，选了导弹才开 */
++export const bayJet = (def: VehicleDef | null | undefined, look?: string) => !!def && (!!airframe(def).bay || !!HISTORY_BY_ID[look ?? '']?.rcs.bayOpen);
++/** 机炮选着的时候也让雷达盯住目标：用第一种雷达弹（没有就第一种空空弹）来选 */
++export function standbyAam(weapons: Slot[]): MissileSpec | null {
++  const all = weapons.filter((w): w is Extract<Slot, { kind: 'missile' }> => w.kind === 'missile' && !!w.missile.aam);
++  return (all.find((w) => w.missile.guidance === 'radar') ?? all[0])?.missile ?? null;
++}
++
++/** 屏幕中间那一两句：速度不够点不着火、自己的导弹还要不要照射。name 把弹种 id 变成名字。 */
++export function radarHints(me: any, name: (id: string) => string, max: number): { text: string; bad: boolean }[] {
++  const v = radarView(me), out: { text: string; bad: boolean }[] = [];
++  if (!v) return out;
++  if (v.weapon && !v.weapon.ignites) out.push({ text: t('rdrs.slow', { m: v.weapon.igniteMach.toFixed(2) }), bad: true });
++  const rank = [3, 1, 0, 2, 4];
++  for (const m of [...v.missiles].sort((a, b) => rank[a.state] - rank[b.state] || (a.etaS ?? 99) - (b.etaS ?? 99))) {
++    if (out.length >= max) break;
++    const w = name(m.spec), s = Math.max(0, Math.ceil(m.state === 1 ? m.supportS : m.etaS ?? 0));
++    if (m.state === 2) out.push({ text: t('rdrs.cut', { w }), bad: true });
++    else if (m.state === 1) out.push({ text: t(m.etaS !== null && Math.abs(m.supportS - m.etaS) < 0.06 ? 'rdrs.supHit' : 'rdrs.sup', { w, s }), bad: false });
++    else if (m.state === 3) out.push({ text: t('rdrs.self', { w, s }), bad: false });
++    else if (m.state === 0) out.push({ text: t('rdrs.find', { w }), bad: false });
++  }
++  return out;
++}
++/** 锁定框下面的字：看见、跟踪、锁定，和射程够不够 */
++export function lockLabel(me: any, id: number, locked: boolean): string {
++  const v = radarView(me), c = v?.contacts.find((x) => x.id === id);
++  let s = locked ? t('hud.lock') : c ? t(c.state >= 2 ? 'rdrs.track' : 'rdrs.seen') : '';
++  if (v?.weapon && v.weapon.inRange === false && c) s += (s ? ' · ' : '') + t(c.distM > v.weapon.maxM ? 'rdrs.far' : 'rdrs.near');
++  return s;
++}
+diff --git a/src/client/ext/missiles/missileSpecs.js b/src/client/ext/missiles/missileSpecs.js
+index b797683..cc32d84 100644
+--- a/src/client/ext/missiles/missileSpecs.js
++++ b/src/client/ext/missiles/missileSpecs.js
+@@ -210,6 +210,14 @@ export const MISSILES = {
+     surfaces: [fin(.3, .38, .08, .2, .28), fin(3.75, .5, .4, .45, .1, { t: .025 })],
+     seams: [.85, 3.55], stencil: 'BGL-1000', motor: 'none' },
+ };
++// Older and foreign air-to-air missiles that have no drawing of their own borrow the closest shape in this table (same
++// family, or a licence copy) with their own name on the side. The rest (R-4, R-23, R-27, R-40, R-60, AIM-4, Firestreak
++// and so on) keep the plain catalogue look, because nothing here resembles them.
++for (const [base, paint, ids] of [
++  ['aim9m', null, 'aim9b aim9d aim9e aim9j aim9p aim9l aam1 aam3 tc1'], ['aim9m', RUS, 'r3s r3r r13m'], ['aim9m', CHN, 'pl2 pl5b pl5e pl9'],
++  ['aim7', null, 'aim7c aim7e aim7f skyflash'], ['aim7', CHN, 'pl11'], ['aim54', null, 'aim54a'], ['aim120', null, 'aim120a aim120c derby astra aam4 tc2'],
++  ['r77', null, 'r77e'], ['r37', null, 'r33'], ['pl15', null, 'pl12'], ['magic', null, 'magic1'], ['irist', null, 'aam5'],
++]) for (const id of ids.split(' ')) MISSILES[id] = { ...MISSILES[base], name: id.toUpperCase(), stencil: id.toUpperCase().replace(/^(AIM|AAM|PL|TC|R)/, '$1-'), ...(paint ? { paint } : {}) };
+ 
+ // Smoke / exhaust behaviour per motor type (visual only).
+ //  density: opacity of fresh smoke; width: fresh trail width in body diameters;
+diff --git a/src/client/game.ts b/src/client/game.ts
+index 7004603..e20bf13 100644
+--- a/src/client/game.ts
++++ b/src/client/game.ts
+@@ -50,6 +50,7 @@ import { animateAir } from './render/airanim';
+ import { flightModel } from './render/stores';
+ import { MISSILES as MISSILE_ART, MissileFX, createMissileVisual, pumpSkinBakes, setSkinBaking, type MissileVisual } from './ext/missiles/index.js';
+ import { AIR_STORES, Item, customWeapons, itemsFromCode } from '../shared/armory';
++import { aamGate, aamSees, bayJet, contactOf, holdLock, standbyAam } from './airLock';
+ import { SkySystem } from './render/sky';
+ import { GLOW, addNavGlows } from './render/glow';
+ import { installSoloRelief } from './render/hollows';
+@@ -189,6 +190,8 @@ export class Game {
+   custom: Item[] | null = null;
+   alive = false; local: PhysState | null = null; kindKey: 'air' | 'ground' | 'ship' = 'ground';
+   weapons: Slot[] = []; ws = 0; shellIdx = 0;
++  /** aircraft with internal bays: the store the missile trigger brings back while the doors are shut (guns selected) */
++  private bayWs = 1;
+   lockTarget = -1; manualLock = false;
+   aimDir = new THREE.Vector3(0, 0, 1); aimPoint = new THREE.Vector3(); aimDist = -1;
+   torpLead: THREE.Vector3 | null = null;
+@@ -588,6 +591,7 @@ export class Game {
+     else {
+       this.ws = this.weapons.findIndex((w, i) => i > 0 && !(w.kind === 'gun' && w.auto) && w.kind !== 'battery');
+       if (this.ws < 0) this.ws = this.weapons.length > 1 ? 1 : 0;
++      if (this.kindKey === 'air') { this.bayWs = this.ws; if (bayJet(def, this.lastSpawn?.[6])) this.ws = 0; } // bay doors shut until a store is selected
+     }
+     this.blk.clear();
+     this.adAuto = true; this.adPri = 0;
+@@ -912,6 +916,9 @@ export class Game {
+     for (let k = 1; k <= n; k++) {
+       const i = (this.ws + k) % n;
+       const w = this.weapons[i];
++      if (i === 0 && this.kindKey === 'air' && this.ws !== 0 && bayJet(this.myDef, this.lastSpawn?.[6])) {
++        this.ws = 0; audio.click(); this.hud.note(t('rdrs.guns')); return; // guns only: the bay doors close
++      }
+       if (i === 0 || (w.kind === 'gun' && w.auto) || w.kind === 'battery') continue;
+       this.ws = i; audio.click();
+       this.hud.note(t('n.selected', { w: w.name }));
+@@ -1123,6 +1130,9 @@ export class Game {
+ 
+   private sendState(fresh = 0) {
+     const s = this.local;
++    // missile trigger with the bay doors shut: select the last store, the server opens the doors and then launches
++    if (this.kindKey === 'air' && this.ws > 0) this.bayWs = this.ws;
++    else if (this.kindKey === 'air' && this.input.c.fire2 && s && this.alive && !this.paused && this.weapons[this.bayWs] && bayJet(this.myDef, this.lastSpawn?.[6])) this.ws = this.bayWs;
+     const trig = this.trigMask();
+     if (s && this.alive && !this.paused && this.kindKey === 'ship') this.salvo = this.input.c.fire2;
+     if (!s || !this.alive) { this.transport.send({ t: 'st', d: null, trig: 0, ws: this.ws }); return; }
+@@ -1375,6 +1385,7 @@ export class Game {
+   private lockSpec(): MissileSpec | null {
+     const w = this.weapons[this.ws];
+     if (!w) return null;
++    if (this.kindKey === 'air' && w.kind === 'gun') return standbyAam(this.weapons); // the radar keeps its target with guns selected
+     if (w.kind === 'missile' || w.kind === 'bomb') return w.missile;
+     if (w.kind === 'torpedo') return w.spec;
+     if (w.kind === 'ad') {
+@@ -1388,6 +1399,7 @@ export class Game {
+   private candidateOk(r: Remote, spec: MissileSpec) {
+     if (!r.alive || r.team === this.team || !r.spotted || r.id === this.myEnt) return false;
+     const air = isAir(r.def.cls);
++    if (spec.aam && this.kindKey === 'air') return (air || r.vid === 'drone') && aamSees(this.me, spec, r.id);
+     if (spec.targets === 'air') return air;
+     if (spec.targets === 'sea') return isNaval(r.def.cls);
+     if (spec.targets === 'surface' || spec.targets === 'ground') return !air;
+@@ -1400,8 +1412,9 @@ export class Game {
+     const laser = this.weapons[0]?.kind === 'laser' ? this.weapons[0] : null;
+     if (!spec && !laser) { if (manual) this.hud.note(t('n.noLockWpn')); return; }
+     const ref = this.kindKey === 'air' && spec && (spec.guidance === 'ir' || spec.guidance === 'radar') ? forwardOf(s.q, new THREE.Vector3()) : this.viewDir();
+-    const range = spec ? spec.range * 1.05 : (laser as any).range;
+-    const cone = spec ? (spec.guidance === 'ir' ? 0.32 : spec.guidance === 'radar' ? 1.0 : Math.max(0.1, Math.min(spec.cone, 1.2))) : 0.3;
++    const gate = spec?.aam && this.kindKey === 'air' ? aamGate(this.me, spec, this.world.half) : null;
++    const range = gate ? gate.range : spec ? spec.range * 1.05 : (laser as any).range;
++    const cone = gate ? gate.cone : spec ? (spec.guidance === 'ir' ? 0.32 : spec.guidance === 'radar' ? 1.0 : Math.max(0.1, Math.min(spec.cone, 1.2))) : 0.3;
+     let best: Remote | null = null, bestA = manual ? Math.max(cone, 0.5) : cone;
+     for (const r of this.remotes.values()) {
+       if (spec ? !this.candidateOk(r, spec) : (!r.alive || r.team === this.team || !isAir(r.def.cls) && r.vid !== 'drone')) continue;
+@@ -1421,7 +1434,7 @@ export class Game {
+     const r = this.remotes.get(this.lockTarget);
+     if (this.lockTarget >= 0 && (!r || !r.alive || (spec && !this.candidateOk(r, spec)))) { this.lockTarget = -1; this.manualLock = false; }
+     this.lockTimer -= dt;
+-    if (this.lockTimer <= 0 && !this.manualLock) { this.lockTimer = 0.25; if (spec && spec.guidance !== 'saclos') this.pickLock(false); else if (this.weapons[0]?.kind !== 'laser') this.lockTarget = -1; }
++    if (this.lockTimer <= 0 && !this.manualLock) { this.lockTimer = 0.25; if (this.lockTarget >= 0 && this.kindKey === 'air' && holdLock(this.me, spec, this.lockTarget)) return; if (spec && spec.guidance !== 'saclos') this.pickLock(false); else if (this.weapons[0]?.kind !== 'laser') this.lockTarget = -1; }
+   }
+ 
+   // ----------------------------------------------------------------------- spotting
+@@ -1435,7 +1448,8 @@ export class Game {
+       const d = Math.hypot(r.pos.x - ox, r.pos.y - oy, r.pos.z - oz);
+       const air = isAir(r.def.cls), naval = isNaval(r.def.cls);
+       const firing = this.t - r.lastFire < 4;
+-      const maxD = naval ? 16000 : air ? (this.kindKey === 'air' ? 9000 : 6000) : this.kindKey === 'air' ? 3500 : firing ? 3500 : 2200;
++      const maxD = naval ? 16000 : air ? (this.kindKey === 'air' ? 5000 : 6000) : this.kindKey === 'air' ? 3500 : firing ? 3500 : 2200;
++      if (air && this.kindKey === 'air' && contactOf(this.me, r.id)) { r.spotted = true; continue; } // held on our own radar
+       if (d > maxD) { r.spotted = r.id === this.lockTarget && d < maxD * 1.5; continue; }
+       if (naval || d < 120) { r.spotted = true; continue; }
+       const blocked = this.world.raycast(ox, oy, oz, r.pos.x, r.pos.y + (air ? 0 : 1.8), r.pos.z, 20) >= 0;
+@@ -2439,6 +2453,7 @@ export class Game {
+         else if (ev.a === 'noField') this.hud.note(t('lr.noField'), 'warn');
+       } break;
+       case 'nolock': if (ev.e === this.myEnt) { this.hud.note(t('n.nolock'), 'warn'); audio.warn(); } break;
++      case 'brk': if (ev.s === this.myEnt) this.hud.note(t('rdrs.brk'), 'warn'); break;
+       case 'blk': if (ev.e === this.myEnt) {
+         // the server explains why the weapon did not fire
+         this.blk.set(ev.w, [this.t, ev.r]);
+diff --git a/src/client/hud.ts b/src/client/hud.ts
+index c9341fb..ad705a5 100644
+--- a/src/client/hud.ts
++++ b/src/client/hud.ts
+@@ -1,3 +1,5 @@
++import { RadarScope } from './radarScope';
++import { lockLabel, radarHints, radarView } from './airLock';
+ import {lookName,extraLook} from './formalAirLooks';
+ import {confirmedManifest,manifestIdentity,snapshotCount} from './manifestView';
+ import { aircraftStatus } from './air-status';
+@@ -20,6 +22,7 @@ import { MiniTiles } from './big/minimap';
+ import { AD_SYSTEMS, slotGroup } from '../shared/naval';
+ import { machAt } from '../shared/physics';
+ import { getLang, t, td } from './i18n';
++import { STORE_BY_ID } from '../shared/armory';
+ import { settings } from './settings';
+ 
+ const el = (tag: string, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+@@ -31,7 +34,7 @@ export class Hud {
+   readonly deck:DeckHud;
+   ctx: CanvasRenderingContext2D;
+   top = el('div', 'h-top'); caps = el('div', 'h-caps'); feed = el('div', 'h-feed'); msgs = el('div', 'h-msgs'); net = el('div', 'h-net');
+-  weapons = el('div', 'h-weapons'); status = el('div', 'h-status'); center = el('div', 'h-center'); warn = el('div', 'h-warn'); flight = el('div', 'h-flight');
++  weapons = el('div', 'h-weapons'); status = el('div', 'h-status'); center = el('div', 'h-center'); warn = el('div', 'h-warn'); rdrHint = el('div', 'h-rdr'); flight = el('div', 'h-flight');
+   /** landing repair countdown ring (landRepair.ts) */
+   repair = el('div', 'h-repair'); private lastRepair = '';
+   board = el('div', 'h-board'); help = el('div', 'h-help'); notes = el('div', 'h-notes');
+@@ -57,6 +60,8 @@ export class Hud {
+   private lastWeapons = ''; private lastStatus = ''; private lastTop = ''; private lastCaps = '';
+   helpOn = false;
+ 
++  /** the radar screen (radarScope.ts) */
++  private scope: RadarScope;
+   constructor(root: HTMLElement, public overlay: HTMLCanvasElement, public game: Game) {
+     this.root = root;
+     root.innerHTML = '';
+@@ -65,7 +70,8 @@ export class Hud {
+     this.miniCtx = this.mini.getContext('2d')!;
+     this.miniBg = this.renderMiniBg();
+     this.deck = new DeckHud(game);root.appendChild(this.deck.panel);
+-    for (const e of [this.top, this.caps, this.feed, this.msgs, this.net, this.weapons, this.status, this.repair, this.center, this.warn, this.flight, this.board, this.help, this.notes, this.mini, this.wbar]) root.appendChild(e);
++    for (const e of [this.top, this.caps, this.feed, this.msgs, this.net, this.weapons, this.status, this.repair, this.center, this.warn, this.rdrHint, this.flight, this.board, this.help, this.notes, this.mini, this.wbar]) root.appendChild(e);
++    this.scope = new RadarScope(root);
+     this.manifestBody.append(this.manifestName,this.manifestList,this.manifestNote,this.practiceDeck);
+     this.manifest.append(this.manifestTitle,this.manifestBody);
+     this.manifest.hidden=true;root.append(this.manifest);
+@@ -171,6 +177,7 @@ export class Hud {
+     this.updateRepair();
+     this.drawOverlay();
+     this.drawMini();
++    this.scope.update(g.kindKey === 'air' && g.alive ? radarView(g.me) : null, dt, g.input.touchActive);
+     this.board.style.display = g.showBoard ? 'block' : 'none';
+     if (g.showBoard) this.updateBoard();
+   }
+@@ -508,6 +515,8 @@ export class Hud {
+     // missiles incoming
+     for (const m of g.missiles.values()) {
+       if (m.target !== g.myEnt || g.myEnt < 0) continue;
++      // an active-radar missile still guided by its launcher gives no warning yet
++      if (m.spec?.aam && g.me?.rdr && !g.me.rdr.w?.some((w: number[]) => w[0] === 3 && w[1] === m.id)) continue;
+       const [x, y, ok] = this.project(m.pos.x, m.pos.y, m.pos.z);
+       c.strokeStyle = '#ff3030';
+       if (ok && x > 0 && x < W && y > 0 && y < H) { c.beginPath(); c.arc(x, y, 9 * dpr, 0, Math.PI * 2); c.stroke(); c.fillStyle = '#ff3030'; c.fillText('MSL', x, y - 14 * dpr); }
+@@ -529,7 +538,9 @@ export class Hud {
+         c.strokeStyle = locked ? '#ff4040' : '#ffd040'; c.lineWidth = 2 * dpr;
+         const r = (locked ? 16 : 26 - p * 10) * dpr;
+         c.strokeRect(x - r, y - r, r * 2, r * 2);
+-        if (locked) { c.fillStyle = '#ff4040'; c.fillText(t('hud.lock'), x, y + r + 14 * dpr); }
++        // seen, tracked and locked read differently (word, box size and colour), with a range remark
++        const label = g.kindKey === 'air' ? lockLabel(g.me, lt.id, locked) : locked ? t('hud.lock') : '';
++        if (label) { c.fillStyle = locked ? '#ff4040' : '#ffd040'; c.fillText(label, x, y + r + 14 * dpr); }
+         c.lineWidth = 1.5 * dpr;
+       }
+     }
+@@ -554,13 +565,17 @@ export class Hud {
+       if (g.me?.las) { const L = g.me.las; c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(cx + 30 * dpr, cy - 25 * dpr, 6 * dpr, 50 * dpr); c.fillStyle = L[2] ? '#ff3030' : '#ffb040'; c.fillRect(cx + 30 * dpr, cy + 25 * dpr - 50 * dpr * L[0], 6 * dpr, 50 * dpr * L[0]); c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(cx + 40 * dpr, cy - 25 * dpr, 6 * dpr, 50 * dpr); c.fillStyle = '#60c0ff'; c.fillRect(cx + 40 * dpr, cy + 25 * dpr - 50 * dpr * L[1], 6 * dpr, 50 * dpr * L[1]); }
+     }
+     // warnings
+-    const warn: string[] = [];
++    const warn: string[] = []; let searched = false;
+     if (g.me?.mws) warn.push(t('warn.missile'));
+     if (g.me?.tw) warn.push(t('warn.torpedo'));
+     if (g.me?.rwr) warn.push(t('warn.radar'));
++    else if (!g.me?.mws && g.me?.rdr?.w?.some((w: number[]) => w[0] === 1)) searched = true;
+     if (g.me?.lw) warn.push(t('warn.laser'));
+-    const wh = warn.map((w) => `<span>${w}</span>`).join('');
++    const wh = warn.map((w) => `<span>${w}</span>`).join('') + (searched ? `<span class="soft">${t('rdrs.search')}</span>` : '');
+     if (this.warn.innerHTML !== wh) this.warn.innerHTML = wh;
++    const hints = g.kindKey === 'air' ? radarHints(g.me, (id) => td(STORE_BY_ID.get(id)?.name ?? id), g.input.touchActive ? 1 : 2) : [];
++    const hh = hints.map((h) => `<span class="${h.bad ? 'bad' : ''}">${esc(h.text)}</span>`).join('');
++    if (this.rdrHint.innerHTML !== hh) this.rdrHint.innerHTML = hh;
+     this.drawHit(cx, cy);
+   }
+ 
+diff --git a/src/client/lang/en.ts b/src/client/lang/en.ts
+index 4e58e18..3801745 100644
+--- a/src/client/lang/en.ts
++++ b/src/client/lang/en.ts
+@@ -88,6 +88,7 @@ export const EN: Record<string, string> = {
+   'ui.salvo': 'salvo of {n}', 'ui.automatic': 'automatic', 'ui.rotate': 'Rotate your device to landscape to play.', 'u.kn': 'kn', 'g.sep': ', ',
+   // nations
+   'nat.usa': 'United States', 'nat.europe': 'Europe', 'nat.france': 'France', 'nat.sweden': 'Sweden', 'nat.russia': 'Russia', 'nat.china': 'China',
++  'nat.india': 'India', 'nat.taiwan': 'Taiwan',
+   'nat.germany': 'Germany', 'nat.uk': 'United Kingdom', 'nat.japan': 'Japan', 'nat.korea': 'South Korea', 'nat.israel': 'Israel', 'nat.italy': 'Italy',
+   // vehicle classes
+   'cls.jet': 'Jets', 'cls.tank': 'Tanks', 'cls.atgm': 'Tank destroyers', 'cls.laser': 'Laser AA', 'cls.battleship': 'Battleships', 'cls.cruiser': 'Cruisers', 'cls.destroyer': 'Destroyers', 'cls.frigate': 'Frigates',
+@@ -441,6 +442,8 @@ export const EN: Record<string, string> = {
+   'button.cool': 'Cooldown · {s}s',
+   'button.submitted': 'Input sent',
+   'n.dc': 'Damage control teams working', 'n.crewRepair': 'Crew repairing — stay still', 'n.gearDown': 'Gear down', 'n.gearUp': 'Gear up',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': 'SEEN', 'rdrs.track': 'TRACKING', 'rdrs.far': 'too far', 'rdrs.near': 'too close', 'rdrs.slow': 'Too slow: the motor needs M{m} to light', 'rdrs.sup': '{w}: keep the radar on, {s} s', 'rdrs.supHit': '{w}: hold the lock to impact, {s} s', 'rdrs.cut': '{w}: guidance lost, turn back to the target', 'rdrs.self': '{w}: on its own, {s} s', 'rdrs.find': '{w}: searching', 'rdrs.search': 'RADAR SEARCH', 'rdrs.brk': 'Missile broke up: turned too hard', 'rdrs.guns': 'Guns only, bay doors closing',
+   'n.noLockWpn': 'Selected weapon does not lock', 'n.noTarget': 'No target in seeker view', 'n.damaged': 'Damaged: {m}', 'n.repaired': 'Repairs complete', 'n.rearmed': 'Repaired and rearmed',
+   'n.overheat': 'Laser overheated — cooling down', 'n.intercepted': 'Missile intercepted',
+   'hit.pen': 'Penetration', 'hit.nopen': 'Non-penetration', 'hit.ricochet': 'Ricochet', 'hit.hit': 'Hit', 'hit.protected': 'Target has spawn protection', 'hit.dmg': '{d} dmg',
+@@ -459,13 +462,13 @@ export const EN: Record<string, string> = {
+   'ar.stations': 'Stations in use', 'ar.loadout': 'Loadout', 'ar.round1': '1 round', 'ar.rounds': '{n} rounds', 'ar.empty': 'No stores: gun only.',
+   'ar.mixed': 'Mixed origin', 'ar.factory': 'Factory presets', 'ar.saved': 'Your presets', 'ar.slot': 'Preset {n}', 'ar.emptySlot': 'empty',
+   'ar.save': 'Save', 'ar.savedTo': 'Saved to preset {n}', 'ar.clear': 'Clear all', 'ar.restore': 'Restore default', 'ar.allOrigins': 'All origins',
+-  'ar.rule': 'Any aircraft can carry any nation\'s stores here: what counts is a free station of the right kind, room in the internal bay, payload capacity and whether the aircraft can guide the weapon. This is a game rule, not a claim that every combination was fitted in reality.',
++  'ar.rule': 'Air-to-air missiles are limited to the ones this type really carried. Ground and anti-ship weapons of any nation can be fitted: what counts is a free station of the right kind, room in the internal bay, payload capacity and whether the aircraft can guide the weapon. Stealth jets hang stores under the wings only once the bays are full, and that makes them easier to see on radar.',
+   'ar.grp.all': 'All', 'ar.grp.air': 'Air-to-air', 'ar.grp.ground': 'Air-to-ground', 'ar.grp.sea': 'Anti-ship',
+   'ar.targets': 'Targets', 'ar.guidance': 'Guidance', 'ar.speed': 'Speed', 'ar.unpowered': 'unpowered (glides)', 'ar.range': 'Range', 'ar.damage': 'Damage',
+   'ar.turn': 'Agility', 'ar.cm': 'Countermeasures', 'ar.cost': 'Capacity per store', 'ar.perStation': 'Stores per station', 'ar.size': 'Size',
+   'ar.mounts': 'Can hang on', 'ar.fits': 'Fits this aircraft.', 'ar.inLoadout': '{n} in the loadout',
+   'ask.tip': 'wingtip rail', 'ask.wing': 'wing pylon', 'ask.wingIn': 'inner wing pylon', 'ask.fus': 'fuselage station', 'ask.belly': 'centreline', 'ask.bay': 'internal bay', 'ask.side': 'side bay',
+-  'arw.unknown': 'Unknown store.', 'arw.notAir': 'Not an aircraft store.', 'arw.guidance': 'This aircraft cannot guide it ({why}).',
++  'arw.unknown': 'Unknown store.', 'arw.model': 'This type never carried that missile.', 'arw.notAir': 'Not an aircraft store.', 'arw.guidance': 'This aircraft cannot guide it ({why}).',
+   'arw.bay': 'Too large for the internal bay: {l} m long, {d} cm wide, {s} cm fin span; the bay takes {L} m, {D} cm, {S} cm.',
+   'arw.station': 'No station on this aircraft can carry it (it needs: {need}).', 'arw.stationFull': 'No free station left for it ({need}).',
+   'arw.capacity': 'Over payload capacity: needs {c}, {left} of {cap} left.', 'arw.types': 'At most {n} different stores per loadout.', 'arw.count': 'At most {n} of one store.',
+diff --git a/src/client/lang/ja.ts b/src/client/lang/ja.ts
+index 60acac1..8efafa3 100644
+--- a/src/client/lang/ja.ts
++++ b/src/client/lang/ja.ts
+@@ -88,6 +88,7 @@ const UI: Record<string, string> = {
+   // general
+   'ui.salvo': '{n}発斉射', 'ui.automatic': '自動', 'ui.rotate': '端末を横向きにしてプレイしてください。', 'u.kn': 'ノット', 'g.sep': '、',
+   'nat.usa': 'アメリカ', 'nat.europe': 'ヨーロッパ', 'nat.france': 'フランス', 'nat.sweden': 'スウェーデン', 'nat.russia': 'ロシア', 'nat.china': '中国',
++  'nat.india': 'インド', 'nat.taiwan': '台湾',
+   'nat.germany': 'ドイツ', 'nat.uk': 'イギリス', 'nat.japan': '日本', 'nat.korea': '韓国', 'nat.israel': 'イスラエル', 'nat.italy': 'イタリア',
+   'cls.jet': 'ジェット機', 'cls.tank': '戦車', 'cls.atgm': '駆逐戦車', 'cls.laser': 'レーザー防空', 'cls.battleship': '戦艦', 'cls.cruiser': '巡洋艦', 'cls.destroyer': '駆逐艦', 'cls.frigate': 'フリゲート',
+   'st.speed': '最高速度', 'st.hp': '耐久力', 'st.armour': '装甲', 'st.belt': '舷側装甲', 'st.turn': '機動性', 'st.roll': 'ロール率', 'st.radar': 'レーダー', 'st.stealth': 'ステルス',
+@@ -438,6 +439,8 @@ const UI: Record<string, string> = {
+   'button.cool': '再使用まで {s} 秒',
+   'button.submitted': '入力を送信',
+   'n.dc': 'ダメコン班が作業中', 'n.crewRepair': '乗員が修理中 — 停止したままで', 'n.gearDown': '脚下げ', 'n.gearUp': '脚上げ',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': '探知', 'rdrs.track': '追尾中', 'rdrs.far': '遠すぎる', 'rdrs.near': '近すぎる', 'rdrs.slow': '速度不足：点火には M{m} が必要', 'rdrs.sup': '{w}：あと {s} 秒照射', 'rdrs.supHit': '{w}：命中まで照射、あと {s} 秒', 'rdrs.cut': '{w}：照射が途切れた、機首を戻して', 'rdrs.self': '{w}：自動追尾中、あと {s} 秒', 'rdrs.find': '{w}：目標を捜索中', 'rdrs.search': 'レーダー捜索を受信', 'rdrs.brk': 'ミサイルが急旋回で分解', 'rdrs.guns': '機関砲のみ、弾倉扉を閉鎖',
+   'n.noLockWpn': '選択中の武装はロックできません', 'n.noTarget': 'シーカー視野に目標なし', 'n.damaged': '損傷：{m}', 'n.repaired': '修理完了', 'n.rearmed': '修理・補給完了',
+   'n.overheat': 'レーザー過熱 — 冷却中', 'n.intercepted': 'ミサイル迎撃',
+   'hit.pen': '貫通', 'hit.nopen': '非貫通', 'hit.ricochet': '跳弾', 'hit.hit': '命中', 'hit.protected': '目標はスポーン保護中', 'hit.dmg': '{d} ダメージ',
+@@ -456,13 +459,13 @@ const UI: Record<string, string> = {
+   'ar.stations': '使用中のステーション', 'ar.loadout': '搭載', 'ar.round1': '1 発', 'ar.rounds': '{n} 発', 'ar.empty': '搭載なし：機関砲のみ。',
+   'ar.mixed': '多国混載', 'ar.factory': '標準プリセット', 'ar.saved': 'マイプリセット', 'ar.slot': 'プリセット {n}', 'ar.emptySlot': '空き',
+   'ar.save': '保存', 'ar.savedTo': 'プリセット {n} に保存しました', 'ar.clear': 'すべて外す', 'ar.restore': '初期設定に戻す', 'ar.allOrigins': 'すべての国',
+-  'ar.rule': 'どの機体もどの国の兵装でも搭載できます。条件は適切な空きステーション、機内兵装庫の寸法、搭載容量、そして機体がその兵装を誘導できるかだけです。これはゲーム上のルールであり、すべての組み合わせが実際に統合されているという意味ではありません。',
++  'ar.rule': '空対空ミサイルは、この型の実機が使ったものだけを表示します。対地・対艦兵装はどの国のものでも搭載でき、条件は適切な空きステーション、機内兵装庫の寸法、搭載容量、そして機体がその兵装を誘導できるかだけです。ステルス機は機内兵装庫が満杯になってから翼下に搭載し、レーダーに見つかりやすくなります。',
+   'ar.grp.all': 'すべて', 'ar.grp.air': '空対空', 'ar.grp.ground': '空対地', 'ar.grp.sea': '対艦',
+   'ar.targets': '目標', 'ar.guidance': '誘導', 'ar.speed': '速度', 'ar.unpowered': '動力なし（滑空）', 'ar.range': '射程', 'ar.damage': '威力',
+   'ar.turn': '機動性', 'ar.cm': '妨害への反応', 'ar.cost': '1発あたりの容量', 'ar.perStation': '1ステーションあたり', 'ar.size': '寸法',
+   'ar.mounts': '搭載位置', 'ar.fits': 'この機体に搭載できます。', 'ar.inLoadout': '{n} 発搭載中',
+   'ask.tip': '翼端レール', 'ask.wing': '主翼パイロン', 'ask.wingIn': '内側主翼パイロン', 'ask.fus': '胴体ステーション', 'ask.belly': '胴体中心線', 'ask.bay': '機内兵装庫', 'ask.side': 'サイド兵装庫',
+-  'arw.unknown': '不明な兵装です。', 'arw.notAir': '航空機用の兵装ではありません。', 'arw.guidance': 'この機体では誘導できません（{why}）。',
++  'arw.unknown': '不明な兵装です。', 'arw.model': 'この型の実機はこのミサイルを使っていません。', 'arw.notAir': '航空機用の兵装ではありません。', 'arw.guidance': 'この機体では誘導できません（{why}）。',
+   'arw.bay': '機内兵装庫に収まりません：全長 {l} m、直径 {d} cm、翼幅 {s} cm。兵装庫は {L} m、{D} cm、{S} cm まで。',
+   'arw.station': 'この機体には搭載できるステーションがありません（必要：{need}）。', 'arw.stationFull': '空いているステーションがありません（{need}）。',
+   'arw.capacity': '搭載容量オーバー：{c} 必要、残り {left}/{cap}。', 'arw.types': '1つの搭載で兵装は最大 {n} 種類です。', 'arw.count': '同じ兵装は最大 {n} 発です。',
+diff --git a/src/client/lang/zh.ts b/src/client/lang/zh.ts
+index 85f7691..5de449f 100644
+--- a/src/client/lang/zh.ts
++++ b/src/client/lang/zh.ts
+@@ -88,6 +88,7 @@ const UI: Record<string, string> = {
+   // general
+   'ui.salvo': '{n} 发齐射', 'ui.automatic': '自动', 'ui.rotate': '请将设备横屏以进行游戏。', 'u.kn': '节', 'g.sep': '、',
+   'nat.usa': '美国', 'nat.europe': '欧洲', 'nat.france': '法国', 'nat.sweden': '瑞典', 'nat.russia': '俄罗斯', 'nat.china': '中国',
++  'nat.india': '印度', 'nat.taiwan': '台湾地区',
+   'nat.germany': '德国', 'nat.uk': '英国', 'nat.japan': '日本', 'nat.korea': '韩国', 'nat.israel': '以色列', 'nat.italy': '意大利',
+   'cls.jet': '喷气机', 'cls.tank': '坦克', 'cls.atgm': '坦克歼击车', 'cls.laser': '激光防空', 'cls.battleship': '战列舰', 'cls.cruiser': '巡洋舰', 'cls.destroyer': '驱逐舰', 'cls.frigate': '护卫舰',
+   'st.speed': '最高速度', 'st.hp': '耐久', 'st.armour': '装甲', 'st.belt': '舷侧装甲带', 'st.turn': '机动性', 'st.roll': '滚转率', 'st.radar': '雷达', 'st.stealth': '隐身',
+@@ -438,6 +439,8 @@ const UI: Record<string, string> = {
+   'button.cool': '冷却中 · {s} 秒',
+   'button.submitted': '已提交操作',
+   'n.dc': '损管队正在工作', 'n.crewRepair': '乘员维修中——请保持静止', 'n.gearDown': '起落架放下', 'n.gearUp': '起落架收起',
++  // 雷达和空战导弹的最少提示（雷达屏自己的字用 rdr. 开头）
++  'rdrs.seen': '看见', 'rdrs.track': '跟踪中', 'rdrs.far': '太远', 'rdrs.near': '太近', 'rdrs.slow': '速度不够，要到 M{m} 才点得着火', 'rdrs.sup': '{w} 还要照射 {s} 秒', 'rdrs.supHit': '{w} 要一直照着，还有 {s} 秒', 'rdrs.cut': '{w} 照射断了，快把机头转回去', 'rdrs.self': '{w} 自己追踪，{s} 秒后到', 'rdrs.find': '{w} 正在找目标', 'rdrs.search': '被雷达搜索', 'rdrs.brk': '导弹转得太急，散架了', 'rdrs.guns': '只用机炮，弹舱关上',
+   'n.noLockWpn': '当前武器无法锁定', 'n.noTarget': '导引头视场内没有目标', 'n.damaged': '受损：{m}', 'n.repaired': '维修完成', 'n.rearmed': '已维修并补给',
+   'n.overheat': '激光过热——冷却中', 'n.intercepted': '已拦截导弹',
+   'hit.pen': '击穿', 'hit.nopen': '未击穿', 'hit.ricochet': '跳弹', 'hit.hit': '命中', 'hit.protected': '目标处于出生保护', 'hit.dmg': '{d} 伤害',
+@@ -456,13 +459,13 @@ const UI: Record<string, string> = {
+   'ar.stations': '已用挂点', 'ar.loadout': '挂载', 'ar.round1': '1 发', 'ar.rounds': '{n} 发', 'ar.empty': '未挂载：仅机炮。',
+   'ar.mixed': '多国混挂', 'ar.factory': '出厂预设', 'ar.saved': '我的预设', 'ar.slot': '预设 {n}', 'ar.emptySlot': '空',
+   'ar.save': '保存', 'ar.savedTo': '已保存到预设 {n}', 'ar.clear': '全部清空', 'ar.restore': '恢复默认', 'ar.allOrigins': '全部来源',
+-  'ar.rule': '任何飞机都可以挂载任何国家的武器：只看是否有合适的空闲挂点、内置弹舱空间、载荷容量以及飞机能否制导该武器。这是游戏规则，并不代表现实中所有组合都已完成集成。',
++  'ar.rule': '空空导弹只列出这个型号的真机用过的。对地和反舰武器可以挂任何国家的，只看有没有合适的空闲挂点、内置弹舱空间、载荷容量，以及飞机能否制导该武器。隐身机弹舱装满以后才挂到翼下，外挂会让雷达更容易看见你。',
+   'ar.grp.all': '全部', 'ar.grp.air': '空对空', 'ar.grp.ground': '空对地', 'ar.grp.sea': '反舰',
+   'ar.targets': '目标', 'ar.guidance': '制导', 'ar.speed': '速度', 'ar.unpowered': '无动力（滑翔）', 'ar.range': '射程', 'ar.damage': '伤害',
+   'ar.turn': '机动性', 'ar.cm': '对抗干扰', 'ar.cost': '每枚占用容量', 'ar.perStation': '每挂点数量', 'ar.size': '尺寸',
+   'ar.mounts': '可挂于', 'ar.fits': '适配本机。', 'ar.inLoadout': '已挂载 {n}',
+   'ask.tip': '翼尖导轨', 'ask.wing': '机翼挂架', 'ask.wingIn': '内侧机翼挂架', 'ask.fus': '机身挂点', 'ask.belly': '中线挂点', 'ask.bay': '内置弹舱', 'ask.side': '侧弹舱',
+-  'arw.unknown': '未知武器。', 'arw.notAir': '不是机载武器。', 'arw.guidance': '本机无法制导该武器（{why}）。',
++  'arw.unknown': '未知武器。', 'arw.model': '这个型号的真机没有用过这种导弹。', 'arw.notAir': '不是机载武器。', 'arw.guidance': '本机无法制导该武器（{why}）。',
+   'arw.bay': '超出内置弹舱尺寸：长 {l} 米、宽 {d} 厘米、翼展 {s} 厘米；弹舱可容纳 {L} 米、{D} 厘米、{S} 厘米。',
+   'arw.station': '本机没有可挂载它的挂点（需要：{need}）。', 'arw.stationFull': '没有空闲挂点（{need}）。',
+   'arw.capacity': '超出载荷容量：需要 {c}，剩余 {left}/{cap}。', 'arw.types': '每套挂载最多 {n} 种武器。', 'arw.count': '同一种武器最多 {n} 枚。',
+diff --git a/src/client/radarScope.ts b/src/client/radarScope.ts
+new file mode 100644
+index 0000000..990ec54
+--- /dev/null
++++ b/src/client/radarScope.ts
+@@ -0,0 +1,10 @@
++// 雷达屏的位置。这个文件归雷达界面那边（GPT）写，这里只留一个空壳，让 hud.ts 有东西可以调用。
++// 约定：构造时把自己的元素放进 host；update 每帧调用一次，view 是 null 就藏起来；dispose 拆掉自己加的一切。
++import type { RadarView } from '../shared/radarWire';
++
++export class RadarScope {
++  constructor(readonly host: HTMLElement) {}
++  /** 每帧一次。view 每次快照换一个新对象（每秒 20 次），两次之间是同一个。touch：现在是不是触屏操作 */
++  update(view: RadarView | null, dt: number, touch: boolean) { void view; void dt; void touch; }
++  dispose() {}
++}
+diff --git a/src/client/render/models_air.ts b/src/client/render/models_air.ts
+index e30a732..6d9ae45 100644
+--- a/src/client/render/models_air.ts
++++ b/src/client/render/models_air.ts
+@@ -1884,7 +1884,6 @@ function landingGear(c: Ctx) {
+  */
+ function seats(c: Ctx, def: VehicleDef): Seat[] {
+   const s = c.s;
+-  if (s.stealth) return [];
+   const hp = AIR_HP[def.shape.kind as string] ?? s.hp;
+   const wings = hp.filter((h) => h.kind === 'wing');
+   const inner = wings.length ? wings.reduce((a, b) => (b.x < a.x ? b : a)) : null;
+diff --git a/src/client/style.css b/src/client/style.css
+index 7582ba0..9378341 100644
+--- a/src/client/style.css
++++ b/src/client/style.css
+@@ -197,6 +197,12 @@ h3.ally, .bt.ally h3 { color: var(--ally); } h3.enemy, .bt.enemy h3 { color: var
+ .h-warn { top: 22%; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+ .h-warn span { color: #fff; background: rgba(220, 30, 30, 0.75); padding: 4px 12px; border-radius: 4px; font-weight: 800; letter-spacing: 0.12em; animation: blink2 0.35s infinite alternate; }
+ @keyframes blink2 { to { opacity: 0.45; } }
++.h-warn span.soft { background: rgba(150, 110, 20, 0.72); animation: none; font-weight: 600; letter-spacing: 0.04em; }
++/* own missiles in flight: still needs the radar, or on its own */
++.h-rdr { top: calc(22% + 34px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
++.h-rdr span { color: #dff5e4; background: rgba(0, 0, 0, 0.42); padding: 2px 9px; border-radius: 3px; font-size: 13px; white-space: nowrap; }
++.h-rdr span.bad { color: #fff; background: rgba(200, 70, 20, 0.8); font-weight: 700; }
++body.touch .h-rdr { top: calc(22% + 28px); } body.touch .h-rdr span { font-size: 11px; padding: 1px 7px; }
+ .h-flight { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 14px; text-shadow: 0 1px 2px #000; }
+ .h-flight .fl { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+ .h-flight .fl b { font-size: 18px; font-variant-numeric: tabular-nums; }
+diff --git a/src/client/ui.ts b/src/client/ui.ts
+index 119eecf..fc35c71 100644
+--- a/src/client/ui.ts
++++ b/src/client/ui.ts
+@@ -41,6 +41,9 @@ import { privateReady, privateOn, setPrivateOn, ownSkin, redeem, importBundle }
+ import { drawLiveryArt } from './render/liveryArt';
+ import { skinSwatch } from './render/skins';
+ import { TOP_MACH_ALT, atmosphere, gearHeight } from '../shared/physics';
++import { detectRange, radarOf, rcsFactor, rcsOf } from '../shared/radar';
++import { SMALL_HALF } from '../shared/aamSpecs';
++import { fitsModel } from '../shared/fits';
+ import { AIR_STORES, Item, STORE_BY_ID, add as addItem, airframe, assignStations, customWeapons, itemsCode, loadCost, lookLoadout, originsOf, presetItems, validLoadout, whyNot } from '../shared/armory';
+ import { MissileRole, ROLES, StationKind, roleOf, storeInfo } from '../shared/missiles';
+ 
+@@ -131,8 +134,10 @@ function statBars(def: VehicleDef) {
+   if (def.armor) rows.push([naval ? t('st.belt') : t('st.armour'), `${naval ? def.armor.side : def.armor.turretFront} mm`, Math.min(1, (naval ? def.armor.side : def.armor.turretFront) / (naval ? 420 : 900))]);
+   if (naval) rows.push([t('st.turn'), `${Math.round(def.turn * 1000)}`, Math.min(1, def.turn / 0.07)]);
+   if (air) rows.push([t('st.roll'), `${Math.round((def.rollRate ?? 3) * 57)}°/s`, (def.rollRate ?? 3) / 4.5]);
+-  if (air && def.radar) rows.push([t('st.radar'), `${(def.radar / 1000).toFixed(1)} km`, def.radar / 12500]);
+-  if (def.stealth) rows.push([t('st.stealth'), `${Math.round(def.stealth * 100)}%`, def.stealth]);
++  // radar: what it reaches on the 10 km maps against a 5 m² target; stealth: frontal radar signature with the doors shut
++  const rdr = air && def.radar !== 0 ? radarOf(def.id) : null, reach = rdr ? detectRange(rdr, SMALL_HALF) : 0;
++  if (reach) rows.push([t('st.radar'), `${(reach / 1000).toFixed(1)} km`, reach / 13500]);
++  if (air && def.stealth) { const q = rcsOf(def.id, 1, 0, def.stealth); rows.push([t('st.stealth'), `${q} m²`, 1.2 - rcsFactor(q)]); }
+   return rows.map(([k, v, f]) => `<div class="stat"><span>${esc(k)}</span><div class="sbar"><i style="width:${Math.min(100, f * 100)}%"></i></div><b>${v}</b></div>`).join('');
+ }
+ 
+@@ -839,7 +844,8 @@ export class UI {
+           return `<span class="arpre"><button class="lo up ${ok && itemsCode(pr!) === itemsCode(items) ? 'on' : ''}" data-k="${k}" ${ok ? '' : 'disabled'} title="${esc(ok ? itemsCode(pr!) : t('ar.emptySlot'))}">${esc(t('ar.slot', { n: k + 1 }))}${ok ? '' : ` (${esc(t('ar.emptySlot'))})`}</button><button class="us" data-k="${k}">${esc(t('ar.save'))}</button></span>`; }).join('')}</div>
+         <p class="dim small">${esc(t('ar.rule'))}</p>`;
+       const inGrp = (r: MissileRole) => grp === 'all' || GROUPS[grp].includes(r);
+-      const list = AIR_STORES.filter((sp) => inGrp(roleOf(sp)) && (org === 'all' || (sp.nation ?? '?') === org));
++      // only the air-to-air missiles this type really carried are listed
++      const list = AIR_STORES.filter((sp) => fitsModel(def.id, sp) && inGrp(roleOf(sp)) && (org === 'all' || (sp.nation ?? '?') === org));
+       const roles = (Object.keys(ROLES) as MissileRole[]).filter((r) => list.some((sp) => roleOf(sp) === r));
+       this.$('#arcat').innerHTML = `<div class="loadouts arf">${['all', 'air', 'ground', 'sea'].map((g) => `<button class="lo grp ${g === grp ? 'on' : ''}" data-g="${g}">${esc(t('ar.grp.' + g))}</button>`).join('')}
+           <select id="arorg"><option value="all">${esc(t('ar.allOrigins'))}</option>${origins.map((o) => `<option value="${o}" ${o === org ? 'selected' : ''}>${esc(nation(o))}</option>`).join('')}</select></div>` +
+diff --git a/src/shared/aam.ts b/src/shared/aam.ts
+new file mode 100644
+index 0000000..e29eee0
+--- /dev/null
++++ b/src/shared/aam.ts
+@@ -0,0 +1,169 @@
++// 空空导弹飞出去以后的事：中段照射、末段自导、红外弹自己找目标、超过过载散架、速度不够点不着火。
++// match.ts 的 stepMissiles 把空空导弹整个交给 stepAam，别的导弹（舰空、反舰、反坦克、鱼雷）不走这里。
++import { Vector3 } from 'three';
++import type { Match } from './match';
++import type { Ent, Missile } from './entity';
++import { clamp } from './noise';
++import { isAir } from './vehicles';
++import { resolveImpact, segHitEnt } from './combat';
++import { MACH, MEMORY_S, irSees, rcsNow, supports, tailOn } from './airRadar';
++import { groundBehind, rcsFactor } from './radar';
++
++/** 空空导弹自己的状态 */
++export interface AamState {
++  /** 0 没有目标、边飞边找；1 有人照射；2 照射断了；3 自己追踪；4 丢了 */
++  gs: 0 | 1 | 2 | 3 | 4;
++  /** 最后知道的目标位置、速度和时间 */
++  x: number; y: number; z: number; vx: number; vy: number; vz: number; t: number;
++  /** 发动机点着了没有；累计的过载；飞了多远；下次找目标的时间；导引头连续看不见目标多久 */
++  lit: boolean; stress: number; run: number; look: number; blind: number;
++}
++export const newAam = (m: Match, ms: Missile, lit: boolean): AamState => {
++  const t = m.ents.get(ms.target), v = t?.vel(new Vector3());
++  return { gs: ms.target < 0 ? 0 : ms.spec.guidance === 'ir' ? 3 : 1, x: t?.s.x ?? 0, y: t?.s.y ?? 0, z: t?.s.z ?? 0, vx: v?.x ?? 0, vy: v?.y ?? 0, vz: v?.z ?? 0, t: m.t, lit, stress: 0, run: 0, look: m.t + 0.35, blind: 0 };
++};
++
++const _v = new Vector3(), _w = new Vector3(), _c = new Vector3();
++const airTarget = (o: Ent) => isAir(o.def.cls) || o.kind === 'drone';
++
++/** 在导引头前方找一个敌机：先要原来的目标，否则要最近、最靠中间的。永远不会选友机。 */
++function search(m: Match, ms: Missile, cone: number): Ent | null {
++  const info = ms.spec.aam!;
++  let best: Ent | null = null, score = Infinity;
++  for (const o of m.ents.values()) {
++    if (!o.alive || o.team === ms.team || !airTarget(o) || o.s.onGround) continue;
++    const dx = o.s.x - ms.x, dy = o.s.y - ms.y, dz = o.s.z - ms.z, d = Math.hypot(dx, dy, dz) || 1;
++    const c = (dx * ms.dx + dy * ms.dy + dz * ms.dz) / d;
++    if (c < Math.cos(cone) || d > info.seeker) continue;
++    if (info.kind === 'ir') { if (!irSees(m, info, info.seeker, ms.x, ms.y, ms.z, ms.dx, ms.dy, ms.dz, o, cone)) continue; }
++    else if (d > info.seeker * Math.max(0.5, rcsFactor(rcsNow(o))) || m.w.raycast(ms.x, ms.y, ms.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, d / 250)) >= 0) continue;
++    const k = o.id === ms.target ? -1 : d * (1 + 3 * Math.acos(clamp(c, -1, 1)));
++    if (k < score) { score = k; best = o; }
++  }
++  return best;
++}
++/** 主动导引头也分不清贴着地面横飞的目标 */
++function notched(m: Match, ms: Missile, o: Ent): boolean {
++  const dx = o.s.x - ms.x, dy = o.s.y - ms.y, dz = o.s.z - ms.z, d = Math.hypot(dx, dy, dz) || 1;
++  if (d < 900 || dy >= 0 || !groundBehind(dy / d, o.s.y - Math.max(0, m.w.heightAt(o.s.x, o.s.z)), m.w.half)) return false;
++  const v = o.vel(_w);
++  return Math.abs(v.x * dx + v.y * dy + v.z * dz) / d < 45;
++}
++
++/** 决定现在往哪飞。返回 null 就是直着飞。 */
++function guide(m: Match, ms: Missile, dt: number): Vector3 | null {
++  const a = ms.aa!, info = ms.spec.aam!, shooter = m.ents.get(ms.shooter);
++  if (ms.lost) { a.gs = 4; return null; }
++  let t = m.ents.get(ms.target);
++  if (t && !t.alive) { t = undefined; ms.target = -1; a.gs = 0; }
++  const ang = (o: Ent) => { const dx = o.s.x - ms.x, dy = o.s.y - ms.y, dz = o.s.z - ms.z; return Math.acos(clamp((dx * ms.dx + dy * ms.dy + dz * ms.dz) / (Math.hypot(dx, dy, dz) || 1), -1, 1)); };
++  const direct = (o: Ent) => { const v = o.vel(_w); a.x = o.s.x; a.y = o.s.y; a.z = o.s.z; a.vx = v.x; a.vy = v.y; a.vz = v.z; a.t = m.t; };
++  const looking = m.t >= a.look && ms.age > 0.35;
++  if (looking) a.look = m.t + 0.15;
++  const cone = info.year < 1970 ? 0.3 : info.year < 1990 ? 0.45 : 0.7;
++
++  if (info.kind === 'ir') {
++    if (!t) { a.gs = 0; if (looking) { const o = search(m, ms, cone); if (o) { ms.target = o.id; t = o; } } }
++    if (t) {
++      a.gs = 3;
++      if (info.rear) {
++        // 老红外弹只认尾喷口：目标转过来对着它，一会儿就丢
++        const dx = t.s.x - ms.x, dy = t.s.y - ms.y, dz = t.s.z - ms.z, d = Math.hypot(dx, dy, dz) || 1;
++        a.blind = tailOn(t, dx / d, dy / d, dz / d) < -0.15 && !t.s.ab ? a.blind + dt : 0;
++        if (a.blind > 0.6) { ms.lost = true; a.gs = 4; return null; }
++      }
++      if (ms.age > 0.8 && ang(t) > (info.year < 1970 ? 0.7 : info.year < 1990 ? 1 : 1.4)) { ms.lost = true; a.gs = 4; return null; }
++      direct(t);
++    }
++  } else if (info.kind === 'arh') {
++    if (a.gs === 3 && t) {
++      if (ang(t) > 1.2) a.blind += dt * 2; else if (notched(m, ms, t)) a.blind += dt; else a.blind = Math.max(0, a.blind - dt);
++      if (a.blind > 1) { a.gs = 2; a.blind = 0; } else direct(t);
++    } else {
++      // 中段：发射机的雷达还跟踪着，就一直更新目标位置
++      const s = shooter?.sense;
++      if (!t && s && s.lock >= 1 && ms.age < 6) { const o = m.ents.get(s.lockId); if (o?.alive && o.team !== ms.team && ang(o) < 1) { ms.target = o.id; t = o; } }
++      if (t && supports(m, shooter, t.id, false)) { a.gs = 1; direct(t); } else a.gs = t ? 2 : 0;
++      // 到了自导距离就自己找，先认原来的目标
++      if (looking) {
++        const near = !t || Math.hypot(a.x + a.vx * (m.t - a.t) - ms.x, a.y + a.vy * (m.t - a.t) - ms.y, a.z + a.vz * (m.t - a.t) - ms.z) < info.seeker;
++        const o = near ? search(m, ms, t ? 0.9 : 0.6) : null;
++        if (o) { ms.target = o.id; t = o; a.gs = 3; a.blind = 0; direct(o); }
++      }
++    }
++  } else {
++    // 半主动和驾束：发射机一直照着才能追
++    const s = shooter?.alive ? shooter.sense : undefined;
++    if (!t && s && s.lock >= 1) { const o = m.ents.get(s.lockId); if (o?.alive && o.team !== ms.team && ang(o) < 0.8) { ms.target = o.id; t = o; a.t = m.t; } }
++    if (!t) { a.gs = 0; return null; }
++    const c = s?.contacts.get(t.id);
++    let lit = supports(m, shooter, t.id, true) && ang(t) < 1.3;
++    if (lit && info.kind === 'beam') lit = Math.hypot(c!.az, c!.el) < 20;
++    if (lit) { a.gs = 1; direct(t); }
++    else { a.gs = 2; if (m.t - a.t > MEMORY_S) { ms.lost = true; a.gs = 4; } return null; }
++  }
++  if (!t && a.gs === 0) return null;
++  // 提前量：目标按现在的速度飞，导弹到那里要多久
++  const el = m.t - a.t, px = a.x + a.vx * el, py = a.y + a.vy * el, pz = a.z + a.vz * el;
++  const d = Math.hypot(px - ms.x, py - ms.y, pz - ms.z);
++  const tgo = clamp(d / Math.max(100, Math.max(ms.speed, ms.age < ms.spec.motor ? ms.spec.speed * 0.8 : 0)), 0, m.w.half > 20000 ? 25 : 6);
++  return _v.set(px + a.vx * tgo, Math.max(py + a.vy * tgo, m.w.heightAt(px, pz) + 5), pz + a.vz * tgo);
++}
++
++/** 推进一枚空空导弹。返回 false 表示它没了。 */
++export function stepAam(m: Match, ms: Missile, dt: number): boolean {
++  const sp = ms.spec, info = sp.aam!, a = ms.aa ?? (ms.aa = newAam(m, ms, true));
++  const gone = () => { m.event({ k: 'boom', p: [r2(ms.x), r2(ms.y), r2(ms.z)], s: 0, air: 1, mid: ms.id }); return false; };
++  ms.age += dt;
++  if (ms.hp <= 0) return gone();
++  // 速度：发动机烧着就加速，烧完靠惯性滑；没点着的直接往下掉
++  if (a.lit && ms.age < sp.motor) { if (ms.speed < sp.speed) ms.speed = Math.min(sp.speed, ms.speed + sp.speed * 1.4 * dt); }
++  else ms.speed = Math.max(0, ms.speed - (ms.speed * (a.lit ? info.drag : 0.12) + ms.dy * 9.81) * dt);
++  const g = a.lit ? guide(m, ms, dt) : null;
++  if (!a.lit) { a.gs = 4; ms.dy -= (9.81 * dt) / Math.max(60, ms.speed); const l = Math.hypot(ms.dx, ms.dy, ms.dz); ms.dx /= l; ms.dy /= l; ms.dz /= l; }
++  if (g) {
++    const want = _c.set(g.x - ms.x, g.y - ms.y, g.z - ms.z).normalize();
++    const cur = _w.set(ms.dx, ms.dy, ms.dz), ang = Math.acos(clamp(cur.dot(want), -1, 1));
++    const cap = sp.turn * clamp(ms.speed / Math.max(200, sp.speed * 0.6), 0.25, 1.2);
++    if (ang > 1e-4) { cur.lerp(want, Math.min(1, (cap * dt) / ang)).normalize(); ms.dx = cur.x; ms.dy = cur.y; ms.dz = cur.z; }
++    // 过载：要转的比能转的多太多、速度又快，弹体受不了就散架。老弹没有限制器，散得快
++    const over = ang / 0.2 / cap;
++    if (ang > 0.12 && over > 1.5 && ms.speed > sp.speed * 0.6 && ms.age > 0.6) a.stress += dt * info.brittle * 1.3 * Math.min(1, (over - 1) * 0.3);
++    else a.stress = Math.max(0, a.stress - dt * 0.8);
++    if (a.stress > 1) { m.event({ k: 'brk', id: ms.id, s: ms.shooter }); return gone(); }
++  }
++  const nx = ms.x + ms.dx * ms.speed * dt, ny = ms.y + ms.dy * ms.speed * dt, nz = ms.z + ms.dz * ms.speed * dt;
++  a.run += ms.speed * dt;
++  // 近炸引信要飞过最近发射距离才解除保险，之前只有直接撞上才算
++  const prox = a.lit && a.run > info.min ? sp.radius * 0.7 : 0.5;
++  for (const e of m.ents.values()) {
++    if (!e.alive || e.team === ms.team || !airTarget(e)) continue;
++    const hit = segHitEnt(e, ms.x, ms.y, ms.z, nx, ny, nz, prox);
++    if (!hit) continue;
++    const at = new Vector3(ms.x + (nx - ms.x) * hit.t, ms.y + (ny - ms.y) * hit.t, ms.z + (nz - ms.z) * hit.t), p = [r2(at.x), r2(at.y), r2(at.z)];
++    if (m.t >= e.protectUntil) {
++      const res = resolveImpact(e, hit, sp.pen, sp.dmg, 'missile', m.rnd);
++      m.noteDamage(e, ms.shooter, res.dmg);
++      m.event({ k: 'hit', p, r: res.result, s: 1, tgt: e.id, by: ms.shooter, m: res.modules, d: Math.round(res.dmg) });
++      if (res.ammoRack || e.hp <= 0) m.kill(e, ms.shooter, sp.name);
++    }
++    m.event({ k: 'boom', p, s: 1, air: 1, mid: ms.id });
++    m.splash(at.x, at.y, at.z, sp.radius, sp.dmg * 0.35, sp.pen * 0.1, ms.shooter, ms.team, e.id);
++    return false;
++  }
++  const gh = m.w.heightAt(nx, nz);
++  if (ny < Math.max(gh, 0) || m.w.pointInBuilding(nx, ny, nz)) {
++    m.event({ k: 'boom', p: [r2(nx), r2(Math.max(ny, gh, 0)), r2(nz)], s: 1, w: gh < 0 && ny <= 0.5 ? 1 : 0, mid: ms.id });
++    m.splash(nx, Math.max(ny, gh), nz, sp.radius, sp.dmg * 0.7, sp.pen * 0.2, ms.shooter, ms.team, -1);
++    return false;
++  }
++  if (ms.age > sp.life || (ms.speed < 90 && ms.age > sp.motor)) { ms.x = nx; ms.y = ny; ms.z = nz; return gone(); }
++  ms.upd = m.tick; ms.ox = ms.x; ms.oy = ms.y; ms.oz = ms.z;
++  ms.x = nx; ms.y = ny; ms.z = nz;
++  // 来袭告警：红外弹和正在被照射的半主动弹一直响；主动弹开了自己的雷达才响
++  const t = a.gs === 4 ? undefined : m.ents.get(ms.target);
++  ms.warn = !!t && a.gs !== 0 && (info.kind !== 'arh' || a.gs === 3);
++  if (t && ms.warn) t.mws = Math.max(t.mws, 0.4);
++  return true;
++}
++const r2 = (v: number) => Math.round(v * 100) / 100;
+diff --git a/src/shared/aamSpecs.ts b/src/shared/aamSpecs.ts
+new file mode 100644
+index 0000000..3ba08a2
+--- /dev/null
++++ b/src/shared/aamSpecs.ts
+@@ -0,0 +1,85 @@
++// 空空导弹：把 data/airMissiles.ts 里的公开参数换成游戏里的数。换算都在这一个文件。
++// 射程和雷达用同一套换算（radar.ts），伤害按战斗部重量，转弯按过载上限，抗干扰按年代。
++import type { MissileRole, MissileSpec } from './missiles';
++import { MISSILE_DATA } from './data/airMissiles';
++import { gameRange, irRange } from './radar';
++
++/** ir 红外；sarh 半主动，要一直照到命中；beam 驾束，还要机头对着目标；arh 主动，进了自导距离就不用管 */
++export type AamKind = 'ir' | 'sarh' | 'beam' | 'arh';
++export interface AamInfo {
++  kind: AamKind; year: number;
++  /** 红外弹只能从后面打 */
++  rear: boolean;
++  /** 发射前导引头能偏离机头多少（弧度） */
++  look: number;
++  /** 导引头自己能看多远（米）：红外弹是找热源的距离，主动雷达弹是末段自导距离，半主动弹是 0 */
++  seeker: number;
++  /** 最近发射距离（米）：没飞够这么远引信不响 */
++  min: number;
++  /** 过载上限（g）和超过上限时散架的快慢（老弹没有限制器，更容易散） */
++  g: number; brittle: number;
++  /** 要多快才能点火（马赫），没有限制是 0 */
++  ignite: number;
++  /** 发动机停了以后的减速（每秒） */
++  drag: number;
++}
++export const SMALL_HALF = 5120;
++/** 点火要速度的三种：R-37M、AIM-174B、PL-17 */
++const IGNITE: Record<string, number> = { r37: 0.85, aim174: 0.8, pl17: 0.85 };
++/** 头盔瞄准具能带着导引头看很大角度的弹 */
++const WIDE: Record<string, number> = { r73: 0.75, r74: 0.9, python4: 0.8, aam3: 0.6, pl9: 0.5, pl8: 0.45, python3: 0.45 };
++
++/** 射程（米） */
++const rangeOf = (d: { guidance: string; rangeKm: { v: number | null } }, half: number) => (d.guidance === 'ir' ? irRange : gameRange)(d.rangeKm.v ?? 10, half);
++/** 伤害：AIM-120 的 20.5 千克大约 110，和改之前一样 */
++export const warheadDamage = (kg: number) => Math.round(38 + 16 * Math.sqrt(kg));
++/** 引信作用距离（米） */
++export const warheadRadius = (kg: number) => Math.round((6.5 + 1.5 * Math.sqrt(kg)) * 10) / 10;
++
++/** 一种空空导弹在这张图上的数。half 是地图半边长。 */
++export function aamStats(id: string, half = SMALL_HALF): Omit<MissileSpec, 'id' | 'targets'> & { role: MissileRole; aam: AamInfo } {
++  const d = MISSILE_DATA[id];
++  if (!d) throw new Error('unknown air-to-air missile ' + id);
++  const kind: AamKind = d.guidance, ir = kind === 'ir', year = d.year, mass = d.massKg.v ?? 150;
++  const role: MissileRole = mass > 400 ? 'lrAAM' : ir && mass < 180 ? 'srAAM' : 'mrAAM';
++  const range = Math.round(rangeOf(d, half) / 50) * 50;
++  const mach = d.maxMach.v ?? 3, g = d.gLimit.v ?? 20, kg = d.warheadKg.v ?? 20;
++  // 小图上导弹放慢，留出躲的时间；大图上接近真实速度
++  const big = Math.max(0, Math.min(1, (half - SMALL_HALF) / 95000));
++  const small = 480 + 70 * mach, speed = Math.round(small + (Math.max(small, 290 * mach) - small) * big);
++  // 发动机烧到四成射程，冲压和双脉冲烧得更久；后面靠惯性滑，到最大射程时还剩差不多一半速度
++  const burn = d.motor === 'ramjet' ? 0.75 : d.motor === 'dual-pulse' ? 0.55 : 0.4;
++  const boost = range * burn, motor = Math.max(1.6, boost / speed + 0.35);
++  const reach = range * 1.2, coast = Math.max(500, reach - boost), drag = Math.min(0.06, (0.55 * speed) / coast);
++  const life = motor + -Math.log(1 - Math.min(0.75, (coast * drag) / speed)) / drag;
++  const loal = d.lockAfterLaunch && ir, modern = Math.max(0, year - 1956);
++  const seekerKm = Math.min(d.rangeKm.v ?? 10, year < 1970 ? 8 : year < 1990 ? 15 : 25);
++  return {
++    name: d.name, role, guidance: ir ? 'ir' : 'radar', nation: d.nation,
++    range, speed, motor, life, dmg: warheadDamage(kg), radius: warheadRadius(kg), pen: 100,
++    turn: Math.round(((9.81 * g * 1.25) / small) * 1000) / 1000,
++    lockTime: ir ? (year < 1970 ? 0.9 : 0.5) : 1.4, cone: ir ? 0.3 : 1,
++    cmResist: Math.round((ir ? (loal ? 0.7 : Math.min(0.62, 0.22 + modern * 0.0125)) : Math.min(0.6, 0.22 + modern * 0.006)) * 100) / 100,
++    size: Math.round((0.75 + Math.min(1, mass / 600)) * 100) / 100,
++    cost: role === 'srAAM' ? 1 : role === 'lrAAM' ? (mass > 520 ? 5 : 4) : Math.max(1.5, Math.round((mass / 125) * 2) / 2),
++    env: [d.lengthM.v ?? 3.5, d.diameterM.v ?? 0.18, role === 'srAAM' ? 0.45 : role === 'lrAAM' ? 0.92 : (d.diameterM.v ?? 0.18) > 0.21 ? 0.8 : 0.53],
++    aam: {
++      kind, year, rear: d.aspect === 'rear', look: ir ? WIDE[id] ?? (loal ? 0.95 : d.aspect === 'rear' ? 0.2 : 0.32) : 1,
++      seeker: Math.round(ir ? irRange(seekerKm, half) : kind === 'arh' ? irRange(d.activeKm?.v ?? 12, half) : 0),
++      min: Math.round(Math.min(range / 4, 90 + 60 * (d.minRangeKm.v ?? 1) + (half > 20000 ? 250 * (d.minRangeKm.v ?? 1) : 0))),
++      g, brittle: year < 1970 ? 0.9 : year < 1985 ? 0.4 : 0.1, ignite: IGNITE[id] ?? 0, drag,
++    },
++  };
++}
++
++const cache = new Map<string, MissileSpec>();
++/** 同一种导弹在大图上的规格；小图和不是空空导弹的原样返回。 */
++export function aamFor(sp: MissileSpec, half: number): MissileSpec {
++  if (!sp.aam || half <= SMALL_HALF * 1.5) return sp;
++  const key = sp.id + ':' + half;
++  let s = cache.get(key);
++  if (!s) cache.set(key, (s = { ...sp, ...aamStats(sp.id, half) }));
++  return s;
++}
++/** 空空导弹在这张图上的射程（米） */
++export const aamRange = (sp: MissileSpec, half: number) => aamFor(sp, half).range;
+diff --git a/src/shared/ai.ts b/src/shared/ai.ts
+index c18f4cc..fcc0bb7 100644
+--- a/src/shared/ai.ts
++++ b/src/shared/ai.ts
+@@ -1,3 +1,5 @@
++import { botMissile, senseOf } from './airRadar';
++import { detectRange } from './radar';
+ import { offlineHull } from './fleet';
+ // Bot behaviour for every vehicle class, plus drones and fixed laser sites.
+ import { Vector3 } from 'three';
+@@ -171,6 +173,9 @@ function objectivePoint(m: Match, e: Ent, kind: 'land' | 'sea'): [number, number
+ }
+ 
+ // ---------------------------------------------------------------------------- jets
++/** How far a bot looks for aircraft: what it always did on the 10 km maps, its radar's reach on the big one. */
++const airReach = (m: Match, e: Ent) => { const r = m.w.half > 20000 ? senseOf(e).radar : null; return Math.max(7500, r ? detectRange(r, m.w.half) * 0.8 : 0); };
++
+ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+   const s = e.s, def = e.def, inp = e.inp;
+   const pos = e.pos();
+@@ -199,7 +204,7 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+     b.retarget = 1.5;
+     // aircraft inside the reach of enemy laser air defence are left alone (chasing them there was how most bot jets
+     // lost to lasers); the nearest one outside it is the target
+-    const air = enemies(m, e, (t) => (isAir(t.def.cls) || t.kind === 'drone') && !laserCover(m, e.team, t.s.x, t.s.y, t.s.z, 300), capper ? 1500 : 7500);
++    const air = enemies(m, e, (t) => (isAir(t.def.cls) || t.kind === 'drone') && !laserCover(m, e.team, t.s.x, t.s.y, t.s.z, 300), capper ? 1500 : airReach(m, e));
+     if (air.length) b.target = air[0].t.id;
+     else if (strike) {
+       const g = enemies(m, e, (t) => !isAir(t.def.cls) && t.kind !== 'drone', 9000);
+@@ -266,10 +271,21 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+       else { dir = dir.clone().multiplyScalar(1 - w).addScaledVector(away, w); dir.y = Math.max(dir.y, 0); }
+     }
+   }
++  // own radar missiles in the air: keep the nose near the target while they need the radar (cranked 35° off for an
++  // active missile, straight for a semi-active one), and turn away for a while once an active one is on its own
++  if (tgt && tgt.alive && !capper && skill > 0.3) {
++    const mine = m.miss.find((x) => x.shooter === e.id && x.target === tgt!.id && x.aa && x.spec.guidance === 'radar' && x.aa.gs !== 4);
++    const far = tgt.pos().distanceTo(pos) > 2800;
++    if (mine && far && mine.spec.aam!.kind === 'arh') {
++      const away = mine.aa!.gs === 3, side = e.id % 2 ? 1 : -1, a = side * (away ? 1.9 : 0.6), c = Math.cos(a), sn = Math.sin(a);
++      dir = new Vector3(dir.x * c + dir.z * sn, away ? -0.1 : dir.y, dir.z * c - dir.x * sn).normalize();
++    }
++  }
+   // evade incoming missiles: beam the threat and pop flares
+   let threat = false;
+   for (const ms of m.miss) {
+     if (ms.target !== e.id || ms.lost) continue;
++    if (ms.spec.aam && !ms.warn) continue; // an active-radar missile still on its launcher's radar gives no warning
+     const d = Math.hypot(ms.x - s.x, ms.y - s.y, ms.z - s.z);
+     if (d > 4500) continue;
+     threat = true;
+@@ -417,17 +433,14 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+   const toT = tgt.pos().sub(pos).normalize();
+   const offNose = Math.acos(clamp(toT.dot(fwd), -1, 1));
+   e.lockTarget = tgt.id;
+-  const ir = slotIndex(e, (sl) => sl.kind === 'missile' && sl.missile.guidance === 'ir');
+-  const rad = slotIndex(e, (sl) => sl.kind === 'missile' && sl.missile.guidance === 'radar');
+   const agm = slotIndex(e, (sl) => (sl.kind === 'missile' || sl.kind === 'bomb') && sl.missile.targets !== 'air');
+   if (tAir) {
+     if (d < 1100 && offNose < 0.06 + (1 - skill) * 0.04) press(b, 0), (b.trig |= 1); // guns: held
+-    let use = -1;
+-    if (rad >= 0 && e.wpn[rad].ammo > 0 && d > 2200 && d < 8000) use = rad;
+-    else if (ir >= 0 && e.wpn[ir].ammo > 0 && d < 3600) use = ir;
++    // which missile suits the range and what the radar holds (airRadar.ts); none: guns selected, bay doors shut
++    const pick = botMissile(m, e, tgt, d, offNose, skill), use = pick.slot;
++    b.ws = use >= 0 ? use : 0;
+     if (use >= 0) {
+-      b.ws = use;
+-      if (e.lockProgress >= 1 && b.fireCd[use] <= 0 && !m.miss.some((ms) => ms.shooter === e.id && ms.target === tgt.id)) { press(b, use); b.fireCd[use] = 6 - skill * 3; }
++      if (pick.fire && b.fireCd[use] <= 0 && !m.miss.some((ms) => ms.shooter === e.id && ms.target === tgt.id)) { press(b, use); for (let k = 0; k < b.fireCd.length; k++) b.fireCd[k] = Math.max(b.fireCd[k] ?? 0, 16 - skill * 9); }
+     }
+   } else if (agm >= 0 && e.wpn[agm].ammo > 0) {
+     b.ws = agm;
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+new file mode 100644
+index 0000000..174376d
+--- /dev/null
++++ b/src/shared/airRadar.ts
+@@ -0,0 +1,278 @@
++// 对局里的机载雷达：谁看见了谁、跟踪、锁定、告警、弹舱门和反射面积。规则在 radar.ts，这里只管按时间推进。
++// 服务器和单机用同一份；结果写在 Ent.sense 上，快照里的 me.rdr 由 radarWire 生成（格式见 radarWire.ts）。
++import { Quaternion, Vector3 } from 'three';
++import type { Match } from './match';
++import type { Ent } from './entity';
++import type { MissileSpec } from './missiles';
++import { isAir } from './vehicles';
++import { HISTORY_BY_ID } from './data/airHistory';
++import { Item, airframe, assignStations } from './armory';
++import { AamInfo, aamFor } from './aamSpecs';
++import { BayState, Radar, detectRange, groundBehind, hasRwr, radarOf, rcsFactor, rcsOf, scanTarget, searchHeard } from './radar';
++import type { RadarWire } from './radarWire';
++
++export const MACH = 330; // 游戏里 1 马赫，米每秒
++const LOOK_HZ = 10, DOOR_S = 0.5, DOOR_HOLD_S = 1;
++/** 锁定断了以后还记得多久（秒） */
++export const MEMORY_S = 3;
++
++export interface Contact {
++  id: number; seen: number; next: number; hits: number;
++  /** 0 还没扫到，1 看见，2 跟踪 */
++  state: number;
++  az: number; el: number; dist: number; closing: number;
++  blocked: boolean; rayAt: number;
++}
++export interface Sense {
++  /** 按哪个型号算（单机的外形和飞行用的型号不同） */
++  id: string; radar: Radar | null; contacts: Map<number, Contact>;
++  lockId: number; lock: number;
++  warn: Map<number, { kind: 1 | 2; until: number }>;
++  next: number; last: number;
++  /** 弹舱：有没有、门开了多少（0 到 1）、最后一次需要开着的时间 */
++  hasBay: boolean; door: number; wantAt: number;
++  /** 每个武器槽有几件在弹舱里 */
++  inBay: number[]; slotsFor: unknown;
++  rcs: number; rcsKey: number;
++  /** 等门打开再发射的那一枚：武器槽和从什么时候起可以发射 */
++  pend: { slot: number; at: number } | null;
++  /** 红外导引头上次的结果 */
++  ir: { id: number; spec: string; until: number; ok: boolean } | null;
++}
++
++const _q = new Quaternion(), _v = new Vector3(), _t = new Vector3();
++const DEG = 180 / Math.PI;
++
++/** 这架飞机的雷达按哪个型号算 */
++export const senseId = (e: Ent) => e.look || e.def.id;
++
++export function senseOf(e: Ent): Sense {
++  const id = senseId(e);
++  if (e.sense?.id === id) return e.sense;
++  const hasBay = !!HISTORY_BY_ID[id]?.rcs.bayOpen || !!airframe(e.def).bay;
++  return (e.sense = { id, radar: e.def.radar === 0 && !HISTORY_BY_ID[id] ? null : radarOf(id), contacts: new Map(), lockId: -1, lock: 0, warn: new Map(), next: 0, last: 0, hasBay, door: 0, wantAt: -9, inBay: [], slotsFor: null, rcs: 5, rcsKey: NaN, pend: null, ir: null });
++}
++
++/** 每个武器槽有几件挂在弹舱里（换了挂载才重算） */
++function bayCounts(e: Ent, s: Sense): number[] {
++  if (s.slotsFor === e.weapons) return s.inBay;
++  s.slotsFor = e.weapons; s.inBay = e.wpn.map(() => 0);
++  if (!s.hasBay) return s.inBay;
++  const af = airframe(e.def), items: Item[] = [], at: number[] = [];
++  e.wpn.forEach((w, i) => { const sl = w.slot; if ((sl.kind === 'missile' || sl.kind === 'bomb') && sl.stores) { items.push([sl.missile.id, sl.stores]); at.push(i); } });
++  if (!af.bay) { at.forEach((i, k) => (s.inBay[i] = items[k][1])); return s.inBay; } // 单机外形：带弹舱的真机，全算在里面
++  const kinds = items.length ? assignStations(af, items) : null;
++  kinds?.forEach((ks, k) => { const inside = ks.filter((x) => x === 'bay' || x === 'side').length; s.inBay[at[k]] = Math.min(items[k][1], Math.round((items[k][1] * inside) / Math.max(1, ks.length))); });
++  return s.inBay;
++}
++const storesLeft = (w: Ent['wpn'][number]) => { const sl = w.slot; return (sl.kind === 'missile' || sl.kind === 'bomb') && sl.stores ? Math.ceil((w.ammo / Math.max(1, sl.count)) * sl.stores - 1e-6) : 0; };
++/** 还挂在外面的件数（先打外面的） */
++export function externalStores(e: Ent): number {
++  const s = senseOf(e), inside = bayCounts(e, s);
++  let n = 0;
++  e.wpn.forEach((w, i) => { n += Math.max(0, storesLeft(w) - inside[i]); });
++  return n;
++}
++/** 这个武器槽的下一枚在弹舱里，要开门才能打 */
++export function needsDoor(e: Ent, slot: number): boolean {
++  const s = senseOf(e), w = e.wpn[slot];
++  if (!s.hasBay || !w || w.ammo <= 0) return false;
++  const inside = bayCounts(e, s)[slot];
++  return inside > 0 && storesLeft(w) <= inside;
++}
++export const bayState = (e: Ent): BayState => { const s = senseOf(e); return !s.hasBay ? 0 : s.door > 0.05 ? 2 : 1; };
++/** 现在的正面反射面积（平方米）。挂载和弹舱门没变就用上次的数。 */
++export function rcsNow(e: Ent): number {
++  const s = senseOf(e), bay = bayState(e);
++  let key = bay; for (const w of e.wpn) key = key * 31 + w.ammo;
++  if (s.rcsKey !== key || s.slotsFor !== e.weapons) { s.rcs = rcsOf(s.id, bay, externalStores(e), e.def.stealth ?? 0); s.rcsKey = key; }
++  return s.rcs;
++}
++
++/** 弹舱门：选中弹舱里的弹就开，换到别的武器一秒后关。每步都要算。 */
++export function stepDoors(m: Match, e: Ent, slot: number, dt: number) {
++  const s = senseOf(e);
++  if (!s.hasBay) return;
++  if ((needsDoor(e, slot) && !e.s.onGround) || s.pend) s.wantAt = m.t;
++  const open = m.t - s.wantAt < DOOR_HOLD_S;
++  s.door = Math.max(0, Math.min(1, s.door + (open ? dt : -dt) / DOOR_S));
++}
++
++/** 开火前问一句：门开好了吗？没开好就记下来，门一开就发射。返回 true 表示现在不要发射。 */
++export function holdForDoor(m: Match, e: Ent, slot: number): boolean {
++  if (!needsDoor(e, slot)) return false;
++  const s = senseOf(e);
++  s.wantAt = m.t;
++  if (s.door >= 0.999) { s.pend = null; return false; }
++  if (!s.pend) s.pend = { slot, at: m.t };
++  return true;
++}
++/** 门开好了，轮到刚才按过的那一枚 */
++export function doorReady(m: Match, e: Ent, slot: number): boolean {
++  const s = e.sense;
++  if (!s?.pend || s.pend.slot !== slot) return false;
++  if (m.t - s.pend.at > 2) { s.pend = null; return false; }
++  return s.door >= 0.999;
++}
++
++/** 目标在本机机身坐标里的方位（右正）、俯仰（上正），度 */
++export function bearing(e: Ent, x: number, y: number, z: number): [number, number] {
++  _q.copy(e.s.q).invert();
++  _v.set(x - e.s.x, y - e.s.y, z - e.s.z).applyQuaternion(_q);
++  return [Math.atan2(-_v.x, _v.z) * DEG, Math.atan2(_v.y, Math.hypot(_v.x, _v.z)) * DEG];
++}
++
++/** 一架飞机的雷达扫一次。每秒 10 次，各架错开。 */
++export function stepRadar(m: Match, e: Ent) {
++  const s = senseOf(e);
++  if (!s.next) s.next = m.t + (e.id % 4) * 0.025;
++  if (m.t < s.next) return;
++  const dt = Math.min(0.5, s.last ? m.t - s.last : 0.1);
++  s.last = m.t; s.next = m.t + 1 / LOOK_HZ - 1e-6;
++  for (const [k, w] of s.warn) if (w.until < m.t) s.warn.delete(k);
++  const r = s.radar;
++  if (s.lockId !== e.lockTarget) { s.lockId = e.lockTarget; s.lock = 0; }
++  if (!r || r.scan === 3 || e.s.onGround) { if (s.contacts.size) s.contacts.clear(); s.lock = 0; return; }
++  const half = m.w.half, single = r.tracks === 1 && s.lock >= 1, base = detectRange(r, half), reach = base * 2.1;
++  _q.copy(e.s.q).invert();
++  for (const o of m.ents.values()) {
++    if (o.team === e.team || !(isAir(o.def.cls) || o.kind === 'drone')) continue;
++    let c = s.contacts.get(o.id);
++    if (!o.alive || (o.s.onGround && !c)) { if (c) s.contacts.delete(o.id); continue; }
++    const dx = o.s.x - e.s.x, dy = o.s.y - e.s.y, dz = o.s.z - e.s.z, dist = Math.hypot(dx, dy, dz) || 1;
++    if (dist > reach || (!c && dist > base * rcsFactor(o.kind === 'drone' ? 1 : rcsNow(o)))) { if (c) s.contacts.delete(o.id); continue; }
++    _v.set(dx, dy, dz).applyQuaternion(_q);
++    const az = Math.atan2(-_v.x, _v.z) * DEG, el = Math.atan2(_v.y, Math.hypot(_v.x, _v.z)) * DEG;
++    const tv = o.vel(_t), toward = -(tv.x * dx + tv.y * dy + tv.z * dz) / dist;
++    const ground = dy < 0 && groundBehind(dy / dist, o.s.y - Math.max(0, m.w.heightAt(o.s.x, o.s.z)), half);
++    let ok = scanTarget(r, half, { dist, azDeg: az, elDeg: el, rcs: o.kind === 'drone' ? 1 : rcsNow(o), ground, closing: toward }) === null;
++    // 只会盯一个的雷达锁住以后，别的目标不再更新
++    if (ok && single && o.id !== s.lockId) ok = false;
++    if (ok) {
++      if (!c) s.contacts.set(o.id, (c = { id: o.id, seen: -9, next: m.t + r.frame * ((o.id * 7 + e.id * 3) % 10) / 10, hits: 0, state: 0, az, el, dist, closing: 0, blocked: false, rayAt: -9 }));
++      if (m.t - c.rayAt > 0.6) { c.rayAt = m.t; c.blocked = m.w.raycast(e.s.x, e.s.y + 2, e.s.z, o.s.x, o.s.y + 1, o.s.z, Math.max(18, dist / 250)) >= 0; } // 远了步子放大，省时间
++      ok = !c.blocked;
++    }
++    if (!c) continue;
++    if (ok && (m.t >= c.next || c.state >= 2)) {
++      if (m.t >= c.next) { c.hits++; c.next = m.t + r.frame; }
++      c.seen = m.t; c.az = az; c.el = el; c.dist = dist;
++      const ev = e.vel(_t); c.closing = toward + (ev.x * dx + ev.y * dy + ev.z * dz) / dist;
++      if (c.state === 0) c.state = 1;
++      if (hasRwr(senseId(o)) && isAir(o.def.cls) && searchHeard(r, dist, half)) {
++        const w = senseOf(o).warn, old = w.get(e.id);
++        if (!old || old.kind === 1) w.set(e.id, { kind: 1, until: m.t + r.frame + 0.6 });
++      }
++    } else if (m.t - c.seen > (c.state >= 2 ? MEMORY_S : r.frame * 1.6) && c.state > 0) s.contacts.delete(o.id);
++    else if (c.state === 0 && !ok) s.contacts.delete(o.id);
++  }
++  // 跟踪：先跟指定的目标，再跟近的
++  const seen = [...s.contacts.values()].filter((c) => c.state > 0).sort((a, b) => (a.id === s.lockId ? -1 : b.id === s.lockId ? 1 : a.dist - b.dist));
++  seen.forEach((c, i) => { c.state = i < r.tracks && (c.hits >= 2 || c.id === s.lockId) ? 2 : 1; });
++  // 锁定：跟踪住才涨，断了慢慢掉
++  const lc = s.contacts.get(s.lockId), fresh = !!lc && lc.state === 2 && m.t - lc.seen < 0.3;
++  s.lock = Math.max(0, Math.min(1, s.lock + (fresh ? dt / r.lockTime : -dt / (r.lockTime * 1.5))));
++  if (fresh && s.lock > 0.4) {
++    const o = m.ents.get(s.lockId)!;
++    if (isAir(o.def.cls) && hasRwr(senseId(o))) { senseOf(o).warn.set(e.id, { kind: 2, until: m.t + 0.8 }); o.rwr = Math.max(o.rwr, 0.8); }
++  }
++}
++
++/** 雷达现在能不能给导弹照射这个目标：single 是半主动弹（要锁定，相控阵可以同时照几个），否则跟踪住就行 */
++export function supports(m: Match, e: Ent | undefined, target: number, sarh: boolean): boolean {
++  const s = e?.alive ? e.sense : undefined, c = s?.contacts.get(target);
++  if (!s || !s.radar || !c || c.state < 2 || m.t - c.seen > 0.4) return false;
++  return !sarh || (s.lockId === target && s.lock >= 1) || s.radar.tracks >= 8;
++}
++
++/** 红外导引头发射前看不看得见：角度、距离、只能从后面打的老弹 */
++export function irSees(m: Match, info: AamInfo, range: number, ax: number, ay: number, az: number, fx: number, fy: number, fz: number, o: Ent, cone: number): boolean {
++  const dx = o.s.x - ax, dy = o.s.y - ay, dz = o.s.z - az, d = Math.hypot(dx, dy, dz) || 1;
++  if (d > range || (dx * fx + dy * fy + dz * fz) / d < Math.cos(cone)) return false;
++  const tail = tailOn(o, dx / d, dy / d, dz / d);
++  if (info.rear ? tail < (o.s.ab ? 0 : 0.35) : tail < 0 && d > range * 0.6 && !o.s.ab) return false;
++  return m.w.raycast(ax, ay, az, o.s.x, o.s.y + 1, o.s.z, Math.max(18, d / 250)) < 0;
++}
++/** 挂在机翼下的红外弹现在咬不咬得住这个目标。每秒算 10 次，中间用上次的结果。 */
++export function irLock(m: Match, e: Ent, o: Ent, spec: MissileSpec): boolean {
++  const s = senseOf(e), c = s.ir;
++  if (c && c.id === o.id && c.spec === spec.id && m.t < c.until) return c.ok;
++  const sp = aamFor(spec, m.w.half), f = _v.set(0, 0, 1).applyQuaternion(e.s.q);
++  const ok = irSees(m, sp.aam!, Math.min(sp.range, sp.aam!.seeker), e.s.x, e.s.y + 2, e.s.z, f.x, f.y, f.z, o, sp.aam!.look);
++  s.ir = { id: o.id, spec: spec.id, until: m.t + 0.1, ok };
++  return ok;
++}
++/** 1 是正对它的尾巴，-1 是迎头 */
++export function tailOn(o: Ent, ux: number, uy: number, uz: number) { const f = _t.set(0, 0, 1).applyQuaternion(o.s.q); return f.x * ux + f.y * uy + f.z * uz; }
++
++/** 发射那一刻交给导弹的目标：红外弹要导引头已经咬住，雷达弹要雷达跟踪住；没有就是 -1（照样能发射） */
++export function launchTarget(m: Match, e: Ent, sp: MissileSpec): number {
++  const t = m.ents.get(e.lockTarget);
++  if (!t || !t.alive || t.team === e.team || !(isAir(t.def.cls) || t.kind === 'drone')) return -1;
++  if (sp.guidance === 'ir') return e.lockProgress >= 0.999 ? t.id : -1;
++  return supports(m, e, t.id, sp.aam!.kind !== 'arh') ? t.id : -1;
++}
++/** 电脑飞行员现在该用哪枚空空导弹：先射程外的雷达弹，再近距红外弹；没有合适的就是 -1（弹舱门关着） */
++export function botMissile(m: Match, e: Ent, t: Ent, d: number, offNose: number, skill = 0.5): { slot: number; fire: boolean } {
++  const s = senseOf(e), half = m.w.half;
++  let best = -1, fire = false, score = -1;
++  e.wpn.forEach((w, i) => {
++    const sl = w.slot;
++    if (sl.kind !== 'missile' || !sl.missile.aam || w.ammo <= 0) return;
++    const sp = aamFor(sl.missile, half), info = sp.aam!, ir = info.kind === 'ir';
++    if (d < Math.max(info.min * 1.5, ir ? 0 : 1200)) return;
++    // 射程打个折：目标会躲，追着打更短；水平高的敢打得更远
++    const tail = tailOn(t, (t.s.x - e.s.x) / d, (t.s.y - e.s.y) / d, (t.s.z - e.s.z) / d);
++    if (d > sp.range * (tail > 0.3 ? 0.4 + 0.2 * skill : 0.5 + 0.35 * skill) || !ignites(e, sp)) return;
++    if (!ir && s.contacts.get(t.id)?.state !== 2) return;
++    if (ir && (offNose > info.look * 1.3 || (info.rear && tail < 0.35))) return;
++    const k = (ir ? (d < 3000 ? 2 : 1) : d > 2500 ? 2 : 0.8) + (info.kind === 'arh' ? 0.3 : 0) + info.year * 1e-4;
++    if (k > score) { score = k; best = i; fire = ir ? e.lockProgress >= 1 && e.brain?.ws === i : s.lockId === t.id && s.lock >= 1; }
++  });
++  return { slot: best, fire };
++}
++
++/** 现在发射点不点得着（高超音速弹要速度） */
++export const ignites = (e: Ent, sp: MissileSpec) => !sp.aam?.ignite || Math.hypot(e.s.vx, e.s.vy, e.s.vz) >= sp.aam.ignite * MACH;
++
++const r1 = (v: number) => Math.round(v * 10) / 10;
++/** 快照里给本人看的雷达数据。不是飞机就没有。 */
++export function radarWire(m: Match, e: Ent, slot: number): RadarWire | undefined {
++  if (!isAir(e.def.cls) || e.kind !== 'veh') return undefined;
++  const s = senseOf(e), r = s.radar, half = m.w.half, out: RadarWire = {};
++  out.r = 0;
++  if (r) {
++    const ph = ((m.t + e.id * 0.37) % (r.frame * 2)) / r.frame, sweep = (ph < 1 ? ph : 2 - ph) * 2 - 1;
++    out.r = [r.name, r.scan, r.doppler ? 1 : 0, Math.round(detectRange(r, half)), r1(r.halfAz), r1(r.halfEl), r.tracks, r1(sweep * r.halfAz), r.frame];
++  }
++  out.c = [];
++  for (const c of s.contacts.values()) {
++    if (!c.state) continue;
++    const age = m.t - c.seen;
++    out.c.push([c.id, r1(c.az), r1(c.el), Math.round(c.dist), Math.round(c.closing), c.id === s.lockId && s.lock >= 1 && c.state === 2 ? 3 : c.state, age < 0.15 ? 0 : r1(age)]);
++  }
++  out.w = [];
++  for (const [id, w] of s.warn) { const o = m.ents.get(id); if (o?.alive) out.w.push([w.kind, id, r1(bearing(e, o.s.x, o.s.y, o.s.z)[0]), -1]); }
++  out.m = [];
++  for (const ms of m.miss) {
++    if (ms.target === e.id && ms.warn) out.w.push([3, ms.id, r1(bearing(e, ms.x, ms.y, ms.z)[0]), Math.round(Math.hypot(ms.x - e.s.x, ms.y - e.s.y, ms.z - e.s.z))]);
++    if (ms.shooter !== e.id || !ms.aa) continue;
++    const t = ms.aa.gs === 4 ? undefined : m.ents.get(ms.target);
++    let d = -1, eta = -1, sup = 0;
++    if (t) {
++      const dx = t.s.x - ms.x, dy = t.s.y - ms.y, dz = t.s.z - ms.z; d = Math.hypot(dx, dy, dz);
++      const tv = t.vel(_t), cl = Math.max(80, ((ms.dx * ms.speed - tv.x) * dx + (ms.dy * ms.speed - tv.y) * dy + (ms.dz * ms.speed - tv.z) * dz) / Math.max(1, d));
++      eta = d / cl;
++      const k = ms.spec.aam!.kind;
++      sup = ms.aa.gs === 3 || k === 'ir' ? 0 : k === 'arh' ? Math.max(0, (d - ms.spec.aam!.seeker * Math.max(0.5, rcsFactor(rcsNow(t)))) / cl) : eta;
++    }
++    out.m.push([ms.id, ms.spec.id, ms.aa.gs, t ? t.id : -1, Math.round(d), eta < 0 ? -1 : r1(eta), r1(sup)]);
++  }
++  out.b = bayState(e); out.s = Math.round(rcsNow(e) * 10000) / 10000;
++  const sl = e.wpn[slot]?.slot;
++  if (sl?.kind === 'missile' && sl.missile.aam) {
++    const sp = aamFor(sl.missile, half), t = m.ents.get(e.lockTarget), d = t?.alive ? Math.hypot(t.s.x - e.s.x, t.s.y - e.s.y, t.s.z - e.s.z) : -1;
++    out.a = [sp.id, sp.range, sp.aam!.min, d < 0 ? -1 : d <= sp.range && d >= sp.aam!.min ? 1 : 0, ignites(e, sp) ? 1 : 0, sp.aam!.ignite];
++  }
++  return out;
++}
+diff --git a/src/shared/armory.ts b/src/shared/armory.ts
+index f331f75..59ce5bc 100644
+--- a/src/shared/armory.ts
++++ b/src/shared/armory.ts
+@@ -1,17 +1,23 @@
+ // Aircraft armory rules: stations, internal bays, payload capacity and which stores fit where.
+-// Mixed-nationality loadouts are a player choice: no armory rule looks at a store's origin label. A store fits when
++// Air-to-air missiles go by type: an aircraft carries only the ones its real counterpart used (fits.ts). Ground and
++// anti-ship stores of any nation stay a player choice. A store fits when
+ // the airframe has a free station of a kind that can carry it, it fits the internal bay (stealth aircraft), the
+ // payload capacity allows it and the airframe supports its guidance type. This is a game rule, not a claim that every
+ // combination has been integrated on the real aircraft. What an aircraft starts with (factory presets, AI pilots and
+ // the offline appearances) uses its own side's stores only: see storeOrigins.
+ import { EXTRA_AIR_STORES, MissileRole, MissileSpec, StationKind, roleOf, storeInfo } from './missiles';
+ import { AIRCRAFT, Slot, VehicleDef, air } from './vehicles';
++import { fitsModel, modelPair } from './fits';
+ 
+ /** Hardpoints as drawn on each airframe (keyed by model kind); x > 0 means a left/right pair. Shared with the 3D model. */
+ export interface HP { x: number; zf: number; y?: number; kind: 'tip' | 'wing' | 'fus' | 'belly' }
+ export const AIR_HP: Record<string, HP[]> = {
+   f16: [{ x: 4.95, zf: 10.6, kind: 'tip' }, { x: 3.9, zf: 9.7, kind: 'wing' }, { x: 2.9, zf: 9.2, kind: 'wing' }, { x: 1.95, zf: 8.8, kind: 'wing' }, { x: 0, zf: 8.4, kind: 'belly' }],
+-  f22: [], f35: [], su57: [], j20: [],
++  // stealth jets: external wing pylons, used only when the internal bays are full (each store out here ruins the radar signature)
++  f22: [{ x: 4.5, zf: 12.0, kind: 'wing' }, { x: 3.2, zf: 11.6, kind: 'wing' }],
++  f35: [{ x: 3.9, zf: 10.3, kind: 'wing' }, { x: 2.8, zf: 10.2, kind: 'wing' }],
++  su57: [{ x: 5.0, zf: 14.3, kind: 'wing' }, { x: 3.6, zf: 13.6, kind: 'wing' }],
++  j20: [{ x: 4.5, zf: 16.2, kind: 'wing' }, { x: 3.3, zf: 15.7, kind: 'wing' }],
+   // F-15: wing pylons with side launch rails, four fuselage stations and two conformal-tank stations
+   // tandem stations sit 4.4 m apart and the two rows 0.7 m apart, so the longest missiles clear each other (dev/storeshots.ts)
+   f15: [{ x: 3.85, zf: 11.0, kind: 'wing' }, { x: 3.0, zf: 11.0, kind: 'wing' }, { x: 1.35, zf: 8.8, y: -.95, kind: 'fus' }, { x: 1.35, zf: 13.2, y: -.95, kind: 'fus' }, { x: 2.05, zf: 9.2, y: -.75, kind: 'fus' }, { x: 2.05, zf: 13.6, y: -.75, kind: 'fus' }, { x: 0, zf: 10.6, kind: 'belly' }],
+@@ -41,8 +47,8 @@ const BAYS: Record<string, { bay: number; side: number; env: [number, number, nu
+ };
+ /** Payload capacity in game units (about one unit per 150-200 kg of stores), at least what the factory presets carry. */
+ const CAPACITY: Record<string, number> = {
+-  f22: 12, f35a: 16, f15ex: 30, f16c: 18, fa18e: 22, f14d: 22, typhoon: 22, rafale: 24, gripen: 20, m2000: 15,
+-  su57: 16, su35: 26, mig31: 24, j20: 14, j16: 30, j10c: 18, su34: 30, f4e: 20,
++  f22: 20, f35a: 22, f15ex: 30, f16c: 18, fa18e: 22, f14d: 22, typhoon: 22, rafale: 24, gripen: 20, m2000: 15,
++  su57: 22, su35: 26, mig31: 24, j20: 20, j16: 30, j10c: 18, su34: 30, f4e: 20,
+ };
+ /** Guidance types an airframe cannot use in this game, with the reason shown to the player. */
+ const NO_GUIDANCE: Record<string, { g: string[]; why: string; k: string }> = {
+@@ -89,7 +95,8 @@ const LOOK_NATION: Record<string, string> = {
+ /** Nation and stores of an offline appearance, or null for an unknown id. */
+ export function lookLoadout(look: unknown): { nation: string; items: Item[] } | null {
+   const nation = typeof look === 'string' && Object.prototype.hasOwnProperty.call(LOOK_NATION, look) ? LOOK_NATION[look] : '';
+-  return nation ? { nation, items: (PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
++  // the type's own missiles (fits.ts); bombers, which never carried any, keep the pair of their nation
++  return nation ? { nation, items: (modelPair(look as string) ?? PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
+ }
+ 
+ export type Item = [string, number]; // [store id, stores hung]
+@@ -137,16 +144,19 @@ export function assignStations(af: Airframe, items: Item[]): StationKind[][] | n
+   // most constrained first, then augmenting paths so an earlier choice can move to make room
+   const order = units.map((_, i) => i).sort((a, b) => units[a].kinds.length - units[b].kinds.length);
+   const slots: { kind: StationKind; owner: number }[] = [];
+-  for (const k of Object.keys(free) as StationKind[]) for (let i = 0; i < free[k]; i++) slots.push({ kind: k, owner: -1 });
+-  const tryUnit = (u: number, seen: Set<number>): boolean => {
+-    for (let s = 0; s < slots.length; s++) {
++  // internal bays fill up before the wing pylons of a stealth jet
++  const kindOrder = (Object.keys(free) as StationKind[]).sort((a, b) => Number(b === 'bay' || b === 'side') - Number(a === 'bay' || a === 'side'));
++  for (const k of kindOrder) for (let i = 0; i < free[k]; i++) slots.push({ kind: k, owner: -1 });
++  const tryUnit = (u: number, seen: Set<number>, end: number): boolean => {
++    for (let s = 0; s < end; s++) {
+       if (seen.has(s) || !units[u].kinds.includes(slots[s].kind)) continue;
+       seen.add(s);
+-      if (slots[s].owner < 0 || tryUnit(slots[s].owner, seen)) { slots[s].owner = u; return true; }
++      if (slots[s].owner < 0 || tryUnit(slots[s].owner, seen, end)) { slots[s].owner = u; return true; }
+     }
+     return false;
+   };
+-  for (const u of order) if (!tryUnit(u, new Set())) return null;
++  const inside = af.bay ? free.bay + free.side : 0;
++  for (const u of order) if (!(inside && tryUnit(u, new Set(), inside)) && !tryUnit(u, new Set(), slots.length)) return null;
+   const out: StationKind[][] = items.map(() => []);
+   for (const s of slots) if (s.owner >= 0) out[units[s.owner].item].push(s.kind);
+   return out;
+@@ -154,7 +164,7 @@ export function assignStations(af: Airframe, items: Item[]): StationKind[][] | n
+ 
+ export const loadCost = (items: Item[]) => items.reduce((a, [id, n]) => { const sp = STORE_BY_ID.get(id); return a + (sp ? storeInfo(sp).cost * n : 0); }, 0);
+ 
+-export type Why = { code: 'unknown' | 'notAir' | 'guidance' | 'bay' | 'station' | 'stationFull' | 'capacity' | 'types' | 'count'; text: string; p?: Record<string, string | number> };
++export type Why = { code: 'unknown' | 'notAir' | 'model' | 'guidance' | 'bay' | 'station' | 'stationFull' | 'capacity' | 'types' | 'count'; text: string; p?: Record<string, string | number> };
+ 
+ /**
+  * Why one more of this store cannot be added, or null. text is the English player-facing sentence; code and p let the
+@@ -165,6 +175,7 @@ export function whyNot(def: VehicleDef, items: Item[], id: string): Why | null {
+   if (!sp) return { code: 'unknown', text: 'Unknown store.' };
+   const af = airframe(def), info = storeInfo(sp);
+   if (!info.mount.length) return { code: 'notAir', text: 'Not an aircraft store.' };
++  if (!fitsModel(def.id, sp)) return { code: 'model', text: 'This type never carried that missile.' };
+   if (af.noGuidance?.g.includes(sp.guidance)) return { code: 'guidance', text: `This aircraft cannot guide it (${af.noGuidance.why}).`, p: { why: af.noGuidance.why, k: af.noGuidance.k } };
+   const kinds = kindsFor(af, sp);
+   if (!kinds.length) {
+@@ -194,24 +205,24 @@ export function add(items: Item[], id: string, d: number): Item[] {
+ }
+ 
+ /** Is a whole loadout valid on this airframe? */
+-export function validLoadout(def: VehicleDef, items: Item[]): boolean {
++export function validLoadout(def: VehicleDef, items: Item[], model = def.id): boolean {
+   if (!Array.isArray(items) || items.length > MAX_STORE_TYPES) return false;
+   const af = airframe(def);
+   for (const [id, n] of items) {
+     const sp = STORE_BY_ID.get(id);
+-    if (!sp || !Number.isInteger(n) || n < 1 || n > 8 || af.noGuidance?.g.includes(sp.guidance) || !kindsFor(af, sp).length) return false;
++    if (!sp || !fitsModel(model, sp) || !Number.isInteger(n) || n < 1 || n > 8 || af.noGuidance?.g.includes(sp.guidance) || !kindsFor(af, sp).length) return false;
+   }
+   if (new Set(items.map((x) => x[0])).size !== items.length) return false;
+   return loadCost(items) <= af.capacity + 1e-6 && !!assignStations(af, items);
+ }
+ 
+ /** Clamp an untrusted custom loadout (from the network or storage): valid list, or null. */
+-export function sanitizeLoadout(def: VehicleDef, raw: unknown): Item[] | null {
++export function sanitizeLoadout(def: VehicleDef, raw: unknown, model = def.id): Item[] | null {
+   if (!def.loadouts || !Array.isArray(raw)) return null;
+   const items: Item[] = [];
+   for (const r of raw.slice(0, MAX_STORE_TYPES)) if (Array.isArray(r) && typeof r[0] === 'string' && Number.isInteger(r[1])) items.push([String(r[0]).slice(0, 24), r[1]]);
+   // an empty list is a valid choice (gun only)
+-  return validLoadout(def, items) ? items : null;
++  return validLoadout(def, items, model) ? items : null;
+ }
+ 
+ /** The stores of a factory preset as items. */
+diff --git a/src/shared/data/airHistory.ts b/src/shared/data/airHistory.ts
+new file mode 100644
+index 0000000..0ddbb33
+--- /dev/null
++++ b/src/shared/data/airHistory.ts
+@@ -0,0 +1,157 @@
++import type { AirHistory, Era, Generation, RadarData, Sourced } from './types';
++// 机型历史数据：游戏里的 81 架真实飞机，加上歼-10A、光辉、B-52H、XB-70、F-35C。
++// 只放公开的总体参数，格式在 types.ts。雷达规则（radar.ts）从这里读雷达和反射面积，挂载规则（fits.ts）读 aams。
++//
++// 来源怎么写：
++// - 带网址的数，是查过那个网页的：重量、油量、马赫数、过载在 12 月 19 日做发动机数据时查的（见 client/ext/engines/engineData.js），
++//   雷达的几个在 12 月 26 日查的。
++// - est: true 的数没有逐个核对到网页，src 写了是按什么估的。反射面积官方没公布，全部是估计。
++// - 雷达的 detectKm.v 是 null：没查到公开距离，radar.ts 的 estimateKm 用扫描方式、功率、体制、口径、散热、雷达罩六项估算。
++const WIKI = 'https://en.wikipedia.org/wiki/';
++const COMMON = '常见公开资料里的数，没有逐项核对原件';
++const est = (v: number, src = COMMON): Sourced => ({ v, src, est: true });
++const eraOf = (y: number): Era => (y < 1925 ? '1910-1925' : y < 1940 ? '1925-1940' : y < 1955 ? '1940-1955' : y < 1970 ? '1955-1970' : y < 1985 ? '1970-1985' : '1985-');
++
++const GLASS = '玻璃钢', FSS = '频率选择（隐身）', CONE = '玻璃钢进气锥';
++const FLANKER = 'https://ausairpower.net/APA-Flanker-Radars.html', HUSH = 'https://hushkit.net/2016/04/24/top-ten-fighter-radars/';
++/** 名字、扫描方式、多普勒、天线口径、峰值功率、散热、雷达罩、水平扫描总角度、探测距离（null 就用六项估算）、对多大目标、距离的来源 */
++const rd = (name: string, scan: RadarData['scan'], doppler: boolean, ant: number, kw: number, cooling: RadarData['cooling'], radome: string, az: number, km: number | null, rcs: number | null, src = ''): RadarData => ({
++  name, scan, doppler, cooling, radome, antennaM: est(ant), peakKW: est(kw), azimuthDeg: est(az), detectRcsM2: km === null ? null : rcs,
++  detectKm: km === null ? { v: null, src: '没有查到公开距离，由 radar.ts 按六项估算' } : src ? { v: km, src } : est(km),
++});
++const M = 'mechanical', P = 'pesa', A = 'aesa', G = 'ranging';
++const R = {
++  // 美国
++  apg30: rd('AN/APG-30', G, false, 0.2, 10, 'air', GLASS, 12, 3, 5), mg10: rd('Hughes MG-10', M, false, 0.58, 250, 'air', GLASS, 120, 35, 5), mg13: rd('Hughes MG-13', M, false, 0.7, 250, 'air', GLASS, 120, 45, 5),
++  ma1: rd('Hughes MA-1', M, false, 0.6, 250, 'liquid', GLASS, 120, 50, 5), nasarr: rd('F15A NASARR', M, false, 0.61, 200, 'air', GLASS, 90, 32, 5), r14: rd('R-14A NASARR', M, false, 0.61, 200, 'air', GLASS, 90, 32, 5),
++  apq94: rd('AN/APQ-94', M, false, 0.61, 200, 'air', GLASS, 120, 35, 5), apq120: rd('AN/APQ-120', M, false, 0.65, 165, 'liquid', GLASS, 120, 60, 5), apq159: rd('AN/APQ-159', M, false, 0.35, 80, 'air', GLASS, 90, 30, 5),
++  apq161: rd('AN/APQ-161', M, false, 0.7, 60, 'air', GLASS, 90, null, null), asg18: rd('AN/ASG-18', M, true, 1.02, 10, 'liquid', GLASS, 140, 160, 10),
++  apg66: rd('AN/APG-66', M, true, 0.6, 16, 'air', GLASS, 120, 60, 5, ''), apg67: rd('AN/APG-67', M, true, 0.55, 14, 'air', GLASS, 120, 72, 5),
++  apg68: rd('AN/APG-68', M, true, 0.6, 17.5, 'air', GLASS, 120, 80, 5, 'https://www.wikiwand.com/en/articles/APG-68'), apg63: rd('AN/APG-63', M, true, 0.91, 5.2, 'liquid', GLASS, 120, 120, 5), apg63v1: rd('AN/APG-63(V)1', M, true, 0.91, 7, 'liquid', GLASS, 120, 140, 5),
++  apg70: rd('AN/APG-70', M, true, 0.91, 7, 'liquid', GLASS, 120, 140, 5), apg71: rd('AN/APG-71', M, true, 0.91, 10, 'liquid', GLASS, 130, 200, 5), apg79: rd('AN/APG-79', A, true, 0.7, 14, 'liquid', FSS, 120, 200, 5),
++  apg82: rd('AN/APG-82(V)1', A, true, 0.91, 22, 'liquid', GLASS, 120, 250, 5), apg81: rd('AN/APG-81', A, true, 0.7, 16, 'liquid', FSS, 120, 150, 1), apg77: rd('AN/APG-77', A, true, 0.9, 20, 'liquid', FSS, 120, 210, 1),
++  apg53: rd('AN/APG-53A', G, false, 0.35, 50, 'air', GLASS, 30, 5, 5),
++  // 欧洲、以色列
++  cyrano: rd('Cyrano II', M, false, 0.45, 200, 'air', GLASS, 120, 25, 5), rdy: rd('RDY', M, true, 0.65, 8, 'air', GLASS, 120, 120, 5), rbe2: rd('RBE2-AA', A, true, 0.55, 10, 'liquid', GLASS, 140, 160, 5),
++  captor: rd('Captor-M', M, true, 0.7, 9, 'liquid', GLASS, 140, 160, 5, HUSH), ps05: rd('PS-05/A', M, true, 0.6, 8, 'liquid', GLASS, 120, 100, 5), ps37: rd('PS-37/A', M, false, 0.7, 200, 'air', GLASS, 120, null, null),
++  gmr: rd('Tornado GMR', M, false, 0.75, 60, 'liquid', GLASS, 120, null, null), elm2032: rd('EL/M-2032', M, true, 0.55, 6, 'air', GLASS, 120, 90, 5),
++  // 苏联、俄罗斯
++  srd: rd('SRD-5M', G, false, 0.2, 7, 'air', CONE, 18, 3, 5), rp9: rd('RP-9U', M, false, 0.45, 100, 'air', CONE, 60, 15, 5), rp22: rd('RP-22 Sapfir-21', M, false, 0.55, 100, 'air', CONE, 60, 22, 5),
++  taifun: rd('Taifun-M', M, false, 0.85, 200, 'air', GLASS, 120, 40, 5), smerch: rd('RP-S Smerch', M, false, 1.0, 500, 'liquid', GLASS, 120, 45, 10), n003: rd('Sapfir-23ML (N003)', M, true, 0.8, 60, 'liquid', GLASS, 120, 65, 5, 'https://en.wikipedia.org/wiki/RP-23_Sapfir'),
++  n005: rd('Sapfir-25 (N005)', M, true, 1.0, 100, 'liquid', GLASS, 112, 80, 10), gmr2: rd('Orion-A', M, false, 0.9, 100, 'liquid', GLASS, 90, null, null), n019: rd('N019 Rubin', M, true, 0.67, 5, 'liquid', GLASS, 130, 70, 3),
++  n001: rd('N001 Mech', M, true, 1.07, 4, 'liquid', GLASS, 120, 90, 3, FLANKER), n011m: rd('N011M Bars', P, true, 0.9, 5, 'liquid', GLASS, 140, 140, 5, FLANKER), n035: rd('N035 Irbis', P, true, 0.9, 20, 'liquid', GLASS, 180, 350, 3, FLANKER),
++  v004: rd('V004', P, true, 0.95, 15, 'liquid', GLASS, 120, 120, 3), zaslonm: rd('Zaslon-M', P, true, 1.4, 10, 'liquid', GLASS, 140, 280, 16), n036: rd('N036 Byelka', A, true, 0.9, 18, 'liquid', FSS, 180, null, null),
++  n014: rd('N014', P, true, 0.9, 10, 'liquid', GLASS, 130, null, null), n011plan: rd('N011（计划）', P, true, 0.96, 8, 'liquid', GLASS, 140, null, null),
++  // 中国、韩国
++  klj3: rd('1473 型（KLJ-3）', M, true, 0.6, 6, 'liquid', GLASS, 120, null, null), klj1474: rd('1474 型', M, true, 0.95, 8, 'liquid', GLASS, 120, null, null), klj7a: rd('KLJ-7A', A, true, 0.6, 10, 'liquid', GLASS, 120, 170, 5),
++  j16aesa: rd('歼-16 有源相控阵', A, true, 0.9, 18, 'liquid', GLASS, 120, null, null), klj5: rd('1475 型（KLJ-5）', A, true, 0.9, 20, 'liquid', FSS, 140, null, null), j35aesa: rd('歼-35 有源相控阵', A, true, 0.7, 15, 'liquid', FSS, 140, null, null),
++  kf21aesa: rd('KF-21 有源相控阵', A, true, 0.7, 14, 'liquid', GLASS, 140, null, null),
++};
++
++/**
++ * 一行一架：id、英文名、中文名、国家、首飞、服役、状态（s 服役，p 原型）、代次、[空重, 最大起飞重量, 油量, 最大马赫, 过载]、
++ * 这五个数哪些有来源（s）哪些是估计（e）、维基条目、升限、不开加力的马赫数、雷达、有没有红外搜索、装数据链的年份、
++ * 反射面积 [收起, 弹舱打开, 外挂]（没有弹舱的只写一个）、减速伞、着舰钩、用过的空空导弹、说明
++ */
++function a(id: string, name: string, nameZh: string, nation: string, firstFlight: number, inService: number | null, st: 's' | 'p', gen: Generation, n: number[], from: string, page: string,
++  ceiling: number, dry: number, radar: RadarData | null, irst: number, datalinkYear: number | null, rcs: (number | null)[], chute: number, hook: number, aams: string, note?: string): AirHistory {
++  const w = (i: number): Sourced => (from[i] === 's' && page ? { v: n[i], src: WIKI + page } : est(n[i], page ? `按 ${WIKI + page} 里相近型号估` : COMMON));
++  const sig = (v: number | null | undefined) => (v === null || v === undefined ? null : est(v, '官方没有公布，按公开文章里常见的量级估'));
++  return {
++    id, name, nameZh, nation, firstFlight, inService, status: st === 's' ? 'service' : 'prototype', era: eraOf(inService ?? firstFlight), gen,
++    emptyKg: w(0), maxTakeoffKg: w(1), fuelKg: w(2), maxMach: w(3), gLimit: w(4), ceilingM: est(ceiling), dryMach: est(dry), radar, irst: !!irst, datalinkYear,
++    rcs: { clean: sig(rcs[0])!, bayOpen: sig(rcs[1]), external: sig(rcs[2]) }, dragChute: !!chute, carrierHook: !!hook, aams: aams ? aams.split(' ') : [], note,
++  };
++}
++
++export const AIR_HISTORY: AirHistory[] = [
++ a('f22', 'F-22 Raptor', 'F-22 猛禽', 'usa', 1997, 2005, 's', 5, [19700, 38000, 8200, 2.25, 9], 'sssss', 'Lockheed_Martin_F-22_Raptor', 19800, 1.7, R.apg77, 0, 2005, [0.0005, 0.05, 0.8], 0, 0, 'aim9m aim9x aim120c aim120'),
++ a('f35a', 'F-35A Lightning II', 'F-35A 闪电II', 'usa', 2006, 2016, 's', 5, [13290, 31751, 8278, 1.6, 9], 'eeeee', '', 15240, 1.05, R.apg81, 1, 2016, [0.003, 0.08, 1], 0, 0, 'aim9x aim120c aim120'),
++ a('f15ex', 'F-15EX Eagle II', 'F-15EX 鹰II', 'usa', 2021, 2021, 's', 4.5, [16103, 36741, 6150, 2.5, 9], 'sssss', 'Boeing_F-15EX_Eagle_II', 18290, 1.1, R.apg82, 1, 2021, [15], 0, 0, 'aim9x aim120c aim120'),
++ a('f16c', 'F-16C Fighting Falcon (Block 50)', 'F-16C 战隼', 'usa', 1984, 1984, 's', 4, [8936, 16875, 3175, 2, 9], 'sssss', 'General_Dynamics_F-16_Fighting_Falcon', 15240, 1.05, R.apg68, 0, 1996, [3], 0, 0, 'aim9l aim9m aim9x aim120a aim120c aim120', '游戏里按 Block 50 算；早期批次只有 AIM-9'),
++ a('fa18e', 'F/A-18E Super Hornet', 'F/A-18E 超级大黄蜂', 'usa', 1995, 1999, 's', 4.5, [14552, 29937, 6668, 1.8, 7.5], 'sssss', 'Boeing_F/A-18E/F_Super_Hornet', 15940, 1.0, R.apg79, 0, 1999, [1], 0, 1, 'aim9m aim9x aim120c aim120 aim174', '早期批次用机械扫描的 APG-73'),
++ a('f14d', 'F-14D Tomcat', 'F-14D 雄猫', 'usa', 1990, 1991, 's', 4, [18951, 33725, 7350, 2.34, 7.5], 'sssss', 'Grumman_F-14_Tomcat', 16150, 1.05, R.apg71, 1, 1991, [12], 0, 1, 'aim9m aim7 aim54'),
++ a('typhoon', 'Eurofighter Typhoon', '欧洲战斗机 台风', 'europe', 1994, 2003, 's', 4.5, [10995, 23000, 4996, 2, 9], 'eeeee', '', 16760, 1.2, R.captor, 1, 2003, [0.8], 0, 0, 'irist asraam aim9l aim120a aim120c meteor'),
++ a('rafale', 'Rafale M', '阵风 M', 'france', 1991, 2001, 's', 4.5, [10600, 24500, 4700, 1.8, 9], 'ssses', 'Dassault_Rafale', 15240, 1.15, R.rbe2, 1, 2004, [0.7], 0, 1, 'magic micair micaem meteor'),
++ a('gripen', 'JAS 39C Gripen', 'JAS 39 鹰狮', 'sweden', 1988, 1996, 's', 4, [6800, 14000, 2340, 2, 9], 'sssss', 'Saab_JAS_39_Gripen', 15240, 1.1, R.ps05, 0, 1997, [1.2], 0, 0, 'aim9l irist aim120a aim120c meteor', '按 C 型'),
++ a('m2000', 'Mirage 2000-5', '幻影 2000-5', 'france', 1990, 1997, 's', 4, [7500, 17000, 3160, 2.2, 9], 'ssese', 'Dassault_Mirage_2000', 17060, 1.05, R.rdy, 0, 1997, [2], 1, 0, 'magic s530d micaem micair'),
++ a('su57', 'Su-57', '苏-57', 'russia', 2010, 2020, 's', 5, [18500, 34000, 9700, 2, 9], 'sssss', 'Sukhoi_Su-57', 20000, 1.3, R.n036, 1, 2020, [0.2, 0.6, 2], 1, 0, 'r73 r74 r77 r77m r37'),
++ a('su35', 'Su-35S', '苏-35S', 'russia', 2008, 2014, 's', 4.5, [19000, 34500, 11500, 2.25, 9], 'sssss', 'Sukhoi_Su-35', 18000, 1.1, R.n035, 1, 2014, [5], 1, 0, 'r73 r74 r27r r27t r27er r27et r77 r77m r37'),
++ a('mig31', 'MiG-31BM', '米格-31BM', 'russia', 2005, 2011, 's', 4, [21820, 46200, 16130, 2.83, 5], 'sssss', 'Mikoyan_MiG-31', 20600, 1.0, R.zaslonm, 1, 1981, [15], 1, 0, 'r60m r73 r40t r33 r77 r37', '原型 1975 年首飞，BM 是现代化改型'),
++ a('j20', 'J-20', '歼-20', 'china', 2011, 2017, 's', 5, [17000, 37000, 12000, 2, 9], 'sssss', 'Chengdu_J-20', 20000, 1.3, R.klj5, 1, 2017, [0.05, 0.3, 1.2], 0, 0, 'pl10 pl15'),
++ a('j16', 'J-16', '歼-16', 'china', 2011, 2015, 's', 4.5, [18700, 35000, 9800, 2, 9], 'ssess', 'Shenyang_J-16', 17300, 1.05, R.j16aesa, 1, 2015, [6], 1, 0, 'pl8 pl10 pl12 pl15 pl17'),
++ a('j10c', 'J-10C', '歼-10C', 'china', 2013, 2018, 's', 4.5, [9750, 19277, 4950, 1.8, 9], 'eeese', 'Chengdu_J-10', 18000, 1.05, R.klj7a, 1, 2018, [1.5], 1, 0, 'pl8 pl10 pl15', '按手写计划不用 PL-12；维基百科说真机也能挂'),
++ a('su34', 'Su-34', '苏-34', 'russia', 1990, 2014, 's', 4.5, [22500, 45100, 12100, 1.8, 7], 'sssse', 'Sukhoi_Su-34', 15000, 1.0, R.v004, 0, 2014, [8], 1, 0, 'r73 r27r r27er r77'),
++ a('f4e', 'F-4E Phantom II', 'F-4E 鬼怪II', 'usa', 1967, 1967, 's', 3, [13757, 28030, 5879, 2.23, 7.33], 'sssee', 'McDonnell_Douglas_F-4_Phantom_II', 18300, 0.95, R.apq120, 0, null, [8], 1, 0, 'aim9b aim9j aim9p aim9l aim7e aim7f aim7'),
++ a('t4', 'Sukhoi T-4', '苏霍伊 T-4', 'russia', 1972, null, 'p', null, [55600, 135000, 57000, 1.3, 3], 'ssese', 'Sukhoi_T-4', 20000, 1.0, null, 0, null, [20], 1, 0, '', '只飞过 10 次的原型机，载弹能力没有测过；1974 年停飞，1975 年取消'),
++ a('h6k', 'H-6K', '轰-6K', 'china', 2007, 2009, 's', null, [37200, 95000, 34000, 0.86, 2.5], 'sseee', 'Xian_H-6', 13000, 0.8, null, 0, 2009, [60], 1, 0, '', '导航和对地雷达不算空战雷达'),
++ a('h6n', 'H-6N', '轰-6N', 'china', 2016, 2019, 's', null, [38000, 95000, 34000, 0.86, 2.5], 'eseee', 'Xian_H-6', 13000, 0.8, null, 0, 2019, [60], 1, 0, ''),
++ a('tu22m', 'Tu-22M3', '图-22M3', 'russia', 1977, 1983, 's', null, [58000, 126000, 54000, 1.88, 2.5], 'sssse', 'Tupolev_Tu-22M', 13300, 0.95, null, 0, null, [40], 1, 0, '', '尾炮瞄准雷达不算'),
++ a('b1a', 'B-1A Lancer', 'B-1A', 'usa', 1974, null, 'p', null, [79800, 179170, 88000, 2.22, 3], 'eeeee', 'Rockwell_B-1_Lancer', 18000, 0.95, null, 0, null, [10], 0, 0, '', '只造了 4 架，1977 年取消，后来改成 B-1B'),
++ a('b1b', 'B-1B Lancer', 'B-1B 枪骑兵', 'usa', 1983, 1986, 's', null, [87090, 216364, 120000, 1.25, 3], 'ssese', 'Rockwell_B-1_Lancer', 18000, 0.95, null, 0, 2006, [1.5, 4, null], 0, 0, ''),
++ a('b2', 'B-2 Spirit', 'B-2 幽灵', 'usa', 1989, 1997, 's', null, [71700, 170600, 75750, 0.95, 2.5], 'sssse', 'Northrop_B-2_Spirit', 15200, 0.95, null, 0, 1997, [0.0005, 0.1, null], 0, 0, ''),
++ a('b21', 'B-21 Raider', 'B-21 突袭者', 'usa', 2023, null, 'p', null, [31751, 81647, 40000, 0.85, 2.5], 'eeeee', 'Northrop_Grumman_B-21_Raider', 15200, 0.85, null, 0, 2023, [0.0003, 0.08, null], 0, 0, '', '还在试飞，数据多是估计'),
++ a('meteorf8', 'Gloster Meteor F.8', '流星 F.8', 'uk', 1948, 1950, 's', 1, [4846, 7121, 1180, 0.82, 6], 'sseee', 'Gloster_Meteor', 13100, 0.82, null, 0, null, [6], 0, 0, ''),
++ a('mirage3c', 'Mirage IIIC', '幻影 IIIC', 'france', 1960, 1961, 's', 2, [6575, 12700, 2550, 2, 7], 'eeeee', 'Dassault_Mirage_III', 17000, 0.95, R.cyrano, 0, null, [3], 1, 0, 'aim9b r530 magic1'),
++ a('j35', 'J-35', '歼-35', 'china', 2012, 2025, 's', 5, [13000, 28000, 6500, 1.8, 9], 'esess', 'Shenyang_J-35', 16000, 1.0, R.j35aesa, 1, 2025, [0.03, 0.2, 1], 0, 1, 'pl10 pl15'),
++ a('f16a', 'F-16A Fighting Falcon', 'F-16A 战隼', 'usa', 1976, 1979, 's', 4, [7070, 15000, 3160, 2, 9], 'eeess', 'General_Dynamics_F-16_Fighting_Falcon', 15240, 1.0, R.apg66, 0, null, [4], 0, 0, 'aim9j aim9p aim9l aim9m'),
++ a('f16b', 'F-16B Fighting Falcon', 'F-16B 战隼', 'usa', 1977, 1979, 's', 4, [7430, 15000, 2700, 2, 9], 'eeeee', '', 15240, 1.0, R.apg66, 0, null, [4], 0, 0, 'aim9j aim9p aim9l aim9m'),
++ a('f16d', 'F-16D Fighting Falcon (Block 50)', 'F-16D 战隼', 'usa', 1984, 1984, 's', 4, [9200, 16875, 2700, 2, 9], 'eeeee', '', 15240, 1.0, R.apg68, 0, 1996, [3], 0, 0, 'aim9l aim9m aim9x aim120a aim120c aim120'),
++ a('f15a', 'F-15A Eagle', 'F-15A 鹰', 'usa', 1972, 1976, 's', 4, [12700, 25400, 5260, 2.5, 7.33], 'eeeee', '', 18300, 1.05, R.apg63, 0, 1981, [20], 0, 0, 'aim9j aim9p aim9l aim7e aim7f'),
++ a('f15c', 'F-15C Eagle', 'F-15C 鹰', 'usa', 1979, 1979, 's', 4, [13154, 30844, 6103, 2.5, 9], 'sssss', 'McDonnell_Douglas_F-15_Eagle', 18300, 1.05, R.apg63v1, 0, 1995, [20], 0, 0, 'aim9l aim9m aim9x aim7f aim7 aim120a aim120c aim120'),
++ a('f15e', 'F-15E Strike Eagle', 'F-15E 攻击鹰', 'usa', 1986, 1988, 's', 4.5, [15694, 36741, 5858, 2.5, 9], 'sssss', 'McDonnell_Douglas_F-15E_Strike_Eagle', 18290, 1.0, R.apg70, 0, 1995, [18], 0, 0, 'aim9l aim9m aim9x aim7 aim120a aim120c aim120'),
++ a('su27', 'Su-27S', '苏-27S', 'russia', 1977, 1985, 's', 4, [16380, 33000, 9400, 2.35, 9], 'sssss', 'Sukhoi_Su-27', 18500, 1.05, R.n001, 1, 1985, [15], 1, 0, 'r73 r27r r27t r27er r27et'),
++ a('su27ub', 'Su-27UB', '苏-27UB', 'russia', 1985, 1986, 's', 4, [17500, 30500, 9400, 2, 9], 'eeeee', '', 17250, 1.05, R.n001, 1, 1985, [15], 1, 0, 'r73 r27r r27t r27er r27et'),
++ a('su30sm', 'Su-30SM', '苏-30SM', 'russia', 2012, 2013, 's', 4.5, [18400, 38800, 9640, 2, 9], 'sssss', 'Sukhoi_Su-30MKI', 17300, 1.05, R.n011m, 1, 2013, [8], 1, 0, 'r73 r74 r27r r27t r27er r27et r77'),
++ a('su33', 'Su-33', '苏-33', 'russia', 1987, 1998, 's', 4, [18400, 33000, 9500, 2.17, 8], 'sssss', 'Sukhoi_Su-33', 17000, 1.0, R.n001, 1, 1998, [12], 1, 1, 'r73 r27r r27t r27er r27et'),
++ a('j11b', 'J-11B', '歼-11B', 'china', 2004, 2007, 's', 4, [16800, 33000, 9400, 2.35, 9], 'essss', 'Shenyang_J-11', 18500, 1.05, R.klj1474, 1, 2007, [12], 1, 0, 'pl8 pl12'),
++ a('j15', 'J-15', '歼-15', 'china', 2009, 2013, 's', 4, [17500, 33000, 9800, 2.17, 8], 'sssss', 'Shenyang_J-15', 17500, 1.0, R.klj1474, 1, 2013, [10], 1, 1, 'pl8 pl12'),
++ a('mig29', 'MiG-29 (9.12)', '米格-29', 'russia', 1977, 1983, 's', 4, [10900, 18500, 3500, 2.25, 9], 'eeeee', '', 18000, 1.05, R.n019, 1, 1983, [5], 1, 0, 'r60m r73 r27r r27t'),
++ a('mig21', 'MiG-21bis', '米格-21bis', 'russia', 1971, 1972, 's', 3, [5350, 9800, 2280, 2.05, 8.5], 'esese', 'Mikoyan-Gurevich_MiG-21', 17500, 0.95, R.rp22, 0, null, [3], 1, 0, 'r3s r3r r13m r60 r60m'),
++ a('su25', 'Su-25', '苏-25', 'russia', 1975, 1981, 's', null, [9800, 19300, 2500, 0.79, 6.5], 'ssess', 'Sukhoi_Su-25', 7000, 0.79, null, 0, null, [8], 1, 0, 'r60 r60m'),
++ a('a10', 'A-10C Thunderbolt II', 'A-10C 雷电II', 'usa', 2005, 2007, 's', null, [11321, 20865, 4990, 0.58, 7.33], 'sssse', 'Fairchild_Republic_A-10_Thunderbolt_II', 13700, 0.58, null, 0, 2007, [10], 0, 0, 'aim9l aim9m', 'A 型 1972 年首飞、1977 年服役'),
++ a('av8b', 'AV-8B Harrier II', 'AV-8B 鹞II', 'usa', 1978, 1985, 's', null, [6340, 14100, 3519, 0.9, 8], 'ssese', 'McDonnell_Douglas_AV-8B_Harrier_II', 15000, 0.9, null, 0, null, [3], 0, 0, 'aim9l aim9m', '基本型没有空战雷达，AV-8B+ 才有 APG-65'),
++ a('tornado', 'Tornado IDS', '狂风 IDS', 'europe', 1974, 1980, 's', null, [13890, 27215, 6350, 2.2, 7.5], 'sssse', 'Panavia_Tornado', 15240, 0.95, R.gmr, 0, null, [8], 0, 0, 'aim9l aim9m', '雷达主要看地面和做地形跟随'),
++ a('f117', 'F-117A Nighthawk', 'F-117A 夜鹰', 'usa', 1981, 1983, 's', null, [13381, 23814, 5500, 0.92, 6], 'ssese', 'Lockheed_F-117_Nighthawk', 13700, 0.92, null, 0, null, [0.003, 0.05, null], 1, 0, '', '真机没有雷达，也不带空空弹'),
++ a('f5e', 'F-5E Tiger II', 'F-5E 虎II', 'usa', 1972, 1973, 's', 3, [4410, 11214, 2010, 1.6, 7.33], 'eseee', 'Northrop_F-5', 15800, 0.98, R.apq159, 0, null, [2], 1, 0, 'aim9b aim9j aim9p'),
++ a('viggen', 'Saab AJ 37 Viggen', '萨博 AJ 37 雷式', 'sweden', 1967, 1971, 's', 3, [9500, 19274, 4000, 2.1, 7], 'ssese', 'Saab_37_Viggen', 18000, 0.97, R.ps37, 0, 1971, [6], 0, 0, 'aim9b aim9j aim9l', '雷达主要用来对海对地'),
++ a('kf21', 'KF-21 Boramae', 'KF-21 猎鹰', 'korea', 2022, 2026, 's', 4.5, [11800, 25400, 5400, 1.8, 9], 'sssse', 'KAI_KF-21_Boramae', 16700, 1.05, R.kf21aesa, 1, 2026, [0.5], 0, 0, 'irist meteor'),
++ a('mig15', 'MiG-15bis', '米格-15bis', 'russia', 1949, 1950, 's', 1, [3681, 6105, 1170, 0.92, 8], 'ssese', 'Mikoyan-Gurevich_MiG-15', 15500, 0.92, null, 0, null, [3], 0, 0, ''),
++ a('mig17', 'MiG-17F', '米格-17F', 'russia', 1951, 1952, 's', 1, [3930, 6069, 1170, 1, 8], 'ssese', 'Mikoyan-Gurevich_MiG-17', 16600, 0.98, R.srd, 0, null, [3], 0, 0, ''),
++ a('mig19', 'MiG-19S', '米格-19S', 'russia', 1954, 1955, 's', 2, [5447, 8832, 1800, 1.35, 8], 'ssese', 'Mikoyan-Gurevich_MiG-19', 17500, 0.98, R.srd, 0, null, [4], 1, 0, '', 'S 型只有机炮，PM 型才挂 K-5'),
++ a('mig23', 'MiG-23ML', '米格-23ML', 'russia', 1974, 1974, 's', 3, [10200, 17800, 4300, 2.35, 8.5], 'ssess', 'Mikoyan-Gurevich_MiG-23', 18500, 0.98, R.n003, 1, 1974, [5], 1, 0, 'r60 r60m r23r r23t r24r r24t'),
++ a('mig25', 'MiG-25PD', '米格-25PD', 'russia', 1978, 1979, 's', 3, [20000, 36720, 14570, 2.83, 4.5], 'sssss', 'Mikoyan-Gurevich_MiG-25', 20700, 0.98, R.n005, 1, 1979, [15], 1, 0, 'r60 r60m r40r r40t'),
++ a('mig27', 'MiG-27K', '米格-27K', 'russia', 1974, 1977, 's', null, [11908, 20670, 4560, 1.7, 7], 'ssese', 'Mikoyan_MiG-27', 14000, 0.95, null, 0, null, [6], 1, 0, 'r3s r60 r60m', '没有空战雷达，只有激光测距'),
++ a('su7', 'Su-7BKL', '苏-7BKL', 'russia', 1955, 1965, 's', 2, [8937, 15210, 2940, 1.6, 7], 'ssese', 'Sukhoi_Su-7', 17600, 0.95, R.srd, 0, null, [6], 1, 0, 'r3s'),
++ a('su9', 'Su-9', '苏-9', 'russia', 1956, 1959, 's', 2, [8620, 13500, 3200, 1.8, 7], 'ssese', 'Sukhoi_Su-9', 16700, 0.95, R.rp9, 0, null, [5], 1, 0, 'rs2us'),
++ a('su15', 'Su-15TM', '苏-15TM', 'russia', 1971, 1974, 's', 3, [10874, 17900, 5600, 2.1, 6.5], 'ssese', 'Sukhoi_Su-15', 18100, 0.95, R.taifun, 0, 1974, [6], 1, 0, 'r60 r60m r98r r98t'),
++ a('su17', 'Su-17M4', '苏-17M4', 'russia', 1980, 1983, 's', null, [12160, 19430, 3770, 1.75, 7], 'ssese', 'Sukhoi_Su-17', 14200, 0.95, null, 0, null, [6], 1, 0, 'r60 r60m'),
++ a('su24', 'Su-24M', '苏-24M', 'russia', 1977, 1983, 's', null, [22300, 39700, 11100, 1.6, 6.5], 'sssse', 'Sukhoi_Su-24', 11000, 0.95, R.gmr2, 0, null, [10], 1, 0, 'r60 r60m', '雷达看地面和做地形跟随'),
++ a('yak38', 'Yak-38', '雅克-38', 'russia', 1971, 1976, 's', null, [7385, 11300, 2900, 0.95, 5], 'ssese', 'Yakovlev_Yak-38', 11000, 0.95, R.srd, 0, null, [4], 0, 0, 'r60 r60m'),
++ a('tu128', 'Tu-128', '图-128', 'russia', 1961, 1965, 's', 2, [25960, 43700, 13000, 1.6, 3], 'ssese', 'Tupolev_Tu-128', 15600, 0.95, R.smerch, 0, 1965, [25], 1, 0, 'r4r r4t'),
++ a('mig144', 'MiG 1.44', '米格 1.44', 'russia', 2000, null, 'p', 5, [18000, 35000, 9000, 2.6, 9], 'eeeee', 'Mikoyan_Project_1.44', 17000, 1.2, R.n014, 0, null, [0.5, 1, 2.5], 1, 0, 'r73 r77e', '只有一架验证机，飞过两次；雷达按计划方案填'),
++ a('su47', 'Su-47 Berkut', '苏-47 金雕', 'russia', 1997, null, 'p', 4.5, [16375, 35000, 9000, 1.65, 9], 'ssese', 'Sukhoi_Su-47', 18000, 1.1, R.n011plan, 0, null, [2], 1, 0, 'r73 r77e', '只有一架前掠翼验证机，没有服役；雷达按计划方案填，验证机上没装'),
++ a('f86', 'F-86F Sabre', 'F-86F 佩刀', 'usa', 1952, 1952, 's', 1, [5046, 8230, 1650, 0.92, 7.3], 'ssese', 'North_American_F-86_Sabre', 15100, 0.92, R.apg30, 0, null, [4], 0, 0, 'aim9b'),
++ a('f100', 'F-100D Super Sabre', 'F-100D 超级佩刀', 'usa', 1956, 1956, 's', 2, [9525, 15800, 4500, 1.3, 7.3], 'ssese', 'North_American_F-100_Super_Sabre', 15000, 0.95, R.apg30, 0, null, [6], 1, 0, 'aim9b aim9e'),
++ a('f101', 'F-101B Voodoo', 'F-101B 巫毒', 'usa', 1957, 1959, 's', 2, [13141, 23768, 8000, 1.72, 6.3], 'ssese', 'McDonnell_F-101_Voodoo', 16700, 0.95, R.mg13, 1, 1959, [15], 1, 0, 'aim4a aim4d aim4g'),
++ a('f102', 'F-102A Delta Dagger', 'F-102A 三角剑', 'usa', 1953, 1956, 's', 2, [8777, 14300, 4000, 1.25, 6], 'ssese', 'Convair_F-102_Delta_Dagger', 16300, 0.95, R.mg10, 1, 1956, [8], 1, 0, 'aim4a aim4d aim4f aim4g'),
++ a('f104', 'F-104G Starfighter', 'F-104G 星式', 'usa', 1960, 1961, 's', 2, [6350, 13170, 2650, 2, 7.3], 'ssese', 'Lockheed_F-104_Starfighter', 15000, 0.95, R.nasarr, 1, null, [3], 1, 0, 'aim9b aim9j aim9p aim9l'),
++ a('f105', 'F-105D Thunderchief', 'F-105D 雷公', 'usa', 1959, 1960, 's', 2, [12470, 23834, 4700, 2.08, 8.67], 'ssess', 'Republic_F-105_Thunderchief', 14800, 0.95, R.r14, 0, null, [12], 1, 0, 'aim9b aim9e aim9j'),
++ a('f106', 'F-106A Delta Dart', 'F-106A 三角标枪', 'usa', 1956, 1959, 's', 3, [11077, 15670, 4500, 2.31, 6], 'ssese', 'Convair_F-106_Delta_Dart', 17400, 0.98, R.ma1, 1, 1959, [8], 1, 0, 'aim4f aim4g'),
++ a('f111', 'F-111F Aardvark', 'F-111F 土豚', 'usa', 1971, 1972, 's', null, [21537, 45360, 14500, 2.5, 7.33], 'ssess', 'General_Dynamics_F-111_Aardvark', 17300, 0.95, R.apq161, 0, null, [12], 0, 0, 'aim9b aim9p aim9l', '雷达主要看地面'),
++ a('f8', 'F-8E Crusader', 'F-8E 十字军', 'usa', 1961, 1962, 's', 2, [7956, 15420, 5100, 1.86, 6.4], 'ssese', 'Vought_F-8_Crusader', 17700, 0.98, R.apq94, 1, null, [8], 0, 1, 'aim9b aim9d'),
++ a('a4', 'A-4E Skyhawk', 'A-4E 天鹰', 'usa', 1961, 1962, 's', null, [4469, 11113, 2120, 0.88, 8], 'ssese', 'Douglas_A-4_Skyhawk', 12900, 0.88, R.apg53, 0, null, [4], 0, 1, 'aim9b'),
++ a('a6', 'A-6E Intruder', 'A-6E 入侵者', 'usa', 1970, 1971, 's', null, [12525, 27397, 7230, 0.85, 6.5], 'ssese', 'Grumman_A-6_Intruder', 12900, 0.85, null, 0, null, [12], 0, 1, 'aim9l aim9m', '雷达只看地面'),
++ a('a7', 'A-7E Corsair II', 'A-7E 海盗II', 'usa', 1968, 1970, 's', null, [8676, 19050, 4500, 0.92, 7], 'ssese', 'LTV_A-7_Corsair_II', 12800, 0.92, null, 0, null, [8], 0, 1, 'aim9d aim9l aim9m', '雷达只看地面'),
++ a('yf12', 'YF-12A', 'YF-12A', 'usa', 1963, null, 'p', 3, [27604, 57600, 36000, 3.2, 3], 'ssese', 'Lockheed_YF-12', 25900, 0.95, R.asg18, 1, null, [10], 1, 0, 'aim47', '三架截击机原型，没有服役'),
++ a('yf23', 'YF-23', 'YF-23 黑寡妇II', 'usa', 1990, null, 'p', 5, [13100, 29000, 8000, 2.2, 7], 'eeeee', 'Northrop_YF-23', 19800, 1.6, R.apg77, 0, null, [0.0005, 0.05, 0.8], 1, 0, 'aim9m aim120a', '输给 F-22 的原型机，造了两架；真机没装雷达，按竞标方案填'),
++ a('f20', 'F-20 Tigershark', 'F-20 虎鲨', 'usa', 1982, null, 'p', 4, [5089, 12474, 2030, 2, 9], 'ssess', 'Northrop_F-20_Tigershark', 16800, 1.0, R.apg67, 0, null, [2], 1, 0, 'aim9l aim9p aim7f', '造了三架，没有卖出'),
++ a('j10a', 'J-10A', '歼-10A', 'china', 1998, 2004, 's', 4, [9750, 19277, 4950, 1.8, 9], 'eeeee', 'Chengdu_J-10', 18000, 1.0, R.klj3, 0, 2004, [2.5], 1, 0, 'pl8 pl11 pl12'),
++ a('tejas', 'HAL Tejas Mk 1', '光辉 Mk 1', 'india', 2001, 2016, 's', 4, [6560, 13500, 2458, 1.6, 8], 'eeeee', 'HAL_Tejas', 15240, 1.0, R.elm2032, 0, 2016, [1], 1, 0, 'r73 python5 derby astra'),
++ a('b52h', 'B-52H Stratofortress', 'B-52H', 'usa', 1960, 1961, 's', null, [83250, 221323, 141610, 0.86, 2], 'eeeee', 'Boeing_B-52_Stratofortress', 15000, 0.84, null, 0, 2015, [100], 1, 0, ''),
++ a('xb70', 'XB-70 Valkyrie', 'XB-70 女武神', 'usa', 1964, null, 'p', null, [115030, 245847, 136000, 3.1, 2.5], 'eeeee', 'North_American_XB-70_Valkyrie', 23600, 0.95, null, 0, null, [40], 1, 0, '', '造了两架的三倍音速试验机，1966 年一架相撞坠毁'),
++ a('f35c', 'F-35C Lightning II', 'F-35C 闪电II', 'usa', 2010, 2019, 's', 5, [15686, 31751, 8958, 1.6, 7.5], 'eeeee', 'Lockheed_Martin_F-35_Lightning_II', 15240, 1.05, R.apg81, 1, 2019, [0.003, 0.08, 1], 0, 1, 'aim9x aim120c aim120'),
++];
++
++/** 按 id 查，没有就是 undefined（虚构的教练机、无人机都查不到） */
++export const HISTORY_BY_ID: Readonly<Record<string, AirHistory>> = Object.fromEntries(AIR_HISTORY.map((x) => [x.id, x]));
+diff --git a/src/shared/data/airMissiles.ts b/src/shared/data/airMissiles.ts
+new file mode 100644
+index 0000000..ff21bcf
+--- /dev/null
++++ b/src/shared/data/airMissiles.ts
+@@ -0,0 +1,130 @@
++import type { AirMissile, Sourced } from './types';
++// 空空导弹数据：各国按年代。只放公开的总体参数，格式在 types.ts。
++// 游戏里导弹的射程、速度、伤害都从这里换算（见 aamSpecs.ts），改这里的数就会改到游戏。
++//
++// - 带网址的射程、重量等，是 12 月 26 日查过那个维基条目的。
++// - 其余 est: true：常见公开资料里的数，没有逐项核对原件；过载、最近发射距离、末段自导距离官方大多没公布，都是估计。
++const WIKI = 'https://en.wikipedia.org/wiki/';
++const COMMON = '常见公开资料里的数，没有逐项核对原件';
++const est = (v: number): Sourced => ({ v, src: COMMON, est: true });
++
++/** 真弹能发射后再锁定的红外弹。游戏里按手写计划，所有红外弹发射后都会自己找目标，这一栏只记真实情况。 */
++const LOAL = new Set(['aim9x', 'r74', 'pl10', 'micair', 'asraam', 'irist', 'python5', 'aam5']);
++/** 中段靠数据链或惯导飞的半主动弹（主动雷达弹都算有） */
++const LINK = new Set(['r27r', 'r27er', 'r33', 'aim47']);
++
++type G = 'rear' | 'all' | 'sarh' | 'beam' | number;
++/**
++ * 一行一种：id、名字、国家、服役年份、制导、[射程, 最近距离, 最大马赫, 过载, 战斗部, 重量, 弹长, 直径]、维基条目（没查就空着）、发动机、说明。
++ * 制导：'rear' 红外、只能从后面打；'all' 红外、各方向都能打；'sarh' 半主动雷达；'beam' 驾束；写数字的是主动雷达弹，数字是末段自己找目标的距离（千米）。
++ */
++function m(id: string, name: string, nation: string, year: number, g: G, n: number[], page = '', motor: AirMissile['motor'] = 'solid', note?: string): AirMissile {
++  // 查过条目的只有射程、战斗部、重量、尺寸和速度；最近距离和过载一律算估计
++  const s = (i: number): Sourced => (page && i !== 1 && i !== 3 ? { v: n[i], src: WIKI + page } : est(n[i]));
++  return {
++    id, name, nation, year, guidance: typeof g === 'number' ? 'arh' : g === 'rear' || g === 'all' ? 'ir' : g, aspect: g === 'rear' || g === 'all' ? g : undefined,
++    lockAfterLaunch: typeof g === 'number' || LOAL.has(id), datalink: typeof g === 'number' || LINK.has(id),
++    rangeKm: s(0), minRangeKm: s(1), maxMach: s(2), gLimit: s(3), activeKm: typeof g === 'number' ? est(g) : null,
++    warheadKg: s(4), massKg: s(5), lengthM: s(6), diameterM: s(7), motor, note,
++  };
++}
++const RAMJET = 'ramjet', DUAL = 'dual-pulse';
++const HYPER = '高超音速：载机速度够了发动机才点得着';
++
++export const AIR_MISSILES: AirMissile[] = [
++  // ---- 美国
++  m('aim9b', 'AIM-9B', 'usa', 1956, 'rear', [4.6, 0.9, 1.7, 12, 4.5, 70, 2.83, 0.127]),
++  m('aim9d', 'AIM-9D', 'usa', 1965, 'rear', [18, 1, 2.5, 18, 11, 88, 2.87, 0.127]),
++  m('aim9e', 'AIM-9E', 'usa', 1967, 'rear', [4.8, 0.9, 2.5, 14, 4.5, 74, 3.0, 0.127]),
++  m('aim9j', 'AIM-9J', 'usa', 1972, 'rear', [14, 0.8, 2.5, 22, 4.5, 77, 3.05, 0.127]),
++  m('aim9p', 'AIM-9P', 'usa', 1978, 'rear', [14, 0.7, 2.5, 22, 4.5, 77, 3.07, 0.127]),
++  m('aim9l', 'AIM-9L', 'usa', 1977, 'all', [18, 0.5, 2.5, 32, 9.4, 85, 2.85, 0.127]),
++  m('aim9m', 'AIM-9M', 'usa', 1982, 'all', [18, 0.5, 2.5, 35, 9.4, 86, 2.85, 0.127]),
++  m('aim9x', 'AIM-9X', 'usa', 2003, 'all', [35, 0.4, 2.7, 50, 9.4, 85, 3.02, 0.127]),
++  m('aim4a', 'AIM-4A Falcon', 'usa', 1956, 'sarh', [8, 1.2, 2.8, 15, 3.4, 50, 1.98, 0.163]),
++  m('aim4d', 'AIM-4D Falcon', 'usa', 1963, 'rear', [9.7, 1, 3, 16, 3.4, 61, 2.02, 0.163], 'Rb_28'),
++  m('aim4f', 'AIM-4F Super Falcon', 'usa', 1960, 'sarh', [11, 1.2, 4, 16, 13, 68, 2.18, 0.168]),
++  m('aim4g', 'AIM-4G Super Falcon', 'usa', 1960, 'rear', [11, 1, 4, 16, 13, 66, 2.06, 0.168]),
++  m('aim7c', 'AIM-7C', 'usa', 1958, 'sarh', [11, 1.5, 4, 15, 29.5, 172, 3.66, 0.203]),
++  m('aim7e', 'AIM-7E', 'usa', 1963, 'sarh', [30, 1.5, 4, 18, 29.5, 197, 3.66, 0.203], 'AIM-7'),
++  m('aim7f', 'AIM-7F', 'usa', 1976, 'sarh', [70, 1.2, 4, 22, 39, 231, 3.66, 0.203], 'AIM-7'),
++  m('aim7', 'AIM-7M', 'usa', 1982, 'sarh', [70, 1, 4, 25, 40, 231, 3.66, 0.203], 'AIM-7'),
++  m('aim47', 'AIM-47A Falcon', 'usa', 1963, 'sarh', [160, 5, 4, 12, 45, 371, 3.81, 0.343], '', 'solid', '试验型，只在 YF-12 上打过；真弹末段是半主动'),
++  m('aim54a', 'AIM-54A Phoenix', 'usa', 1974, 18, [135, 4, 4.3, 16, 60, 447, 4.01, 0.38]),
++  m('aim54', 'AIM-54C Phoenix', 'usa', 1986, 20, [184, 4, 5, 18, 61, 463, 4.01, 0.38]),
++  m('aim120a', 'AIM-120A', 'usa', 1991, 15, [75, 1, 4, 30, 23, 157, 3.66, 0.178]),
++  m('aim120c', 'AIM-120C', 'usa', 1996, 16, [105, 1, 4, 35, 20.5, 161, 3.66, 0.178]),
++  m('aim120', 'AIM-120D', 'usa', 2015, 18, [160, 1, 4, 38, 20.5, 162, 3.66, 0.178]),
++  m('aim174', 'AIM-174B', 'usa', 2024, 28, [370, 6, 5, 25, 64, 860, 4.72, 0.343], '', 'solid', HYPER),
++  // ---- 苏联、俄罗斯
++  m('rs2us', 'RS-2US', 'russia', 1957, 'beam', [6, 1.5, 2.4, 10, 13, 83, 2.5, 0.2]),
++  m('r3s', 'R-3S', 'russia', 1960, 'rear', [8, 1, 2.2, 12, 11.3, 75, 2.84, 0.127]),
++  m('r3r', 'R-3R', 'russia', 1966, 'sarh', [9, 1.2, 2.2, 14, 11.3, 84, 3.42, 0.127]),
++  m('r13m', 'R-13M', 'russia', 1974, 'rear', [15, 0.9, 2.5, 18, 11.3, 90, 2.87, 0.127]),
++  m('r60', 'R-60', 'russia', 1974, 'rear', [8, 0.3, 2.7, 30, 3, 43.5, 2.09, 0.12], 'R-60_(missile)'),
++  m('r60m', 'R-60M', 'russia', 1982, 'all', [8, 0.3, 2.7, 30, 3.5, 45, 2.14, 0.12], 'R-60_(missile)'),
++  m('r73', 'R-73', 'russia', 1984, 'all', [30, 0.3, 2.5, 40, 7.4, 105, 2.9, 0.17]),
++  m('r74', 'R-74M2', 'russia', 2012, 'all', [40, 0.3, 2.5, 45, 8, 106, 2.92, 0.17]),
++  m('r98r', 'R-98R', 'russia', 1965, 'sarh', [24, 2.5, 2, 12, 40, 292, 4.27, 0.28]),
++  m('r98t', 'R-98T', 'russia', 1965, 'rear', [15, 2, 2, 12, 40, 272, 4.0, 0.28]),
++  m('r4r', 'R-4R', 'russia', 1965, 'sarh', [25, 3, 1.8, 10, 53, 492, 5.45, 0.31], 'R-4_(missile)'),
++  m('r4t', 'R-4T', 'russia', 1965, 'rear', [15, 2.5, 1.8, 10, 53, 480, 5.2, 0.31], 'R-4_(missile)'),
++  m('r23r', 'R-23R', 'russia', 1974, 'sarh', [35, 1.3, 3, 20, 25, 222, 4.5, 0.223], 'R-23_(missile)'),
++  m('r23t', 'R-23T', 'russia', 1974, 'all', [15, 1.3, 3, 20, 25, 215, 4.2, 0.223], 'R-23_(missile)'),
++  m('r24r', 'R-24R', 'russia', 1981, 'sarh', [50, 0.8, 3, 24, 35, 243, 4.5, 0.223], 'R-23_(missile)'),
++  m('r24t', 'R-24T', 'russia', 1981, 'all', [15, 0.8, 3, 24, 35, 235, 4.2, 0.223], 'R-23_(missile)'),
++  m('r40r', 'R-40RD', 'russia', 1980, 'sarh', [60, 2, 4.5, 12, 55, 472, 6.2, 0.31]),
++  m('r40t', 'R-40TD', 'russia', 1980, 'all', [30, 2, 4.5, 12, 55, 467, 5.98, 0.31]),
++  m('r27r', 'R-27R', 'russia', 1983, 'sarh', [73, 0.8, 4.5, 30, 39, 253, 4.08, 0.23], 'AA-10'),
++  m('r27t', 'R-27T', 'russia', 1983, 'all', [40, 0.8, 4.5, 30, 39, 245, 3.8, 0.23], 'AA-10'),
++  m('r27er', 'R-27ER', 'russia', 1990, 'sarh', [130, 0.8, 4.5, 30, 39, 350, 4.78, 0.26], 'AA-10'),
++  m('r27et', 'R-27ET', 'russia', 1990, 'all', [120, 0.8, 4.5, 30, 39, 343, 4.5, 0.26], 'AA-10', 'solid', '射程是对大目标迎头的数，红外导引头自己看不到这么远'),
++  m('r33', 'R-33', 'russia', 1981, 'sarh', [120, 3, 4.5, 16, 47, 490, 4.15, 0.38]),
++  m('r37', 'R-37M', 'russia', 2019, 30, [300, 6, 6, 22, 60, 510, 4.06, 0.38], '', 'solid', HYPER),
++  m('r77e', 'RVV-AE', 'russia', 1994, 14, [80, 0.5, 4, 35, 22.5, 175, 3.6, 0.2]),
++  m('r77', 'R-77-1', 'russia', 2015, 15, [110, 0.5, 4, 35, 22.5, 190, 3.71, 0.2]),
++  m('r77m', 'R-77M', 'russia', 2022, 18, [190, 0.6, 5, 35, 22.5, 210, 3.95, 0.2], '', DUAL),
++  // ---- 中国
++  m('pl2', 'PL-2', 'china', 1967, 'rear', [7.6, 1, 2.2, 12, 11.3, 76, 2.84, 0.127]),
++  m('pl5b', 'PL-5B', 'china', 1986, 'rear', [16, 0.8, 2.2, 25, 9, 85, 2.89, 0.127]),
++  m('pl5e', 'PL-5E', 'china', 1999, 'all', [14, 0.5, 2.5, 38, 6, 83, 2.89, 0.127]),
++  m('pl8', 'PL-8', 'china', 1990, 'all', [15, 0.5, 3, 35, 11, 115, 2.95, 0.16]),
++  m('pl9', 'PL-9C', 'china', 1993, 'all', [22, 0.5, 3, 38, 11.8, 115, 2.9, 0.157]),
++  m('pl10', 'PL-10', 'china', 2015, 'all', [20, 0.4, 3, 55, 11, 105, 3.0, 0.16]),
++  m('pl11', 'PL-11', 'china', 2001, 'sarh', [50, 1, 4, 25, 33, 220, 3.69, 0.203]),
++  m('pl12', 'PL-12', 'china', 2005, 15, [70, 1, 4, 38, 24, 180, 3.93, 0.203], 'PL-12'),
++  m('pl15', 'PL-15', 'china', 2016, 20, [200, 1.2, 5, 35, 22, 210, 4.0, 0.203], '', DUAL),
++  m('pl17', 'PL-17', 'china', 2022, 30, [400, 8, 4, 20, 50, 600, 6.0, 0.3], 'PL-17', DUAL, '战斗部和重量没有公开，按尺寸估；' + HYPER),
++  // ---- 法国
++  m('r530', 'R.530', 'france', 1962, 'sarh', [18, 1.5, 2.7, 14, 27, 192, 3.28, 0.263]),
++  m('s530f', 'Super 530F', 'france', 1979, 'sarh', [25, 1.2, 4.6, 20, 30, 245, 3.54, 0.263]),
++  m('s530d', 'Super 530D', 'france', 1987, 'sarh', [40, 1.2, 5, 25, 30, 270, 3.8, 0.263]),
++  m('magic1', 'Magic I', 'france', 1976, 'rear', [10, 0.4, 2.7, 30, 13, 89, 2.72, 0.157]),
++  m('magic', 'Magic II', 'france', 1986, 'all', [15, 0.4, 2.7, 35, 13, 89, 2.75, 0.157]),
++  m('micaem', 'MICA EM', 'france', 1996, 12, [70, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
++  m('micair', 'MICA IR', 'france', 2000, 'all', [60, 0.5, 4, 45, 12, 112, 3.1, 0.16]),
++  // ---- 欧洲、英国
++  m('firestreak', 'Firestreak', 'uk', 1958, 'rear', [6.4, 1.2, 3, 15, 22.7, 136, 3.19, 0.223]),
++  m('redtop', 'Red Top', 'uk', 1964, 'rear', [12, 1, 3.2, 18, 31, 154, 3.32, 0.23]),
++  m('skyflash', 'Skyflash', 'uk', 1978, 'sarh', [45, 1, 4, 25, 39.5, 193, 3.68, 0.203]),
++  m('asraam', 'ASRAAM', 'uk', 1998, 'all', [25, 0.3, 3, 50, 10, 88, 2.9, 0.166]),
++  m('irist', 'IRIS-T', 'europe', 2005, 'all', [25, 0.3, 3, 60, 11.4, 87.4, 2.94, 0.127]),
++  m('meteor', 'Meteor', 'europe', 2016, 18, [200, 1.5, 4, 35, 25, 190, 3.7, 0.178], '', RAMJET),
++  // ---- 以色列
++  m('shafrir2', 'Shafrir 2', 'israel', 1969, 'rear', [5, 0.5, 2.5, 20, 11, 93, 2.5, 0.16]),
++  m('python3', 'Python 3', 'israel', 1978, 'all', [15, 0.5, 3.5, 35, 11, 120, 2.95, 0.16]),
++  m('python4', 'Python 4', 'israel', 1993, 'all', [15, 0.5, 3.5, 50, 11, 120, 3.0, 0.16]),
++  m('python5', 'Python 5', 'israel', 2007, 'all', [20, 0.4, 4, 55, 11, 105, 3.1, 0.16]),
++  m('derby', 'Derby', 'israel', 2001, 13, [50, 0.8, 4, 35, 23, 118, 3.62, 0.16]),
++  // ---- 印度、日本、台湾地区、南非
++  m('astra', 'Astra Mk1', 'india', 2019, 13, [110, 1, 4.5, 38, 15, 154, 3.84, 0.178]),
++  m('aam1', 'AAM-1', 'japan', 1969, 'rear', [7, 1, 1.7, 14, 4.5, 76, 2.6, 0.127]),
++  m('aam3', 'AAM-3', 'japan', 1990, 'all', [13, 0.4, 2.5, 40, 15, 91, 3.02, 0.127]),
++  m('aam4', 'AAM-4', 'japan', 1999, 15, [100, 1, 4.5, 32, 25, 222, 3.67, 0.203]),
++  m('aam5', 'AAM-5', 'japan', 2004, 'all', [35, 0.4, 3, 50, 12, 95, 2.86, 0.126]),
++  m('tc1', 'TC-1', 'taiwan', 1991, 'all', [8, 0.5, 2.5, 35, 9, 90, 2.87, 0.127]),
++  m('tc2', 'TC-2', 'taiwan', 1996, 13, [60, 1, 4, 30, 22, 183, 3.6, 0.203]),
++];
++
++/** 按 id 查，没有就是 undefined */
++export const MISSILE_DATA: Readonly<Record<string, AirMissile>> = Object.fromEntries(AIR_MISSILES.map((x) => [x.id, x]));
+diff --git a/src/shared/data/types.ts b/src/shared/data/types.ts
+new file mode 100644
+index 0000000..ffdf9f5
+--- /dev/null
++++ b/src/shared/data/types.ts
+@@ -0,0 +1,84 @@
++// 历史数据表的格式。数据由 G1（airHistory.ts）和 G2（airMissiles.ts）填，雷达、年代房间和挂载规则从这里读。
++// 游戏里的射程和探测距离另外换算，这里只放公开资料里的真实数。
++
++/** 一个带来源的数。查不到就填 null；估计值写 est: true，src 写估计的依据。 */
++export interface Sourced { v: number | null; src: string; est?: true; note?: string }
++
++export type Era = '1910-1925' | '1925-1940' | '1940-1955' | '1955-1970' | '1970-1985' | '1985-';
++/** 按国际惯例的代次。3.5 = 三代半，4.5 = 四代半。轰炸机、攻击机填 null。 */
++export type Generation = 1 | 2 | 3 | 3.5 | 4 | 4.5 | 5 | null;
++
++export interface RadarData {
++  name: string;
++  /** 扫描方式：机械、无源相控阵、有源相控阵，或只能测距的瞄准雷达 */
++  scan: 'mechanical' | 'pesa' | 'aesa' | 'ranging';
++  /** 有没有脉冲多普勒下视能力 */
++  doppler: boolean;
++  /** 天线口径（米）、峰值功率（千瓦） */
++  antennaM: Sourced; peakKW: Sourced;
++  cooling: 'air' | 'liquid' | 'unknown';
++  radome: string;
++  /** 以机头为中心的水平扫描总角度，最大 180 */
++  azimuthDeg: Sourced;
++  /** 对 detectRcsM2 大小的目标，向前的探测距离（千米） */
++  detectKm: Sourced; detectRcsM2: number | null;
++}
++
++export interface AirHistory {
++  id: string; name: string; nameZh: string; nation: string;
++  firstFlight: number; inService: number | null;
++  status: 'service' | 'prototype' | 'unbuilt';
++  era: Era; gen: Generation;
++  emptyKg: Sourced; maxTakeoffKg: Sourced; fuelKg: Sourced;
++  ceilingM: Sourced; maxMach: Sourced;
++  /** 不开加力能维持的马赫数；做不到超音速巡航就填不开加力的最大平飞马赫数 */
++  dryMach: Sourced;
++  gLimit: Sourced;
++  /** null = 没有机载雷达 */
++  radar: RadarData | null;
++  irst: boolean;
++  /** 开始装数据链的年份，没有就 null */
++  datalinkYear: number | null;
++  /** 正面雷达反射面积（平方米）。bayOpen、external 只有带弹舱的飞机填，其余 null */
++  rcs: { clean: Sourced; bayOpen: Sourced | null; external: Sourced | null };
++  dragChute: boolean; carrierHook: boolean;
++  /** 真机这个型号用过的空空导弹，写 airMissiles.ts 里的 id */
++  aams: string[];
++  /** 型号差别和历史情况，比如苏-47 只有一架验证机 */
++  note?: string;
++}
++
++export interface AirMissile {
++  id: string; name: string; nation: string; year: number;
++  /** ir 红外；sarh 半主动雷达（全程要照射）；arh 主动雷达（末段自己找目标）；beam 驾束 */
++  guidance: 'ir' | 'sarh' | 'arh' | 'beam';
++  /** 发射后能不能再锁定 */
++  lockAfterLaunch: boolean;
++  /** 中段能不能靠数据链更新 */
++  datalink: boolean;
++  /** 红外弹能打的角度 */
++  aspect?: 'rear' | 'all';
++  rangeKm: Sourced; minRangeKm: Sourced; maxMach: Sourced; gLimit: Sourced;
++  /** 主动雷达弹末段自己找到目标的距离（千米），其他弹填 null */
++  activeKm: Sourced | null;
++  warheadKg: Sourced; massKg: Sourced; lengthM: Sourced; diameterM: Sourced;
++  motor: 'solid' | 'dual-pulse' | 'ramjet';
++  /** 型号说明 */
++  note?: string;
++}
++
++/** 打地面和军舰的导弹、制导炸弹。由 G9 填。 */
++export interface StrikeMissile {
++  id: string; name: string; nameZh: string; nation: string; year: number;
++  /** 能从哪里发射 */
++  launch: ('air' | 'ship' | 'ground' | 'sub')[];
++  targets: ('sea' | 'ground' | 'radar')[];
++  guidance: 'radar' | 'ir' | 'laser' | 'tv' | 'gps' | 'antirad' | 'wire' | 'command';
++  /** 巡航高度类型 */
++  profile: 'skim' | 'high' | 'ballistic' | 'glide' | 'direct';
++  rangeKm: Sourced; cruiseMach: Sourced; terminalMach: Sourced;
++  warheadKg: Sourced; massKg: Sourced; lengthM: Sourced; diameterM: Sourced;
++  /** 真的带过它的机型或舰级，写名字 */
++  carriers: string[];
++  note?: string;
++}
+diff --git a/src/shared/entity.ts b/src/shared/entity.ts
+index 843871c..f56e118 100644
+--- a/src/shared/entity.ts
++++ b/src/shared/entity.ts
+@@ -5,6 +5,8 @@ import { AD_SYSTEMS } from './naval';
+ import { MissileSpec, ShellSpec, Slot, VehicleDef, isAir, isNaval, weaponsFor } from './vehicles';
+ import { Item, customWeapons, itemsCode } from './armory';
+ import { LandRepair } from './landRepair';
++import type { Sense } from './airRadar';
++import type { AamState } from './aam';
+ 
+ export type EntKind = 'veh' | 'drone' | 'site';
+ 
+@@ -74,6 +76,10 @@ export class Ent {
+   lastState = 0;   // server time of last client state
+   stuck = 0;
+   brain: any = null;
++  /** aircraft: offline appearance id (its radar, radar signature and missiles follow it), '' for the type itself */
++  look = '';
++  /** aircraft: radar contacts, lock, warnings and bay doors (airRadar.ts) */
++  sense: Sense | null = null;
+   /** Post-stall flight model for a bot-flown aircraft (src/shared/flight/v165.ts), made on its first air step. */
+   flight: any = null;
+   netFlags = 0;
+@@ -179,4 +185,6 @@ export interface Missile {
+   run: number;     // torpedo: distance travelled
+   ev?: number;     // strike missile: current evasive-manoeuvre strength 0..1 (terminal weave)
+   sprint?: boolean; // strike missile: terminal sprint started
++  aa?: AamState;    // air-to-air missile: support, seeker and motor state (aam.ts)
++  warn?: boolean;   // air-to-air missile: its target's warning receiver hears it now
+ }
+diff --git a/src/shared/fits.ts b/src/shared/fits.ts
+new file mode 100644
+index 0000000..588b743
+--- /dev/null
++++ b/src/shared/fits.ts
+@@ -0,0 +1,23 @@
++// 按型号限制空空导弹：每架飞机只能挂它真的用过的弹（data/airHistory.ts 的 aams），比如歼-10A 没有 PL-15，歼-10C 不用 PL-12。
++// 只管空空导弹；对地、反舰武器还是原来的规则。数据表里没有的飞机不限制。
++import type { MissileSpec } from './missiles';
++import { HISTORY_BY_ID } from './data/airHistory';
++import { MISSILE_DATA } from './data/airMissiles';
++
++/** 这个型号能不能挂这种弹 */
++export function fitsModel(id: string, sp: MissileSpec): boolean {
++  const h = HISTORY_BY_ID[id];
++  return !sp.aam || !h || h.aams.includes(sp.id);
++}
++/** 真机不带空空导弹的轰炸机，单机空战里还给原来那一对，不然只剩机炮。想严格按真机来就改成 false。 */
++export const BOMBERS_KEEP_PAIR = true;
++/** 这个型号空战时的标准配法：最新的格斗弹 2 枚、最新的雷达弹 4 枚。没有数据就是 null。 */
++export function modelPair(id: string): [string, number][] | null {
++  const h = HISTORY_BY_ID[id];
++  if (!h || (!h.aams.length && BOMBERS_KEEP_PAIR && (h.emptyKg.v ?? 0) > 30000)) return null;
++  const newest = (ok: (g: string) => boolean) => h.aams.filter((x) => MISSILE_DATA[x] && ok(MISSILE_DATA[x].guidance)).sort((a, b) => MISSILE_DATA[b].year - MISSILE_DATA[a].year)[0];
++  // 格斗弹选轻的（R-27T 这类重的红外弹不算）
++  const ir = h.aams.filter((x) => MISSILE_DATA[x]?.guidance === 'ir' && (MISSILE_DATA[x].massKg.v ?? 0) < 180).sort((a, b) => MISSILE_DATA[b].year - MISSILE_DATA[a].year)[0];
++  const rad = newest((g) => g !== 'ir'), heavy = rad && (MISSILE_DATA[rad].massKg.v ?? 0) > 280;
++  return [...(ir ? [[ir, 2] as [string, number]] : []), ...(rad ? [[rad, heavy ? 2 : 4] as [string, number]] : [])];
++}
+diff --git a/src/shared/match.ts b/src/shared/match.ts
+index 6fb891c..e11a5e9 100644
+--- a/src/shared/match.ts
++++ b/src/shared/match.ts
+@@ -19,6 +19,9 @@ import { sanitizeSkin, skinIndex, skinsFor } from './skins';
+ import { LOOK_BASE, lookLoadout, mixedLoadout, sanitizeLoadout } from './armory';
+ import { ALL_VEHICLES, DRONE, LASER_SITE, MissileSpec, ShellSpec, Slot, VEHICLES, VehicleDef, isAir, isGround, isNaval, penAids } from './vehicles';
+ import type { MountRT, WeaponRT } from './entity';
++import { doorReady, holdForDoor, ignites, irLock, launchTarget, radarWire, stepDoors, stepRadar } from './airRadar';
++import { newAam, stepAam } from './aam';
++import { aamFor } from './aamSpecs';
+ import { AIR_ZONE_CEILING, World, buildWorld, zoneRadius } from './world';
+ 
+ export const TICK_HZ = 40;
+@@ -230,7 +233,8 @@ export class Match {
+     // aircraft custom armory loadouts are re-checked here (stations, bays, capacity, guidance); invalid ones fall back to the preset
+     // an offline appearance on the shared F-16C slot (the Su-27S look and the like) starts with its own nation's stores
+     const look = def.id === LOOK_BASE ? lookLoadout(rawLook) : null;
+-    if (look) { const items = (rawCustom !== undefined ? sanitizeLoadout(def, rawCustom) : null) ?? look.items; e.setCustom(items); }
++    if (look) e.look = String(rawLook);
++    if (look) { const items = (rawCustom !== undefined ? sanitizeLoadout(def, rawCustom, String(rawLook)) : null) ?? look.items; e.setCustom(items); }
+     else if (rawCustom !== undefined && isAir(def.cls)) { const items = sanitizeLoadout(def, rawCustom); if (items) e.setCustom(items); }
+     if (isGround(def.cls)) settleGround(e.s, def, this.w);
+     if (isAir(def.cls)) {
+@@ -402,6 +406,7 @@ export class Match {
+       this.event({ k: 'flare', e: e.id });
+       for (const m of this.miss) {
+         if (m.target !== e.id || m.lost) continue;
++        if (m.aa && m.aa.gs !== 3 && m.spec.aam!.kind === 'arh') continue; // still flying on the launcher's radar: nothing to decoy yet
+         const g = m.spec.guidance;
+         if (g === 'ir' && this.rnd() > m.spec.cmResist) { m.lost = true; m.decoyed = true; }
+         if ((g === 'radar' || g === 'sam')) {
+@@ -512,6 +517,8 @@ export class Match {
+     e.autoTarget = null;
+     // warnings decay
+     e.rwr = Math.max(0, e.rwr - dt); e.mws = Math.max(0, e.mws - dt); e.laserWarn = Math.max(0, e.laserWarn - dt); e.tws = Math.max(0, e.tws - dt);
++    // aircraft radar, bay doors
++    if (isAir(e.def.cls) && e.kind === 'veh') { stepDoors(this, e, p && !p.bot ? p.ws : e.brain?.ws ?? 1, dt); stepRadar(this, e); }
+     // weapons
+     this.updateLock(e, p, dt);
+     e.wpn.forEach((w, i) => {
+@@ -592,6 +599,8 @@ export class Match {
+     if (!w || (w.slot.kind !== 'missile' && w.slot.kind !== 'bomb' && w.slot.kind !== 'laser') || !tgt || !tgt.alive || tgt.team === e.team) { e.lockProgress = Math.max(0, e.lockProgress - dt * 3); if (!tgt || !tgt.alive) e.lockProgress = 0; return; }
+     if (w.slot.kind === 'laser') { e.lockProgress = 1; return; }
+     const spec = (w.slot as any).missile as MissileSpec;
++    // radar air-to-air missiles use the lock of the aircraft's own radar (airRadar.ts); it does not depend on the weapon
++    if (spec.aam && spec.guidance === 'radar') { e.lockProgress = e.sense?.lockId === tgt.id ? e.sense.lock : 0; return; }
+     const ok = this.lockConditions(e, tgt, spec);
+     if (ok) {
+       e.lockProgress = Math.min(1, e.lockProgress + dt / Math.max(0.05, spec.lockTime));
+@@ -609,6 +618,7 @@ export class Match {
+     const dx = tgt.s.x - e.s.x, dy = tgt.s.y - e.s.y, dz = tgt.s.z - e.s.z;
+     const dist = Math.hypot(dx, dy, dz);
+     let range = spec.range;
++    if (spec.aam && g === 'ir') return irLock(this, e, tgt, spec); // the seeker's own rules (airRadar.ts)
+     if (g === 'radar' && e.def.radar) range = Math.min(range, e.def.radar * (1 - (tgt.def.stealth ?? 0)));
+     if (dist > range) return false;
+     // reference direction: aircraft nose, or aim direction for vehicles/ships
+@@ -711,18 +721,21 @@ export class Match {
+       }
+       case 'missile':
+       case 'bomb': {
+-        if (!edge) return;
++        if (!edge && !(e.sense?.pend && doorReady(this, e, i))) return;
+         if (w.ammo <= 0) { this.blocked(e, i, 'ammo'); return; }
+         if (slot.kind === 'missile' && (w.ready <= 0 || w.reloadUntil)) { this.blocked(e, i, 'reload'); return; }
+         if (this.t < w.nextFire) return;
+         if ((e.mods.launcher ?? 1) <= 0) return;
+         const spec = slot.missile;
+         const g = spec.guidance;
++        // internal bays: the doors open first, the store leaves about half a second after the trigger
++        if (isAir(e.def.cls) && holdForDoor(this, e, i)) return;
+         let target = -1;
+         const tgt = this.ents.get(e.lockTarget);
+-        const needsLock = g === 'radar' || g === 'agm' || g === 'ashm' || g === 'sam' || g === 'lockon';
++        const needsLock = (g === 'radar' && !spec.aam) || g === 'agm' || g === 'ashm' || g === 'sam' || g === 'lockon';
+         if (tgt && tgt.alive && e.lockProgress >= 1) target = tgt.id;
+         else if (g === 'ir' && tgt && tgt.alive && e.lockProgress >= 0.999) target = tgt.id;
++        if (spec.aam) target = launchTarget(this, e, spec); // air-to-air missiles leave with or without a target
+         if (needsLock && target < 0) { this.event({ k: 'nolock', e: e.id }); return; }
+         if (target >= 0 && isNaval(e.def.cls)) {
+           const tt = this.ents.get(target)!;
+@@ -899,6 +912,7 @@ export class Match {
+ 
+   // -------------------------------------------------------------------------------- missiles
+   launchMissile(e: Ent, spec: MissileSpec, target: number, drop: boolean, slot?: Extract<Slot, { kind: 'missile' }>) {
++    spec = aamFor(spec, this.w.half); // air-to-air missiles reach further on the big map
+     const s = e.s;
+     let o: Vector3, d: Vector3, speed: number;
+     if (isAir(e.def.cls)) {
+@@ -929,14 +943,16 @@ export class Match {
+     const tgt = this.ents.get(target);
+     const m: Missile = { id: this.nextId++, spec, shooter: e.id, team: e.team, x: o.x, y: o.y, z: o.z, dx: d.x, dy: d.y, dz: d.z, speed, target, age: 0, hp: spec.size * 20 * (penAids(spec)?.hard ?? 1), px: s.ax, py: s.ay, pz: s.az, lost: false, decoyed: false, phase: d.y > 0.9 ? 1 : 0, tm: -1, run: 0 };
+     if (spec.guidance === 'gbu') { m.dx = s.vx; m.dy = s.vy; m.dz = s.vz; m.speed = Math.max(1, Math.hypot(s.vx, s.vy, s.vz)); const l = m.speed; m.dx /= l; m.dy /= l; m.dz /= l; }
++    if (spec.aam) m.aa = newAam(this, m, ignites(e, spec));
+     this.miss.push(m);
+     this.event({ k: 'msl', id: m.id, s: e.id, sp: spec.id, g: spec.guidance });
+-    if (tgt && spec.guidance !== 'gbu' && spec.guidance !== 'saclos') tgt.mws = Math.max(tgt.mws, 2);
++    if (tgt && !(spec.aam?.kind === 'arh') && spec.guidance !== 'gbu' && spec.guidance !== 'saclos') tgt.mws = Math.max(tgt.mws, 2);
+   }
+ 
+   stepMissiles(dt: number) {
+     const keep: Missile[] = [];
+     for (const m of this.miss) {
++      if (m.spec.aam) { if (stepAam(this, m, dt)) keep.push(m); continue; }
+       m.age += dt;
+       const sp = m.spec;
+       if (sp.guidance === 'torp') { if (this.stepTorpedo(m, dt)) keep.push(m); continue; }
+@@ -1511,7 +1527,7 @@ export class Match {
+       if (e.hp < e.maxHp * 0.5) flags |= F.damaged;
+       if (e.hp < e.maxHp * 0.25) flags |= F.lowHp;
+       const extra = e.laser?.firing ? [r2(e.laser.tx), r2(e.laser.ty), r2(e.laser.tz)] : e.autoTarget ? e.autoTarget.map(r2) : 0;
+-      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0]);
++      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0, e.sense && e.sense.door > 0.05 ? 1 : 0]);
+     }
+     const ms = this.miss.map((m) => [m.id, r2(m.x), r2(m.y), r2(m.z), r3(m.dx), r3(m.dy), r3(m.dz), r1(m.speed), m.team, m.spec.id, m.target]);
+     const caps = this.caps.map((c) => [c.id, c.owner, r2(c.prog), c.contested ? 1 : 0]);
+@@ -1543,7 +1559,7 @@ export class Match {
+         for (const m of w.mt) { heat = Math.max(heat, m.heat); over += m.over ? 1 : 0; mag += m.mag / per; rl = Math.max(rl, m.reloadUntil ? m.reloadUntil - this.t : 0); pw = Math.min(pw, m.power); firing += m.firing ? 1 : 0; }
+         return [r2(heat), over, r2(mag / w.mt.length), r1(rl), r2(pw), firing];
+       }),
+-      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode,
++      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode, rdr: radarWire(this, e, p.ws),
+     };
+   }
+ }
+diff --git a/src/shared/missiles.ts b/src/shared/missiles.ts
+index b80e8d0..6d06e84 100644
+--- a/src/shared/missiles.ts
++++ b/src/shared/missiles.ts
+@@ -2,6 +2,9 @@
+ // A named missile = its class (role) defaults + a few per-missile overrides + its origin label.
+ // All numbers are game balance values for this arcade game, not claims about real weapon performance.
+ 
++import { AamInfo, aamStats } from './aamSpecs';
++import { AIR_MISSILES } from './data/airMissiles';
++
+ export type Guidance = 'ir' | 'radar' | 'agm' | 'gbu' | 'ashm' | 'sam' | 'saclos' | 'lockon' | 'torp' | 'none';
+ export type TargetKind = 'air' | 'ground' | 'sea' | 'surface' | 'any';
+ 
+@@ -31,6 +34,8 @@ export interface MissileSpec {
+   nation?: string;
+   /** armory overrides for this store: capacity cost per round, stores per station, size envelope (len, dia, span m) */
+   cost?: number; perStation?: number; env?: [number, number, number];
++  /** air-to-air missiles: how it is guided, by type and era (see aamSpecs.ts) */
++  aam?: AamInfo;
+ }
+ 
+ /** Aircraft station kinds a store can hang from. wingIn = the innermost (heavy) wing station of each side. */
+@@ -184,15 +189,12 @@ export function storeInfo(sp: MissileSpec) {
+ 
+ // ------------------------------------------------------------------------------------------ catalogue
+ // Air-to-air
+-const IR = (id: string, name: string, cmResist: number, turn = 0.95, range = 3800) => missile('srAAM', id, name, { cmResist, turn, range });
+-const RAD = (id: string, name: string, range = 8500, speed = 760, turn = 0.5, cmResist = 0.5) => missile('mrAAM', id, name, { range, speed, turn, cmResist });
+-const LR = (id: string, name: string, range: number, speed: number, turn: number, cmResist: number) => missile('lrAAM', id, name, { range, speed, turn, cmResist });
++/** Every air-to-air missile comes from data/airMissiles.ts; aamStats turns the published figures into game values. */
++const A2A = (id: string) => { const { role, ...o } = aamStats(id); return missile(role, id, o.name, o); };
+ export const AAM = {
+-  AIM9X: IR('aim9x', 'AIM-9X', 0.72), AIM9M: IR('aim9m', 'AIM-9M', 0.55, 0.85, 3500), IRIST: IR('irist', 'IRIS-T', 0.7), R74: IR('r74', 'R-74M2', 0.68),
+-  R73: IR('r73', 'R-73', 0.55, 0.9), PL10: IR('pl10', 'PL-10', 0.7), MICAIR: IR('micair', 'MICA IR', 0.65, 0.9), MAGIC: IR('magic', 'Magic II', 0.45, 0.85, 3200),
+-  AIM120: RAD('aim120', 'AIM-120D'), METEOR: RAD('meteor', 'Meteor', 9500, 820, 0.48, 0.6), R77: RAD('r77', 'R-77-1', 8000, 740), R77M: RAD('r77m', 'R-77M', 9000, 780, 0.5, 0.58),
+-  PL15: RAD('pl15', 'PL-15', 9500, 800, 0.47, 0.55), MICAEM: RAD('micaem', 'MICA EM', 7000, 720, 0.6, 0.5), AIM7: RAD('aim7', 'AIM-7M', 6500, 700, 0.45, 0.3),
+-  AIM54: LR('aim54', 'AIM-54C Phoenix', 12000, 820, 0.35, 0.4), R37: LR('r37', 'R-37M', 13000, 880, 0.32, 0.45),
++  AIM9X: A2A('aim9x'), AIM9M: A2A('aim9m'), AIM9L: A2A('aim9l'), IRIST: A2A('irist'), R74: A2A('r74'), R73: A2A('r73'), PL10: A2A('pl10'), MICAIR: A2A('micair'), MAGIC: A2A('magic'),
++  AIM120: A2A('aim120'), METEOR: A2A('meteor'), R77: A2A('r77'), R77M: A2A('r77m'), PL15: A2A('pl15'), MICAEM: A2A('micaem'), AIM7: A2A('aim7'),
++  AIM54: A2A('aim54'), R37: A2A('r37'),
+ };
+ // Air-to-ground and anti-ship stores
+ export const AGM = (id: string, name: string, dmg = 260, pen = 700) => missile('pgm', id, name, { dmg, pen });
+@@ -212,4 +214,6 @@ export const SDB = GBU('gbu39', 'GBU-39 SDB', 300, 14, { cost: 0.7, perStation:
+ export const EXTRA_AIR_STORES: MissileSpec[] = [
+   HEAVY_AIR('lrasm', 'AGM-158C LRASM'),
+   FAST_AIR('yj12', 'YJ-12'),
++  // the rest of the air-to-air catalogue, by nation and era
++  ...AIR_MISSILES.filter((x) => !Object.values(AAM).some((s) => s.id === x.id)).map((x) => A2A(x.id)),
+ ];
+diff --git a/src/shared/radar.ts b/src/shared/radar.ts
+new file mode 100644
+index 0000000..c7c45e5
+--- /dev/null
++++ b/src/shared/radar.ts
+@@ -0,0 +1,129 @@
++// 机载雷达的规则：只有纯函数和数据，不依赖 three、DOM 或对局代码，服务器和客户端用同一份。
++// 规则来自手写计划：雷达由六项决定（扫描方式、功率、有没有多普勒、天线口径、散热、雷达罩），按年代区分；
++// 以机头为中心，合起来最多 180 度；200×200 千米的图上按真实距离的一半，图越小再按比例缩。
++import { HISTORY_BY_ID } from './data/airHistory';
++import type { AirHistory, RadarData } from './data/types';
++import type { ScanKind } from './radarWire';
++
++/** 一部雷达在游戏里的样子 */
++export interface Radar {
++  name: string; scan: ScanKind; doppler: boolean;
++  /** 对 5 平方米目标的真实探测距离，千米 */
++  km5: number;
++  /** 左右、上下各能扫多少度 */
++  halfAz: number; halfEl: number;
++  /** 最多同时跟踪几个 */
++  tracks: number;
++  /** 扫一遍的秒数、锁定要的秒数 */
++  frame: number; lockTime: number;
++  /** 下视时目标的接近速度低于这个就看不见（米每秒），没有多普勒的不用 */
++  notch: number;
++  /** 距离是查到的还是估算的 */
++  est: boolean;
++}
++
++const SCAN: Record<RadarData['scan'], ScanKind> = { mechanical: 0, pesa: 1, aesa: 2, ranging: 3 };
++export const REF_RCS = 5;
++
++/**
++ * 没查到公开距离时，用六项估算（千米，对 5 平方米目标）。
++ * 平均功率的四次方根 × 天线直径 × 体制 × 散热 × 雷达罩；系数按有公开距离的雷达（APG-68、N001、APG-82、N011M 等）凑出来的。
++ */
++export function estimateKm(r: RadarData): number {
++  const d = r.antennaM.v ?? 0.6, peak = r.peakKW.v ?? 10;
++  const pulse = !r.doppler && r.scan !== 'aesa';
++  const avg = peak * (pulse ? 0.001 : r.scan === 'aesa' ? 0.2 : 0.25);
++  const mode = { mechanical: pulse ? 0.85 : 1, pesa: 1.7, aesa: 2.2, ranging: 0.1 }[r.scan];
++  const cooling = r.cooling === 'liquid' ? 1 : r.cooling === 'air' ? 0.93 : 0.96;
++  const radome = r.radome.includes('进气锥') ? 0.85 : r.radome.includes('隐身') ? 0.95 : 0.97;
++  return Math.min(400, 92 * d * Math.pow(Math.max(0.01, avg), 0.25) * mode * cooling * radome);
++}
++
++function build(h: AirHistory): Radar | null {
++  const r = h.radar;
++  if (!r) return null;
++  const scan = SCAN[r.scan], year = h.inService ?? h.firstFlight;
++  const est = r.detectKm.v === null;
++  const km5 = est ? estimateKm(r) : r.detectKm.v! * Math.pow(REF_RCS / (r.detectRcsM2 ?? REF_RCS), 0.25);
++  const halfAz = Math.min(90, (r.azimuthDeg.v ?? 120) / 2);
++  return {
++    name: r.name, scan, doppler: r.doppler, km5, est, halfAz, halfEl: Math.min(60, halfAz),
++    // 老的机械雷达一次只盯一个；八十年代起的多普勒雷达能边扫边跟；相控阵多得多
++    tracks: scan === 3 ? 0 : scan === 2 ? 12 : scan === 1 ? 8 : !r.doppler ? 1 : year < 1980 ? 1 : year < 1990 ? 2 : 4,
++    frame: scan === 2 ? 0.6 : scan === 1 ? 1.2 : r.doppler ? 2.4 : 3.2,
++    lockTime: scan === 2 ? 0.6 : scan === 1 ? 0.9 : r.doppler ? 1.4 : 2.4,
++    notch: scan === 2 ? 32 : scan === 1 ? 40 : 50,
++  };
++}
++
++/** 数据表里没有的飞机（虚构教练机、以后新加的）用这一部：普通的机械多普勒雷达。 */
++export const DEFAULT_RADAR: Radar = { name: 'Radar', scan: 0, doppler: true, km5: 80, halfAz: 60, halfEl: 60, tracks: 2, frame: 2.4, lockTime: 1.4, notch: 50, est: true };
++
++const cache = new Map<string, Radar | null>();
++/** 这个型号的雷达，没有就是 null。table 只给自检用（数据表空着也要能玩）。 */
++export function radarOf(id: string, table: Readonly<Record<string, AirHistory>> = HISTORY_BY_ID): Radar | null {
++  if (table !== HISTORY_BY_ID) return table[id] ? build(table[id]) : DEFAULT_RADAR;
++  let r = cache.get(id);
++  if (r === undefined) cache.set(id, (r = table[id] ? build(table[id]) : DEFAULT_RADAR));
++  return r;
++}
++
++// ---------------------------------------------------------------------------------------------- 距离
++/**
++ * 真实千米换成游戏里的米。half 是地图半边长（米）。
++ * 大图按计划：200 千米宽的图乘 1/2，更窄的按宽度再缩。10 千米的小图如果也这样缩，雷达只剩几千米，
++ * 还分不出年代，所以小图改用压缩曲线：25 千米的老雷达约 4.8 千米，120 千米约 8.4 千米，400 千米约 13 千米。
++ */
++export function gameRange(km: number, half: number): number {
++  if (!(km > 0)) return 0;
++  return Math.max(500 * km * Math.min(1, (half * 2) / 200000), 1500 * Math.pow(km, 0.36));
++}
++/** 红外弹用的换算：小图上再近一些，保持和雷达弹的差距。 */
++export function irRange(km: number, half: number): number {
++  if (!(km > 0)) return 0;
++  return Math.max(500 * km * Math.min(1, (half * 2) / 200000), 1500 * Math.pow(km, 0.27));
++}
++
++// ---------------------------------------------------------------------------------------------- 反射面积
++/** 弹舱状态。0 没有弹舱，1 关着，2 开着 */
++export type BayState = 0 | 1 | 2;
++/** 没有数据的飞机按 5 平方米算；def.stealth 是旧的隐身系数，换成差不多的面积 */
++export function rcsOf(id: string, bay: BayState, external: number, stealth = 0, table: Readonly<Record<string, AirHistory>> = HISTORY_BY_ID): number {
++  const h = table[id], clean = h?.rcs.clean.v ?? REF_RCS * Math.pow(1 - stealth, 4);
++  // 外面挂一件就按“带外挂”的数算；没有弹舱的飞机本来就挂在外面，每件加一点
++  let s = clean;
++  if (h?.rcs.external?.v) { if (external > 0) s = Math.max(s, h.rcs.external.v * (0.7 + 0.1 * Math.min(6, external))); }
++  else s += 0.12 * Math.min(8, external);
++  if (bay === 2) s = Math.max(s, h?.rcs.bayOpen?.v ?? clean * 3);
++  return s;
++}
++/** 反射面积对探测距离的影响：四次方根。再隐身也留两成，不会完全看不见。 */
++export const rcsFactor = (rcs: number) => Math.max(0.2, Math.pow(Math.max(1e-6, rcs) / REF_RCS, 0.25));
++
++/** 对这么大的目标，这部雷达在这张图上能看多远（米） */
++export const detectRange = (r: Radar, half: number, rcs = REF_RCS) => (r.scan === 3 ? 0 : gameRange(r.km5, half) * rcsFactor(rcs));
++
++// ---------------------------------------------------------------------------------------------- 看不看得见
++/** 目标背后有没有地面：从雷达往目标看过去，再往后延一段会撞地，就算有。 */
++export function groundBehind(dirY: number, targetAgl: number, half: number): boolean {
++  return dirY < 0 && targetAgl + dirY * (half > 20000 ? 15000 : 4000) < 0;
++}
++export type Unseen = 'range' | 'fov' | 'clutter' | 'notch' | null;
++/**
++ * 一部雷达现在扫不扫得到一个目标，不算地形遮挡。
++ * offNose 是目标偏离机头的角度（度）；closing 是目标自己沿视线朝雷达飞的速度（米每秒，绝对值）。
++ */
++export function scanTarget(r: Radar, half: number, o: { dist: number; azDeg: number; elDeg: number; rcs: number; ground: boolean; closing: number }): Unseen {
++  if (r.scan === 3 || o.dist > detectRange(r, half, o.rcs)) return 'range';
++  if (Math.abs(o.azDeg) > r.halfAz || Math.abs(o.elDeg) > r.halfEl) return 'fov';
++  if (o.ground) {
++    // 没有多普勒的往下看全是地面回波；有多普勒的能往下看，但横着飞的目标和地面分不开
++    if (!r.doppler) return 'clutter';
++    if (Math.abs(o.closing) < r.notch) return 'notch';
++  }
++  return null;
++}
++/** 会不会让对方的告警器响。有源相控阵功率分散、频率一直变，要近得多才听得出来。 */
++export const searchHeard = (r: Radar, dist: number, half: number) => dist < detectRange(r, half) * (r.scan === 2 ? 0.35 : 1.4);
++/** 这架飞机有没有雷达告警器。六十年代末以前的没有；数据表里没有的当作有。 */
++export const hasRwr = (id: string) => { const h = HISTORY_BY_ID[id]; return !h || (h.inService ?? h.firstFlight) >= 1967; };
+diff --git a/src/shared/radarWire.ts b/src/shared/radarWire.ts
+new file mode 100644
+index 0000000..07e9bd1
+--- /dev/null
++++ b/src/shared/radarWire.ts
+@@ -0,0 +1,122 @@
++// 雷达界面的数据接口。服务器把压缩过的数组放进快照的私有部分（snap.me），客户端用 decodeRadar 变成有名字的对象。
++// 雷达屏只读 RadarView，不要直接读 snap.me 里的数组。只有类型和纯函数，不依赖 three、DOM 或对局代码。
++//
++// 单位：距离米（游戏里的距离），角度度，时间秒，速度米每秒。
++// 方位：机头为 0，右正左负（-180 到 180）。俯仰：机头为 0，上正下负。都是相对机身的，飞机滚转时会跟着转。
++
++/** 扫描方式。0 机械，1 无源相控阵，2 有源相控阵，3 只能测距的瞄准雷达 */
++export type ScanKind = 0 | 1 | 2 | 3;
++/** 目标在雷达里的状态。1 看见，2 正在跟踪，3 已锁定 */
++export type ContactState = 1 | 2 | 3;
++/** 告警。1 被搜索，2 被锁定，3 导弹来袭 */
++export type WarnKind = 1 | 2 | 3;
++/** 自己发射的导弹。0 没有目标、边飞边找；1 需要照射，正在照；2 需要照射，但断了；3 自己追踪；4 丢失，不会再追 */
++export type OwnMissileState = 0 | 1 | 2 | 3 | 4;
++
++export interface RadarContact {
++  /** 实体编号，可以在 game.remotes 里查到机型和名字 */
++  id: number;
++  azDeg: number; elDeg: number; distM: number;
++  /** 接近速度，正数是在靠近 */
++  closingMs: number;
++  state: ContactState;
++  /** 距离上一次扫到多久了。大于 0 时目标是记忆位置，可以画淡一点 */
++  ageS: number;
++}
++export interface RadarWarning {
++  kind: WarnKind;
++  /** 1、2 是对方飞机或军舰的编号，3 是导弹编号 */
++  id: number;
++  azDeg: number;
++  /** 只有导弹来袭给距离，其余是 null（告警器只知道方向） */
++  distM: number | null;
++}
++export interface OwnMissile {
++  id: number; spec: string; state: OwnMissileState;
++  /** 目标实体编号，没有是 -1 */
++  target: number;
++  /** 离目标多远、大约多久到；没有目标是 null */
++  distM: number | null; etaS: number | null;
++  /** 还要照射多久才能自己追踪。半主动弹要一直照到命中，等于 etaS；不需要照射是 0 */
++  supportS: number;
++}
++export interface RadarView {
++  /** false：这架飞机没有机载雷达。这时 contacts 是空的，告警和自己的导弹照常给 */
++  fitted: boolean;
++  name: string;
++  scan: ScanKind;
++  /** 有没有脉冲多普勒（能不能往下看） */
++  doppler: boolean;
++  /** 对 5 平方米目标的探测距离，画距离圈用这个 */
++  rangeM: number;
++  /** 从机头往左、右各能扫多少度，最大 90；往上、下各多少度 */
++  halfAzDeg: number; halfElDeg: number;
++  /** 最多同时跟踪几个 */
++  tracks: number;
++  /** 波束现在的方位，和扫完一遍要几秒。相控阵没有明显的扫描线，也给数，画不画由界面决定 */
++  sweepDeg: number; framePeriodS: number;
++  contacts: RadarContact[];
++  /** 已锁定或正在锁定的目标，没有是 -1；锁定进度 0 到 1 */
++  lockId: number; lockProgress: number;
++  warnings: RadarWarning[];
++  missiles: OwnMissile[];
++  /** 自己的弹舱：0 没有弹舱，1 关着，2 开着 */
++  bay: 0 | 1 | 2;
++  /** 自己现在的正面雷达反射面积，平方米 */
++  rcsM2: number;
++  /** 选中的空空导弹；没选中是 null */
++  weapon: {
++    spec: string; maxM: number; minM: number;
++    /** 锁定的目标在不在射程里；没有目标是 null */
++    inRange: boolean | null;
++    /** 高超声速导弹：现在发射能不能点着火；没有这个限制的弹一直是 true */
++    ignites: boolean;
++    /** 需要的发射马赫数；没有限制是 0 */
++    igniteMach: number;
++  } | null;
++}
++
++/** 快照里的样子：snap.me.rdr。字段都可选，旧服务器没有这一项时 decodeRadar 返回 null。 */
++export interface RadarWire {
++  /** 雷达本身：[名字, 扫描方式, 多普勒 0/1, 距离, 方位半角, 俯仰半角, 跟踪数, 波束方位, 扫一遍的时间]。没有雷达是 0 */
++  r?: 0 | [string, number, number, number, number, number, number, number, number];
++  /** 目标：[编号, 方位, 俯仰, 距离, 接近速度, 状态, 多久没扫到] */
++  c?: [number, number, number, number, number, number, number][];
++  /** 告警：[种类, 编号, 方位, 距离或 -1] */
++  w?: [number, number, number, number][];
++  /** 自己的导弹：[编号, 弹种, 状态, 目标, 距离或 -1, 几秒到或 -1, 还要照几秒] */
++  m?: [number, string, number, number, number, number, number][];
++  /** 弹舱状态、反射面积 */
++  b?: number; s?: number;
++  /** 选中的导弹：[弹种, 最大射程, 最小射程, 在不在射程里 1/0/-1, 能不能点火 1/0, 需要的马赫数] */
++  a?: [string, number, number, number, number, number];
++}
++
++/** me 是 game.me（也就是快照的私有部分）。旧数据、还没出生、不是飞机时返回 null。 */
++export function decodeRadar(me: any): RadarView | null {
++  const w = me?.rdr as RadarWire | undefined;
++  if (!w || typeof w !== 'object') return null;
++  const r = Array.isArray(w.r) ? w.r : null, nn = (v: number) => (v < 0 ? null : v);
++  return {
++    fitted: !!r, name: r?.[0] ?? '', scan: (r?.[1] ?? 3) as ScanKind, doppler: !!r?.[2], rangeM: r?.[3] ?? 0,
++    halfAzDeg: r?.[4] ?? 0, halfElDeg: r?.[5] ?? 0, tracks: r?.[6] ?? 0, sweepDeg: r?.[7] ?? 0, framePeriodS: r?.[8] ?? 0,
++    contacts: (w.c ?? []).map(([id, azDeg, elDeg, distM, closingMs, state, ageS]) => ({ id, azDeg, elDeg, distM, closingMs, state: state as ContactState, ageS })),
++    lockId: Array.isArray(me.lk) ? me.lk[0] : -1, lockProgress: Array.isArray(me.lk) ? me.lk[1] : 0,
++    warnings: (w.w ?? []).map(([kind, id, azDeg, d]) => ({ kind: kind as WarnKind, id, azDeg, distM: nn(d) })),
++    missiles: (w.m ?? []).map(([id, spec, state, target, d, eta, supportS]) => ({ id, spec, state: state as OwnMissileState, target, distM: nn(d), etaS: nn(eta), supportS })),
++    bay: (w.b ?? 0) as 0 | 1 | 2, rcsM2: w.s ?? 0,
++    weapon: w.a ? { spec: w.a[0], maxM: w.a[1], minM: w.a[2], inRange: w.a[3] < 0 ? null : !!w.a[3], ignites: !!w.a[4], igniteMach: w.a[5] } : null,
++  };
++}
++
++/** 做界面时用的假数据，不联机也能画。 */
++export const SAMPLE_ME = {
++  lk: [12, 1],
++  rdr: {
++    r: ['AN/APG-68(V)9', 0, 1, 7900, 60, 30, 2, -23.5, 2.4],
++    c: [[12, 8.2, -2.1, 5210, 412, 3, 0], [15, -31, 4.4, 7030, 180, 2, 0.4], [18, 44.6, 1, 6400, -35, 1, 1.9]],
++    w: [[1, 15, -31, -1], [2, 21, 118.4, -1], [3, 340, 96, 2140]],
++    m: [[338, 'aim120', 1, 12, 3300, 4.6, 1.9], [335, 'aim9m', 3, 18, 900, 1.6, 0], [331, 'aim120', 2, 15, 4100, 6.2, 3.4], [329, 'aim120', 4, -1, -1, -1, 0]],
++    b: 0, s: 3.4, a: ['aim120', 8000, 700, 1, 1, 0],
++  } as RadarWire,
++};
+diff --git a/src/shared/vehicles.ts b/src/shared/vehicles.ts
+index 3df3bd3..b7972d3 100644
+--- a/src/shared/vehicles.ts
++++ b/src/shared/vehicles.ts
+@@ -89,7 +89,7 @@ const G_GSH23 = (): Slot => ({ kind: 'gun', name: 'GSh-23 23mm', shell: sh('23mm
+ const G_DEFA554 = (): Slot => ({ kind: 'gun', name: 'DEFA 554 30mm', shell: sh('30mmD', '30mm HE', 'HEI', 960, 18, 15, 2.5, 0.0012, 0xffc36a), rof: 30, ammo: 250, spread: 0.0045 });
+ 
+ // Air-launched missiles and bombs come from the central catalogue (missiles.ts)
+-const { AIM9X, AIM9M, IRIST, R74, R73, PL10, MICAIR, MAGIC, AIM120, METEOR, R77, R77M, PL15, MICAEM, AIM54, R37, AIM7 } = AAM;
++const { AIM9X, AIM9M, AIM9L, IRIST, R74, R73, PL10, MICAIR, MAGIC, AIM120, METEOR, R77, R77M, PL15, MICAEM, AIM54, R37, AIM7 } = AAM;
+ 
+ // anti-ship missiles: three times the old load, rippled all in one pull; AGMs: twice the load (max 6), two per pull
+ /** An aircraft store slot for n stores on the airframe (game rounds: anti-ship x3 in one ripple, AGMs x2 up to 6). */
+@@ -231,7 +231,7 @@ export const AIRCRAFT: VehicleDef[] = [
+     shape: { kind: 'f18' }, camo: 'navy' }),
+   jet({ id: 'f14d', name: 'F-14D Tomcat', nation: 'usa', role: 'Fleet interceptor', desc: 'Variable-sweep wings and the long-range Phoenix missile.', hp: 300, len: 19.1, span: 19.5,
+     maxSpeed: 255, abSpeed: 330, accel: 23, stall: 46, pitchRate: 0.5, rollRate: 2.8, yawRate: 0.28, radar: 12000, flares: 30,
+-    loadouts: [{ name: 'Fleet defence', weapons: [G_M61(675), air(2, AIM9X), air(2, AIM7), air(4, AIM54)] }, { name: 'Bombcat', weapons: [G_M61(675), air(2, AIM9X), air(2, AIM54), bombs(4, GBU12)] }],
++    loadouts: [{ name: 'Fleet defence', weapons: [G_M61(675), air(2, AIM9M), air(2, AIM7), air(4, AIM54)] }, { name: 'Bombcat', weapons: [G_M61(675), air(2, AIM9M), air(2, AIM54), bombs(4, GBU12)] }],
+     shape: { kind: 'f14' }, camo: 'tomcatGrey' }),
+   jet({ id: 'typhoon', name: 'Eurofighter Typhoon', nation: 'europe', role: 'Agile air superiority', desc: 'Canard delta with outstanding climb and supersonic agility.', hp: 250, len: 15.96, span: 10.95,
+     maxSpeed: 265, abSpeed: 330, accel: 29, stall: 55, pitchRate: 0.63, rollRate: 3.9, yawRate: 0.3, radar: 9500, flares: 32,
+@@ -279,7 +279,7 @@ export const AIRCRAFT: VehicleDef[] = [
+     shape: { kind: 'su34' }, camo: 'flanker' }),
+   jet({ id: 'f4e', name: 'F-4E Phantom II', nation: 'usa', role: 'Cold War multirole', desc: 'Big, fast and loud: strong straight-line speed and a heavy load, but bleeds energy in turns.', hp: 290, len: 19.2, span: 11.7,
+     maxSpeed: 250, abSpeed: 325, accel: 23, stall: 60, pitchRate: 0.45, rollRate: 2.7, yawRate: 0.26, radar: 7000, flares: 24,
+-    loadouts: [{ name: 'Air superiority', weapons: [G_M61(640), air(4, AIM9M), air(4, AIM7)] }, { name: 'Strike', weapons: [G_M61(640), air(2, AIM9M), air(2, AIM7), air(2, AGM('agm65d', 'AGM-65D', 300, 450)), bombs(4, GBU12)] }],
++    loadouts: [{ name: 'Air superiority', weapons: [G_M61(640), air(4, AIM9L), air(4, AIM7)] }, { name: 'Strike', weapons: [G_M61(640), air(2, AIM9L), air(2, AIM7), air(2, AGM('agm65d', 'AGM-65D', 300, 450)), bombs(4, GBU12)] }],
+     shape: { kind: 'f4e' }, camo: 'phantom' }),
+ ];
+ 

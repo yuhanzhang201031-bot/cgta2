@@ -1,0 +1,29 @@
+
+Pacific Island [combined] sim 180s in 8648ms (avg 1.20ms, worst 147.1ms) NaN=0 tickets=968,956 state=playing
+ events {"spawn":28,"msg":1,"msl":55,"shot":328,"flare":52,"laserkill":21,"boom":65,"imp":313,"overheat":1,"hit":38,"kill":10,"gone":9,"cap":2}
+ kills by cause {"ESSM-style SAM":1,"laser":6,"RAM Block 2-style":2,"destroyed":1}
+ hit results {"hit":38}
+ alive {"laser/site":2,"laser":2,"tank":5,"battleship":2,"jet":5,"atgm":1,"jet/drone":1} caps A:1 B:0 C:-1 D:-1
+ top [AI] Viper(j10c) k2 d0 | [AI] Saber(f15ex) k1 d0 | [AI] Bishop(h39) k0 d0 | [AI] Hammer(type90) k0 d0 | [AI] Kodiak(type99a) k0 d0
+
+Desert Frontier [combined] sim 180s in 5732ms (avg 0.80ms, worst 126.3ms) NaN=0 tickets=976,953 state=playing
+ events {"spawn":27,"msg":1,"msl":48,"flare":20,"hit":37,"boom":56,"kill":8,"laserkill":11,"gone":7,"shot":203,"imp":168,"ciwskill":4,"rep":1,"cap":2}
+ kills by cause {"laser":2,"ESSM-style SAM":4,"R-77-1":1,"P-700 Granit":1}
+ hit results {"hit":10,"pen":8,"ricochet":7,"nopen":12}
+ alive {"laser/site":2,"tank":9,"cruiser":1,"battleship":1,"jet":2,"atgm":2,"jet/drone":2} caps A:-1 B:1 C:0 D:-1
+ top [AI] Raven(kirov) k1 d0 | [AI] Viper(vanguard) k1 d0 | [AI] Hammer(su35) k1 d0 | [AI] Mako(type90) k0 d0 | [AI] Bishop(type96b) k0 d0
+
+Alpine Coast [combined] sim 180s in 4009ms (avg 0.56ms, worst 125.5ms) NaN=0 tickets=980,934 state=playing
+ events {"spawn":27,"msg":1,"msl":46,"flare":16,"hit":14,"boom":51,"kill":9,"laserkill":9,"gone":7,"shot":174,"imp":165,"cap":2,"ciwskill":2}
+ kills by cause {"ESSM-style SAM":7,"laser":2}
+ hit results {"hit":14}
+ alive {"laser/site":2,"cruiser":2,"laser":1,"tank":6,"battleship":1,"atgm":5,"jet/drone":1} caps A:-1 B:0 C:1 D:-1 E:-1
+ top [AI] Talon(kirov) k3 d0 | [AI] Kodiak(kirov) k0 d0 | [AI] Raven(wheeled_atgm) k0 d0 | [AI] Saber(wheeled_atgm) k0 d0 | [AI] Lynx(leclerc) k0 d0
+
+Coastal Metropolis [combined] sim 180s in 5956ms (avg 0.83ms, worst 99.3ms) NaN=0 tickets=974,867 state=playing
+ events {"spawn":36,"msg":1,"msl":76,"flare":107,"hit":32,"boom":92,"laserkill":10,"kill":17,"overheat":4,"gone":16,"shot":82,"imp":75,"smoke":2,"cap":2,"nolock":1,"ciwskill":4}
+ kills by cause {"fire":1,"ESSM-style SAM":1,"GBU-31 JDAM":1,"RAM Block 2-style":2,"laser":5,"R-77M":1,"Aster 30":3,"AIM-9X":1,"9M133 Kornet":1,"destroyed":1}
+ hit results {"hit":23,"pen":6,"nopen":3}
+ alive {"laser/site":2,"laser":1,"atgm":1,"destroyer":1,"tank":9,"jet":3,"jet/drone":2} caps A:1 B:-1 C:0 D:-1 E:-1
+ top [AI] Hammer(type45) k4 d0 | [AI] Viper(m1a2) k3 d0 | [AI] Kodiak(m1a2) k1 d0 | [AI] Lynx(type90) k1 d3 | [AI] Talon(bmp2m) k1 d0
+exit 0

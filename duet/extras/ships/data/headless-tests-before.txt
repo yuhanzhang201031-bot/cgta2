@@ -1,0 +1,15 @@
+navaltest exit 0
+newships exit 0
+gunnerytest exit 0
+superhit exit 1
+horizon-front-art-check exit 1
+survey-deck-check exit 1
+fremm-stern-margin-check exit 0
+type055-stern-finish-check exit 0
+workboats-track-check exit 1
+v138-workboat-entry-check exit 1
+penetrationtest exit 0
+collisiontest exit 0
+simtest exit 0
+workboat-wake-check exit 1
+carrier-art-check exit 1

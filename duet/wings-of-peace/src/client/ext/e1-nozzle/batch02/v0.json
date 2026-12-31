@@ -1,0 +1,13 @@
+{
+  "ext/newjets/buildJet.js": "2655b0c1978664b77e4a83e79f2f8c73c29f1807e7d29089d8e42fd70bac2245",
+  "ext/newjets/contours.js": "56633c49143732eac7635fd91430614336dd7bfea56714edb5ee236934810cc0",
+  "ext/newjets/gear11.js": "d4a4b7cc05e03f3563302e881e924dc60222992482f814af39185f8b4057728d",
+  "ext/newjets/finish.js": "c20778e8e46a1434da195bb10b6b52ffea598f6ae726afd11be6fe778181ffc4",
+  "ext/newjets/panel10.js": "159ce54fd802a97fac75f9d8542be0a141f284aba77e9914569da84c415a6a9b",
+  "ext/newjets/bay12.js": "9d431d67cf2ab135e20d326b204e6aa914d1ed258dcddcf7233e9e3248e8a145",
+  "ext/newjets/specs.js": "cf2ced45f6c60d04c2165c2fb40452b50f0febd6d603d12cc7bfa89f274ca891",
+  "ext/newjets/world.js": "19ff2a5600b81fe85f2488f12e3b45237ff83ad400dbc7d466c46c07bc566675",
+  "ext/newjets/studies.js": "b44512b5d2ef720f780c0f0ac2a8a82ab8ad660a0ea23390b4710c7ef259dd35",
+  "render/models_air.ts": "ea53e27f42c6427f5f2fde09f89aae7f226280d7a6452e8b7f1b49b129eccf4f",
+  "render/rotorPaint.ts": "85375dd940fca69332a323a72308b4c4b0a03d15c6aa9573e5716e45d9acde84"
+}

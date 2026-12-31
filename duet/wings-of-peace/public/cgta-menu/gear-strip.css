@@ -1,0 +1,110 @@
+/* CGTA / hosting 174. Existing air buttons only. No wrapper or synthetic input. */
+@supports (width:calc(1px * sign(1px))) {
+@media (orientation:landscape) and (min-width:720px) and (min-height:360px),
+       (orientation:portrait) and (min-width:340px) and (max-width:540px) and (min-height:800px),
+       (orientation:portrait) and (min-width:340px) and (max-width:380px) and (min-height:740px),
+       (orientation:portrait) and (min-width:381px) and (max-width:420px) and (min-height:780px) {
+  body.touch:not(.flight-practice-open) #app:not(:has(> #hud > .h-wbar > :nth-child(9)))
+  > #touch[data-kind="air"]:not(:has(.b-spd[hidden])):has(.tbtn.b-spd.b-spd0):has(.tbtn.b-spd.b-spd1):has(.tbtn.b-spd.b-spd2):has(.tbtn.b-spd.b-spd3) {
+    & .tbtn.b-spd:is(.b-spd0,.b-spd1,.b-spd2,.b-spd3) {
+      --g-left:max(12px,calc(env(safe-area-inset-left,0px) + 6px));
+      --g-base:calc(min(65.12vw,292px) + max(9px,env(safe-area-inset-bottom,0px)) + 110px);
+      --g-step:44px;
+      --g-width:68px;
+      --g-pair:0;
+      --g-second:0;
+      left:calc(var(--g-left) + var(--g-pair)*var(--g-second)*var(--g-width));
+      top:auto;
+      right:auto;
+      bottom:calc(var(--g-base) + (var(--g-order) - 2*var(--g-pair)*var(--g-second))*var(--g-step));
+      box-sizing:border-box;
+      width:var(--g-width);
+      height:var(--g-step);
+      padding:2px 4px 2px 19px;
+      color:#e0eff4;
+      background:linear-gradient(90deg,#091421ed 16px,#203545ed 16px,#122331eb);
+      border:1px solid #98bbcc8a;
+      border-block-color:#7892a131;
+      border-radius:0;
+      box-shadow:inset 0 1px #d8f5ff15,0 2px 5px #0003;
+      font-size:12px;
+      font-weight:650;
+      line-height:1.16;
+      font-variant-numeric:tabular-nums;
+      text-shadow:0 1px 2px #020a12;
+      overflow-wrap:anywhere;
+      white-space:normal;
+      &.b-spd0 {--g-order:0;border-radius:0 0 calc(11px * (1 - var(--g-pair))) 11px;border-bottom-color:#a7cbdb8c}
+      &.b-spd1 {--g-order:1;border-top-left-radius:calc(11px*var(--g-pair))}
+      &.b-spd2 {--g-order:2;--g-second:1;border-bottom-right-radius:calc(11px*var(--g-pair))}
+      &.b-spd3 {--g-order:3;--g-second:1;border-radius:calc(11px * (1 - var(--g-pair))) 11px 0 0;border-top-color:#a7cbdbad}
+      &::before, &::after {
+        content:"";
+        position:absolute;
+        pointer-events:none;
+      }
+      &::before {
+        left:6px;
+        top:0;
+        bottom:0;
+        width:3px;
+        background:#030b10;
+        box-shadow:1px 0 #7192a67a;
+      }
+      &.b-spd0::before {bottom:10px}
+      &.b-spd3::before {top:10px}
+      &.b-spd1::before {top:calc(10px * var(--g-pair))}
+      &.b-spd2::before {bottom:calc(10px * var(--g-pair))}
+      &::after {
+        left:4px;
+        top:calc(50% - 1px);
+        width:8px;
+        height:2px;
+        border-radius:2px;
+        background:#8daab9;
+      }
+      &.sel {
+        color:#251b0e;
+        border-color:#ffe9b2;
+        background:linear-gradient(90deg,#17212b 16px,transparent 16px),linear-gradient(#ffdfa2,#edac5d);
+        box-shadow:inset 0 2px #fff4, inset 0 -3px #552e0b32;
+        text-shadow:none;
+      }
+      &.sel::after {
+        top:calc(50% - 9px);
+        left:1px;
+        width:13px;
+        height:18px;
+        border-radius:4px;
+        background:repeating-linear-gradient(#ffd28b 0 2px,#c78940 2px 4px);
+        box-shadow:0 0 0 1px #2a1906,0 2px 4px #0007;
+      }
+      &:is(:active,.on) {box-shadow:inset 0 0 0 2px #effcff,inset 0 0 16px #75e7fb55}
+      &:focus-visible {outline:3px solid #abf0ff;outline-offset:-4px}
+      @media (forced-colors:active) {
+        &.sel {outline:3px double Highlight;outline-offset:-4px}
+        &:focus-visible {outline:3px solid ButtonText;outline-offset:-4px}
+      }
+      @media (orientation:landscape) {
+        /* Use the space above the right arrow or, on short displays,
+           the adjacent column above the bottom shortcuts. */
+        --g-above:calc(max(56px,60px * var(--ts,1)) + 72px * var(--ts,1) + 4px);
+        --g-near:max(184px,calc(160px * var(--ts,1) + 4px));
+        --g-far:max(var(--g-near),calc(238px * var(--ts,1) + 6px));
+        /* If the next column is too close to the centre, use two short
+           strips in the same bank. Keep four independent native buttons. */
+        --g-short:max(0,sign(var(--g-above) + 252px - 100vh));
+        --g-pair:calc(var(--g-short) * max(0,sign(var(--g-far) + 124px - 50vw)));
+        --g-next:calc(var(--g-short) - var(--g-pair));
+        --g-width:calc(68px - var(--g-pair) * clamp(4px,calc((var(--g-near) + 184px - 50vw) / 2),20px));
+        --g-left:calc(var(--g-near) + var(--g-next) * (var(--g-far) - var(--g-near)));
+        --g-base:calc(var(--g-above) + var(--g-next) * (106px - var(--g-above)));
+      }
+      @media (orientation:landscape) and (min-height:640px) {
+        --g-left:max(12px,calc(env(safe-area-inset-left,0px) + 6px));
+        --g-base:calc(182px * var(--ts,1) + 6px);
+      }
+    }
+  }
+}
+}

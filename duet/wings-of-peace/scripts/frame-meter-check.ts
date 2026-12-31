@@ -1,0 +1,11 @@
+import {strict as A} from 'node:assert';
+import {FrameMeter} from '../src/client/frameMeter';
+const m=new FrameMeter();
+let result;
+for(let i=0;i<100;i++)result=m.collect(1/60)??result;
+A.equal(result?.fps,60);A.equal(result?.p95,17);
+A.equal(m.collect(.31),null);
+for(let i=0;i<70;i++)result=m.collect(.025)??result;
+A.equal(result?.fps,40);A.equal(result?.p95,25);
+A.equal(m.collect(NaN),null);
+console.log('Frame meter: 60/40 fps, p95, pause reset.');

@@ -1,0 +1,6 @@
+{
+  "project_id": "<your-hosting-project-id>",
+  "static": {
+    "directory": "dist/client"
+  }
+}

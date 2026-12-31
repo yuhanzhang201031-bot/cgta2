@@ -1,0 +1,26 @@
+--- a/src/client/ext/newjets/buildJet.js
++++ b/src/client/ext/newjets/buildJet.js
+@@ -23,4 +23,5 @@
+ import {tyre11, wells11} from './gear11.js';
+ import * as THREE from 'three';
++import { coatHistory } from '../e8-other-history/index.js';
+ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+ 
+@@ -492,5 +493,5 @@
+     const fo = spec.facet ? { stationsOnly: true, linear: true, angle0: 0 }
+       : ['he162a2','e2839','e2839late'].includes(spec.id)&&!near ? { stationsOnly:true } : {};
+-    B.add('paint', loft(spec.body, Lb, zN, q.fus[0], q.fus[1], { ...fo, openNose: !!spec.noseIntake, openTail: !!spec.openTail }), undefined, true);
++    const shell = B.add('paint', loft(spec.body, Lb, zN, q.fus[0], q.fus[1], { ...fo, openNose: !!spec.noseIntake, openTail: !!spec.openTail }), undefined, true);
+     if(spec.id==='f106a')bay12(grp,B,tools);
+     if(spec.id==='canberrab2')canberra12(grp,B,tools);
+@@ -892,4 +893,10 @@
+       }
+     }
++    if (coatHistory(spec, shell, grp, tools, q.fus[0])) {
++      const layer = B.map.get('paint');
++      const i = layer.indexOf(shell);
++      if (i >= 0) layer.splice(i, 1);
++      if (!layer.length) B.map.delete('paint');
++    }
+     B.build(grp);
+     if(spec.parkedWell&&spec.recess){

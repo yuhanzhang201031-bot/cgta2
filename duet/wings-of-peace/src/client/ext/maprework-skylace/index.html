@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="data:,"><title>潮栖港 · 天绡海独立美术样板</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#10212b;color:#fff;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;gap:18px;pointer-events:none}
+header{top:0;padding:24px 32px 60px;background:linear-gradient(#091c2c80,transparent);text-shadow:0 1px 6px #06213370}
+footer{bottom:0;padding:50px 32px 26px;background:linear-gradient(transparent,#06172c9c);justify-content:space-between}
+nav,.tools{display:flex;align-items:center;gap:3px;pointer-events:auto;background:#0d2734db;border:1px solid #ffffff30;border-radius:5px;padding:4px}
+button,select{background:transparent;color:inherit;border:none;font:inherit;font-size:14px;border-radius:3px;padding:9px 14px;cursor:pointer}
+select option{background:#153343}button.active{color:#082831;background:#f3e5c9}button:hover,select:hover{background:#d5ecea33}button.active:hover{background:#ffedd1}
+h1{font-family:"Noto Serif CJK SC",serif;margin:0 0 5px;font-size:30px;letter-spacing:5px;line-height:1.3}
+small{font-size:11px;letter-spacing:2px}#state{margin-left:auto;text-align:right;font-size:13px;line-height:1.9;letter-spacing:1px}
+#wait{position:absolute;inset:0;display:grid;place-content:center;background:#112c38;letter-spacing:3px}body.ready #wait,.clean footer,.clean header{display:none}
+@media(max-width:1090px){footer{flex-direction:column;gap:6px;padding:8px 5px 14px}button,select{font-size:11px;padding:6px 5px}nav{max-width:100%;flex-wrap:wrap;justify-content:center}header{padding:16px 12px 36px}h1{font-size:22px}small{font-size:9px}#state{font-size:11px}}
+</style></head>
+<body><canvas id="view"></canvas><header><div><h1>潮栖港</h1><small>天绡海　/　虚构海岸片区</small></div><div id="state"></div></header>
+<footer>
+<nav id="places" aria-label="观察机位"></nav>
+<div class="tools">
+<button id="compare">原型对照</button>
+<select id="quality" aria-label="细节档位"><option value="-1">自动细节</option><option value="0">近景</option><option value="1">中景</option><option value="2">远景</option></select>
+<button id="motion">播放潮汐</button><button id="hide" title="点击画面或按 H 恢复">净画面</button>
+</div></footer><div id="wait">潮栖港　·　载入岩层与海面</div>
+<script src="three.js"></script><script src="baseline.js"></script><script src="assets/media.js"></script>
+<script src="island.js"></script><script src="water.js"></script><script src="harbour.js"></script><script src="grove.js"></script><script src="viewer.js"></script></body></html>

@@ -1,0 +1,18 @@
+type055 yj18           -> burke    launched  72  intercepted  23  hits  49  through  68%
+burke rgm84            -> type055  launched  48  intercepted  15  hits  33  through  69%
+kirov p700             -> type45   launched 120  intercepted  14  hits 106  through  88%
+type055 yj18           -> atago    launched  72  intercepted  45  hits  25  through  35%
+burke rgm84            -> kirov    launched  48  intercepted  36  hits  12  through  25%
+atago ssm1b            -> fremm    launched  48  intercepted  12  hits  36  through  75%
+j16 yj83k              -> burke    launched  18  intercepted   8  hits  10  through  56%
+fa18e agm84            -> type055  launched  18  intercepted  11  hits   7  through  39%
+rafale exocet          -> atago    launched  18  intercepted  11  hits   7  through  39%
+gripen rbs15           -> type45   launched  18  intercepted  13  hits   5  through  28%
+su34 kh35              -> kirov    launched  18  intercepted  16  hits   2  through  11%
+single missiles 0/18 = 0% through
+overall 292/498 = 59%
+FAIL every attacker gets a reliable share through
+PASS defence still intercepts a real share
+PASS a lone missile is usually stopped
+
+1 check(s) failed

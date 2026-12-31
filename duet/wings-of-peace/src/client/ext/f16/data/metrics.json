@@ -1,0 +1,98 @@
+{
+  "nyp-near": {
+    "triangles": 14615,
+    "vertices": 8417,
+    "bytes": 393456,
+    "sha256": "b890d98f8a4d56e4dbf23c141cd44d625c31a138fc1b66fd6213b2605fe21c17"
+  },
+  "nyp-far": {
+    "triangles": 3136,
+    "vertices": 1919,
+    "bytes": 116596,
+    "sha256": "6213b53acc285449ae17b795844ee396588fd254c387d0226d9f6d8388b84020"
+  },
+  "dox-near": {
+    "triangles": 23026,
+    "vertices": 17914,
+    "bytes": 740948,
+    "sha256": "622746b7ce6aa0d84e2c5ef61e63832ca7434ad19f4708ca6b277ca4e0585149"
+  },
+  "dox-far": {
+    "triangles": 6564,
+    "vertices": 4300,
+    "bytes": 206528,
+    "sha256": "dec2170e885cb44acba6dfdd5f208cedeb36f7f35ed3de8abcd3d2aaef90bfc7"
+  },
+  "hp42-near": {
+    "triangles": 50780,
+    "vertices": 27604,
+    "bytes": 1220228,
+    "sha256": "d5c0390b4b1c7f857f56241298e710671955cf43db46aa0a4f87ef11921e1780"
+  },
+  "hp42-far": {
+    "triangles": 4654,
+    "vertices": 2672,
+    "bytes": 145624,
+    "sha256": "f11af4667cec3d75e4797ea744bdd3528a54b554d39cbaf72e1cccbdc5332a01"
+  },
+  "mc72-near": {
+    "triangles": 11004,
+    "vertices": 6391,
+    "bytes": 290680,
+    "sha256": "f7b55b2efb4180a5263c171681bc4266ddb83eaf1a4699f5bb8de71467d9d957"
+  },
+  "mc72-far": {
+    "triangles": 4444,
+    "vertices": 2568,
+    "bytes": 128996,
+    "sha256": "b42792b3df163bdebbbfdd367d8b006c01b514edcb4a2936cdd605248c318f93"
+  },
+  "geebee-near": {
+    "triangles": 16838,
+    "vertices": 9275,
+    "bytes": 427436,
+    "sha256": "bb2b69dad42fb687778aa185cf112a514c4ead2723a7d664c9fb5d2238e1c203"
+  },
+  "geebee-far": {
+    "triangles": 4435,
+    "vertices": 2582,
+    "bytes": 138848,
+    "sha256": "2d55b7a672dd70808c7fdf230cd6e4fa8d8383da8aa04657af61e50acf157ec4"
+  },
+  "beech17-near": {
+    "triangles": 35389,
+    "vertices": 19488,
+    "bytes": 859064,
+    "sha256": "3f16bece3aabed85ba660244bf15691bd2f21f8760efbb2476958833adb7a61c"
+  },
+  "beech17-far": {
+    "triangles": 6131,
+    "vertices": 3611,
+    "bytes": 175468,
+    "sha256": "9951f77d3085608c98c02e3f561b254f7f7930d1cdc86faddc3d896442b8fda4"
+  },
+  "dh88-near": {
+    "triangles": 19709,
+    "vertices": 11303,
+    "bytes": 512908,
+    "sha256": "6de6feb528a07715a44acbade62da0538c6457e3150a30f409f2e4d0848a8bae"
+  },
+  "dh88-far": {
+    "triangles": 3189,
+    "vertices": 1880,
+    "bytes": 112244,
+    "sha256": "5d422ff8e3c796999bfc3cd968471f3707694caa3463426743266b69bb832826"
+  },
+  "electra-near": {
+    "triangles": 61120,
+    "vertices": 33445,
+    "bytes": 1465388,
+    "sha256": "3d8edd6690a04da280f950a9d517b5734bdf2403d87b821d6d02c91599208166"
+  },
+  "electra-far": {
+    "triangles": 6722,
+    "vertices": 3835,
+    "bytes": 191444,
+    "sha256": "319c9a3667893ddc734b429036aaacb94b4428632b636e5b34d50e611b10f01d"
+  }
+}

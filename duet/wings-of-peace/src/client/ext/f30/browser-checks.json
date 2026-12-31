@@ -1,0 +1,290 @@
+{
+  "entry": "preview.html",
+  "ui": {
+    "version": "138.0.7204.0",
+    "nearFar": [
+      [
+        {
+          "id": "01 / 06　f30-tin-egret",
+          "stats": "近景 · 45,384 三角面",
+          "pixels": 549484,
+          "overflow": false
+        },
+        {
+          "id": "01 / 06　f30-tin-egret",
+          "stats": "远景 · 2,668 三角面",
+          "pixels": 552218,
+          "overflow": false
+        }
+      ],
+      [
+        {
+          "id": "02 / 06　f30-ochre-badger",
+          "stats": "近景 · 43,442 三角面",
+          "pixels": 517816,
+          "overflow": false
+        },
+        {
+          "id": "02 / 06　f30-ochre-badger",
+          "stats": "远景 · 3,080 三角面",
+          "pixels": 512121,
+          "overflow": false
+        }
+      ],
+      [
+        {
+          "id": "03 / 06　f30-jade-sturgeon",
+          "stats": "近景 · 21,044 三角面",
+          "pixels": 506495,
+          "overflow": false
+        },
+        {
+          "id": "03 / 06　f30-jade-sturgeon",
+          "stats": "远景 · 2,068 三角面",
+          "pixels": 507545,
+          "overflow": false
+        }
+      ],
+      [
+        {
+          "id": "04 / 06　f30-maple-gale",
+          "stats": "近景 · 28,328 三角面",
+          "pixels": 420662,
+          "overflow": false
+        },
+        {
+          "id": "04 / 06　f30-maple-gale",
+          "stats": "远景 · 2,352 三角面",
+          "pixels": 421097,
+          "overflow": false
+        }
+      ],
+      [
+        {
+          "id": "05 / 06　f30-dune-swift",
+          "stats": "近景 · 37,888 三角面",
+          "pixels": 398751,
+          "overflow": false
+        },
+        {
+          "id": "05 / 06　f30-dune-swift",
+          "stats": "远景 · 2,192 三角面",
+          "pixels": 398534,
+          "overflow": false
+        }
+      ],
+      [
+        {
+          "id": "06 / 06　f30-dusk-whale",
+          "stats": "近景 · 35,036 三角面",
+          "pixels": 542611,
+          "overflow": false
+        },
+        {
+          "id": "06 / 06　f30-dusk-whale",
+          "stats": "远景 · 2,260 三角面",
+          "pixels": 543619,
+          "overflow": false
+        }
+      ]
+    ],
+    "errors": []
+  },
+  "webgl": {
+    "revision": "186",
+    "result": [
+      {
+        "id": "f30-tin-egret",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 101433,
+            "calls": 3,
+            "triangles": 45384
+          },
+          {
+            "pixels": 102765,
+            "calls": 3,
+            "triangles": 45384
+          }
+        ]
+      },
+      {
+        "id": "f30-tin-egret",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 100037,
+            "calls": 3,
+            "triangles": 2668
+          },
+          {
+            "pixels": 101132,
+            "calls": 3,
+            "triangles": 2668
+          }
+        ]
+      },
+      {
+        "id": "f30-ochre-badger",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 117097,
+            "calls": 3,
+            "triangles": 43442
+          },
+          {
+            "pixels": 117923,
+            "calls": 3,
+            "triangles": 43442
+          }
+        ]
+      },
+      {
+        "id": "f30-ochre-badger",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 115826,
+            "calls": 3,
+            "triangles": 3080
+          },
+          {
+            "pixels": 116391,
+            "calls": 3,
+            "triangles": 3080
+          }
+        ]
+      },
+      {
+        "id": "f30-jade-sturgeon",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 89125,
+            "calls": 3,
+            "triangles": 21044
+          },
+          {
+            "pixels": 91104,
+            "calls": 3,
+            "triangles": 21044
+          }
+        ]
+      },
+      {
+        "id": "f30-jade-sturgeon",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 88923,
+            "calls": 3,
+            "triangles": 2068
+          },
+          {
+            "pixels": 91032,
+            "calls": 3,
+            "triangles": 2068
+          }
+        ]
+      },
+      {
+        "id": "f30-maple-gale",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 132674,
+            "calls": 3,
+            "triangles": 28328
+          },
+          {
+            "pixels": 127413,
+            "calls": 3,
+            "triangles": 28328
+          }
+        ]
+      },
+      {
+        "id": "f30-maple-gale",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 132666,
+            "calls": 3,
+            "triangles": 2352
+          },
+          {
+            "pixels": 127602,
+            "calls": 3,
+            "triangles": 2352
+          }
+        ]
+      },
+      {
+        "id": "f30-dune-swift",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 114376,
+            "calls": 3,
+            "triangles": 37888
+          },
+          {
+            "pixels": 105495,
+            "calls": 3,
+            "triangles": 37888
+          }
+        ]
+      },
+      {
+        "id": "f30-dune-swift",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 113556,
+            "calls": 3,
+            "triangles": 2192
+          },
+          {
+            "pixels": 104103,
+            "calls": 3,
+            "triangles": 2192
+          }
+        ]
+      },
+      {
+        "id": "f30-dusk-whale",
+        "lod": "near",
+        "renders": [
+          {
+            "pixels": 131000,
+            "calls": 3,
+            "triangles": 35036
+          },
+          {
+            "pixels": 129532,
+            "calls": 3,
+            "triangles": 35036
+          }
+        ]
+      },
+      {
+        "id": "f30-dusk-whale",
+        "lod": "far",
+        "renders": [
+          {
+            "pixels": 131637,
+            "calls": 3,
+            "triangles": 2260
+          },
+          {
+            "pixels": 130135,
+            "calls": 3,
+            "triangles": 2260
+          }
+        ]
+      }
+    ]
+  }
+}

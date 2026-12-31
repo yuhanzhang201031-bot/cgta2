@@ -1,0 +1,67 @@
+{
+  "three": "186",
+  "counts": {
+    "mig29k": [
+      {
+        "triangles": 14520,
+        "vertices": 9387,
+        "meshes": 18,
+        "positions": "2248650a10ae69770774d4a418e0452483e6ce8ca03c6df706442168cca9e280"
+      },
+      {
+        "triangles": 4536,
+        "vertices": 3203,
+        "meshes": 17,
+        "positions": "641ffd5e40459339fe2902fe14c21c1867328bfb2d724bbe56dbc1677b1d9e5d"
+      },
+      {
+        "triangles": 1372,
+        "vertices": 1153,
+        "meshes": 16,
+        "positions": "6fd447834740bc2f59f8d618f3d1a1555a1f135f51f9b73a1b4d3acef791d4a0"
+      }
+    ],
+    "mig35": [
+      {
+        "triangles": 14912,
+        "vertices": 9595,
+        "meshes": 18,
+        "positions": "78ab8b259fd00217d66893b8e0432199f8de61c1eaf039a613bea06dcffd3832"
+      },
+      {
+        "triangles": 4672,
+        "vertices": 3281,
+        "meshes": 17,
+        "positions": "31c1097a1952911118bd2b76e32df24d862d60347adeb23de490f2ccb936b4df"
+      },
+      {
+        "triangles": 1420,
+        "vertices": 1186,
+        "meshes": 16,
+        "positions": "a6ae57d15afd80ff10f22dd7854e9d88c43ff9b965ae6c488af98c04c94c2c12"
+      }
+    ],
+    "mig31k": [
+      {
+        "triangles": 16144,
+        "vertices": 10450,
+        "meshes": 18,
+        "positions": "9b8e171d81f62b9abc6b3f21ce8c65665d76989934689980049bf5a4f8b6cf08"
+      },
+      {
+        "triangles": 4944,
+        "vertices": 3488,
+        "meshes": 17,
+        "positions": "fb8140e7da5f6b2e89fbb14e117dd80b6f66158dcb3c04e60ac7d5d3ad928c9c"
+      },
+      {
+        "triangles": 1408,
+        "vertices": 1179,
+        "meshes": 16,
+        "positions": "9bfec92bd17ad2e61bf9564990d6d7f88ff3d7e3b450c4e4d8d5f8ebd099f8c9"
+      }
+    ]
+  },
+  "autoChecks": 15,
+  "invalidInputs": 3
+}

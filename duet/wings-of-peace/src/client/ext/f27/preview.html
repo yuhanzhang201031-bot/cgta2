@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · F27 / 15 式车体</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#1e352f;--gold:#a85a21;--line:#264a382e;--sub:#59655b}
+html,body{margin:0;color:var(--fg);height:100%;overflow:hidden;background:#e7e8df;font:500 16px "Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif}
+main{height:100%;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 39%,#fffef6 0,#f0f0e8 45%,#e1e4db 100%)}
+#art{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:1}
+#art:active{cursor:grabbing}
+header,footer,.legend,.stage,aside{position:absolute;left:4.4%;right:4.4%;display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}
+header{top:3.9%;padding-bottom:1.32%;border-bottom:1px solid var(--line);font-weight:700;font-size:clamp(14px,1.23vw,20px);letter-spacing:.14em}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:2.45em}
+.kicker,code{font:600 clamp(10px,.92vw,15px)/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em}
+.kicker{color:var(--sub);display:flex;align-items:center;gap:14px}
+.kicker b{padding:.17em .56em;background:var(--fg);color:white}
+.legend{align-items:flex-start;top:13.3%}
+h1{font-weight:800;font-size:clamp(38px,4.7vw,80px);line-height:1.2;margin:0;letter-spacing:-.035em}
+h1 span{margin-left:.65em;letter-spacing:.05em;font:500 .4em/1.4 ui-monospace,monospace}
+p{font-size:clamp(12px,1.08vw,19px);margin:.75em 0 0;letter-spacing:.11em;color:var(--sub)}
+.samples{display:flex;gap:4px;justify-content:flex-end;margin:.4em 0 .65em}
+.samples i{display:block;width:clamp(20px,2.6vw,44px);height:clamp(8px,1.25vw,22px);background:var(--c)}
+.samples i:last-child{width:clamp(10px,1.3vw,20px)}
+.swatch{text-align:right}
+.swatch code{color:var(--sub);font-size:clamp(10px,.81vw,14px)}
+.stage{top:51%;opacity:.4}
+.stage b{border-left:1px solid;height:21px;position:relative}
+.stage b:after{content:"";position:absolute;top:10px;left:-10px;border-bottom:1px solid;width:19px}
+aside{bottom:14.1%;font-size:clamp(12px,1.02vw,17px);color:var(--sub);letter-spacing:.055em}
+#mode{display:flex;align-items:center;gap:10px}
+#mode:before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%}
+footer{bottom:3.8%;border-top:1px solid var(--line);padding-top:1.44%}
+nav{display:flex;gap:.27vw;pointer-events:auto}
+button{cursor:pointer;appearance:none;border:1px solid transparent;padding:.56em 1em;background:none;color:var(--sub);font-weight:600;line-height:1.4;font-family:inherit;font-size:clamp(13px,1.08vw,19px);border-radius:4px;letter-spacing:.045em}
+button:hover,button:focus-visible{border-color:var(--line);color:var(--fg)}
+button[aria-pressed=true]{background:var(--fg);color:#fff}
+#detail button[aria-pressed=true]{background:#f8f8f1;color:var(--fg);border-color:var(--line)}
+#status{position:absolute;top:51%;left:10%;right:10%;z-index:2;transform:translateY(-50%);text-align:center;pointer-events:none}
+#status strong{font-weight:500;letter-spacing:.08em;font-size:clamp(18px,2vw,30px)}
+#status p{letter-spacing:.04em}
+@media(max-aspect-ratio:1/1){header{padding-bottom:3%;top:4%}.legend{top:14%}.kicker{font-size:10px;gap:7px}
+.swatch{margin-top:5px}.swatch code{font-size:9px}h1 span{display:block;margin:5px 0}
+aside{bottom:22%;flex-wrap:wrap;gap:6px}footer{bottom:4%;flex-direction:column;align-items:stretch;padding-top:3%;gap:1.2vh}
+nav{justify-content:space-between}button{padding:.58em .84em}#tips{display:none}}
+@media(max-height:490px){header{top:2%;padding-bottom:1%}.legend{top:12%}h1{font-size:29px}p{margin-top:.35em}footer{bottom:2%;padding-top:.7%}button{padding:.34em .85em}aside{bottom:13%}}
+
+main.close .legend,main.close .stage{display:none}
+footer:after{content:"";position:absolute;left:-5vw;right:-5vw;top:-5vh;bottom:-4vh;background:linear-gradient(transparent,#e8eae3 52%);z-index:-2}
+main.close header:before,main.close footer:before{
+  content:"";position:absolute;left:-5vw;right:-5vw;z-index:-1;background:#eef0e8ed;backdrop-filter:blur(7px)}
+main.close header:before{top:-4vh;bottom:0}
+main.close footer:before{top:-7vh;bottom:-4vh}
+main.close aside{z-index:3}
+@media(max-aspect-ratio:1/1){main.close footer:before{top:-10vh}}
+</style>
+<main>
+  <canvas id="art" aria-label="15 式静态车体三维预览，拖动或使用方向键转动视角" tabindex="0"></canvas>
+  <header>
+    <div class="logo"><svg viewBox="0 0 58 31" fill="currentColor" aria-hidden="true"><path d="M0 0L25 5L28 12L8 8ZM8 12L26 16L28 22L15 19ZM19 23L27 25L28 31Z M58 0L33 5L30 12L50 8ZM50 12L32 16L30 22L43 19ZM39 23L31 25L30 31Z"/></svg>和平之翼</div>
+    <div class="kicker">GROUND COLLECTION <b>F27</b></div>
+  </header>
+  <div class="legend">
+    <div><h1>15 式<span>ZTQ-15</span></h1><p>静态车体　/　峡谷数码迷彩</p></div>
+    <div class="swatch"><div class="samples"><i style="--c:#3a4c3f"></i><i style="--c:#657556"></i><i style="--c:#91916a"></i><i style="--c:#b0a175"></i><i style="--c:#da9141"></i></div><code>F27　/　01</code></div>
+  </div>
+  <div class="stage"><b></b><b></b></div>
+  <div id="status"><strong>载入独立外观</strong><p>请从随包的 preview.py 本机预览入口打开</p></div>
+  <aside><span id="mode" aria-live="polite"></span><span id="tips">拖动旋转　·　滚轮缩放　·　双击复位</span></aside>
+  <footer>
+    <nav id="view" aria-label="视角"><button data-view="front">前侧</button><button data-view="side">正侧</button><button data-view="back">后侧</button><button data-view="top">俯视</button><button data-view="detail">细节</button></nav>
+    <nav id="detail" aria-label="外观版本"><button data-lod="v0">v0 原版</button><button data-lod="near">近景</button><button data-lod="far">远景</button><button data-lod="auto">自动切换</button></nav>
+  </footer>
+</main>
+<script type="module" src="./preview.mjs"></script>
+</html>

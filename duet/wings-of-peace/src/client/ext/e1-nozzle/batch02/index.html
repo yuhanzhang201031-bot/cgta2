@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和平之翼 · E1 喷口外观　第二批</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="study.css">
+  <script type="importmap" nonce="E1map">{"imports":{"three":"/three.module.js","three/examples/jsm/utils/BufferGeometryUtils.js":"/BufferGeometryUtils.js"}}</script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 58 34" fill="currentColor">
+      <path d="M0 3h19l10 17L39 3h19L47 9h-5L29 32 16 9h-5zM0 12h14l5 9zM58 12H44l-5 9z"/>
+    </svg></div>
+    <div><b>和平之翼</b><small>WINGS OF PEACE</small></div>
+    <i></i><span class="identity">E1　喷口外观　第二批</span>
+    <span class="edition">ART STUDY　 /　 02</span>
+  </header>
+  <nav id="samples" aria-label="第二批机型"></nav>
+  <section class="legend">
+    <div><em id="number"></em><h1 id="name"></h1><code id="id"></code></div>
+    <span id="caption"></span>
+  </section>
+  <section id="view">
+    <canvas id="canvas" aria-label="左为原版，右为 E1。窄屏时上方为原版。拖动可同步旋转两侧视角。"></canvas>
+    <div class="tag left"><span>01</span> v0　原版外形</div>
+    <div class="tag right"><span>02</span> E1　第二批装饰</div>
+    <div class="rule"></div>
+    <div class="meta" id="detail"></div>
+    <div class="meta stat" id="tris"></div>
+    <p id="status" role="status">正在载入本地外形 …</p>
+  </section>
+  <section class="toolbar">
+    <div class="setting">
+      <small>视角</small>
+      <div role="group" aria-label="镜头" id="camera">
+        <button data-camera="context">环境</button><button data-camera="macro">特写</button><button data-camera="face">正视</button>
+      </div>
+    </div>
+    <label class="dial"><span id="mode"></span><input type="range" id="pose" step=".01" value=".68" min="0" max="1"><output for="pose"></output></label>
+    <div class="setting">
+      <small>细节</small>
+      <div role="group" aria-label="细节" id="lod">
+        <button data-lod="0">近</button><button data-lod="1">中</button><button data-lod="2">远</button>
+      </div>
+    </div>
+    <button id="reset">重置</button>
+  </section>
+  <footer><span>拖动转动视角　·　滚轮缩放　·　双击复位</span><span>仅本地美术演示　 /　 虚构 0–1 滑条</span></footer>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

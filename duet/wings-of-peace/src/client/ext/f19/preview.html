@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>1937 · 机影图录 | 和平之翼 F19</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f4f1e8;--ink:#192f39;--red:#a33d28;--rule:#c1c3b8;--quiet:#53686c}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.5 system-ui,'Noto Sans CJK SC',sans-serif}
+body,main{min-height:100svh}main{display:flex;flex-direction:column;padding:0 4vw}
+header,nav,.selector,.tools,footer,.brand,.row{display:flex;align-items:center;gap:12px}
+header{height:76px;justify-content:space-between;border-bottom:1px solid var(--ink)}
+.brand{font-weight:600;letter-spacing:.08em}.mark{display:grid;place-items:center;background:var(--ink);color:var(--paper);width:44px;height:36px;font:600 15px Georgia;letter-spacing:1px}
+.en,.stamp,.num,#stats,footer,.index{font:600 11px/1.6 'Courier New',monospace;letter-spacing:.12em}
+.en,#stats,footer{color:var(--quiet)}.stamp{color:var(--red)}button{font:inherit;color:inherit;border:1px solid transparent;cursor:pointer;background:none;padding:9px 14px;border-radius:3px;white-space:nowrap}
+button:hover{background:#e4e5da}button:focus-visible,a:focus-visible{outline:3px solid #b5624c;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tools,.selector{gap:3px;font-size:13px}
+.stage{position:relative;flex:1;min-height:510px;background:radial-gradient(ellipse at 48% 43%,#fffdf7,transparent 72%);overflow:hidden}
+figure{margin:0;position:absolute;inset:0;display:block}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.title{position:absolute;top:6%;left:0;pointer-events:none}
+h1,h2,p{margin:0}h1{font:500 clamp(32px,3.3vw,58px)/1.3 Georgia,'Noto Serif CJK SC',serif;margin:6px 0}
+#name{font:italic 18px/1.35 Georgia,serif;color:var(--quiet)}
+.plate{position:absolute;right:0;top:6%;text-align:right;pointer-events:none}
+.index{color:var(--quiet)}.index b{color:var(--red);font:italic 34px Georgia,serif}
+#swatch{display:inline-block;width:30px;height:10px;margin-right:8px;border-radius:1px}
+#finish{font-size:13px}.notes{position:absolute;bottom:4.8%;left:0;width:min(36%,430px);pointer-events:none;color:#344e56;font-size:14px;line-height:1.85}
+#stats{display:block;margin-top:10px;letter-spacing:.055em}
+.controls{position:absolute;bottom:5%;right:0;text-align:right}
+.controls div:last-child{font-size:12px;color:var(--quiet);margin-top:8px}
+.tools{border:1px solid var(--rule);border-radius:5px;padding:3px;background:#f4f1e8cc}
+.selector{border-left:1px solid var(--rule);padding-left:14px}
+nav{border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(8,1fr);padding:12px 0;gap:4px}
+nav button{padding:11px 6px;text-align:left;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px}
+nav svg{width:90%;height:40px;color:var(--quiet)}
+nav button[aria-pressed=true] svg{color:#e6d0a9}
+.num{font-size:11px;margin-right:6px;color:var(--red)}
+nav button[aria-pressed=true] .num{color:#ecc593}
+footer{min-height:45px;justify-content:space-between;letter-spacing:.055em}
+a{color:inherit}.thin{color:var(--rule);margin:0 5px}
+#missing{position:absolute;top:44%;left:12%;width:76%;text-align:center;background:#f4f1e8ed;border:1px dashed var(--rule);padding:25px 10px}
+#missing strong{font:500 24px/1.6 Georgia,'Noto Serif CJK SC',serif}
+#missing p{color:var(--quiet)}
+@media(max-width:1050px){nav{grid-template-columns:repeat(4,1fr)}nav button{padding:7px 2px}nav svg{height:30px}
+.notes{width:46%;font-size:13px}.en{display:none}.stage{min-height:540px}
+.tools button,.selector button{padding:8px 10px}}
+@media(max-width:680px){header{height:auto;min-height:56px;flex-wrap:wrap;gap:4px;padding:6px 0}.brand{font-size:13px;gap:7px}.mark{height:30px;width:36px;font-size:12px}
+.selector{border:0;gap:1px;padding:0}.selector button{font-size:12px;padding:8px}
+.stage{min-height:525px}.title,.plate{top:4%}h1{font-size:27px}#name{font-size:15px}.stamp{font-size:10px}
+.index b{font-size:24px}#swatch{width:14px}#finish{font-size:11px}.notes{bottom:86px;width:100%;font-size:12px;line-height:1.55}
+#stats{margin-top:4px}.controls{width:100%;bottom:10px;text-align:center}.tools{justify-content:space-between}.tools button{padding:6px 8px}.controls div:last-child{font-size:11px}
+nav button{font-size:11px;gap:2px}nav svg{height:26px}.num{display:none}nav{padding:7px 0}
+footer{font-size:10px;letter-spacing:0;flex-wrap:wrap;gap:3px;padding:8px 0}#missing{top:37%;left:1%;width:98%}#missing strong{font-size:18px}}
+</style>
+<main>
+<header>
+  <div class="brand"><span class="mark">F19</span>和平之翼<span class="en">/ &nbsp; 1937 &nbsp; AIRCRAFT ALBUM</span></div>
+  <div class="selector" role="group" aria-label="展品层级">
+    <button data-lod="before">原版 v0</button><button data-lod="near">近景</button><button data-lod="far">远景</button>
+  </div>
+</header>
+<section class="stage">
+  <figure><canvas id="view" tabindex="0" aria-label="三维静态展品，可拖动旋转"></canvas></figure>
+  <div class="title" aria-live="polite"><span class="stamp" id="stamp"></span><h1 id="zh"></h1><p id="name"></p></div>
+  <div class="plate"><div class="index"><b id="no"></b> / <span id="total">08</span></div>
+    <div><span id="swatch"></span><span id="finish"></span></div>
+  </div>
+  <div id="missing" hidden><strong>v0 未收录该型完整外观</strong><p>原包目录核查结果 · 此处留空</p></div>
+  <div class="notes"><p id="caption"></p><span id="stats"></span></div>
+  <div class="controls"><div class="tools" role="group" aria-label="观察角度">
+    <button data-angle="hero">斜前</button><button data-angle="side">侧面</button><button data-angle="top">俯视</button><button data-angle="front">正面</button><button data-angle="rear">斜后</button>
+  </div><div>拖动旋转 · 滚轮缩放 · ← → 切换展品</div></div>
+</section>
+<nav id="catalog" aria-label="选择机型"></nav>
+<footer><span>1937 &nbsp; / &nbsp; 中日航空外观图录 <span class="thin">·</span> 静态外形习作</span>
+<span><a href="SOURCES.md">来源与授权</a> &nbsp; <a href="COPYING">GPLv3</a></span></footer>
+</main>
+<script src="ki15-panels.js"></script><script src="models.js"></script><script src="gallery.js"></script>
+</html>

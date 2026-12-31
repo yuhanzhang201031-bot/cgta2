@@ -1,0 +1,1 @@
+{ "extends": "/home/user/w/tsconfig.json", "compilerOptions": { "types": [], "noImplicitAny": false }, "include": ["/home/user/w/src/shared", "/home/user/w/src/server", "/home/user/w/scripts/mapplay", "/home/user/stub/stubs.d.ts"] }

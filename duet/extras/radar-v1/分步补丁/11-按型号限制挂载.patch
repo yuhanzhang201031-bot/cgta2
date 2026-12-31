@@ -1,0 +1,327 @@
+diff --git a/scripts/radar/radar-check.ts b/scripts/radar/radar-check.ts
+index dec9bb4..317d0fb 100644
+--- a/scripts/radar/radar-check.ts
++++ b/scripts/radar/radar-check.ts
+@@ -8,7 +8,8 @@ import { AIR_HISTORY } from '../../src/shared/data/airHistory';
+ import { AIR_MISSILES } from '../../src/shared/data/airMissiles';
+ import { AAM, EXTRA_AIR_STORES } from '../../src/shared/missiles';
+ import { SMALL_HALF, aamFor, aamStats } from '../../src/shared/aamSpecs';
+-import { STORE_BY_ID, airframe, assignStations } from '../../src/shared/armory';
++import { STORE_BY_ID, airframe, assignStations, lookLoadout, mixedLoadout, sanitizeLoadout, whyNot } from '../../src/shared/armory';
++import { fitsModel } from '../../src/shared/fits';
+ import { VEHICLES } from '../../src/shared/vehicles';
+ import { decodeRadar } from '../../src/shared/radarWire';
+ let fails = 0;
+@@ -25,8 +26,10 @@ class Rig {
+   /** at：位置；yaw：朝向（度，0 是 +z）；v：速度 */
+   add(id: number, team: number, vid: string, at: [number, number, number], yaw = 0, v = 250, loadout: any = undefined, pitch = 0): Ent {
+     const p = this.m.addPlayer(id, 'P' + id, false); p.team = team;
+-    const e = this.m.spawnPlayer(p, vid, 0, 'air', undefined, undefined, loadout)!;
++    const e = this.m.spawnPlayer(p, vid, 0, 'air')!;
+     if (!e) throw new Error('spawn ' + vid);
++    if (loadout) e.setCustom(loadout); // 直接挂上，不走按型号限制
++
+     p.ws = 0; this.place(e, at, yaw, v, pitch); e.protectUntil = 0; return e;
+   }
+   place(e: Ent, at: [number, number, number], yaw: number, v: number, pitch = 0) {
+@@ -143,4 +146,14 @@ const sarh = (gap: number) => {
+ }
+ // ---- 大图
+ { const sp = aamFor(STORE_BY_ID.get('aim120')!, 100000), af = airframe(VEHICLES.f35a); check('大图射程按比例放大', sp.range === 80000 && sp.speed > 1000 && !!assignStations(af, [['aim120', 4], ['aim9x', 2]])); }
++// ---- 按型号限制挂载
++{
++  const sp = (id: string) => STORE_BY_ID.get(id)!;
++  check('歼-10A 能用 PL-12，不能用 PL-15', fitsModel('j10a', sp('pl12')) && !fitsModel('j10a', sp('pl15')));
++  check('歼-10C 能用 PL-15，不能用 PL-12', !whyNot(VEHICLES.j10c, [], 'pl15') && whyNot(VEHICLES.j10c, [], 'pl12')?.code === 'model');
++  check('旧存档里不合规的挂载换回原厂配置', sanitizeLoadout(VEHICLES.su35, [['aim120', 4]]) === null && !!sanitizeLoadout(VEHICLES.su35, [['r77', 4]]));
++  const flanker = lookLoadout('su27')!.items.map((x) => x[0]); check('苏-27 外形带苏-27 自己的弹', flanker.every((x) => fitsModel('su27', sp(x))) && !flanker.includes('r77'), flanker.join(' '));
++  let k = 0; const ok = Object.values(VEHICLES).filter((v) => v.cls === 'jet' && v.loadouts).every((v) => Array.from({ length: 40 }, () => mixedLoadout(v, () => ((k = (k * 16807 + 11) % 2147483647) / 2147483647))).every((l) => !l || l.every(([id]) => fitsModel(v.id, sp(id)))));
++  check('电脑对手的随机挂载也按型号', ok);
++}
+ console.log(fails ? `不通过 ${fails} 项` : '全部通过'); process.exit(fails ? 1 : 0);
+diff --git a/scripts/storecheck.ts b/scripts/storecheck.ts
+index a39561d..22b7bbc 100644
+--- a/scripts/storecheck.ts
++++ b/scripts/storecheck.ts
+@@ -1,7 +1,8 @@
+ // Store catalogue consistency check (headless). Every missile or bomb id must have exactly one definition, the client's
+ // missile lookup must know every store the armory can hang, and a factory preset must fly the same stores when it is
+ // picked in the armory. usage: npx tsx scripts/storecheck.ts
+-import { AIR_STORES, LOOK_BASE, STORE_BY_ID, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, presetItems, storeOrigins, validLoadout, whyNot } from '../src/shared/armory';
++import { AIR_STORES, LOOK_BASE, STORE_BY_ID, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, presetItems, sanitizeLoadout, storeOrigins, validLoadout, whyNot } from '../src/shared/armory';
++import { fitsModel, modelPair } from '../src/shared/fits';
+ import { RNG } from '../src/shared/noise';
+ import { EXTRA_AIR_STORES, MissileSpec } from '../src/shared/missiles';
+ import { AD_SYSTEMS } from '../src/shared/naval';
+@@ -37,7 +38,8 @@ for (const sp of AIR_STORES) if (!client.has(sp.id)) client.set(sp.id, sp);
+ for (const sp of AIR_STORES) {
+   if (sig(client.get(sp.id)!) !== sig(sp)) fail(`armory store '${sp.id}' differs from the client's copy`);
+   if (!sp.nation) fail(`armory store '${sp.id}' has no origin label`);
+-  if (!AIRCRAFT.some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
++  // an air-to-air missile whose only carriers are not flyable yet is fine: it waits in the catalogue
++  if (!(sp.aam && !AIRCRAFT.some((v) => fitsModel(v.id, sp))) && !AIRCRAFT.some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
+ }
+ 
+ // 3. a factory preset picked in the armory flies the same stores, rounds and salvos
+@@ -74,11 +76,16 @@ for (const v of AIRCRAFT) {
+ for (const look of ['su27', 'su27ub', 'su30sm', 'su33', 'j11b', 'j15', 'j35', 'f15c', 'mirage3c', 'meteorf8', 'h6k', 'tu22m', 'b2']) {
+   const l = lookLoadout(look);
+   if (!l) { fail(`no loadout for appearance ${look}`); continue; }
+-  if (!validLoadout(VEHICLES[LOOK_BASE], l.items)) fail(`appearance ${look} loadout ${itemsCode(l.items)} is not valid on ${LOOK_BASE}`);
++  if (!validLoadout(VEHICLES[LOOK_BASE], l.items, modelPair(look) ? look : '')) fail(`appearance ${look} loadout ${itemsCode(l.items)} is not valid on ${LOOK_BASE}`);
+   const bad = l.items.filter(([id]) => !ownSide(VEHICLES[LOOK_BASE], STORE_BY_ID.get(id)!, l.nation));
+   if (bad.length) fail(`appearance ${look} (${l.nation}) starts with foreign stores: ${itemsCode(bad)}`);
+ }
+-if (whyNot(VEHICLES.su35, [], 'aim120')) fail('the armory no longer lets a player hang an AIM-120 on the Su-35S');
++// 5. air-to-air missiles go by type
++if (whyNot(VEHICLES.su35, [], 'aim120')?.code !== 'model') fail('the armory lets a player hang an AIM-120 on the Su-35S');
++if (whyNot(VEHICLES.j10c, [], 'pl12')?.code !== 'model' || whyNot(VEHICLES.j10c, [], 'pl15')) fail('J-10C: PL-15 yes, PL-12 no');
++if (fitsModel('j10a', STORE_BY_ID.get('pl15')!) || !fitsModel('j10a', STORE_BY_ID.get('pl12')!)) fail('J-10A: PL-12 yes, PL-15 no');
++if (sanitizeLoadout(VEHICLES.su35, [['aim120', 4]]) !== null) fail('an old saved loadout with a foreign missile must fall back to the preset');
++if (whyNot(VEHICLES.su35, [], 'agm65')) fail('ground stores of other nations must still fit');
+ 
+ console.log(`${defs.size} missile ids, ${AIR_STORES.length} armory stores: ${fails.length ? fails.length + ' failure(s)' : 'all checks passed'}`);
+ if (fails.length) process.exit(1);
+diff --git a/src/client/lang/en.ts b/src/client/lang/en.ts
+index 7944064..3801745 100644
+--- a/src/client/lang/en.ts
++++ b/src/client/lang/en.ts
+@@ -462,13 +462,13 @@ export const EN: Record<string, string> = {
+   'ar.stations': 'Stations in use', 'ar.loadout': 'Loadout', 'ar.round1': '1 round', 'ar.rounds': '{n} rounds', 'ar.empty': 'No stores: gun only.',
+   'ar.mixed': 'Mixed origin', 'ar.factory': 'Factory presets', 'ar.saved': 'Your presets', 'ar.slot': 'Preset {n}', 'ar.emptySlot': 'empty',
+   'ar.save': 'Save', 'ar.savedTo': 'Saved to preset {n}', 'ar.clear': 'Clear all', 'ar.restore': 'Restore default', 'ar.allOrigins': 'All origins',
+-  'ar.rule': 'Any aircraft can carry any nation\'s stores here: what counts is a free station of the right kind, room in the internal bay, payload capacity and whether the aircraft can guide the weapon. This is a game rule, not a claim that every combination was fitted in reality.',
++  'ar.rule': 'Air-to-air missiles are limited to the ones this type really carried. Ground and anti-ship weapons of any nation can be fitted: what counts is a free station of the right kind, room in the internal bay, payload capacity and whether the aircraft can guide the weapon. Stealth jets hang stores under the wings only once the bays are full, and that makes them easier to see on radar.',
+   'ar.grp.all': 'All', 'ar.grp.air': 'Air-to-air', 'ar.grp.ground': 'Air-to-ground', 'ar.grp.sea': 'Anti-ship',
+   'ar.targets': 'Targets', 'ar.guidance': 'Guidance', 'ar.speed': 'Speed', 'ar.unpowered': 'unpowered (glides)', 'ar.range': 'Range', 'ar.damage': 'Damage',
+   'ar.turn': 'Agility', 'ar.cm': 'Countermeasures', 'ar.cost': 'Capacity per store', 'ar.perStation': 'Stores per station', 'ar.size': 'Size',
+   'ar.mounts': 'Can hang on', 'ar.fits': 'Fits this aircraft.', 'ar.inLoadout': '{n} in the loadout',
+   'ask.tip': 'wingtip rail', 'ask.wing': 'wing pylon', 'ask.wingIn': 'inner wing pylon', 'ask.fus': 'fuselage station', 'ask.belly': 'centreline', 'ask.bay': 'internal bay', 'ask.side': 'side bay',
+-  'arw.unknown': 'Unknown store.', 'arw.notAir': 'Not an aircraft store.', 'arw.guidance': 'This aircraft cannot guide it ({why}).',
++  'arw.unknown': 'Unknown store.', 'arw.model': 'This type never carried that missile.', 'arw.notAir': 'Not an aircraft store.', 'arw.guidance': 'This aircraft cannot guide it ({why}).',
+   'arw.bay': 'Too large for the internal bay: {l} m long, {d} cm wide, {s} cm fin span; the bay takes {L} m, {D} cm, {S} cm.',
+   'arw.station': 'No station on this aircraft can carry it (it needs: {need}).', 'arw.stationFull': 'No free station left for it ({need}).',
+   'arw.capacity': 'Over payload capacity: needs {c}, {left} of {cap} left.', 'arw.types': 'At most {n} different stores per loadout.', 'arw.count': 'At most {n} of one store.',
+diff --git a/src/client/lang/ja.ts b/src/client/lang/ja.ts
+index d35ebe2..8efafa3 100644
+--- a/src/client/lang/ja.ts
++++ b/src/client/lang/ja.ts
+@@ -459,13 +459,13 @@ const UI: Record<string, string> = {
+   'ar.stations': '使用中のステーション', 'ar.loadout': '搭載', 'ar.round1': '1 発', 'ar.rounds': '{n} 発', 'ar.empty': '搭載なし：機関砲のみ。',
+   'ar.mixed': '多国混載', 'ar.factory': '標準プリセット', 'ar.saved': 'マイプリセット', 'ar.slot': 'プリセット {n}', 'ar.emptySlot': '空き',
+   'ar.save': '保存', 'ar.savedTo': 'プリセット {n} に保存しました', 'ar.clear': 'すべて外す', 'ar.restore': '初期設定に戻す', 'ar.allOrigins': 'すべての国',
+-  'ar.rule': 'どの機体もどの国の兵装でも搭載できます。条件は適切な空きステーション、機内兵装庫の寸法、搭載容量、そして機体がその兵装を誘導できるかだけです。これはゲーム上のルールであり、すべての組み合わせが実際に統合されているという意味ではありません。',
++  'ar.rule': '空対空ミサイルは、この型の実機が使ったものだけを表示します。対地・対艦兵装はどの国のものでも搭載でき、条件は適切な空きステーション、機内兵装庫の寸法、搭載容量、そして機体がその兵装を誘導できるかだけです。ステルス機は機内兵装庫が満杯になってから翼下に搭載し、レーダーに見つかりやすくなります。',
+   'ar.grp.all': 'すべて', 'ar.grp.air': '空対空', 'ar.grp.ground': '空対地', 'ar.grp.sea': '対艦',
+   'ar.targets': '目標', 'ar.guidance': '誘導', 'ar.speed': '速度', 'ar.unpowered': '動力なし（滑空）', 'ar.range': '射程', 'ar.damage': '威力',
+   'ar.turn': '機動性', 'ar.cm': '妨害への反応', 'ar.cost': '1発あたりの容量', 'ar.perStation': '1ステーションあたり', 'ar.size': '寸法',
+   'ar.mounts': '搭載位置', 'ar.fits': 'この機体に搭載できます。', 'ar.inLoadout': '{n} 発搭載中',
+   'ask.tip': '翼端レール', 'ask.wing': '主翼パイロン', 'ask.wingIn': '内側主翼パイロン', 'ask.fus': '胴体ステーション', 'ask.belly': '胴体中心線', 'ask.bay': '機内兵装庫', 'ask.side': 'サイド兵装庫',
+-  'arw.unknown': '不明な兵装です。', 'arw.notAir': '航空機用の兵装ではありません。', 'arw.guidance': 'この機体では誘導できません（{why}）。',
++  'arw.unknown': '不明な兵装です。', 'arw.model': 'この型の実機はこのミサイルを使っていません。', 'arw.notAir': '航空機用の兵装ではありません。', 'arw.guidance': 'この機体では誘導できません（{why}）。',
+   'arw.bay': '機内兵装庫に収まりません：全長 {l} m、直径 {d} cm、翼幅 {s} cm。兵装庫は {L} m、{D} cm、{S} cm まで。',
+   'arw.station': 'この機体には搭載できるステーションがありません（必要：{need}）。', 'arw.stationFull': '空いているステーションがありません（{need}）。',
+   'arw.capacity': '搭載容量オーバー：{c} 必要、残り {left}/{cap}。', 'arw.types': '1つの搭載で兵装は最大 {n} 種類です。', 'arw.count': '同じ兵装は最大 {n} 発です。',
+diff --git a/src/client/lang/zh.ts b/src/client/lang/zh.ts
+index 5124593..5de449f 100644
+--- a/src/client/lang/zh.ts
++++ b/src/client/lang/zh.ts
+@@ -459,13 +459,13 @@ const UI: Record<string, string> = {
+   'ar.stations': '已用挂点', 'ar.loadout': '挂载', 'ar.round1': '1 发', 'ar.rounds': '{n} 发', 'ar.empty': '未挂载：仅机炮。',
+   'ar.mixed': '多国混挂', 'ar.factory': '出厂预设', 'ar.saved': '我的预设', 'ar.slot': '预设 {n}', 'ar.emptySlot': '空',
+   'ar.save': '保存', 'ar.savedTo': '已保存到预设 {n}', 'ar.clear': '全部清空', 'ar.restore': '恢复默认', 'ar.allOrigins': '全部来源',
+-  'ar.rule': '任何飞机都可以挂载任何国家的武器：只看是否有合适的空闲挂点、内置弹舱空间、载荷容量以及飞机能否制导该武器。这是游戏规则，并不代表现实中所有组合都已完成集成。',
++  'ar.rule': '空空导弹只列出这个型号的真机用过的。对地和反舰武器可以挂任何国家的，只看有没有合适的空闲挂点、内置弹舱空间、载荷容量，以及飞机能否制导该武器。隐身机弹舱装满以后才挂到翼下，外挂会让雷达更容易看见你。',
+   'ar.grp.all': '全部', 'ar.grp.air': '空对空', 'ar.grp.ground': '空对地', 'ar.grp.sea': '反舰',
+   'ar.targets': '目标', 'ar.guidance': '制导', 'ar.speed': '速度', 'ar.unpowered': '无动力（滑翔）', 'ar.range': '射程', 'ar.damage': '伤害',
+   'ar.turn': '机动性', 'ar.cm': '对抗干扰', 'ar.cost': '每枚占用容量', 'ar.perStation': '每挂点数量', 'ar.size': '尺寸',
+   'ar.mounts': '可挂于', 'ar.fits': '适配本机。', 'ar.inLoadout': '已挂载 {n}',
+   'ask.tip': '翼尖导轨', 'ask.wing': '机翼挂架', 'ask.wingIn': '内侧机翼挂架', 'ask.fus': '机身挂点', 'ask.belly': '中线挂点', 'ask.bay': '内置弹舱', 'ask.side': '侧弹舱',
+-  'arw.unknown': '未知武器。', 'arw.notAir': '不是机载武器。', 'arw.guidance': '本机无法制导该武器（{why}）。',
++  'arw.unknown': '未知武器。', 'arw.model': '这个型号的真机没有用过这种导弹。', 'arw.notAir': '不是机载武器。', 'arw.guidance': '本机无法制导该武器（{why}）。',
+   'arw.bay': '超出内置弹舱尺寸：长 {l} 米、宽 {d} 厘米、翼展 {s} 厘米；弹舱可容纳 {L} 米、{D} 厘米、{S} 厘米。',
+   'arw.station': '本机没有可挂载它的挂点（需要：{need}）。', 'arw.stationFull': '没有空闲挂点（{need}）。',
+   'arw.capacity': '超出载荷容量：需要 {c}，剩余 {left}/{cap}。', 'arw.types': '每套挂载最多 {n} 种武器。', 'arw.count': '同一种武器最多 {n} 枚。',
+diff --git a/src/client/ui.ts b/src/client/ui.ts
+index e9e74e2..fc35c71 100644
+--- a/src/client/ui.ts
++++ b/src/client/ui.ts
+@@ -43,6 +43,7 @@ import { skinSwatch } from './render/skins';
+ import { TOP_MACH_ALT, atmosphere, gearHeight } from '../shared/physics';
+ import { detectRange, radarOf, rcsFactor, rcsOf } from '../shared/radar';
+ import { SMALL_HALF } from '../shared/aamSpecs';
++import { fitsModel } from '../shared/fits';
+ import { AIR_STORES, Item, STORE_BY_ID, add as addItem, airframe, assignStations, customWeapons, itemsCode, loadCost, lookLoadout, originsOf, presetItems, validLoadout, whyNot } from '../shared/armory';
+ import { MissileRole, ROLES, StationKind, roleOf, storeInfo } from '../shared/missiles';
+ 
+@@ -843,7 +844,8 @@ export class UI {
+           return `<span class="arpre"><button class="lo up ${ok && itemsCode(pr!) === itemsCode(items) ? 'on' : ''}" data-k="${k}" ${ok ? '' : 'disabled'} title="${esc(ok ? itemsCode(pr!) : t('ar.emptySlot'))}">${esc(t('ar.slot', { n: k + 1 }))}${ok ? '' : ` (${esc(t('ar.emptySlot'))})`}</button><button class="us" data-k="${k}">${esc(t('ar.save'))}</button></span>`; }).join('')}</div>
+         <p class="dim small">${esc(t('ar.rule'))}</p>`;
+       const inGrp = (r: MissileRole) => grp === 'all' || GROUPS[grp].includes(r);
+-      const list = AIR_STORES.filter((sp) => inGrp(roleOf(sp)) && (org === 'all' || (sp.nation ?? '?') === org));
++      // only the air-to-air missiles this type really carried are listed
++      const list = AIR_STORES.filter((sp) => fitsModel(def.id, sp) && inGrp(roleOf(sp)) && (org === 'all' || (sp.nation ?? '?') === org));
+       const roles = (Object.keys(ROLES) as MissileRole[]).filter((r) => list.some((sp) => roleOf(sp) === r));
+       this.$('#arcat').innerHTML = `<div class="loadouts arf">${['all', 'air', 'ground', 'sea'].map((g) => `<button class="lo grp ${g === grp ? 'on' : ''}" data-g="${g}">${esc(t('ar.grp.' + g))}</button>`).join('')}
+           <select id="arorg"><option value="all">${esc(t('ar.allOrigins'))}</option>${origins.map((o) => `<option value="${o}" ${o === org ? 'selected' : ''}>${esc(nation(o))}</option>`).join('')}</select></div>` +
+diff --git a/src/shared/armory.ts b/src/shared/armory.ts
+index 2614575..59ce5bc 100644
+--- a/src/shared/armory.ts
++++ b/src/shared/armory.ts
+@@ -1,11 +1,13 @@
+ // Aircraft armory rules: stations, internal bays, payload capacity and which stores fit where.
+-// Mixed-nationality loadouts are a player choice: no armory rule looks at a store's origin label. A store fits when
++// Air-to-air missiles go by type: an aircraft carries only the ones its real counterpart used (fits.ts). Ground and
++// anti-ship stores of any nation stay a player choice. A store fits when
+ // the airframe has a free station of a kind that can carry it, it fits the internal bay (stealth aircraft), the
+ // payload capacity allows it and the airframe supports its guidance type. This is a game rule, not a claim that every
+ // combination has been integrated on the real aircraft. What an aircraft starts with (factory presets, AI pilots and
+ // the offline appearances) uses its own side's stores only: see storeOrigins.
+ import { EXTRA_AIR_STORES, MissileRole, MissileSpec, StationKind, roleOf, storeInfo } from './missiles';
+ import { AIRCRAFT, Slot, VehicleDef, air } from './vehicles';
++import { fitsModel, modelPair } from './fits';
+ 
+ /** Hardpoints as drawn on each airframe (keyed by model kind); x > 0 means a left/right pair. Shared with the 3D model. */
+ export interface HP { x: number; zf: number; y?: number; kind: 'tip' | 'wing' | 'fus' | 'belly' }
+@@ -93,7 +95,8 @@ const LOOK_NATION: Record<string, string> = {
+ /** Nation and stores of an offline appearance, or null for an unknown id. */
+ export function lookLoadout(look: unknown): { nation: string; items: Item[] } | null {
+   const nation = typeof look === 'string' && Object.prototype.hasOwnProperty.call(LOOK_NATION, look) ? LOOK_NATION[look] : '';
+-  return nation ? { nation, items: (PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
++  // the type's own missiles (fits.ts); bombers, which never carried any, keep the pair of their nation
++  return nation ? { nation, items: (modelPair(look as string) ?? PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
+ }
+ 
+ export type Item = [string, number]; // [store id, stores hung]
+@@ -161,7 +164,7 @@ export function assignStations(af: Airframe, items: Item[]): StationKind[][] | n
+ 
+ export const loadCost = (items: Item[]) => items.reduce((a, [id, n]) => { const sp = STORE_BY_ID.get(id); return a + (sp ? storeInfo(sp).cost * n : 0); }, 0);
+ 
+-export type Why = { code: 'unknown' | 'notAir' | 'guidance' | 'bay' | 'station' | 'stationFull' | 'capacity' | 'types' | 'count'; text: string; p?: Record<string, string | number> };
++export type Why = { code: 'unknown' | 'notAir' | 'model' | 'guidance' | 'bay' | 'station' | 'stationFull' | 'capacity' | 'types' | 'count'; text: string; p?: Record<string, string | number> };
+ 
+ /**
+  * Why one more of this store cannot be added, or null. text is the English player-facing sentence; code and p let the
+@@ -172,6 +175,7 @@ export function whyNot(def: VehicleDef, items: Item[], id: string): Why | null {
+   if (!sp) return { code: 'unknown', text: 'Unknown store.' };
+   const af = airframe(def), info = storeInfo(sp);
+   if (!info.mount.length) return { code: 'notAir', text: 'Not an aircraft store.' };
++  if (!fitsModel(def.id, sp)) return { code: 'model', text: 'This type never carried that missile.' };
+   if (af.noGuidance?.g.includes(sp.guidance)) return { code: 'guidance', text: `This aircraft cannot guide it (${af.noGuidance.why}).`, p: { why: af.noGuidance.why, k: af.noGuidance.k } };
+   const kinds = kindsFor(af, sp);
+   if (!kinds.length) {
+@@ -201,24 +205,24 @@ export function add(items: Item[], id: string, d: number): Item[] {
+ }
+ 
+ /** Is a whole loadout valid on this airframe? */
+-export function validLoadout(def: VehicleDef, items: Item[]): boolean {
++export function validLoadout(def: VehicleDef, items: Item[], model = def.id): boolean {
+   if (!Array.isArray(items) || items.length > MAX_STORE_TYPES) return false;
+   const af = airframe(def);
+   for (const [id, n] of items) {
+     const sp = STORE_BY_ID.get(id);
+-    if (!sp || !Number.isInteger(n) || n < 1 || n > 8 || af.noGuidance?.g.includes(sp.guidance) || !kindsFor(af, sp).length) return false;
++    if (!sp || !fitsModel(model, sp) || !Number.isInteger(n) || n < 1 || n > 8 || af.noGuidance?.g.includes(sp.guidance) || !kindsFor(af, sp).length) return false;
+   }
+   if (new Set(items.map((x) => x[0])).size !== items.length) return false;
+   return loadCost(items) <= af.capacity + 1e-6 && !!assignStations(af, items);
+ }
+ 
+ /** Clamp an untrusted custom loadout (from the network or storage): valid list, or null. */
+-export function sanitizeLoadout(def: VehicleDef, raw: unknown): Item[] | null {
++export function sanitizeLoadout(def: VehicleDef, raw: unknown, model = def.id): Item[] | null {
+   if (!def.loadouts || !Array.isArray(raw)) return null;
+   const items: Item[] = [];
+   for (const r of raw.slice(0, MAX_STORE_TYPES)) if (Array.isArray(r) && typeof r[0] === 'string' && Number.isInteger(r[1])) items.push([String(r[0]).slice(0, 24), r[1]]);
+   // an empty list is a valid choice (gun only)
+-  return validLoadout(def, items) ? items : null;
++  return validLoadout(def, items, model) ? items : null;
+ }
+ 
+ /** The stores of a factory preset as items. */
+diff --git a/src/shared/fits.ts b/src/shared/fits.ts
+new file mode 100644
+index 0000000..588b743
+--- /dev/null
++++ b/src/shared/fits.ts
+@@ -0,0 +1,23 @@
++// 按型号限制空空导弹：每架飞机只能挂它真的用过的弹（data/airHistory.ts 的 aams），比如歼-10A 没有 PL-15，歼-10C 不用 PL-12。
++// 只管空空导弹；对地、反舰武器还是原来的规则。数据表里没有的飞机不限制。
++import type { MissileSpec } from './missiles';
++import { HISTORY_BY_ID } from './data/airHistory';
++import { MISSILE_DATA } from './data/airMissiles';
++
++/** 这个型号能不能挂这种弹 */
++export function fitsModel(id: string, sp: MissileSpec): boolean {
++  const h = HISTORY_BY_ID[id];
++  return !sp.aam || !h || h.aams.includes(sp.id);
++}
++/** 真机不带空空导弹的轰炸机，单机空战里还给原来那一对，不然只剩机炮。想严格按真机来就改成 false。 */
++export const BOMBERS_KEEP_PAIR = true;
++/** 这个型号空战时的标准配法：最新的格斗弹 2 枚、最新的雷达弹 4 枚。没有数据就是 null。 */
++export function modelPair(id: string): [string, number][] | null {
++  const h = HISTORY_BY_ID[id];
++  if (!h || (!h.aams.length && BOMBERS_KEEP_PAIR && (h.emptyKg.v ?? 0) > 30000)) return null;
++  const newest = (ok: (g: string) => boolean) => h.aams.filter((x) => MISSILE_DATA[x] && ok(MISSILE_DATA[x].guidance)).sort((a, b) => MISSILE_DATA[b].year - MISSILE_DATA[a].year)[0];
++  // 格斗弹选轻的（R-27T 这类重的红外弹不算）
++  const ir = h.aams.filter((x) => MISSILE_DATA[x]?.guidance === 'ir' && (MISSILE_DATA[x].massKg.v ?? 0) < 180).sort((a, b) => MISSILE_DATA[b].year - MISSILE_DATA[a].year)[0];
++  const rad = newest((g) => g !== 'ir'), heavy = rad && (MISSILE_DATA[rad].massKg.v ?? 0) > 280;
++  return [...(ir ? [[ir, 2] as [string, number]] : []), ...(rad ? [[rad, heavy ? 2 : 4] as [string, number]] : [])];
++}
+diff --git a/src/shared/match.ts b/src/shared/match.ts
+index 442b5db..e11a5e9 100644
+--- a/src/shared/match.ts
++++ b/src/shared/match.ts
+@@ -234,7 +234,7 @@ export class Match {
+     // an offline appearance on the shared F-16C slot (the Su-27S look and the like) starts with its own nation's stores
+     const look = def.id === LOOK_BASE ? lookLoadout(rawLook) : null;
+     if (look) e.look = String(rawLook);
+-    if (look) { const items = (rawCustom !== undefined ? sanitizeLoadout(def, rawCustom) : null) ?? look.items; e.setCustom(items); }
++    if (look) { const items = (rawCustom !== undefined ? sanitizeLoadout(def, rawCustom, String(rawLook)) : null) ?? look.items; e.setCustom(items); }
+     else if (rawCustom !== undefined && isAir(def.cls)) { const items = sanitizeLoadout(def, rawCustom); if (items) e.setCustom(items); }
+     if (isGround(def.cls)) settleGround(e.s, def, this.w);
+     if (isAir(def.cls)) {
+diff --git a/src/shared/missiles.ts b/src/shared/missiles.ts
+index e14fafa..6d06e84 100644
+--- a/src/shared/missiles.ts
++++ b/src/shared/missiles.ts
+@@ -192,7 +192,7 @@ export function storeInfo(sp: MissileSpec) {
+ /** Every air-to-air missile comes from data/airMissiles.ts; aamStats turns the published figures into game values. */
+ const A2A = (id: string) => { const { role, ...o } = aamStats(id); return missile(role, id, o.name, o); };
+ export const AAM = {
+-  AIM9X: A2A('aim9x'), AIM9M: A2A('aim9m'), IRIST: A2A('irist'), R74: A2A('r74'), R73: A2A('r73'), PL10: A2A('pl10'), MICAIR: A2A('micair'), MAGIC: A2A('magic'),
++  AIM9X: A2A('aim9x'), AIM9M: A2A('aim9m'), AIM9L: A2A('aim9l'), IRIST: A2A('irist'), R74: A2A('r74'), R73: A2A('r73'), PL10: A2A('pl10'), MICAIR: A2A('micair'), MAGIC: A2A('magic'),
+   AIM120: A2A('aim120'), METEOR: A2A('meteor'), R77: A2A('r77'), R77M: A2A('r77m'), PL15: A2A('pl15'), MICAEM: A2A('micaem'), AIM7: A2A('aim7'),
+   AIM54: A2A('aim54'), R37: A2A('r37'),
+ };
+diff --git a/src/shared/vehicles.ts b/src/shared/vehicles.ts
+index 3df3bd3..b7972d3 100644
+--- a/src/shared/vehicles.ts
++++ b/src/shared/vehicles.ts
+@@ -89,7 +89,7 @@ const G_GSH23 = (): Slot => ({ kind: 'gun', name: 'GSh-23 23mm', shell: sh('23mm
+ const G_DEFA554 = (): Slot => ({ kind: 'gun', name: 'DEFA 554 30mm', shell: sh('30mmD', '30mm HE', 'HEI', 960, 18, 15, 2.5, 0.0012, 0xffc36a), rof: 30, ammo: 250, spread: 0.0045 });
+ 
+ // Air-launched missiles and bombs come from the central catalogue (missiles.ts)
+-const { AIM9X, AIM9M, IRIST, R74, R73, PL10, MICAIR, MAGIC, AIM120, METEOR, R77, R77M, PL15, MICAEM, AIM54, R37, AIM7 } = AAM;
++const { AIM9X, AIM9M, AIM9L, IRIST, R74, R73, PL10, MICAIR, MAGIC, AIM120, METEOR, R77, R77M, PL15, MICAEM, AIM54, R37, AIM7 } = AAM;
+ 
+ // anti-ship missiles: three times the old load, rippled all in one pull; AGMs: twice the load (max 6), two per pull
+ /** An aircraft store slot for n stores on the airframe (game rounds: anti-ship x3 in one ripple, AGMs x2 up to 6). */
+@@ -231,7 +231,7 @@ export const AIRCRAFT: VehicleDef[] = [
+     shape: { kind: 'f18' }, camo: 'navy' }),
+   jet({ id: 'f14d', name: 'F-14D Tomcat', nation: 'usa', role: 'Fleet interceptor', desc: 'Variable-sweep wings and the long-range Phoenix missile.', hp: 300, len: 19.1, span: 19.5,
+     maxSpeed: 255, abSpeed: 330, accel: 23, stall: 46, pitchRate: 0.5, rollRate: 2.8, yawRate: 0.28, radar: 12000, flares: 30,
+-    loadouts: [{ name: 'Fleet defence', weapons: [G_M61(675), air(2, AIM9X), air(2, AIM7), air(4, AIM54)] }, { name: 'Bombcat', weapons: [G_M61(675), air(2, AIM9X), air(2, AIM54), bombs(4, GBU12)] }],
++    loadouts: [{ name: 'Fleet defence', weapons: [G_M61(675), air(2, AIM9M), air(2, AIM7), air(4, AIM54)] }, { name: 'Bombcat', weapons: [G_M61(675), air(2, AIM9M), air(2, AIM54), bombs(4, GBU12)] }],
+     shape: { kind: 'f14' }, camo: 'tomcatGrey' }),
+   jet({ id: 'typhoon', name: 'Eurofighter Typhoon', nation: 'europe', role: 'Agile air superiority', desc: 'Canard delta with outstanding climb and supersonic agility.', hp: 250, len: 15.96, span: 10.95,
+     maxSpeed: 265, abSpeed: 330, accel: 29, stall: 55, pitchRate: 0.63, rollRate: 3.9, yawRate: 0.3, radar: 9500, flares: 32,
+@@ -279,7 +279,7 @@ export const AIRCRAFT: VehicleDef[] = [
+     shape: { kind: 'su34' }, camo: 'flanker' }),
+   jet({ id: 'f4e', name: 'F-4E Phantom II', nation: 'usa', role: 'Cold War multirole', desc: 'Big, fast and loud: strong straight-line speed and a heavy load, but bleeds energy in turns.', hp: 290, len: 19.2, span: 11.7,
+     maxSpeed: 250, abSpeed: 325, accel: 23, stall: 60, pitchRate: 0.45, rollRate: 2.7, yawRate: 0.26, radar: 7000, flares: 24,
+-    loadouts: [{ name: 'Air superiority', weapons: [G_M61(640), air(4, AIM9M), air(4, AIM7)] }, { name: 'Strike', weapons: [G_M61(640), air(2, AIM9M), air(2, AIM7), air(2, AGM('agm65d', 'AGM-65D', 300, 450)), bombs(4, GBU12)] }],
++    loadouts: [{ name: 'Air superiority', weapons: [G_M61(640), air(4, AIM9L), air(4, AIM7)] }, { name: 'Strike', weapons: [G_M61(640), air(2, AIM9L), air(2, AIM7), air(2, AGM('agm65d', 'AGM-65D', 300, 450)), bombs(4, GBU12)] }],
+     shape: { kind: 'f4e' }, camo: 'phantom' }),
+ ];
+ 

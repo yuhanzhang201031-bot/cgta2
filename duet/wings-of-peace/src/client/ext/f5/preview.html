@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>和平之翼 · F5 机体展厅</title>
+<style>
+*{box-sizing:border-box}body{height:100dvh;margin:0;color:#193444;background:#e6e9eb;font:14px/1.4 system-ui,sans-serif}main{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}header,footer,nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:21px 3.6vw;background:#f5f6f6;border-bottom:1px solid #c9d5d9}
+footer{border-block:1px solid #b8c5cd;padding-block:14px}b{letter-spacing:.14em}b i{font:700 14px monospace;color:#ae3432}button{cursor:pointer;font:inherit;font-weight:600;color:inherit;padding:8px 16px;border:1px solid #c4cdd1;background:transparent;border-radius:5px;min-height:37px}
+button[aria-pressed=true]{color:#fff;background:#193444;border-color:#193444}button:hover{box-shadow:0 0 0 2px #c59257}
+#stage{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 50% 38%,#f9fbfb 1%,#e4eaec 54%,#bccbd2 120%)}#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+aside,.note{position:absolute;left:3.6vw;pointer-events:none}aside{top:5%;font:600 13px monospace;letter-spacing:.09em}h1{font:700 clamp(32px,4vw,65px)/1.09 system-ui;margin:7px 0;letter-spacing:-.04em}aside em{font:500 14px system-ui;color:#516a76}.note{bottom:4%;font-size:13px;color:#536574}.note span{display:block}#stats{font:13px monospace}small{display:block;font-size:12px;opacity:.77;margin-top:6px}
+#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#526c7d}#empty[hidden]{display:none}
+#empty strong{font-size:22px;margin:4px auto}
+@media(max-width:730px){header,footer{padding-block:10px;gap:7px}button{padding:6px 10px;font-size:12px}section,nav{gap:4px}#stats{font-size:11px}.note{font-size:11px}aside{top:4%}aside em{font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<main>
+<header><b>和平之翼　<i>F5</i>　机体展厅</b><nav id="model" aria-label="机型"><button data-v="f15j">F-15J</button><button data-v="f2a">F-2A</button><button data-v="f4ej">F-4EJ</button></nav><nav id="mode" aria-label="版本"><button data-v="absent">v0 查重</button><button data-v="plain">素模</button><button data-v="painted">成品</button></nav></header>
+<div id="stage"><canvas id="view" aria-label="三维展品"></canvas><aside><span id="count"></span><h1></h1><em></em></aside>
+<div id="empty" hidden><strong>v0 未收录此变型</strong><span id="matches"></span></div>
+<div class="note"><span>拖动旋转　滚轮缩放　双击复位</span><small id="credit"></small></div></div>
+<footer><section id="angle" aria-label="视角"><button data-v="front">前斜</button><button data-v="top">俯看</button><button data-v="port">侧面</button><button data-v="rear">后斜</button><button data-v="under">底面</button></section><span id="stats" aria-live="polite"></span><section id="lod" aria-label="细节"><button data-v="near">近景</button><button data-v="far">远景</button><button data-v="auto">自动</button></section></footer>
+</main>
+<script type="module" src="./preview.js"></script>
+</html>

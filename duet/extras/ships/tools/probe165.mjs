@@ -1,0 +1,13 @@
+import { THREE } from './env165.mjs';
+const R = process.env.V165 || '/tmp/v165/Steel-Horizon-V165';
+const { VEHICLES } = await import(R + '/src/shared/vehicles.ts');
+const { createModel } = await import(R + '/src/client/render/models.ts');
+const ships = Object.keys(VEHICLES).filter((k) => VEHICLES[k].shape && VEHICLES[k].shape.L && ['battleship', 'destroyer', 'cruiser', 'frigate', 'carrier', 'corvette'].includes(VEHICLES[k].cls));
+console.log(ships.length, ships.join(' '));
+const id = process.argv[2] || 'burke';
+const t0 = performance.now();
+const m = createModel(id);
+console.log('built', id, (performance.now() - t0).toFixed(0), 'ms', m.kind, Object.keys(m).filter((k) => m[k] && (!Array.isArray(m[k]) || m[k].length)).join(' '));
+let v = 0, t = 0, d = 0;
+m.root.traverseVisible((o) => { if (o.isMesh) { d++; v += o.geometry.attributes.position.count; t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+console.log('visible draws', d, 'verts', v, 'tris', Math.round(t));

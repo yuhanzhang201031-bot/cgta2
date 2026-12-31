@@ -1,0 +1,49 @@
+{
+  "browser": "138.0.7204.0",
+  "renderedStates": 24,
+  "paths": [
+    "/engine/three.core.js",
+    "/engine/three.module.js",
+    "/hulls.mjs",
+    "/index.mjs",
+    "/preview.html",
+    "/studio.mjs",
+    "/surface.mjs",
+    "/vessels.mjs"
+  ],
+  "errors": [],
+  "mobile": "390 x 844, viewport and button bounds passed",
+  "interaction": [
+    "drag",
+    "zoom",
+    "double click",
+    "3 direct links",
+    "whitelist"
+  ],
+  "canvasSHA256": {
+    "f23-gorshkov-near-bow": "477e3c187517ce0738bc062065a3b79ff753db4febb14c2eead4cb284ec36a30",
+    "f23-gorshkov-near-side": "a84aab036d26cbcc035a900c5ffc2199c43951b4f7df4da84e25315dbfb9dcb3",
+    "f23-gorshkov-near-plan": "4cd7339f07c5556c44849d09dfb5fb4bb58e08aafc6c0e20111b53a662f86dfe",
+    "f23-gorshkov-near-stern": "d9f1579b287b9a2bb10a1710bd5b4fc7fd3ce7d1060a1e4baab8e188c2f69052",
+    "f23-gorshkov-far-bow": "bc4a3877f185ce26f12f61db3470b20afa731573e44bfadbcd505607020fd1e6",
+    "f23-gorshkov-far-side": "8b59e9df59bf78455c140610015694c6c0c3fa29bed5fa0658d6af1d2cd5463e",
+    "f23-gorshkov-far-plan": "4d97d7861c2e3a17b85664bfba7dc004e02f3d4b32299a446b702dd9068f1076",
+    "f23-gorshkov-far-stern": "c7895fde485203d7607466d8dbb137cd233a6300b9f7fa3e9f38b042438cd8fd",
+    "f23-kuznetsov-near-bow": "618a00576b97236530f3e99a6164250c8b9bc10edb216524944b5ef8d4e0d057",
+    "f23-kuznetsov-near-side": "285ccbe4b4805cc3540669ba1cb99dfffad3f2b2a2c0755f89279dfc0dd57cda",
+    "f23-kuznetsov-near-plan": "d1f39fa8239202942d7ec6414cc2e54dfa89935054db2af98b1cbe92058eefc1",
+    "f23-kuznetsov-near-stern": "eb4a2fd7aa576326b76b3b8135cf82e589fbb179635e5bd220d78b1ac4d836fa",
+    "f23-kuznetsov-far-bow": "f59198a880ab1e549a5cbeabd9dfa82c1f25ba832abb336bc3b2fd30fd423b0b",
+    "f23-kuznetsov-far-side": "94fa54ac2c84e4c9f6dd7df46bc480d0084f337e44a20f4fdbde2e2c8e74e777",
+    "f23-kuznetsov-far-plan": "342d7e6d49aa0b0346b3b29478efae09aecd48286cb8e22c02c94f37d21fa807",
+    "f23-kuznetsov-far-stern": "380d7cb4704d86a76300364f5cf3210d7dbe727d904687d18bee73b8b5e936db",
+    "f23-slava-near-bow": "c47197ee36a8e6cbc372f9417b7e8e0ae0fe0628a89e31316c10b5b1d79f1cc4",
+    "f23-slava-near-side": "99ee30944e190f1e0441fd046ca57c0e15b943a5b66a7ff19c034eebfd76fcd7",
+    "f23-slava-near-plan": "7022e09186c471ab7fcd3fd4b67ac46877c1cc6d424fe97e6f3bcb5c1b640680",
+    "f23-slava-near-stern": "7d65ecca985af5f01dab1fb5df8863b62e2255ff3fa0285aed4c4aeef7bd7243",
+    "f23-slava-far-bow": "dc4145254c0995bdebf824c4522288537c5b8a80412ce1a8f48d8e49df26a3c1",
+    "f23-slava-far-side": "b0de8cb3666a2db99e8fe9e0de838ccb3a0f51a83553b36700fca337f270624b",
+    "f23-slava-far-plan": "711f6fd3b601a1df6e46c266eb38b9c98a398b0d93d37aca46b4a4b262f9279e",
+    "f23-slava-far-stern": "a40a69ae26594d2f418d31867d1e0ddddfd1ad8ec6a2b47df69b61b202bb6c13"
+  }
+}

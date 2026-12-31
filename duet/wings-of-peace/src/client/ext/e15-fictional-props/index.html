@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飞星饰章 · 和平之翼</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./exhibit.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 58 38" fill="currentColor" aria-hidden="true">
+        <path d="M27 24Q15 9 0 7Q10 18 23 23L12 21L25 29ZM31 24Q43 9 58 7Q48 18 35 23L46 21L33 29Z"/>
+        <path d="M29 0Q30 13 40 14Q30 15 29 29Q28 15 18 14Q28 13 29 0Z"/>
+        <circle cx="29" cy="34" r="1.6"/>
+      </svg>
+      <div><strong>和平之翼</strong><span>WINGS OF PEACE</span></div>
+    </div>
+    <div class="toolbar">
+      <label><span>细节</span><select aria-label="细节" id="quality">
+        <option value="auto">自动</option>
+        <option value="0">近景</option>
+        <option value="1">中景</option>
+        <option value="2">远景</option>
+      </select></label>
+      <button type="button" id="turn" aria-pressed="false">旋转</button>
+      <button type="button" id="home">复位</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="三维展台">
+    <svg class="orbit" viewBox="-310 -310 620 620" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle r="272" stroke-width=".65"/>
+      <circle r="285" stroke-width="3" stroke-dasharray="1 21.384"/>
+      <circle r="200" stroke-width=".5" stroke-dasharray="1 5"/>
+      <g stroke-width="1" transform="rotate(-28)">
+        <ellipse rx="458" ry="163" stroke-width=".55"/>
+        <circle cx="458" cy="0" r="3" fill="currentColor"/>
+        <circle cx="-458" cy="0" r="3" fill="currentColor"/>
+      </g>
+      <path d="M0 -297V-261M0 297V261M-297 0H-261M297 0H261"/>
+    </svg>
+    <div id="dust" aria-hidden="true"></div>
+    <canvas tabindex="0" aria-label="饰章，可拖动或用方向键转动，用加减键缩放"></canvas>
+    <div class="stamp"><span>飞星饰章</span><b>COMET CAMEOS</b></div>
+    <div class="meter"><span id="level"></span><b>E15 &nbsp; / &nbsp; ART STUDY</b></div>
+    <p id="empty" hidden>空展台</p>
+    <p id="error" hidden>当前无法显示三维展台，请使用支持 WebGL 2 的浏览器。</p>
+  </section>
+
+  <section class="view">
+    <button type="button" id="blank" aria-pressed="false">查看空台</button>
+    <span>拖动旋转 &nbsp; · &nbsp; 滚轮缩放</span>
+    <div><button type="button" id="out" aria-label="缩小">−</button>
+      <output id="scale">100%</output><button type="button" id="in" aria-label="放大">+</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="card" aria-live="polite">
+      <div><h1 id="name"></h1><span id="title"></span></div>
+      <p id="caption"></p>
+    </div>
+    <nav aria-label="选择饰章"></nav>
+  </footer>
+</main>
+<script type="module" src="./exhibit.ts"></script>
+</body>
+</html>

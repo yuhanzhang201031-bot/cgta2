@@ -1,0 +1,631 @@
+{
+  "baseline": {
+    "name": "Wings-of-Peace-Merged-Source.zip",
+    "library_id": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+    "file_id": "file_00000000a7c09211ba12b1843fbc60a1",
+    "version": 0,
+    "bytes": 21972211,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "files": 974,
+    "directories": 44
+  },
+  "art_inputs_sha256": {
+    "src/shared/skins.ts": "e93d08dd6de65c88692b635fb5e1964c5197199c5bf718d10196b7fece43d635",
+    "src/shared/liveries.ts": "12dd1701596aa59ca514d645ae6d82aabe4967800f93109e39265e9947e7dba1",
+    "src/shared/kestrelPaintIds.ts": "bf6aaeaec93dfe8456616400a6b154cd99da69b984f8edb5fb74542e149e334d",
+    "src/client/flightRoster.ts": "a4f80b60241c9f21cdee8d365458eb835a9b2233a2921effdafc2755256cb1da",
+    "src/client/lang/zh.ts": "5bffe2f0b5848861d44cf7a3dbb07082b4242b2b204af2ab3cf5333cbc88e2b9",
+    "src/client/lang/en.ts": "077e639b4869019aa30637722185f498287c38c59c6184b7ff8ecd8bbfc32763",
+    "src/client/lang/ja.ts": "e1dfaba40e3f7febfc1ef95805f70951c2b1b8e1dc1afa481d2bc1c3ef33d0a4",
+    "src/client/render/models_air.ts": "ea53e27f42c6427f5f2fde09f89aae7f226280d7a6452e8b7f1b49b129eccf4f",
+    "src/client/render/heronSculpt.ts": "4566d9f7d914b5f90b7e6a44bdbe79a3186618b336d79822384cfe7b80711f61",
+    "src/client/render/heronObserverGlass.ts": "1f85c74262268fc519c20760106b32f01434a8d9435090b98fae112f24a87cd1",
+    "src/client/render/airkit.ts": "c75cd1985fe3667a97903fc63f6b2b6e239e777013a48a6995208732ad3dc5e9",
+    "src/client/render/boatyard.ts": "4c32f413a3ae13a7b393f2d1d87a2ce4d6901210ea574d6c521d32de3586ac4a",
+    "src/client/render/inspectionCart.ts": "5d6e6ed81c76210edd8dec7670ef2fc83e7ec48b0e7b3db0f814e64b11585906",
+    "src/client/render/textures.ts": "af758a7a9f64c71a22e167fc085f24440dda9dc15db28b1a8ff0904ce1523da7",
+    "src/client/render/atelier.ts": "53ac45293b42f1c6967de253fe2b34a1eceeb571876b6d18c19643f0c40f69ac",
+    "src/client/render/skins.ts": "03edc2a49f31c30364d77af434bd4d73f0b0ecf8d2809c208ccbc0c31eb6be34",
+    "src/client/render/liveryArt.ts": "e18fedaaa1bfcfa607d15152935cb6bef174d5a0dfb002f8cb31f27a91c9ce0b",
+    "src/client/render/kestrelLiveries.ts": "e84413b0c14df1c543fba3b7ccb881b4324c2d6659fcf2d4e5c643db6bb7bbe4",
+    "src/client/render/liveryShader.ts": "9916b9369314403d2cfdb2e18cb5dcfdb017f5ff56fd8363460b73a6531c9df0",
+    "src/client/render/liveryBake.ts": "9687718ec9677d01256077a9a429ab83b18243723d867f6eacb936849b2a8ecb"
+  },
+  "v0_paint_ids": {
+    "factory": [
+      "factory",
+      "carrier35",
+      "woodland",
+      "winter",
+      "urban",
+      "desert",
+      "veteran",
+      "dazzle",
+      "measure21",
+      "splinter",
+      "lowvis",
+      "weathered",
+      "aggressor",
+      "digital",
+      "nightgrey"
+    ],
+    "theme": [
+      "anniv",
+      "display",
+      "ocean",
+      "fleet",
+      "arctic",
+      "dune"
+    ],
+    "liveries": [
+      "polar",
+      "tiger",
+      "ani-sora",
+      "ani-sakura",
+      "ani-yoru",
+      "commem",
+      "tm-thunder",
+      "tm-blue",
+      "tm-knights",
+      "tm-swifts",
+      "tm-bayi",
+      "tm-suisse",
+      "tm-stars",
+      "dig-wood",
+      "dig-desert",
+      "woodland81",
+      "blocks",
+      "dig-navy",
+      "ember09",
+      "tidal09",
+      "rally09",
+      "plume09"
+    ],
+    "kestrel": [
+      "k-yellowbird",
+      "k-tidal",
+      "k-starmail",
+      "k-ribbon",
+      "k-jubilee"
+    ]
+  },
+  "locale_aliases": {
+    "zh": {
+      "k-yellowbird": "黄翼 · 历史配色致敬（非实装）",
+      "k-tidal": "潮线 · 原创写实",
+      "k-starmail": "星邮 · 原创二次元",
+      "k-ribbon": "燕带 · 虚构表演队",
+      "k-jubilee": "第一束光 · 原创纪念",
+      "factory": "出厂",
+      "desert": "沙漠",
+      "woodland": "林地",
+      "winter": "冬季",
+      "urban": "城市",
+      "anniv": "空军建军纪念",
+      "dig-wood": "数码林地",
+      "dig-desert": "数码沙漠",
+      "woodland81": "大块林地",
+      "blocks": "方块迷彩",
+      "dig-navy": "海军数码",
+      "polar": "极地",
+      "tiger": "虎纹",
+      "ani-sora": "二次元·晴空",
+      "ani-sakura": "二次元·樱",
+      "ani-yoru": "二次元·夜星",
+      "commem": "国家空军纪念",
+      "tm-thunder": "表演队·雷鸟风格",
+      "tm-blue": "表演队·蓝天使风格",
+      "tm-knights": "表演队·俄罗斯勇士风格",
+      "tm-swifts": "表演队·雨燕风格",
+      "tm-bayi": "表演队·八一风格",
+      "tm-suisse": "表演队·瑞士巡逻兵风格",
+      "rally09": "绯红方格",
+      "plume09": "翠羽",
+      "ember09": "余烬",
+      "tidal09": "潮汐",
+      "tm-stars": "表演队·土耳其之星风格",
+      "display": "飞行表演队",
+      "ocean": "海洋巡逻",
+      "fleet": "海军纪念",
+      "arctic": "极地旅",
+      "dune": "沙丘战线",
+      "veteran": "老兵",
+      "dazzle": "炫目迷彩",
+      "measure21": "海军蓝",
+      "splinter": "碎片迷彩",
+      "lowvis": "低可视",
+      "weathered": "风化",
+      "aggressor": "假想敌",
+      "carrier35": "歼-35 · 舰载外观",
+      "digital": "数码迷彩",
+      "nightgrey": "夜灰"
+    },
+    "en": {
+      "k-yellowbird": "Yellow Wings · historic colour tribute (fictional)",
+      "k-tidal": "Tide Survey · original working finish",
+      "k-starmail": "Starpost · original anime art",
+      "k-ribbon": "Ribbon Four · fictional aerobatics",
+      "k-jubilee": "First Light · original anniversary",
+      "factory": "Factory",
+      "desert": "Desert",
+      "woodland": "Woodland",
+      "winter": "Winter",
+      "urban": "Urban",
+      "anniv": "Air Force Anniversary",
+      "dig-wood": "Digital woodland",
+      "dig-desert": "Digital desert",
+      "woodland81": "Woodland",
+      "blocks": "Blocks",
+      "dig-navy": "Navy digital",
+      "polar": "Polar",
+      "tiger": "Tiger",
+      "ani-sora": "Anime · Sora",
+      "ani-sakura": "Anime · Sakura",
+      "ani-yoru": "Anime · Yoru",
+      "commem": "National Air Force",
+      "tm-thunder": "Display team · Thunderbirds style",
+      "tm-blue": "Display team · Blue Angels style",
+      "tm-knights": "Display team · Russian Knights style",
+      "tm-swifts": "Display team · Swifts style",
+      "tm-bayi": "Display team · August 1st style",
+      "tm-suisse": "Display team · Patrouille Suisse style",
+      "rally09": "Ruby Rally",
+      "plume09": "Jade Plume",
+      "ember09": "Ember",
+      "tidal09": "Tide",
+      "tm-stars": "Display team · Turkish Stars style",
+      "display": "Display Team",
+      "ocean": "Ocean Patrol",
+      "fleet": "Naval Commemoration",
+      "arctic": "Arctic Brigade",
+      "dune": "Desert Storm Line",
+      "veteran": "Veteran",
+      "dazzle": "Dazzle",
+      "measure21": "Navy blue",
+      "splinter": "Splinter",
+      "lowvis": "Low-vis",
+      "weathered": "Weathered",
+      "aggressor": "Aggressor",
+      "carrier35": "J-35 · Carrier",
+      "digital": "Digital",
+      "nightgrey": "Night grey"
+    },
+    "ja": {
+      "k-yellowbird": "黄翼・史実配色へのオマージュ（架空）",
+      "k-tidal": "潮線・オリジナル実用塗装",
+      "k-starmail": "星便・オリジナルアニメ画",
+      "k-ribbon": "燕帯・架空アクロバット隊",
+      "k-jubilee": "初光・オリジナル記念色",
+      "factory": "標準",
+      "desert": "砂漠",
+      "woodland": "森林",
+      "winter": "冬季",
+      "urban": "市街地",
+      "anniv": "空軍創設記念",
+      "dig-wood": "デジタル森林",
+      "dig-desert": "デジタル砂漠",
+      "woodland81": "ウッドランド",
+      "blocks": "ブロック迷彩",
+      "dig-navy": "海軍デジタル",
+      "polar": "ポーラー",
+      "tiger": "タイガー",
+      "ani-sora": "アニメ・ソラ",
+      "ani-sakura": "アニメ・サクラ",
+      "ani-yoru": "アニメ・ヨル",
+      "commem": "自国空軍記念",
+      "tm-thunder": "展示飛行チーム・サンダーバーズ風",
+      "tm-blue": "展示飛行チーム・ブルーエンジェルス風",
+      "tm-knights": "展示飛行チーム・ロシアンナイツ風",
+      "tm-swifts": "展示飛行チーム・ストリジィ風",
+      "tm-bayi": "展示飛行チーム・八一風",
+      "tm-suisse": "展示飛行チーム・パトルイユ・スイス風",
+      "rally09": "紅の格子",
+      "plume09": "翡翠の羽",
+      "ember09": "残り火",
+      "tidal09": "潮流",
+      "tm-stars": "展示飛行チーム・ターキッシュスターズ風",
+      "display": "展示飛行チーム",
+      "ocean": "洋上哨戒",
+      "fleet": "海軍記念",
+      "arctic": "極地旅団",
+      "dune": "砂丘戦線",
+      "veteran": "歴戦",
+      "dazzle": "ダズル迷彩",
+      "measure21": "ネイビーブルー",
+      "splinter": "スプリンター",
+      "lowvis": "低視認",
+      "weathered": "経年",
+      "aggressor": "アグレッサー",
+      "carrier35": "J-35・艦載仕様",
+      "digital": "デジタル",
+      "nightgrey": "ナイトグレー"
+    }
+  },
+  "f40": [
+    {
+      "id": "f40-cn-now",
+      "code": "cn",
+      "country": "中国",
+      "title": "绛云流金",
+      "en": "Crimson sky",
+      "description": "朱砂、鎏金与绢白。云尾在长侧面收作细金线。",
+      "era": "now",
+      "colors": [
+        "#af1529",
+        "#f4bd62",
+        "#fff0d5",
+        "#4e1329",
+        "#f45132"
+      ],
+      "index": 0
+    },
+    {
+      "id": "f40-cn-heritage",
+      "code": "cn",
+      "country": "中国",
+      "title": "青瓷花信",
+      "en": "Porcelain",
+      "description": "从青花瓷的缠枝和开光取色，深浅两层钴蓝围住瓷白。",
+      "era": "heritage",
+      "colors": [
+        "#f7f3df",
+        "#18558a",
+        "#93cbcf",
+        "#152c58",
+        "#d39754"
+      ],
+      "index": 1
+    },
+    {
+      "id": "f40-jp-now",
+      "code": "jp",
+      "country": "日本",
+      "title": "花吹雪",
+      "en": "Petal drift",
+      "description": "暮紫的留白间，枝梢与樱瓣从前缘向后飘散。",
+      "era": "now",
+      "colors": [
+        "#39294c",
+        "#ff8697",
+        "#ffe5d5",
+        "#181f3b",
+        "#d44465"
+      ],
+      "index": 2
+    },
+    {
+      "id": "f40-jp-heritage",
+      "code": "jp",
+      "country": "日本",
+      "title": "绀海扇",
+      "en": "Indigo fan",
+      "description": "江户风格的扇面和青海波，留纸色，边缘用暖赭收口。",
+      "era": "heritage",
+      "colors": [
+        "#ece2be",
+        "#155070",
+        "#df6b3d",
+        "#192d48",
+        "#55a5a7"
+      ],
+      "index": 3
+    },
+    {
+      "id": "f40-fr-now",
+      "code": "fr",
+      "country": "法国",
+      "title": "光之穹",
+      "en": "Glass arc",
+      "description": "蓝色天幕中，珊瑚色光轨穿过玻璃拱廊。",
+      "era": "now",
+      "colors": [
+        "#142972",
+        "#ea4764",
+        "#f9efcf",
+        "#171939",
+        "#5c9cf2"
+      ],
+      "index": 4
+    },
+    {
+      "id": "f40-fr-heritage",
+      "code": "fr",
+      "country": "法国",
+      "title": "鸢尾橱窗",
+      "en": "Iris window",
+      "description": "取意新艺术时期的招贴。卷草、花窗和成束鸢尾作纵向装饰。",
+      "era": "heritage",
+      "colors": [
+        "#164a49",
+        "#e3b46b",
+        "#f2dfb0",
+        "#182f38",
+        "#9ebcb2"
+      ],
+      "index": 5
+    },
+    {
+      "id": "f40-it-now",
+      "code": "it",
+      "country": "意大利",
+      "title": "水城棱光",
+      "en": "Lagoon prism",
+      "description": "水绿、橘红和孔雀蓝组成玻璃碎片，细白线勾出切面。",
+      "era": "now",
+      "colors": [
+        "#007e82",
+        "#ff6b46",
+        "#fff0b7",
+        "#0a3857",
+        "#41cfb6"
+      ],
+      "index": 6
+    },
+    {
+      "id": "f40-it-heritage",
+      "code": "it",
+      "country": "意大利",
+      "title": "锡耶纳回廊",
+      "en": "Siena arcade",
+      "description": "陶土与石灰色的连续拱券，夹着深色的细嵌边。",
+      "era": "heritage",
+      "colors": [
+        "#ad492c",
+        "#ebaa54",
+        "#f5e2bf",
+        "#442e35",
+        "#7a2930"
+      ],
+      "index": 7
+    },
+    {
+      "id": "f40-us-now",
+      "code": "us",
+      "country": "美国",
+      "title": "峡谷夜航",
+      "en": "Mesa twilight",
+      "description": "暮色层层叠入峡谷，桃色晚霞上有弧形的细长星迹。",
+      "era": "now",
+      "colors": [
+        "#301e5c",
+        "#f55950",
+        "#ffd772",
+        "#181634",
+        "#9b4c9b"
+      ],
+      "index": 8
+    },
+    {
+      "id": "f40-us-heritage",
+      "code": "us",
+      "country": "美国",
+      "title": "爵士年代",
+      "en": "Jazz age",
+      "description": "装饰艺术的放射线和退台轮廓，以墨黑、铜和奶油白分层。",
+      "era": "heritage",
+      "colors": [
+        "#182332",
+        "#da9b47",
+        "#f5dfac",
+        "#0c1624",
+        "#476379"
+      ],
+      "index": 9
+    },
+    {
+      "id": "f40-br-now",
+      "code": "br",
+      "country": "巴西",
+      "title": "雨林回声",
+      "en": "Canopy",
+      "description": "热带花叶的镂空剪影，黄绿叶脉横跨大面积釉绿。",
+      "era": "now",
+      "colors": [
+        "#005850",
+        "#b3dc44",
+        "#ffe788",
+        "#112f3c",
+        "#f39533"
+      ],
+      "index": 10
+    },
+    {
+      "id": "f40-br-heritage",
+      "code": "br",
+      "country": "巴西",
+      "title": "蓝砖舞曲",
+      "en": "Blue tiles",
+      "description": "现代主义瓷砖的交错弧线与橙黄小块，像铺开的街道。",
+      "era": "heritage",
+      "colors": [
+        "#f7edcf",
+        "#127ea1",
+        "#f6aa30",
+        "#173858",
+        "#5abfac"
+      ],
+      "index": 11
+    },
+    {
+      "id": "f40-nl-now",
+      "code": "nl",
+      "country": "荷兰",
+      "title": "风车花田",
+      "en": "Tulip fields",
+      "description": "不等宽花田色带环绕橙色折瓣，保留一条冷青色的地平线。",
+      "era": "now",
+      "colors": [
+        "#153e57",
+        "#ff7028",
+        "#ffdfa0",
+        "#202947",
+        "#50c1bc"
+      ],
+      "index": 12
+    },
+    {
+      "id": "f40-nl-heritage",
+      "code": "nl",
+      "country": "荷兰",
+      "title": "运河之窗",
+      "en": "Canal window",
+      "description": "以早期几何抽象的原色块分格，加入锯齿状的河畔屋顶。",
+      "era": "heritage",
+      "colors": [
+        "#f3eede",
+        "#c73530",
+        "#f2c23f",
+        "#132634",
+        "#275498"
+      ],
+      "index": 13
+    },
+    {
+      "id": "f40-ca-now",
+      "code": "ca",
+      "country": "加拿大",
+      "title": "北境星帘",
+      "en": "Aurora",
+      "description": "湖面上的青绿极光，成束的光带由深蓝向薄荷色聚拢。",
+      "era": "now",
+      "colors": [
+        "#112653",
+        "#48d8bb",
+        "#d4fce7",
+        "#0a173a",
+        "#8570ee"
+      ],
+      "index": 14
+    },
+    {
+      "id": "f40-ca-heritage",
+      "code": "ca",
+      "country": "加拿大",
+      "title": "枫林版画",
+      "en": "Maple woodcut",
+      "description": "旧旅行版画的纸棕与砖红，松林与山脊以粗线错开。",
+      "era": "heritage",
+      "colors": [
+        "#ead8ab",
+        "#c8412f",
+        "#f9efcc",
+        "#243c3c",
+        "#97824d"
+      ],
+      "index": 15
+    }
+  ],
+  "normalized_id_or_name_collisions": [],
+  "E_public_handoff_metadata_only": [
+    {
+      "package": "Wings-of-Peace-E1-Batch02-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E1-Nozzle-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E2-B02-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E2-Wing-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "E3-Bay-B02-12-Source.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "E3-Bay-v0-5-Source.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E4-gear-v0-patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E4-gear-wave02-patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E5-Cockpit-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E5-Series2-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E6-US-History-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E7-Soviet-History-Source.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E8-v0-Source-Diff.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E9-ColdWar-30-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E10-Modern-Ships-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E11-Battleships-v0-Patch.zip",
+      "art_mentions": [
+        "boatyard"
+      ],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E12-Source-Delta.zip",
+      "art_mentions": [
+        "Juniper",
+        "Saffron",
+        "juniper",
+        "saffron",
+        "sh_borealis",
+        "sh_lanternreef",
+        "sh_ternlight"
+      ],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E13-Tanks-Source-v0.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "WoP-E14-Ground-Vehicles-v0-Patch.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    },
+    {
+      "package": "Wings-of-Peace-E15-v0-Source.zip",
+      "art_mentions": [],
+      "new_id_or_zh_title_found": []
+    }
+  ]
+}

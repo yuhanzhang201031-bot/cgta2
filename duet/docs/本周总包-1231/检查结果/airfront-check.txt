@@ -1,0 +1,30 @@
+britain team0=uk: 12.1 min, winner 1 airfield, tickets 122/92, airfield hits 7/2, kills 24/17, other losses 2, sorties 61 (bombers 12, at once 3), types 8/8, step worst 15.4 ms, 12 s
+britain team0=germany: 15.0 min, winner 1 time, tickets 86/116, airfield hits 1/4, kills 20/25, other losses 0, sorties 62 (bombers 9, at once 3), types 8/8, step worst 5.8 ms, 12 s
+iwojima team0=usa: 15.0 min, winner 1 time, tickets 98/116, airfield hits 4/5, kills 20/23, other losses 0, sorties 73 (bombers 17, at once 4), types 8/8, step worst 2.9 ms, 10 s
+iwojima team0=japan: 10.2 min, winner 1 airfield, tickets 170/152, airfield hits 7/4, kills 14/11, other losses 0, sorties 52 (bombers 13, at once 3), types 6/8, step worst 2.7 ms, 6 s
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  (seen.size >= 7)
+
+    at Object.<anonymous> (/home/user/build-total2/scripts/airfront-check.run.cjs:87:34)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
+exit 1

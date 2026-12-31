@@ -1,0 +1,131 @@
+{
+  "models": [
+    {
+      "id": "f26-minas-geraes",
+      "title": "米纳斯吉拉斯",
+      "near": {
+        "triangles": 54649,
+        "vertices": 124575,
+        "meshes": 4,
+        "geometryTag": "655c2684",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 1508,
+        "vertices": 3472,
+        "meshes": 2,
+        "geometryTag": "fd09cd23",
+        "disposed": 4
+      }
+    },
+    {
+      "id": "f26-danton",
+      "title": "丹东",
+      "near": {
+        "triangles": 64082,
+        "vertices": 146846,
+        "meshes": 4,
+        "geometryTag": "e460b8be",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 1843,
+        "vertices": 4197,
+        "meshes": 2,
+        "geometryTag": "ad1b5c20",
+        "disposed": 4
+      }
+    },
+    {
+      "id": "f26-viribus-unitis",
+      "title": "联合力量",
+      "near": {
+        "triangles": 55239,
+        "vertices": 125689,
+        "meshes": 4,
+        "geometryTag": "93ddebe6",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 1238,
+        "vertices": 2830,
+        "meshes": 2,
+        "geometryTag": "77844319",
+        "disposed": 4
+      }
+    },
+    {
+      "id": "f26-nevada",
+      "title": "内华达",
+      "near": {
+        "triangles": 58068,
+        "vertices": 132426,
+        "meshes": 4,
+        "geometryTag": "25f1fc0e",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 2897,
+        "vertices": 6715,
+        "meshes": 2,
+        "geometryTag": "129338f8",
+        "disposed": 4
+      }
+    },
+    {
+      "id": "f26-fuso",
+      "title": "扶桑",
+      "near": {
+        "triangles": 58416,
+        "vertices": 133124,
+        "meshes": 4,
+        "geometryTag": "91c2afb9",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 2029,
+        "vertices": 4715,
+        "meshes": 2,
+        "geometryTag": "f85eb3a3",
+        "disposed": 4
+      }
+    },
+    {
+      "id": "f26-nelson",
+      "title": "纳尔逊",
+      "near": {
+        "triangles": 53564,
+        "vertices": 121642,
+        "meshes": 4,
+        "geometryTag": "1e5d6ce7",
+        "disposed": 10
+      },
+      "far": {
+        "triangles": 1255,
+        "vertices": 2869,
+        "meshes": 2,
+        "geometryTag": "78ac8b6f",
+        "disposed": 4
+      }
+    }
+  ],
+  "views": 30,
+  "browser": "138.0.7204.0",
+  "errors": [],
+  "notes": [
+    "ReadPixels"
+  ],
+  "resources": [
+    "atelier.mjs",
+    "folio.mjs",
+    "gallery.mjs",
+    "hulls.mjs",
+    "index.mjs",
+    "preview.html",
+    "three.core.js",
+    "three.module.js",
+    "topsides.mjs"
+  ],
+  "mobile": "390x844, tabs, drag, wheel",
+  "desktop": "1600x960"
+}

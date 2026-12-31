@@ -1,0 +1,17 @@
+body.portrait:has(#metro-tower-route) #rotate{display:none}
+.tower-route{position:absolute;inset:0;z-index:24;touch-action:none;color:#f2f5e9;font:600 14px/1.35 system-ui;pointer-events:none}
+.tower-route [hidden]{display:none!important}.tower-route button{pointer-events:auto;touch-action:none;min-width:46px;min-height:46px;padding:7px 12px;background:#173442ee;color:#eef7f1;border:1px solid #91bdb980;font:inherit}
+.tower-route button:disabled{color:#afc1bf;background:#253943bf;cursor:default}
+.tower-route button:focus-visible{outline:3px solid #f0d89d;outline-offset:2px}
+.tower-head{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tower-head-title,.tower-status,.tower-keys{background:#142835ed;border:1px solid #91bdb955;padding:10px 14px}
+.tower-head h2{font-size:clamp(16px,3vw,23px);margin:0;color:#f9edd4}.tower-eyebrow{font-size:10px;color:#9fd3d0;letter-spacing:.15em;margin-bottom:3px}
+.tower-status{position:absolute;top:83px;left:max(10px,env(safe-area-inset-left));width:min(330px,calc(100vw - 48px));color:#dbe6da}
+.tower-floor,.tower-step{display:inline-block;color:#a8ddd4}.tower-step{float:right}.tower-instructions{margin-top:4px;min-height:1.35em}
+.tower-controls{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:3px}.tower-dir:first-child{grid-column:2}.tower-dir:nth-child(2){grid-column:1;grid-row:2}
+.tower-actions{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));display:grid;gap:5px;width:min(190px,calc(100vw - 165px))}
+.tower-actions .tower-use:not(:disabled){color:#172e37;background:#cbe8c7;border-color:#e5eedd}
+.tower-keys{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
+.tower-transit{position:absolute;inset:0;z-index:-1;background:#152c3a;display:grid;place-items:center;opacity:0;color:#d9f4e7;font-size:clamp(18px,4vw,25px);letter-spacing:.08em}
+@media (max-width:700px),(pointer:coarse){.tower-keys{display:none}.tower-actions{width:min(173px,calc(100vw - 175px))}.tower-status{font-size:12px;top:max(82px,calc(env(safe-area-inset-top) + 73px))}}
+@media(max-height:450px){.tower-head-title,.tower-status{padding:5px 9px}.tower-status{top:max(59px,calc(env(safe-area-inset-top) + 53px));max-width:56vw}.tower-head h2{font-size:16px}.tower-instructions{font-size:11px}}

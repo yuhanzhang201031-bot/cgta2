@@ -1,0 +1,901 @@
+{
+  "model": "F-15EX 鹰 II · G2",
+  "units": "游戏米，角度为度，原点为机身中心，机头 −Z，上 +Y，左为 −X",
+  "rest": "所有可动节点局部旋转初值为零。静态节点和空锚点固定，转角均为 0。仅表示美术动画，均为估计。远景每侧仅保留前 10 个同名叶片节点并均匀重排，不含表针。",
+  "mounts": {
+    "Nozzle_1": [
+      -0.74,
+      -0.36,
+      8.894
+    ],
+    "Nozzle_2": [
+      0.74,
+      -0.36,
+      8.894
+    ],
+    "Exhaust_1": [
+      -0.74,
+      -0.36,
+      9.7
+    ],
+    "Exhaust_2": [
+      0.74,
+      -0.36,
+      9.7
+    ],
+    "Eye": [
+      0,
+      1.046,
+      -4.23
+    ],
+    "Screen_1": [
+      0,
+      0.849,
+      -4.985
+    ]
+  },
+  "fixed": {
+    "Nozzle_1": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Nozzle_2": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Exhaust_1": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Exhaust_2": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Eye": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Screen_1": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    },
+    "Cockpit": {
+      "axis": null,
+      "min": 0,
+      "max": 0
+    }
+  },
+  "axes": {
+    "Petal_1_0": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_0",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_1": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_1",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_2": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_2",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_3": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_3",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_4": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_4",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_5": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_5",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_6": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_6",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_7": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_7",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_8": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_8",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_9": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_9",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_10": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_10",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_11": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_11",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_12": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_12",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_13": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_13",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_14": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_14",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_15": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_15",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_16": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_16",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_17": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_17",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_18": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_18",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_1_19": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_1_19",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_0": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_0",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_1": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_1",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_2": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_2",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_3": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_3",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_4": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_4",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_5": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_5",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_6": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_6",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_7": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_7",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_8": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_8",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_9": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_9",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_10": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_10",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_11": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_11",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_12": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_12",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_13": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_13",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_14": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_14",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_15": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_15",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_16": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_16",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_17": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_17",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_18": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_18",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Petal_2_19": {
+      "axis": "X",
+      "min": -3,
+      "max": 4,
+      "signal": "bloom",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Collar_2_19",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Aileron_L": {
+      "axis": "X",
+      "min": -22,
+      "max": 22,
+      "signal": "bank",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Hinge_Aileron_L",
+      "source": "估计 · 仅游戏显示",
+      "frame": {
+        "origin": [
+          -4.47,
+          0.047,
+          3.978
+        ],
+        "yDegrees": 8.754214700361223
+      }
+    },
+    "Flap_L": {
+      "axis": "X",
+      "min": 0,
+      "max": 26,
+      "signal": "gear",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Hinge_Flap_L",
+      "source": "估计 · 仅游戏显示",
+      "frame": {
+        "origin": [
+          -1.86,
+          0.047,
+          3.651
+        ],
+        "yDegrees": 7.715105062799234
+      }
+    },
+    "Elevator_L": {
+      "axis": "X",
+      "min": -15,
+      "max": 15,
+      "signal": "pitch",
+      "pivot": [
+        -1.74,
+        -0.108,
+        6.88
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Rudder_L": {
+      "axis": "Y",
+      "min": -18,
+      "max": 18,
+      "signal": "steer",
+      "pivot": [
+        0,
+        0.33,
+        7.525
+      ],
+      "parent": "Fin_L",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Aileron_R": {
+      "axis": "X",
+      "min": -22,
+      "max": 22,
+      "signal": "bank",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Hinge_Aileron_R",
+      "source": "估计 · 仅游戏显示",
+      "frame": {
+        "origin": [
+          4.47,
+          0.047,
+          3.978
+        ],
+        "yDegrees": -8.754214700361223
+      }
+    },
+    "Flap_R": {
+      "axis": "X",
+      "min": 0,
+      "max": 26,
+      "signal": "gear",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "parent": "Hinge_Flap_R",
+      "source": "估计 · 仅游戏显示",
+      "frame": {
+        "origin": [
+          1.86,
+          0.047,
+          3.651
+        ],
+        "yDegrees": -7.715105062799234
+      }
+    },
+    "Elevator_R": {
+      "axis": "X",
+      "min": -15,
+      "max": 15,
+      "signal": "pitch",
+      "pivot": [
+        1.74,
+        -0.108,
+        6.88
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Rudder_R": {
+      "axis": "Y",
+      "min": -18,
+      "max": 18,
+      "signal": "steer",
+      "pivot": [
+        0,
+        0.33,
+        7.525
+      ],
+      "parent": "Fin_R",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Airbrake": {
+      "axis": "X",
+      "min": -32,
+      "max": 0,
+      "signal": "brake",
+      "pivot": [
+        0,
+        0.765,
+        -0.8
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Gear_Nose": {
+      "axis": "X",
+      "min": -90,
+      "max": 0,
+      "signal": "gear",
+      "pivot": [
+        0,
+        -0.454,
+        -4.87
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "GearDoor_Nose": {
+      "axis": "Z",
+      "min": -88,
+      "max": 88,
+      "signal": "gear",
+      "pivot": [
+        0.265,
+        -0.567,
+        -4.87
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Wheel_Nose": {
+      "axis": "X",
+      "min": 0,
+      "max": 360,
+      "signal": "roll",
+      "pivot": [
+        0,
+        0,
+        -1.419
+      ],
+      "parent": "Gear_Nose",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Gear_L": {
+      "axis": "X",
+      "min": -90,
+      "max": 0,
+      "signal": "gear",
+      "pivot": [
+        -1.22,
+        -0.59,
+        0.62
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "GearDoor_L": {
+      "axis": "Z",
+      "min": -88,
+      "max": 88,
+      "signal": "gear",
+      "pivot": [
+        -1.485,
+        -0.703,
+        0.62
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Wheel_L": {
+      "axis": "X",
+      "min": 0,
+      "max": 360,
+      "signal": "roll",
+      "pivot": [
+        -0.079,
+        0,
+        -1.184
+      ],
+      "parent": "Gear_L",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Gear_R": {
+      "axis": "X",
+      "min": -90,
+      "max": 0,
+      "signal": "gear",
+      "pivot": [
+        1.22,
+        -0.59,
+        0.62
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "GearDoor_R": {
+      "axis": "Z",
+      "min": -88,
+      "max": 88,
+      "signal": "gear",
+      "pivot": [
+        1.485,
+        -0.703,
+        0.62
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Wheel_R": {
+      "axis": "X",
+      "min": 0,
+      "max": 360,
+      "signal": "roll",
+      "pivot": [
+        0.079,
+        0,
+        -1.184
+      ],
+      "parent": "Gear_R",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Canopy": {
+      "axis": "X",
+      "min": 0,
+      "max": 26,
+      "signal": "inspect",
+      "pivot": [
+        0,
+        0.59,
+        -1.87
+      ],
+      "parent": "G2_Eagle",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Needle_Pace": {
+      "axis": "Z",
+      "min": -130,
+      "max": 130,
+      "signal": "pace",
+      "pivot": [
+        -0.322,
+        0.862,
+        -4.97
+      ],
+      "parent": "Cockpit",
+      "source": "估计 · 仅游戏显示"
+    },
+    "Needle_Height": {
+      "axis": "Z",
+      "min": -130,
+      "max": 130,
+      "signal": "height",
+      "pivot": [
+        0.322,
+        0.862,
+        -4.97
+      ],
+      "parent": "Cockpit",
+      "source": "估计 · 仅游戏显示"
+    }
+  }
+}

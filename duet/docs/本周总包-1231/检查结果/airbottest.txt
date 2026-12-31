@@ -1,0 +1,39 @@
+PASS f22 from airfield - lift-off 4.7 s, slowest 81 m/s (stall 52), highest 2662 m AGL, now 311 m/s
+PASS f35a from airfield - lift-off 5.3 s, slowest 72 m/s (stall 50), highest 2387 m AGL, now 282 m/s
+PASS f15ex from airfield - lift-off 5.5 s, slowest 86 m/s (stall 56), highest 2364 m AGL, now 302 m/s
+PASS f16c from airfield - lift-off 5.3 s, slowest 81 m/s (stall 54), highest 2422 m AGL, now 291 m/s
+PASS fa18e from airfield - lift-off 5.3 s, slowest 57 m/s (stall 44), highest 1585 m AGL, now 286 m/s
+PASS f14d from airfield - lift-off 5.6 s, slowest 60 m/s (stall 46), highest 1648 m AGL, now 296 m/s
+PASS typhoon from airfield - lift-off 5.0 s, slowest 84 m/s (stall 55), highest 2680 m AGL, now 294 m/s
+PASS rafale from airfield - lift-off 4.7 s, slowest 68 m/s (stall 47), highest 2422 m AGL, now 290 m/s
+PASS gripen from airfield - lift-off 5.2 s, slowest 67 m/s (stall 48), highest 1798 m AGL, now 284 m/s
+PASS m2000 from airfield - lift-off 5.4 s, slowest 69 m/s (stall 50), highest 1694 m AGL, now 291 m/s
+PASS su57 from airfield - lift-off 4.5 s, slowest 73 m/s (stall 48), highest 2793 m AGL, now 298 m/s
+PASS su35 from airfield - lift-off 4.8 s, slowest 69 m/s (stall 48), highest 2525 m AGL, now 298 m/s
+PASS mig31 from airfield - lift-off 7.2 s, slowest 89 m/s (stall 62), highest 1414 m AGL, now 309 m/s
+PASS j20 from airfield - lift-off 5.5 s, slowest 80 m/s (stall 54), highest 2446 m AGL, now 298 m/s
+PASS j16 from airfield - lift-off 5.7 s, slowest 74 m/s (stall 52), highest 1805 m AGL, now 291 m/s
+PASS j10c from airfield - lift-off 5.2 s, slowest 72 m/s (stall 50), highest 2132 m AGL, now 293 m/s
+PASS su34 from airfield - lift-off 7.4 s, slowest 70 m/s (stall 56), highest 710 m AGL, now 275 m/s
+PASS f4e from airfield - lift-off 7.3 s, slowest 85 m/s (stall 60), highest 1508 m AGL, now 294 m/s
+PASS f22 from air - lift-off 0.0 s, slowest 269 m/s (stall 52), highest 2417 m AGL, now 311 m/s
+PASS f35a from air - lift-off 0.0 s, slowest 250 m/s (stall 50), highest 2573 m AGL, now 298 m/s
+PASS f15ex from air - lift-off 0.0 s, slowest 262 m/s (stall 56), highest 2559 m AGL, now 302 m/s
+PASS f16c from air - lift-off 0.0 s, slowest 252 m/s (stall 54), highest 2488 m AGL, now 293 m/s
+PASS fa18e from air - lift-off 0.0 s, slowest 246 m/s (stall 44), highest 2508 m AGL, now 286 m/s
+PASS f14d from air - lift-off 0.0 s, slowest 257 m/s (stall 46), highest 2515 m AGL, now 296 m/s
+PASS typhoon from air - lift-off 0.0 s, slowest 254 m/s (stall 55), highest 2540 m AGL, now 294 m/s
+PASS rafale from air - lift-off 0.0 s, slowest 253 m/s (stall 47), highest 2570 m AGL, now 297 m/s
+PASS gripen from air - lift-off 0.0 s, slowest 249 m/s (stall 48), highest 2464 m AGL, now 292 m/s
+PASS m2000 from air - lift-off 0.0 s, slowest 251 m/s (stall 50), highest 2523 m AGL, now 293 m/s
+PASS su57 from air - lift-off 0.0 s, slowest 260 m/s (stall 48), highest 2605 m AGL, now 298 m/s
+PASS su35 from air - lift-off 0.0 s, slowest 261 m/s (stall 48), highest 2703 m AGL, now 310 m/s
+PASS mig31 from air - lift-off 0.0 s, slowest 273 m/s (stall 62), highest 1939 m AGL, now 316 m/s
+PASS j20 from air - lift-off 0.0 s, slowest 259 m/s (stall 54), highest 2704 m AGL, now 298 m/s
+PASS j16 from air - lift-off 0.0 s, slowest 248 m/s (stall 52), highest 2604 m AGL, now 291 m/s
+PASS j10c from air - lift-off 0.0 s, slowest 255 m/s (stall 50), highest 2547 m AGL, now 298 m/s
+PASS su34 from air - lift-off 0.0 s, slowest 240 m/s (stall 56), highest 1744 m AGL, now 283 m/s
+PASS f4e from air - lift-off 0.0 s, slowest 251 m/s (stall 60), highest 2365 m AGL, now 294 m/s
+PASS strike drone loiters near its design speed - alive true, speed 24-54 m/s over 80 s (design 55)
+all checks passed
+exit 0

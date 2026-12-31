@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>折潮 · 和平之翼 / F11</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#edf3f5;--line:#a6c3dc32;--dim:#9dafc2;--gold:#ffc184}
+body{margin:0;color:var(--ink);font:15px/1.45 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#0b1220}
+main{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 4%;isolation:isolate;
+background:radial-gradient(ellipse at 46% 39%,#2d4055 0%,#162538 44%,#0b1421 77%);}
+header,footer,.row,nav{display:flex;align-items:center;gap:18px}
+header,footer{justify-content:space-between;flex-wrap:wrap;position:relative;z-index:3}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.mono,small,.index{font:500 12px/1.4 ui-monospace,"Liberation Mono",monospace;letter-spacing:.13em}
+small{color:var(--dim);display:block}
+strong{font-size:16px;letter-spacing:.18em;font-weight:600}
+.brand{width:44px;height:32px;color:var(--gold)}
+.index{border-left:1px solid var(--line);padding:0 0 0 18px;color:var(--dim)}
+h1{font-size:clamp(28px,3.6vw,57px);letter-spacing:.13em;margin:0;line-height:1.25;font-weight:600}
+h1 span{font-size:.38em;color:var(--gold);font-weight:500;letter-spacing:.22em}
+footer{border-top:1px solid var(--line);padding:21px 0 28px}
+footer p{margin:7px 0 0;color:#b1c3d6;font-size:13px;letter-spacing:.09em}
+button{font:inherit;font-size:14px;color:#c3d2de;cursor:pointer;padding:8px 13px;background:none;border:1px solid transparent;border-radius:5px}
+button:hover,button:focus-visible{background:#ffffff12;color:white}
+button[aria-pressed=true]{background:#e2f0fa16;color:#fff;border-color:#a5c3e338}
+nav{gap:2px}button[data-mode="audit"]{color:var(--gold)}
+.stage{position:relative;min-height:382px;display:flex}
+#viewport{position:relative;flex:1;min-width:0}
+canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;outline-offset:-2px;touch-action:none}
+canvas:active{cursor:grabbing}
+.label,.counter,.guide,.mark{position:absolute;pointer-events:none;color:var(--dim)}
+.label{top:5%;left:0}
+.counter{top:5%;right:0;text-align:right}
+.guide{bottom:5%;left:0;font-size:12px;letter-spacing:.1em}
+label{color:var(--gold)}
+.mark{bottom:5%;right:0}
+.mark b{color:var(--gold)}
+aside{width:35%;min-width:260px;padding:4% 3% 4% 0;align-self:center;border-right:1px solid var(--line);margin-right:3%}
+h2{font-size:clamp(21px,2.3vw,36px);font-weight:500;letter-spacing:.04em;margin:.6em 0 .2em}
+aside p{color:#becdda;font-size:14px;line-height:1.8}
+aside b{color:#ffc184;font-size:12px;letter-spacing:.13em}
+ul{padding:0;margin:20px 0;list-style:none}
+li{border-top:1px solid var(--line);padding:.64em 0;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+li span{color:#9db6cc}
+#fault{position:absolute;top:38%;left:5%;width:90%;color:var(--gold);text-align:center}
+.controls{flex-direction:column;align-items:flex-end;gap:4px}
+@media(max-width:930px){header,footer{gap:6px;padding:12px 0}nav{flex-wrap:wrap}button{font-size:13px;padding:6px 8px}.index{display:none}.controls{align-items:flex-start}h1{font-size:32px}.guide{font-size:11px}.stage{min-height:350px}}
+@media(max-width:660px){.stage{flex-direction:column}.stage:has(aside:not([hidden])){min-height:640px}aside{width:100%;margin:0;border:0;padding:16px 0 0}aside p,li{font-size:12px;margin:.4em 0;padding:2px 0}ul{margin:6px 0}header,footer{display:block}header nav{margin-top:10px}.controls{margin-top:8px}small,.mono{font-size:10px}.mark{display:none}footer p{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="row">
+  <svg class="brand" viewBox="0 0 61 43" fill="currentColor" aria-hidden="true"><path d="M0 2l27 19-15 19 25-19L10 2zM21 2l27 19-15 19 25-19L31 2z"/></svg>
+  <div><strong>和平之翼</strong><small>WINGS OF PEACE</small></div>
+  <span class="index">F11 &nbsp; / &nbsp; CONCEPT ART</span>
+ </div>
+ <nav aria-label="展示模式">
+ <button data-mode="studio">展览</button><button data-mode="audit">v0 对照</button>
+ <button id="light">换光</button><button id="reset">复位</button>
+ </nav>
+</header>
+<div class="stage">
+ <aside id="audit" hidden>
+  <b>01 &nbsp; / &nbsp; 原包 v0 · 外观名录</b>
+  <h2>无对应外形</h2>
+  <p>比对机库名录、别名与几何定义，未发现「折潮」或同构的双镂空外壳。</p>
+  <ul><li><span>manta</span> Manta R-2</li><li><span>b2 / b21</span> B-2 / B-21</li><li><span>yf23</span> YF-23</li><li><span>j35 → carrier35</span> J-35</li></ul>
+  <p>上列为 v0 核查对象，均保持原样。此栏为查重记录，无旧模可渲染。</p>
+  <small>SHA256 &nbsp; 10604011 … 49B2C990</small>
+ </aside>
+ <div id="viewport">
+  <canvas id="art" tabindex="0" aria-label="折潮立体外观，可拖动旋转、滚轮缩放或用方向键旋转"></canvas>
+  <div class="label mono"><label id="edition">F11</label><br><span id="angle">STUDIO</span></div>
+  <div class="counter mono" id="stats"></div>
+  <div class="guide">拖动旋转 &nbsp; / &nbsp; 滚轮缩放 &nbsp; / &nbsp; 双击复位</div>
+  <div class="mono mark"><b>◇</b> &nbsp; <span id="lamp"></span></div>
+  <div id="fault" hidden role="alert"></div>
+ </div>
+</div>
+<footer>
+ <div><h1>折潮 <span>TIDEFOLD</span></h1><p>六代机概念外形 &nbsp; / &nbsp; 架空飞行器 · 纯美术预览</p></div>
+ <div class="row controls">
+ <nav aria-label="视角">
+ <button data-view="hero">斜前</button><button data-view="top">俯视</button><button data-view="side">侧面</button>
+ <button data-view="front">正面</button><button data-view="rear">斜后</button><button data-view="bottom">底面</button></nav>
+ <nav aria-label="细节层级">
+ <button data-lod="near">近景</button><button data-lod="mid">中景</button><button data-lod="far">远景</button>
+ <button id="mask" aria-pressed="false">剪影</button></nav>
+ </div>
+</footer>
+</main>
+<script src="tidefold.js"></script><script src="viewer.js"></script>
+</body>
+</html>

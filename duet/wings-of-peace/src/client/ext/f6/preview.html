@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和平之翼 · F6 飞机外观图录</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"Noto Sans CJK SC",sans-serif;color:#16303e;--accent:#163e62;--stripe:#ffb22c;--paper:#f6f7f4;--line:#c7d1d0}
+body{margin:0;background:var(--paper);height:100dvh;display:grid;grid-template-rows:auto 1fr auto;min-height:460px}
+button{border:0;cursor:pointer;font:inherit;color:inherit;background:none;padding:8px 13px;transition:box-shadow .16s}
+button:hover{background:#e2e9e7}
+button:focus-visible{outline:2px solid #bd6b0b;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--accent)}
+header,footer,.bar,.tools,.bank,.chooser,.right,.tag{display:flex;align-items:center}
+header,footer{padding:0 3.5vw;justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+h1,p,h2{margin:0}
+.logo{width:38px;margin-right:13px}
+h1{font-size:18px;letter-spacing:.12em}
+small,.mono,.num{font:600 11px ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.1em}
+small{display:block;color:#647883;margin-top:4px;font-size:10px;letter-spacing:.14em}
+.chooser{gap:4px}
+.chooser button{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:15px;border-radius:5px}
+.num{font-size:10px;color:inherit;opacity:.75}
+#mode{border:1px solid var(--line);border-radius:5px;font-size:13px;font-weight:600}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 46% 30%,#f8faf9 9%,#e6eceb 74%,#dce5e4)}
+#stage:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.27;background-image:radial-gradient(#94abae .7px,transparent .75px);background-size:21px 21px}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.tag{gap:10px;color:var(--accent);font-size:13px;font-weight:600}
+.tag:before{content:'';width:31px;height:4px;background:var(--stripe);transform:skewX(-29deg)}
+#info{position:absolute;left:3.5vw;top:5%;pointer-events:none}
+h2{font-size:clamp(42px,5vw,96px);letter-spacing:-.06em;line-height:1.08;margin:9px 0}
+#cn{font-size:17px;font-weight:600;margin-left:14px;letter-spacing:.05em}
+#shape{font-size:13px;color:#49616d;letter-spacing:.06em}
+#sw{position:absolute;right:3.5vw;top:6%;text-align:right;pointer-events:none}
+#colors{display:flex;gap:4px;justify-content:flex-end;transform:skewX(-19deg);padding-right:6px}
+#colors span{width:28px;height:12px}
+#sw p{font-size:12px;margin-top:9px}
+#sw small{font-size:10px}
+#old{position:absolute;left:3.5vw;width:27%;background:#f7f9f6e8;top:50%;transform:translateY(-41%);padding:clamp(16px,2.1vw,37px);border:1px solid #becfce;border-radius:5px;color:#305164}
+#old h3{font-size:clamp(16px,1.57vw,27px);margin:18px 0 9px;line-height:1.3}
+#old .mono{font-size:11px}
+#old p{font-size:13px;line-height:1.8;color:#526c74}
+#old b{display:block;font-size:17px;margin:4px 0}
+#old hr{border:none;border-top:1px solid #ced9d8;margin:19px 0}
+#bottom{position:absolute;bottom:4%;left:3.5vw;right:3.5vw;justify-content:space-between;pointer-events:none}
+#bottom span{font-size:11px;color:#485f6c;letter-spacing:.1em}
+footer{border-top:1px solid var(--line);height:73px;font-size:13px;font-weight:600}
+.bank{border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.tools{gap:18px}
+footer small{margin:0}
+#tier button{padding:8px 17px}
+#status{font-size:12px;letter-spacing:.01em;font-weight:400}
+#status strong{font-size:17px;margin-right:6px}
+@media(max-width:840px){
+  .num,#sw small,footer small,#shape,#bottom .mono{display:none}
+  header{height:62px}.chooser button{padding:8px;font-size:13px}
+  .tools{gap:6px}footer{height:60px}#tier button,.bank button{padding:8px}
+  #old{width:31%}#old p{font-size:11px}#old b{font-size:14px}
+}
+@media(max-width:620px){
+  body{min-height:580px}
+  header{height:100px;flex-wrap:wrap;padding:9px 4vw}
+  .chooser{order:3;width:100%;justify-content:space-between}
+  .chooser button{padding:7px 12px}.num{display:block}.logo{width:28px}
+  #info{top:4%}h2{font-size:36px}#cn{font-size:13px;display:block;margin:4px 0}
+  #colors span{width:16px}#sw{top:5%}#bottom{bottom:2.2%}
+  footer{height:94px;flex-wrap:wrap;font-size:12px;padding:5px 4vw}
+  footer .tools:first-child{width:100%}#views{width:100%;justify-content:space-around}
+  #views button{flex-grow:1}#old{top:auto;bottom:1.5%;width:93%;transform:none;padding:10px 14px}
+  #old hr,#old>p:nth-of-type(1),#old>p:nth-of-type(3),#old small,body.compare #bottom{display:none}
+  #old h3{font-size:14px;margin:6px 0}#old b,#old p{display:inline;font-size:12px}
+}
+</style></head>
+<body>
+<header>
+<div class="bar"><svg class="logo" viewBox="0 0 42 44" aria-hidden="true"><path fill="#183b4e" d="M1 4L21 19 41 4 34 21 21 29 8 21Z"/><path fill="var(--stripe)" d="M7 25L21 34 35 25 31 35 21 41 11 35Z"/></svg><div><h1>和平之翼</h1><small>F6 &nbsp; / &nbsp; AIRFRAME STUDIES</small></div></div>
+<nav class="chooser" id="choices" aria-label="机型"></nav>
+<button id="mode" aria-pressed="false">v0 查重对照</button>
+</header>
+<main id="stage">
+<canvas id="view" aria-label="可拖动的三维外观"></canvas>
+<div id="info"><div class="tag" id="set"></div><h2><span id="title"></span><span id="cn"></span></h2><p id="shape"></p></div>
+<div id="sw"><div id="colors"></div><p id="finish"></p><small id="finishEn"></small></div>
+<section id="old" hidden>
+<div class="mono">V0 &nbsp; / &nbsp; 原版外观名录</div>
+<h3 id="missing"></h3><p>未找到独立外观或别名对应的几何资产，原版无同型号画面。</p>
+<hr><p>已收录的相近型号</p><b id="prior"></b><p id="priorIds"></p><small>vehicles.ts · flightRoster.ts<br>models_air.ts · airStudyMesh.ts</small>
+</section>
+<div id="bottom" class="bar"><span id="variant"></span><span class="mono">拖动旋转 &nbsp; / &nbsp; 滚轮缩放 &nbsp; / &nbsp; 双击复位</span></div>
+</main>
+<footer><div class="tools"><small>视角</small><div class="bank" id="views" role="group" aria-label="视角"></div></div><div id="status" aria-live="polite"></div>
+<div class="tools"><small>LOD</small><div class="bank" id="tier" role="group" aria-label="细节等级"></div></div></footer>
+<script type="module" src="./preview.ts"></script>
+</body></html>

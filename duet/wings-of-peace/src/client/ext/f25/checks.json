@@ -1,0 +1,138 @@
+{
+  "counts": [
+    {
+      "title": "Qinglan",
+      "near": 10616,
+      "far": 848,
+      "sideIoU": 0.99018,
+      "topIoU": 0.98036
+    },
+    {
+      "title": "Danxia",
+      "near": 10200,
+      "far": 828,
+      "sideIoU": 0.99107,
+      "topIoU": 0.9927
+    },
+    {
+      "title": "Cascadia",
+      "near": 9240,
+      "far": 748,
+      "sideIoU": 0.99443,
+      "topIoU": 0.99501
+    },
+    {
+      "title": "Emberbay",
+      "near": 10672,
+      "far": 860,
+      "sideIoU": 0.99227,
+      "topIoU": 0.97559
+    },
+    {
+      "title": "Ladoga",
+      "near": 11440,
+      "far": 948,
+      "sideIoU": 0.99452,
+      "topIoU": 0.96803
+    },
+    {
+      "title": "Severina",
+      "near": 9256,
+      "far": 728,
+      "sideIoU": 0.99055,
+      "topIoU": 0.99228
+    }
+  ],
+  "pairs": [
+    {
+      "one": "Qinglan",
+      "two": "Danxia",
+      "profile": 0.80339,
+      "above": 0.73192
+    },
+    {
+      "one": "Qinglan",
+      "two": "Cascadia",
+      "profile": 0.78768,
+      "above": 0.847
+    },
+    {
+      "one": "Danxia",
+      "two": "Cascadia",
+      "profile": 0.69338,
+      "above": 0.71037
+    },
+    {
+      "one": "Qinglan",
+      "two": "Emberbay",
+      "profile": 0.75151,
+      "above": 0.69752
+    },
+    {
+      "one": "Danxia",
+      "two": "Emberbay",
+      "profile": 0.80985,
+      "above": 0.86848
+    },
+    {
+      "one": "Cascadia",
+      "two": "Emberbay",
+      "profile": 0.68321,
+      "above": 0.66246
+    },
+    {
+      "one": "Qinglan",
+      "two": "Ladoga",
+      "profile": 0.70782,
+      "above": 0.52536
+    },
+    {
+      "one": "Danxia",
+      "two": "Ladoga",
+      "profile": 0.81419,
+      "above": 0.6899
+    },
+    {
+      "one": "Cascadia",
+      "two": "Ladoga",
+      "profile": 0.65164,
+      "above": 0.50376
+    },
+    {
+      "one": "Emberbay",
+      "two": "Ladoga",
+      "profile": 0.78616,
+      "above": 0.74785
+    },
+    {
+      "one": "Qinglan",
+      "two": "Severina",
+      "profile": 0.77102,
+      "above": 0.76593
+    },
+    {
+      "one": "Danxia",
+      "two": "Severina",
+      "profile": 0.71738,
+      "above": 0.77892
+    },
+    {
+      "one": "Cascadia",
+      "two": "Severina",
+      "profile": 0.73979,
+      "above": 0.75681
+    },
+    {
+      "one": "Emberbay",
+      "two": "Severina",
+      "profile": 0.62554,
+      "above": 0.71497
+    },
+    {
+      "one": "Ladoga",
+      "two": "Severina",
+      "profile": 0.63248,
+      "above": 0.56997
+    }
+  ]
+}

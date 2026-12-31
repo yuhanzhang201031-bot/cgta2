@@ -1,0 +1,242 @@
+[
+ {
+  "id": "m1a2",
+  "comps": 2913,
+  "floating": 0,
+  "examples": [],
+  "H": 2.93,
+  "Wmax": 4.55,
+  "pub": {
+   "L": 7.93,
+   "W": 3.66,
+   "H": 2.44,
+   "overall": 9.83
+  },
+  "near": 64908,
+  "far": 8960
+ },
+ {
+  "id": "leo2a7",
+  "comps": 2546,
+  "floating": 0,
+  "examples": [],
+  "H": 3.11,
+  "Wmax": 3.99,
+  "pub": {
+   "L": 7.72,
+   "W": 3.75,
+   "H": 2.48,
+   "overall": 10.97
+  },
+  "near": 64078,
+  "far": 9288
+ },
+ {
+  "id": "chally2",
+  "comps": 2614,
+  "floating": 0,
+  "examples": [],
+  "H": 2.96,
+  "Wmax": 4.23,
+  "pub": {
+   "L": 8.33,
+   "W": 3.52,
+   "H": 2.49,
+   "overall": 11.55
+  },
+  "near": 63978,
+  "far": 9156
+ },
+ {
+  "id": "leclerc",
+  "comps": 2342,
+  "floating": 0,
+  "examples": [],
+  "H": 3.05,
+  "Wmax": 3.84,
+  "pub": {
+   "L": 6.88,
+   "W": 3.71,
+   "H": 2.53,
+   "overall": 9.87
+  },
+  "near": 58758,
+  "far": 8924
+ },
+ {
+  "id": "t90m",
+  "comps": 2327,
+  "floating": 0,
+  "examples": [],
+  "H": 2.71,
+  "Wmax": 3.96,
+  "pub": {
+   "L": 6.86,
+   "W": 3.78,
+   "H": 2.23,
+   "overall": 9.63
+  },
+  "near": 60392,
+  "far": 9668
+ },
+ {
+  "id": "t80bvm",
+  "comps": 2397,
+  "floating": 0,
+  "examples": [],
+  "H": 2.72,
+  "Wmax": 3.76,
+  "pub": {
+   "L": 7.01,
+   "W": 3.58,
+   "H": 2.2,
+   "overall": 9.65
+  },
+  "near": 61064,
+  "far": 9960
+ },
+ {
+  "id": "t72b3",
+  "comps": 2266,
+  "floating": 0,
+  "examples": [],
+  "H": 2.72,
+  "Wmax": 3.8,
+  "pub": {
+   "L": 6.86,
+   "W": 3.59,
+   "H": 2.19,
+   "overall": 9.53
+  },
+  "near": 59792,
+  "far": 9788
+ },
+ {
+  "id": "type99a",
+  "comps": 2773,
+  "floating": 0,
+  "examples": [],
+  "H": 2.9,
+  "Wmax": 3.67,
+  "pub": {
+   "L": 7.6,
+   "W": 3.5,
+   "H": 2.37,
+   "overall": 11
+  },
+  "near": 62172,
+  "far": 9468
+ },
+ {
+  "id": "type96b",
+  "comps": 2271,
+  "floating": 0,
+  "examples": [],
+  "H": 2.73,
+  "Wmax": 3.55,
+  "pub": {
+   "L": 6.6,
+   "W": 3.37,
+   "H": 2.3,
+   "overall": 9.9
+  },
+  "near": 58900,
+  "far": 9288
+ },
+ {
+  "id": "type10",
+  "comps": 2272,
+  "floating": 0,
+  "examples": [],
+  "H": 2.77,
+  "Wmax": 3.48,
+  "pub": {
+   "L": 6.91,
+   "W": 3.24,
+   "H": 2.3,
+   "overall": 9.42
+  },
+  "near": 54666,
+  "far": 8104
+ },
+ {
+  "id": "type90",
+  "comps": 2420,
+  "floating": 0,
+  "examples": [],
+  "H": 2.81,
+  "Wmax": 3.85,
+  "pub": {
+   "L": 7.5,
+   "W": 3.4,
+   "H": 2.34,
+   "overall": 9.8
+  },
+  "near": 59530,
+  "far": 8676
+ },
+ {
+  "id": "k2",
+  "comps": 2425,
+  "floating": 0,
+  "examples": [],
+  "H": 3.07,
+  "Wmax": 3.84,
+  "pub": {
+   "L": 7.5,
+   "W": 3.6,
+   "H": 2.4,
+   "overall": 10.8
+  },
+  "near": 60314,
+  "far": 8752
+ },
+ {
+  "id": "merkava4",
+  "comps": 2518,
+  "floating": 0,
+  "examples": [],
+  "H": 3.33,
+  "Wmax": 3.96,
+  "pub": {
+   "L": 7.6,
+   "W": 3.72,
+   "H": 2.66,
+   "overall": 9.04
+  },
+  "near": 62084,
+  "far": 7846
+ },
+ {
+  "id": "ariete",
+  "comps": 2489,
+  "floating": 0,
+  "examples": [],
+  "H": 2.96,
+  "Wmax": 3.85,
+  "pub": {
+   "L": 7.59,
+   "W": 3.61,
+   "H": 2.5,
+   "overall": 9.67
+  },
+  "near": 62778,
+  "far": 9056
+ },
+ {
+  "id": "strv122",
+  "comps": 2534,
+  "floating": 0,
+  "examples": [],
+  "H": 3.11,
+  "Wmax": 3.99,
+  "pub": {
+   "L": 7.72,
+   "W": 3.75,
+   "H": 2.5,
+   "overall": 9.97
+  },
+  "near": 63314,
+  "far": 9088
+ }
+]

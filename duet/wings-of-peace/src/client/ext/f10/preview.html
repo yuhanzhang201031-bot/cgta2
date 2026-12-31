@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+<title>和平之翼 · F10 外形展台</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#162e40;--slate:#4e6574;--blue:#00645f;--line:#ced8da;--milk:#f9fbfa}
+body{margin:0;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f7f9f8}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--blue)}
+button{background:none;border:0;border-radius:7px;font-size:14px;white-space:nowrap;padding:7px 13px}
+button:hover{background:#d7e5e4}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #efab54;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+header,footer,.between,.pack,.set,.title,.word,.nums{display:flex;align-items:center}
+header,footer,.between{justify-content:space-between}
+header{height:68px;padding:0 3.35vw;border-bottom:1px solid var(--line)}
+.word{gap:12px;letter-spacing:.12em;font-size:17px;font-weight:700}
+.word svg{width:39px;height:32px}
+.word span{padding-left:19px;margin-left:5px;border-left:1px solid var(--line);font-size:14px;font-weight:500;letter-spacing:.035em;color:var(--slate)}
+#compare{font-size:13px;border:1px solid #c2d1d4;font-weight:500}
+#compare span{font-size:17px;line-height:13px;margin-left:8px}
+main{display:flex;flex-direction:column;min-height:640px;height:100svh}
+section{display:flex;flex-direction:column;flex:1;min-height:0;background:radial-gradient(ellipse at 56% 26%,#f3f6f4 0%,#e5ecee 61%,#d9e2e6 100%);border-bottom:1px solid #cbd5d7;position:relative}
+.between{padding:18px 3.35vw 0}
+.title{gap:17px}
+h1{font:600 clamp(31px,3.2vw,55px)/1.17 Arial,"Noto Sans CJK SC",sans-serif;letter-spacing:-.045em;margin:0}
+#caption{font-size:14px;color:var(--slate);padding-top:9px;letter-spacing:.08em}
+.nums{gap:12px}
+.nums button{padding:0;width:33px;height:33px;font:26px/1 Arial;border:1px solid #bdcbd1;border-radius:50%}
+#counter,#stats,#pct{font:500 13px/1.25 ui-monospace,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.art{flex:1;position:relative;min-height:0}
+.art canvas{position:absolute;inset:0;width:100%;height:100%}
+#shade{filter:blur(1.6vw);opacity:.21;pointer-events:none}
+#stage{touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#error{position:absolute;top:38%;margin:auto;text-align:center;left:0;right:0}
+footer{padding:6px 3.35vw 15px;color:var(--slate);font-size:13px}
+#stats{font-family:"Noto Sans CJK SC",sans-serif;letter-spacing:.04em;white-space:pre}
+.pack{gap:11px}
+.pack input{width:106px}
+#pct{width:42px}
+#reset{background:transparent;border:1px solid #b8c7cc;font-size:13px}
+#reset:hover{background:#fff}
+nav{display:flex;justify-content:space-between;gap:10px;padding:14px 3.35vw;border-bottom:1px solid #dde3e4;align-items:center}
+.set{gap:3px;flex-shrink:0}
+.set span{font-size:12px;color:var(--slate);margin-right:7px;letter-spacing:.05em}
+.set button{font-size:13px;padding:7px 11px;font-weight:500}
+#rail{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 3.35vw 22px}
+#rail button{display:flex;align-items:center;justify-content:center;gap:1.5vw;border:1px solid #d7dfe0;background:#fff;color:var(--ink);padding:7px 10px;text-align:left;border-radius:10px}
+#rail button:hover{background:#eef5f4}
+#rail button[aria-pressed=true]{background:#e2f1ee;border-color:#067369;box-shadow:inset 0 0 0 1px #067369}
+#rail canvas{width:min(7.2vw,103px);height:auto;display:block}
+#rail b{display:block;font:600 20px/1.45 Arial,"Noto Sans CJK SC",sans-serif;letter-spacing:-.015em}
+#rail small{font-size:12px;color:var(--slate)}
+dialog{border:1px solid var(--line);padding:27px;border-radius:16px;max-width:min(650px,94vw);background:var(--milk);color:var(--ink)}
+dialog::backdrop{background:#07182885}
+dialog h2{margin:0;font-size:21px}
+dialog p,td,th{font-size:14px;line-height:1.75}
+dialog p{color:var(--slate)}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:9px;border-bottom:1px solid var(--line)}
+th{color:var(--blue)}
+#close{background:var(--ink);color:#fff;float:right}
+@media(max-width:1040px){
+.set span{display:none}.set button{padding:7px 8px}
+#rail b{font-size:16px}#rail button{gap:10px}
+}
+@media(max-width:800px){
+main{min-height:650px}
+nav{display:grid;grid-template-columns:1fr auto;row-gap:8px;padding-block:11px}
+.set:first-child{grid-column:1/-1;justify-content:space-between}
+.set:first-child button{flex:1}
+#rail{gap:6px;padding-block:9px 12px}
+#rail button{flex-direction:column;gap:1px;padding:4px 2px;text-align:center}
+#rail b{font-size:14px}#rail canvas{width:57px}#rail small{display:none}
+header{height:56px}.word{font-size:14px;gap:7px}.word svg{width:31px}
+.word span{font-size:12px;padding-left:10px}
+#compare{font-size:12px;padding:6px}#compare span{display:none}
+#caption{font-size:12px;letter-spacing:0;padding:0}
+.title{gap:9px}.nums{gap:6px}.nums button{width:27px;height:27px}
+#counter,#stats,#pct,#reset{font-size:11px}.pack input{width:74px}.pack{gap:6px}
+#reset{padding:5px 7px}footer{padding-bottom:12px}
+}
+@media(max-width:490px){
+.word span{font-size:11px;letter-spacing:0}
+.title{align-items:flex-start;flex-direction:column;gap:1px}
+h1{font-size:29px}#caption{min-height:18px}
+.set button{font-size:12px;padding:6px 7px}
+#stats{letter-spacing:0}#pct{width:33px}
+#rail canvas{width:51px}#rail b{font-size:13px}
+dialog{padding:16px}td,th{font-size:12px;padding:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="word"><svg viewBox="0 0 52 38" aria-hidden="true"><path fill="#17384c" d="M1 7l24 4 7-6h9l8-4-3 9-11 5-11 16-9 1 5-10z"/><path fill="#048679" d="M4 17l13 6-4 7zM22 36l14-18 10-5-9 14z"/></svg>和平之翼<span>F10　试验与概念外形</span></div>
+<button id="compare">v0 查重记录<span>↗</span></button>
+</header>
+<section>
+<div class="between">
+<div class="title"><h1 id="name">X-32</h1><span id="caption"></span></div>
+<div class="nums"><button id="prev" aria-label="上一个型号">‹</button><span id="counter">01 / 04</span><button id="next" aria-label="下一个型号">›</button></div>
+</div>
+<div class="art">
+<canvas id="shade" aria-hidden="true"></canvas>
+<canvas id="stage" tabindex="0" aria-label="拖动旋转模型，滚轮缩放"></canvas>
+<div id="error" hidden>展台需要 WebGL 2。请使用已启用图形加速的浏览器。</div>
+</div>
+<footer><span id="stats" aria-live="polite"></span>
+<div class="pack"><input type="range" min="24" max="160" value="100" id="zoom" aria-label="缩放比例"><span id="pct">100%</span>
+<button id="reset">复位</button></div></footer>
+</section>
+<nav aria-label="展示设置">
+<div class="set" aria-label="观察角度"><span>视角</span>
+<button data-angle="iso">前斜</button><button data-angle="front">正面</button><button data-angle="side">侧面</button>
+<button data-angle="top">俯视</button><button data-angle="rear">后斜</button><button data-angle="below">仰视</button>
+</div>
+<div class="set" aria-label="表面"><span>表面</span>
+<button data-look="0">涂装</button><button data-look="1">素模</button><button data-look="2">剪影</button></div>
+<div class="set" aria-label="细节"><span>LOD</span>
+<button data-lod="auto">自动</button><button data-lod="near">近景</button><button data-lod="far">远景</button></div>
+</nav>
+<div id="rail" role="group" aria-label="切换型号"></div>
+</main>
+<dialog id="audit">
+<h2>v0 查重记录</h2>
+<p>已核对原包的名称、别名、外观注册表与几何资产。四款均无对应旧外观。下表列出容易混淆的原有条目，保留原样。</p>
+<table>
+<thead><tr><th>候选</th><th>v0 近似条目</th><th>F10 新外观</th></tr></thead>
+<tbody>
+<tr><td>X-32</td><td>AV-8B、F-35A</td><td>连续三角翼，深色宽下颌</td></tr>
+<tr><td>X-35</td><td>F-35A、J-35</td><td>长翼、短切翼尖与独立尾面</td></tr>
+<tr><td>雅克-141</td><td>雅克-38</td><td>高背、双尾梁与中部凹口</td></tr>
+<tr><td>苏-75</td><td>苏-57、苏-47</td><td>扁平折线前缘，低展 V 尾</td></tr>
+</tbody>
+</table>
+<p>可拖动旋转，用滚轮或滑块缩放。自动模式下，缩放低于 56% 时切换为远景。切换“剪影”可忽略颜色直接比较轮廓。</p>
+<button id="close">返回展台</button>
+</dialog>
+<script src="sculptures.js"></script>
+<script src="stage.js"></script>
+</body></html>

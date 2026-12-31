@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>和平之翼 · F8 静态展厅</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#182f39;--accent:#ad623f;--dim:#51646d;--line:#17283131;--ink:#182f39;font:15px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f2f1ed}
+body{margin:0 auto;max-width:2200px;padding:0 3.9vw;display:flex;flex-direction:column;min-height:100vh}
+header,footer,nav,.bar,.meta,.tools,.toggles{display:flex;align-items:center;justify-content:space-between}
+header{min-height:73px;border-bottom:1px solid var(--line)}
+.mono,small,.eyebrow,button .n{font:600 12px/1.4 'Courier New',monospace;letter-spacing:.13em}
+.logo{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.17em}
+.logo svg{width:43px;height:32px;fill:var(--accent)}
+.logo .mono{margin-left:7px;color:var(--dim);font-size:12px}
+.tag{font-size:13px;color:var(--dim)}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;transition:background-color .15s}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4vw;padding-top:13px}
+nav button{text-align:left;border-bottom:2px solid var(--line);padding:8px 0 13px;display:flex;align-items:baseline;gap:13px}
+nav .n{color:var(--dim)}
+nav b{font-size:17px}
+nav em{font-style:normal;font-size:12px;color:var(--dim)}
+nav button[aria-pressed=true]{border-color:var(--accent)}
+nav button[aria-pressed=true] .n,nav button[aria-pressed=true] b{color:var(--accent)}
+button:hover{color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+main{flex:1;position:relative;display:grid;grid-template-columns:1fr;isolation:isolate;min-height:490px;margin-top:14px;background:radial-gradient(ellipse at 50% 33%,#fffefa 0%,#e6e9e6 67%,#d4dbd9)}
+.compare main{grid-template-columns:minmax(235px,24%) 1fr}
+aside{display:none;align-items:flex-start;flex-direction:column;justify-content:center;color:#e9eded;background:#213642;padding:2.3vw}
+.compare aside{display:flex}
+aside .eyebrow{color:#bad2d6}
+aside strong{font-size:clamp(23px,2.2vw,45px);margin:16px 0 0}
+aside p{color:#c7d6d9;line-height:1.9;font-size:14px}
+aside .rule{border-top:1px solid #a5c0c04f;width:100%;margin:1.6em 0}
+#scene{position:relative;min-width:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.identity,.note,.legend,.corner{pointer-events:none;position:absolute}
+.identity{top:5%;left:3.1%}
+.eyebrow{color:var(--accent);letter-spacing:.16em}
+h1{font-size:clamp(28px,3vw,68px);line-height:1.24;margin:7px 0 8px;letter-spacing:-.044em}
+.subtitle{font-size:15px;letter-spacing:.07em;color:var(--dim)}
+.legend{right:3.1%;top:5%;text-align:right}
+.legend .mono{display:block;margin-bottom:7px}
+.chips{display:flex;gap:3px;justify-content:flex-end}
+i{width:27px;height:8px;background:var(--chip)}
+.note{bottom:4.1%;left:3.1%;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.corner{bottom:4.1%;right:3.1%;font-size:12px;text-align:right;color:var(--dim)}
+.note b{font-size:14px;letter-spacing:.1em}
+#status{display:block}
+.bar{margin:17px 0;gap:10px;flex-wrap:wrap}
+.tools,.toggles{gap:2px}
+.tools button,.toggles button{padding:8px 17px;font-size:14px;border:1px solid var(--line)}
+.tools button[aria-pressed=true],.toggles button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:13px 0 17px;gap:15px;color:var(--dim);font-size:12px}
+#failure{position:absolute;left:20%;top:40%;background:#fff;color:#8e2214;max-width:60%}
+@media(max-width:950px){nav em,.logo .mono{display:none}.compare main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:14px 20px}aside strong{font-size:18px;margin:5px 0}aside p{margin:0}aside .rule,aside .extra{display:none}.compare main{min-height:620px}.tools button,.toggles button{padding:8px 11px}}
+@media(max-width:620px){.logo{font-size:14px;gap:6px}.tag{font-size:11px}.logo svg{width:30px}header{min-height:56px}nav button{gap:2px;flex-direction:column}nav b{font-size:14px}nav .n{font-size:10px}.legend{top:auto;bottom:4.2%}.legend .mono,.corner,footer .mono{display:none}.chips i{width:14px}.note b,.note span{font-size:11px}.identity{top:4%;left:5%}.tools button,.toggles button{font-size:13px;padding:7px 9px}main{min-height:430px}.compare main{min-height:570px}.bar{margin:10px 0;gap:7px}.compare aside p{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 56 42" aria-hidden="true"><path d="M1 4h31l-9 8H7zm9 12h27l-8 8H16zm10 12h23l-9 8h-8zM54 4h-9L32 16h10z"/></svg>和平之翼 <span class="mono">WINGS OF PEACE</span></div><div class="tag">F8 &nbsp; / &nbsp; 静态外观展厅</div></header>
+<nav aria-label="展品"></nav>
+<main>
+<aside><div class="eyebrow">BEFORE &nbsp; / &nbsp; v0</div><strong>未收录</strong><p id="missing"></p><div class="rule"></div><div class="eyebrow extra">RELATED ID</div><p class="extra" id="related"></p><div class="rule"></div><p class="extra">原包只有近似名称或其他变型。此处列出查重结果，保留原模型。</p></aside>
+<section id="scene" aria-label="三维展品">
+<canvas aria-label="可拖动旋转的静态模型"></canvas>
+<div class="identity"><div id="edition" class="eyebrow"></div><h1></h1><div id="chinese" class="subtitle"></div></div>
+<div class="legend"><span class="mono" id="view"></span><div class="chips"></div></div>
+<div class="note"><b id="paint"></b><span id="traits"></span></div>
+<div class="corner"><span id="status" class="mono"></span><span>原创展品 &nbsp; · &nbsp; 非比例外壳</span></div>
+<div role="alert" id="failure"></div>
+</section>
+</main>
+<div class="bar">
+<div class="tools" aria-label="视角"><button data-view="front">前斜</button><button data-view="side">侧面</button><button data-view="top">俯视</button><button data-view="back">后斜</button><button data-view="below">仰视</button></div>
+<div class="toggles"><button id="audit">原包对照</button><button data-detail="near">近景</button><button data-detail="far">远景</button></div>
+</div>
+<footer><span>拖动旋转 · 滚轮缩放 · 点击视角复位</span><span class="mono">F8 &nbsp; / &nbsp; AIRFRAME STUDIES &nbsp; + &nbsp; 01 — 04</span></footer>
+<script type="module" src="./studio.mjs"></script>
+</body>
+</html>

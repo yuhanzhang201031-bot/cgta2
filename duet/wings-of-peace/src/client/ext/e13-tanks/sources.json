@@ -1,0 +1,119 @@
+{
+  "project": "和平之翼 / E13 · e13-tanks",
+  "asOf": "2026-12-26 UTC",
+  "base": {
+    "file_id": "file_00000000a7c09211ba12b1843fbc60a1",
+    "library_file_id": "libfile_fde3_f-fa940a48f84481918b355ed01353f1dc_d2afef14e7f081918f99ba6d97ba2245",
+    "file_name": "Wings-of-Peace-Merged-Source.zip",
+    "version": 0,
+    "size": 21972211,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "originalAuthor": "用户提供的 v0 项目，原作者与各项授权沿用该项目，未重新许可。",
+    "usedFor": "美术接口、游戏内本地坐标、可见表面定位、原有材质和 LOD。未将 v0 模型文件装入增量包。"
+  },
+  "artwork": {
+    "author": "《和平之翼》E13 独立美术增量，本次生成",
+    "urls": [],
+    "importedModels": [],
+    "importedTextures": [],
+    "additionalDependencies": [],
+    "license": "新增几何、配色、翼形图案、织物、泥痕和贴图算法均为本次自建。未另行指定开源许可证，未引入第三方素材授权义务。",
+    "interfaces": [
+      "src/client/render/kit.ts",
+      "src/client/render/studioBrush.ts",
+      "src/client/render/groundFinish.ts",
+      "src/client/render/models_tank.ts"
+    ],
+    "visualReference": "v0 src/client/render/su35CanopyArt.ts 中贴合曲面、局部高光、分层收边和远景简化的处理，仅参考精细度。未复制飞机美术。",
+    "runtime": "沿用 v0 的 Three.js 及原有依赖与许可。增量包未附带运行库。"
+  },
+  "searchLog": [
+    {
+      "provider": "GitHub repository search",
+      "query": "tank 3d models cc0",
+      "count": 0
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "tank gltf assets",
+      "count": 0
+    },
+    {
+      "provider": "GitHub repository search",
+      "query": "tank low poly model license:cc0-1.0",
+      "count": 0
+    },
+    {
+      "provider": "Web / github.com",
+      "query": "site:github.com tank GLB model tank.glb CC0 3D assets PBR"
+    },
+    {
+      "provider": "Web / github.com",
+      "query": "site:github.com tank blender model 3D CC BY tank assets"
+    },
+    {
+      "provider": "Web / author and asset index",
+      "query": "CC0 tank tracks low poly stylized vehicle exterior tank model Quaternius 3D assets CC0"
+    }
+  ],
+  "licenseNotes": {
+    "CC0-1.0": {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "可使用和修改，无强制署名要求。其他权利仍需单独确认。"
+    },
+    "CC-BY-4.0": {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "notes": "若引入，需适当署名、附许可链接、说明修改并保留适用声明，不另加限制。下游标注不足以核实原始上传的权利链。"
+    }
+  },
+  "candidates": [
+    {
+      "title": "Animated Tank Pack / FA5daiyZQq",
+      "author": "Quaternius",
+      "url": "https://poly.pizza/m/FA5daiyZQq",
+      "authorPage": "https://www.patreon.com/quaternius/posts/free-lowpoly-27447049",
+      "githubSource": "https://github.com/tourzhao/Tanks3D/blob/main/ASSET_LICENSES.md",
+      "license": "CC0-1.0",
+      "obligations": "参见 CC0-1.0 条目。",
+      "adopted": false,
+      "reason": "作者发布的四辆通用低多边形车。缺少与 v0 15 种既有车体、侧裙、显示层级及换肤接口逐一匹配的证据，未下载下游游戏文件。"
+    },
+    {
+      "title": "Tank / Dc4k4CooN3",
+      "author": "Quaternius",
+      "url": "https://poly.pizza/m/Dc4k4CooN3",
+      "license": "CC0-1.0",
+      "obligations": "参见 CC0-1.0 条目。",
+      "adopted": false,
+      "reason": "独立低模，无明确的细节提升证据，不能直接替换原版外观。"
+    },
+    {
+      "title": "Battle Tank",
+      "author": "_Alexandr",
+      "url": "https://github.com/FissoreD/TimeToTank/blob/main/README.md",
+      "license": "CC-BY-4.0（仅下游说明）",
+      "obligations": "参见 CC-BY-4.0 条目。",
+      "adopted": false,
+      "reason": "未核实原始模型来源、作者许可及本项目美术的对应性。未下载游戏文件。"
+    },
+    {
+      "title": "Lowply future tank",
+      "author": "Mark Bai",
+      "url": "https://github.com/FissoreD/TimeToTank/blob/main/README.md",
+      "license": "CC-BY-4.0（仅下游说明）",
+      "obligations": "参见 CC-BY-4.0 条目。",
+      "adopted": false,
+      "reason": "未核实原始模型来源、作者许可及本项目美术的对应性。未下载游戏文件。"
+    },
+    {
+      "title": "Blender_ArmyTank",
+      "author": "alexiastfn（仓库账号）",
+      "url": "https://github.com/alexiastfn/Blender_ArmyTank",
+      "license": "未核实明确的可修改模型许可",
+      "obligations": "授权范围未知，未使用。",
+      "adopted": false,
+      "reason": "没有足够的适用许可与分型号美术提升证据。"
+    }
+  ],
+  "decision": "仅检索文字资料，不下载、转换或提取任何候选的游戏资源。保留所有原有型号，自建纯静态外饰。"
+}

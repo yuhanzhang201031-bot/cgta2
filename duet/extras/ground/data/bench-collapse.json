@@ -1,0 +1,482 @@
+[
+ {
+  "scenario": "house_tank3",
+  "backend": "rapier",
+  "quality": "low",
+  "frame": {
+   "avg": 0.136,
+   "p95": 0.091,
+   "max": 84.608
+  },
+  "peakBodies": 2,
+  "hitMs": 12.37,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "rapier",
+  "quality": "low",
+  "frame": {
+   "avg": 0.05,
+   "p95": 0.231,
+   "max": 2.359
+  },
+  "peakBodies": 14,
+  "hitMs": 4.07,
+  "pieces": 93,
+  "fallen": 14,
+  "instances": 90,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "rapier",
+  "quality": "low",
+  "frame": {
+   "avg": 0.053,
+   "p95": 0.28,
+   "max": 1.294
+  },
+  "peakBodies": 13,
+  "hitMs": 7.58,
+  "pieces": 93,
+  "fallen": 20,
+  "instances": 90,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "rapier",
+  "quality": "low",
+  "frame": {
+   "avg": 0.12,
+   "p95": 0.633,
+   "max": 1.644
+  },
+  "peakBodies": 32,
+  "hitMs": 7.93,
+  "pieces": 243,
+  "fallen": 76,
+  "instances": 196,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "rapier",
+  "quality": "low",
+  "frame": {
+   "avg": 0.07,
+   "p95": 0.257,
+   "max": 1.354
+  },
+  "peakBodies": 13,
+  "hitMs": 4.7,
+  "pieces": 128,
+  "fallen": 19,
+  "instances": 125,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "house_tank3",
+  "backend": "cannon",
+  "quality": "low",
+  "frame": {
+   "avg": 0.048,
+   "p95": 0.217,
+   "max": 6.474
+  },
+  "peakBodies": 2,
+  "hitMs": 7.71,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "cannon",
+  "quality": "low",
+  "frame": {
+   "avg": 0.14,
+   "p95": 0.799,
+   "max": 3.738
+  },
+  "peakBodies": 14,
+  "hitMs": 4.78,
+  "pieces": 93,
+  "fallen": 14,
+  "instances": 90,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "cannon",
+  "quality": "low",
+  "frame": {
+   "avg": 0.057,
+   "p95": 0.299,
+   "max": 1.518
+  },
+  "peakBodies": 11,
+  "hitMs": 2.79,
+  "pieces": 93,
+  "fallen": 20,
+  "instances": 90,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "cannon",
+  "quality": "low",
+  "frame": {
+   "avg": 0.193,
+   "p95": 1.051,
+   "max": 3.523
+  },
+  "peakBodies": 32,
+  "hitMs": 2.85,
+  "pieces": 243,
+  "fallen": 76,
+  "instances": 196,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "cannon",
+  "quality": "low",
+  "frame": {
+   "avg": 0.08,
+   "p95": 0.364,
+   "max": 3.421
+  },
+  "peakBodies": 8,
+  "hitMs": 2.21,
+  "pieces": 128,
+  "fallen": 19,
+  "instances": 125,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "house_tank3",
+  "backend": "rapier",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.007,
+   "p95": 0.03,
+   "max": 0.594
+  },
+  "peakBodies": 2,
+  "hitMs": 1.02,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "rapier",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.155,
+   "p95": 0.342,
+   "max": 2.33
+  },
+  "peakBodies": 31,
+  "hitMs": 3.46,
+  "pieces": 188,
+  "fallen": 75,
+  "instances": 167,
+  "stillMoving": 2
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "rapier",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.073,
+   "p95": 0.257,
+   "max": 1.438
+  },
+  "peakBodies": 13,
+  "hitMs": 5.49,
+  "pieces": 188,
+  "fallen": 49,
+  "instances": 172,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "rapier",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.083,
+   "p95": 0.392,
+   "max": 1.795
+  },
+  "peakBodies": 36,
+  "hitMs": 3.53,
+  "pieces": 338,
+  "fallen": 91,
+  "instances": 273,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "rapier",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.028,
+   "p95": 0.096,
+   "max": 1.519
+  },
+  "peakBodies": 4,
+  "hitMs": 3.12,
+  "pieces": 225,
+  "fallen": 7,
+  "instances": 222,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "house_tank3",
+  "backend": "cannon",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.004,
+   "p95": 0.037,
+   "max": 0.158
+  },
+  "peakBodies": 2,
+  "hitMs": 0.64,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "cannon",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.103,
+   "p95": 0.486,
+   "max": 2.164
+  },
+  "peakBodies": 18,
+  "hitMs": 5.36,
+  "pieces": 188,
+  "fallen": 50,
+  "instances": 167,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "cannon",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.168,
+   "p95": 0.771,
+   "max": 2.563
+  },
+  "peakBodies": 11,
+  "hitMs": 3.68,
+  "pieces": 188,
+  "fallen": 49,
+  "instances": 172,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "cannon",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.357,
+   "p95": 1.764,
+   "max": 4.372
+  },
+  "peakBodies": 36,
+  "hitMs": 5.45,
+  "pieces": 338,
+  "fallen": 91,
+  "instances": 273,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "cannon",
+  "quality": "medium",
+  "frame": {
+   "avg": 0.123,
+   "p95": 0.464,
+   "max": 2.39
+  },
+  "peakBodies": 6,
+  "hitMs": 4.02,
+  "pieces": 225,
+  "fallen": 7,
+  "instances": 222,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "house_tank3",
+  "backend": "rapier",
+  "quality": "high",
+  "frame": {
+   "avg": 0.007,
+   "p95": 0.035,
+   "max": 0.29
+  },
+  "peakBodies": 2,
+  "hitMs": 0.81,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "rapier",
+  "quality": "high",
+  "frame": {
+   "avg": 0.221,
+   "p95": 0.523,
+   "max": 2.52
+  },
+  "peakBodies": 39,
+  "hitMs": 4.14,
+  "pieces": 188,
+  "fallen": 75,
+  "instances": 167,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "rapier",
+  "quality": "high",
+  "frame": {
+   "avg": 0.078,
+   "p95": 0.211,
+   "max": 1.498
+  },
+  "peakBodies": 14,
+  "hitMs": 3.22,
+  "pieces": 188,
+  "fallen": 49,
+  "instances": 172,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "rapier",
+  "quality": "high",
+  "frame": {
+   "avg": 0.109,
+   "p95": 0.449,
+   "max": 1.874
+  },
+  "peakBodies": 36,
+  "hitMs": 2.51,
+  "pieces": 338,
+  "fallen": 91,
+  "instances": 273,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "rapier",
+  "quality": "high",
+  "frame": {
+   "avg": 1.35,
+   "p95": 2.199,
+   "max": 4.076
+  },
+  "peakBodies": 155,
+  "hitMs": 7.72,
+  "pieces": 480,
+  "fallen": 196,
+  "instances": 477,
+  "stillMoving": 83
+ },
+ {
+  "scenario": "house_tank3",
+  "backend": "cannon",
+  "quality": "high",
+  "frame": {
+   "avg": 0.008,
+   "p95": 0.077,
+   "max": 0.257
+  },
+  "peakBodies": 2,
+  "hitMs": 0.85,
+  "pieces": 44,
+  "fallen": 3,
+  "instances": 42,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_missile",
+  "backend": "cannon",
+  "quality": "high",
+  "frame": {
+   "avg": 0.202,
+   "p95": 0.886,
+   "max": 3.364
+  },
+  "peakBodies": 18,
+  "hitMs": 4.33,
+  "pieces": 188,
+  "fallen": 50,
+  "instances": 167,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "apartment_naval_corner_x2",
+  "backend": "cannon",
+  "quality": "high",
+  "frame": {
+   "avg": 0.28,
+   "p95": 0.939,
+   "max": 2.019
+  },
+  "peakBodies": 10,
+  "hitMs": 16.45,
+  "pieces": 188,
+  "fallen": 49,
+  "instances": 172,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "three_lots_bombs",
+  "backend": "cannon",
+  "quality": "high",
+  "frame": {
+   "avg": 0.479,
+   "p95": 2.104,
+   "max": 6.661
+  },
+  "peakBodies": 36,
+  "hitMs": 4.15,
+  "pieces": 338,
+  "fallen": 91,
+  "instances": 273,
+  "stillMoving": 0
+ },
+ {
+  "scenario": "tower60_base_naval_x4",
+  "backend": "cannon",
+  "quality": "high",
+  "frame": {
+   "avg": 2.541,
+   "p95": 3.491,
+   "max": 8.596
+  },
+  "peakBodies": 56,
+  "hitMs": 11.81,
+  "pieces": 480,
+  "fallen": 196,
+  "instances": 477,
+  "stillMoving": 31
+ }
+]

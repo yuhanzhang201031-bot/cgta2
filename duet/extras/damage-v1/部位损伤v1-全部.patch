@@ -1,0 +1,2097 @@
+diff --git a/scripts/parts/battle.ts b/scripts/parts/battle.ts
+new file mode 100644
+index 0000000..9295a4b
+--- /dev/null
++++ b/scripts/parts/battle.ts
+@@ -0,0 +1,26 @@
++// 电脑对电脑的空战：耐打程度、哪些部位掉了、怎么死的。装补丁前后都能跑（没有部位数据时只出前半）。
++// 用法：npx tsx scripts/parts/battle.ts [秒数=150] [种子=1000] [地图=...全部]
++import { performance } from 'node:perf_hooks';
++import { Match, TICK_HZ } from '../../src/shared/match';
++import { isAir } from '../../src/shared/vehicles';
++const secs = Number(process.argv[2] ?? 150), seed = Number(process.argv[3] ?? 1000), maps = process.argv[4] ? process.argv[4].split(',') : ['pacific', 'desert', 'alpine', 'metro'];
++let kills = 0, share = 0, shots = 0, hits = 0, cook = 0, crippled = 0, missKill = 0, hitPlanes = 0, bytes = 0, snaps = 0, nan = 0; const lost: Record<string, number> = {}, cause: Record<string, number> = {}, ms: number[] = [];
++let pst = 0, cookMods = 0, alive = 0, aliveSteps = 0;
++for (const map of maps) {
++  (globalThis as any).__matchSeed = seed;
++  const taken = new Map<number, { dmg: number; hits: number }>(), wounded = new Set<number>();
++  const m: any = new Match({ name: 't', map, mode: 'air', objective: 'tdm', isPublic: true, maxPlayers: 12, teamSize: 12, bots: true, difficulty: 'normal', timeLimit: 3600 } as any, (_p: number, msg: any) => { if (msg.t === 'snap') { bytes += JSON.stringify(msg).length; snaps++; } });
++  const ev = m.event.bind(m);
++  m.event = (e: any) => {
++    if (e.k === 'msl') shots++;
++    for (const x of e.m ?? []) if (x === 'cook') cookMods++; else if (typeof x === 'string' && x[0] === 'x') { lost[x.slice(1)] = (lost[x.slice(1)] ?? 0) + 1; wounded.add(e.tgt ?? e.e); }
++    if (e.k === 'hit' && e.d) { const v = m.ents.get(e.tgt); if (v && isAir(v.def.cls)) { const t = taken.get(e.tgt) ?? { dmg: 0, hits: 0 }; t.dmg += e.d / v.maxHp; t.hits++; taken.set(e.tgt, t); if (t.hits === 1) hitPlanes++; if (e.d > 60) hits++; } }
++    if (e.k === 'kill' && isAir(m.ents.get(e.ve)?.def.cls ?? 'tank')) { kills++; cause[e.c] = (cause[e.c] ?? 0) + 1; share += taken.get(e.ve)?.dmg ?? 0; if (m.ents.get(e.ve)?.cooked) cook++; if (wounded.has(e.ve)) crippled++; }
++    ev(e);
++  };
++  m.addPlayer(1, 'Observer');
++  const t0 = performance.now(), N = secs * TICK_HZ;
++  for (let i = 0; i < N; i++) { m.step(1 / TICK_HZ); for (const e of m.ents.values()) { const on = !!e.flight?.pst; if (on && !e._pst) pst++; e._pst = on; } if (i % 40 === 0) for (const e of m.ents.values()) { if (!Number.isFinite(e.s.x + e.s.y + e.s.z + e.hp)) nan++; if (e.alive) alive++; } if (i % 40 === 0) aliveSteps++; }
++  ms.push((performance.now() - t0) / N);
++}
++console.log(JSON.stringify({ seed, kills, shots, bigHits: hits, hitPlanes, dmgPerKill: +(share / Math.max(1, kills)).toFixed(2), cook, cookMods, lostBeforeDeath: crippled, lost, cause, ms: +(ms.reduce((a, b) => a + b) / ms.length).toFixed(2), bytes: Math.round(bytes / snaps), nan, pst }));
+diff --git a/scripts/parts/build-airparts-data.ts b/scripts/parts/build-airparts-data.ts
+new file mode 100644
+index 0000000..287fd4b
+--- /dev/null
++++ b/scripts/parts/build-airparts-data.ts
+@@ -0,0 +1,62 @@
++// Generates src/shared/airpartsData.ts from the exterior data of every aircraft, so the server can tell which part of
++// a jet was hit without loading any 3D code. Run after an exterior changes:
++//   npx tsx scripts/parts/build-airparts-data.ts > src/shared/airpartsData.ts
++Object.assign(globalThis, { document: { documentElement: { dataset: {} }, createElement: () => ({ getContext: () => null, style: {} }) } });
++const { airSpec, lengthScale } = await import('../../src/client/render/models_air');
++const { practiceAircraft } = await import('../../src/client/flightRoster');
++const r = (v: number) => Math.round(v * 100) / 100;
++const rows: string[] = [];
++for (const def of practiceAircraft) {
++  const s: any = airSpec(def.shape.kind), k = lengthScale(s), zN = s.L / 2, z = (f: number) => r(zN - k * f);
++  // main wing: the panel (or root + outer panel) with the widest tip
++  const ws = s.wings as any[], main = ws.find((w) => w.swing) ?? ws[0], tip = ws.find((w) => w.crank) ?? ws.reduce((a, w) => (w.x1 > a.x1 ? w : a), ws[0]);
++  const sw = main.swing;
++  const wing = sw
++    ? [r(sw.px), r(sw.px + main.x1), z(sw.pz - main.c0 * .45), z(sw.pz - main.c0 * .45 + main.le1), r(main.c0 * k), r(main.c1 * k), .12, r(.12 + (main.y1 ?? 0))]
++    : [r(main.x0), r(tip.x1 + (tip.crank ? main.x1 : 0)), z(main.le0), z(tip.le1), r(main.c0 * k), r(tip.c1 * k), r(main.y0 ?? 0), r(tip.crank ? (main.y1 ?? 0) + tip.x1 * Math.sin(tip.crank) : tip.y1 ?? tip.y0 ?? main.y1 ?? 0)];
++  const cuts: { k: string; a: [number, number, number] }[] = [];
++  for (const w of ws) {
++    const fix = (a: number[]): [number, number, number] => {
++      // spans of a separate outer panel, as shares of the whole wing
++      const x = (q: number) => (w.x0 + (w.x1 - w.x0) * q + (w.crank ? main.x1 : 0) + (sw ? sw.px : 0) - wing[0]) / (wing[1] - wing[0]);
++      return [r(Math.max(0, x(a[0]))), r(Math.min(1, x(a[1]))), r(a[2])];
++    };
++    if (w.ail) cuts.push({ k: 'a', a: fix(w.ail) });
++    if (w.flap && !(w.ail && Math.abs(w.ail[0] - w.flap[0]) < 1e-6)) cuts.push({ k: 'f', a: fix(w.flap) });
++    for (const e of w.elevon ?? []) cuts.push({ k: 'e', a: fix(e) });
++  }
++  const ele = cuts.filter((c) => c.k === 'e').sort((a, b) => a.a[0] - b.a[0]);
++  let ail = cuts.find((c) => c.k === 'a')?.a ?? ele[ele.length - 1]?.a ?? null;
++  let flap = cuts.find((c) => c.k === 'f')?.a ?? (ele.length > 1 ? ele[0].a : null);
++  const fins = (s.fins ?? []) as any[];
++  const tz = Math.max(...[...fins.map((f) => z(f.le0)), ...(s.stab ? [z(s.stab.le0)] : [])], -zN + 1);
++  const noz = (s.noz ?? []) as any[], xs = noz.map((n) => Math.abs(n.x));
++  const eng = xs.length ? (Math.max(...xs) > .01 ? 2 : 1) : 2;
++  const nz = noz.length ? Math.min(...noz.map((n) => z(n.zf))) : -zN;
++  const o = {
++    L: r(s.L), w: wing, a: ail, f: flap, c: [z(s.canopy.zf0), z(s.canopy.zf1)], t: r(tz), n: eng, nx: r(Math.max(0, ...xs)), nz: r(nz),
++    b: (s.stab ? 1 : 0) | (s.canard ? 2 : 0) | (ele.length ? 4 : 0) | (fins.length ? 8 : 0) | (sw ? 16 : 0),
++  };
++  rows.push(`  ${/^[a-z]\w*$/.test(def.id) ? def.id : JSON.stringify(def.id)}: ${JSON.stringify(o).replace(/"(\w+)":/g, '$1: ').replace(/,(?=\w+: )/g, ', ')},`);
++}
++console.log(`// GENERATED by scripts/parts/build-airparts-data.ts from the aircraft exteriors. Do not edit by hand.
++// Metres in the aircraft's own frame: +z nose, +x left wing, +y up; the origin is half way along the airframe.
++export interface PartGeo {
++  /** overall length */
++  L: number;
++  /** wing: root x, tip x, leading edge z at root and tip, chord at root and tip, y at root and tip */
++  w: number[];
++  /** aileron and flap (outer / inner elevon on a delta): from, to as shares of the wing span, hinge as a share of the chord */
++  a: number[] | null; f: number[] | null;
++  /** canopy: front and rear z */
++  c: number[];
++  /** z where the tail starts */
++  t: number;
++  /** engine sides (1 = one engine on the centre line, 2 = left and right), their x, nozzle z */
++  n: number; nx: number; nz: number;
++  /** 1 tailplane, 2 canard, 4 elevons, 8 fin, 16 swing wing */
++  b: number;
++}
++export const PART_GEO: Record<string, PartGeo> = {
++${rows.join('\n')}
++};`);
+diff --git a/scripts/parts/cut-check.ts b/scripts/parts/cut-check.ts
+new file mode 100644
+index 0000000..ac0d356
+--- /dev/null
++++ b/scripts/parts/cut-check.ts
+@@ -0,0 +1,35 @@
++// 逐架逐部位检查切口：切得出来、左右没切反、大小合理、切下来的加留下来的面积等于原来（没有多也没有少）、修好以后恢复原样。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/cut-check.ts [第几份=0] [共几份=1]
++import * as THREE from 'three';
++import { practiceAircraft } from '../../src/client/flightRoster';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, syncBreak } from '../../src/client/render/airBreak';
++import { PARTS, PI, bit, hasParts, type PartName } from '../../src/shared/airparts';
++const [part = 0, of = 1] = process.argv.slice(2).map(Number);
++const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
++const area = (root: THREE.Object3D, inv: THREE.Matrix4, skip = 'torn') => { let s = 0; root.updateMatrixWorld(true); root.traverseVisible((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.name === skip || m.userData.own || (m as any).isInstancedMesh || (m.material as any).userData?.haze || (m.material as any).isShaderMaterial) return; const M = inv.clone().multiply(m.matrixWorld), P = m.geometry.attributes.position, I = m.geometry.index, n = I ? I.count : P.count; for (let i = 0; i < n; i += 3) { const k = (j: number) => (I ? I.getX(i + j) : i + j); a.fromBufferAttribute(P as any, k(0)).applyMatrix4(M); b.fromBufferAttribute(P as any, k(1)).applyMatrix4(M).sub(a); c.fromBufferAttribute(P as any, k(2)).applyMatrix4(M).sub(a); s += b.cross(c).length() / 2; } }); return s; };
++const bad: string[] = []; let n = 0, checks = 0, tMax = 0, tSum = 0;
++practiceAircraft.forEach((def, di) => {
++  if (di % of !== part) return;
++  n++;
++  const id = def.id, h = hasParts(def), I = new THREE.Matrix4();
++  for (const near of [true, false]) {
++    const m = createModel(id, undefined, true, false); m.lod.forEach((o) => (o.visible = near)); m.lodFar.forEach((o) => (o.visible = !near));
++    const all = area(m.root, I); if (!near && !m.lodFar.length) continue;
++    for (const p of PARTS) {
++      if (!h[PI[p]] || p === 'cockpit' || p === 'mid') continue;
++      const t = performance.now(); syncBreak(m, id, bit(p)); const ms = performance.now() - t; tMax = Math.max(tMax, ms); tSum += ms; checks++;
++      const q = pieceOf(m, id, p as PartName, 0, near), say = (s: string) => bad.push(`${id} ${p} ${near ? '近' : '远'}：${s}`);
++      if (!q) { say('没有切出来'); syncBreak(m, id, 0); continue; }
++      const cut = area(q.o, I), rest = area(m.root, I), side = /L$/.test(p) ? 1 : /R$/.test(p) ? -1 : 0;
++      if (Math.abs(cut + rest - all) > all * .012 && near) say(`面积对不上 ${(100 * (cut + rest - all) / all).toFixed(1)}%`);
++      if (side && (p !== 'engL' || h[PI.engR]) && q.at.x * side < .05) say(`左右不对 x=${q.at.x.toFixed(2)}`);
++      if (/^wing/.test(p) && cut < all * .035) say(`机翼太小 ${(100 * cut / all).toFixed(1)}%`);
++      if (cut > all * .45) say(`切掉太多 ${(100 * cut / all).toFixed(0)}%`);
++      if ([...q.o.children].some((o) => [...((o as THREE.Mesh).geometry.attributes.position.array as any)].some((v) => !Number.isFinite(v)))) say('坏点');
++      syncBreak(m, id, 0);
++      if (Math.abs(area(m.root, I) - all) > 1e-3 * all) say('修好以后没恢复');
++    }
++  }
++});
++console.log(`${n} 架，${checks} 次切割，平均 ${(tSum / checks).toFixed(1)} ms，最慢 ${tMax.toFixed(0)} ms，问题 ${bad.length} 处`); bad.forEach((x) => console.log('  ' + x));
+diff --git a/scripts/parts/node-stub.mjs b/scripts/parts/node-stub.mjs
+new file mode 100644
+index 0000000..b37ba63
+--- /dev/null
++++ b/scripts/parts/node-stub.mjs
+@@ -0,0 +1,9 @@
++import { registerHooks } from 'node:module';
++registerHooks({ load(url, ctx, next) { if (url.startsWith('file:') && /\.(css|webp|png|jpg|svg|mp4)$/.test(url)) return { format: 'module', source: 'export default "";', shortCircuit: true }; return next(url, ctx); } });
++const ctx2d = () => new Proxy({ canvas: null, measureText: (t) => ({ width: String(t).length * 6 }), getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), createPattern: () => ({}) }, { get: (o, k) => k in o ? o[k] : (() => {}), set: (o, k, v) => { o[k] = v; return true; } });
++const canvas = () => { const c = { width: 1, height: 1, style: {}, getContext: () => c._x ??= ctx2d(), toDataURL: () => '', addEventListener() {} }; return c; };
++const el = () => Object.assign(canvas(), { appendChild() {}, setAttribute() {}, classList: { add() {}, remove() {}, toggle() {} }, dataset: {} });
++globalThis.document ??= { documentElement: { dataset: {}, style: {} }, createElement: el, createElementNS: el, body: el(), addEventListener() {}, querySelector: () => null, getElementById: () => null };
++globalThis.window ??= globalThis;
++globalThis.innerWidth ??= 1280; globalThis.innerHeight ??= 720;
++globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+diff --git a/scripts/parts/pictures.ts b/scripts/parts/pictures.ts
+new file mode 100644
+index 0000000..ed46445
+--- /dev/null
++++ b/scripts/parts/pictures.ts
+@@ -0,0 +1,36 @@
++// 脱落效果图的素材：几架飞机断开的样子，加上对应的状态小图（HTML 存进 json，由外面的排版脚本配字）。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/pictures.ts <输出目录>
++import { writeFileSync } from 'node:fs';
++import * as THREE from 'three';
++import { VEHICLES } from '../../src/shared/vehicles';
++import { PI, bit, freshParts, partsWire, type PartName } from '../../src/shared/airparts';
++import { partsStatus } from '../../src/client/partsView';
++import { setLang } from '../../src/client/i18n';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++import { Canvas, draw } from './raster';
++setLang('zh-CN', false);
++const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), W = 1800, H = 1160, out = process.argv[2];
++const list: { id: string; lost: PartName[]; hurt?: Partial<Record<PartName, number>>; view: THREE.Vector3; scale: number; wreck?: boolean; bank?: number }[] = [
++  { id: 'f16c', lost: ['wingL', 'ailL'], hurt: { tail: .5 }, view: V(.5, .75, .75), scale: 78, bank: .35 },
++  { id: 'su35', lost: ['tail'], hurt: { engL: .3, wingR: .6 }, view: V(-.75, .6, -.8), scale: 62 },
++  { id: 'f15ex', lost: ['engR', 'ailL'], hurt: { bay: .4 }, view: V(-.55, .5, -1), scale: 66 },
++  { id: 'f22', lost: ['bay'], hurt: { flapL: .4, mid: .6 }, view: V(.55, -.9, .45), scale: 68 },
++  { id: 'j20', lost: ['nose', 'flapR', 'ailR'], view: V(-.7, .8, .55), scale: 60 },
++  { id: 'mig31', lost: [], view: V(.6, .8, .7), scale: 52, wreck: true },
++];
++const html: Record<string, string> = {};
++list.forEach((c, n) => {
++  const cv = new Canvas(W, H, [142, 172, 204]); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 3, t = y / H; cv.px[k] = 118 + 74 * t; cv.px[k + 1] = 152 + 56 * t; cv.px[k + 2] = 190 + 34 * t; }
++  const m = createModel(c.id, undefined, true, true), d = VEHICLES[c.id]; m.lodFar.forEach((o) => (o.visible = false)); m.gearParts.forEach((g) => { if (!g.door) g.o.visible = false; });
++  let mask = c.lost.reduce((a, p) => a | bit(p), 0); const q = c.bank ? new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), c.bank) : new THREE.Quaternion(); m.root.quaternion.copy(q);
++  const parts = c.wreck ? (['nose', 'wingL', 'wingR', 'tail'] as PartName[]) : piecesFor(mask); let had = 0; const all: [string, ReturnType<typeof pieceOf>][] = [];
++  for (const p of parts) { all.push([p, pieceOf(m, c.id, p, had, true)]); had |= bit(p); if (p.startsWith('wing')) had |= bit(('ail' + p[4]) as PartName) | bit(('flap' + p[4]) as PartName); }
++  if (c.wreck) mask = had;
++  syncBreak(m, c.id, mask); draw(cv, m.root, c.view, c.scale * .84, W * .55, H * .42, [0, 0, W, H]);
++  const go: Record<string, [THREE.Vector3, THREE.Euler]> = { wingL: [V(3.6, -1.4, -2.2), new THREE.Euler(.25, .3, -.7)], wingR: [V(-3.4, -.8, -2), new THREE.Euler(-.2, -.3, .6)], tail: [V(0, 1.6, -3), new THREE.Euler(.5, 0, .1)], nose: [V(0, -.6, 3.2), new THREE.Euler(.5, .3, 0)], engR: [V(-1, -1.2, -3.2), new THREE.Euler(-.4, .2, .3)], ailL: [V(1.4, .8, -2.2), new THREE.Euler(.8, .2, .4)], ailR: [V(-1.5, .9, -2.3), new THREE.Euler(.8, .1, .5)], flapR: [V(-.6, -.4, -2.9), new THREE.Euler(-.7, 0, .3)], bay: [V(6.5, -2.5, 4.5), new THREE.Euler(.5, .4, .7)] };
++  for (const [p, x] of all) { if (!x) { console.log(c.id, p, '没有'); continue; } const g = new THREE.Group(), [mv, r] = go[p]; x.o.position.copy(x.at).add(mv); x.o.rotation.copy(r); g.add(x.o); g.quaternion.copy(q); draw(cv, g, c.view, c.scale * .84, W * .55, H * .42, [0, 0, W, H]); }
++  writeFileSync(`${out}/p${n}.png`, cv.png());
++  const pp = freshParts(d, d.hp)!; for (const p of [...c.lost, ...(c.lost.includes('wingL') ? ['flapL'] : [])]) pp.hp[PI[p as PartName]] = 0; for (const [p, v] of Object.entries(c.hurt ?? {})) pp.hp[PI[p as PartName]] *= v as number; html['p' + n] = c.wreck ? '' : partsStatus(d, partsWire(pp), .62)!;
++});
++writeFileSync(`${out}/html.json`, JSON.stringify(html));
+diff --git a/scripts/parts/raster.ts b/scripts/parts/raster.ts
+new file mode 100644
+index 0000000..0a5abf1
+--- /dev/null
++++ b/scripts/parts/raster.ts
+@@ -0,0 +1,45 @@
++// 没有显卡也能看模型：把 three.js 场景用纯 CPU 画成 PNG（平行投影、深度缓冲、简单光照、没有贴图）。只给检查脚本用。
++import { deflateSync } from 'node:zlib';
++import * as THREE from 'three';
++export class Canvas {
++  px: Uint8Array; z: Float32Array;
++  constructor(public w: number, public h: number, bg = [196, 210, 224]) { this.px = new Uint8Array(w * h * 3); for (let i = 0; i < w * h; i++) this.px.set(bg, i * 3); this.z = new Float32Array(w * h).fill(-1e9); }
++  png(): Buffer {
++    const raw = Buffer.alloc((this.w * 3 + 1) * this.h);
++    for (let y = 0; y < this.h; y++) Buffer.from(this.px.buffer, y * this.w * 3, this.w * 3).copy(raw, y * (this.w * 3 + 1) + 1);
++    const T = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
++    const crc = (b: Buffer) => { let c = 0xffffffff; for (const v of b) c = T[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
++    const chunk = (t: string, d: Buffer) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(crc(b), 4 + b.length); return o; };
++    const ih = Buffer.alloc(13); ih.writeUInt32BE(this.w); ih.writeUInt32BE(this.h, 4); ih[8] = 8; ih[9] = 2;
++    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', deflateSync(raw, { level: 6 })), chunk('IEND', Buffer.alloc(0))]);
++  }
++}
++/** view: 从哪个方向看（指向镜头）；scale: 每米几个像素；画在 (cx, cy) 为中心、裁在格子里 */
++export function draw(cv: Canvas, root: THREE.Object3D, view: THREE.Vector3, scale: number, cx: number, cy: number, clip: [number, number, number, number], look = new THREE.Vector3(), tint?: THREE.Color) {
++  root.updateMatrixWorld(true);
++  const F = view.clone().normalize(), R = new THREE.Vector3(0, 1, 0).cross(F).normalize(), U = F.clone().cross(R), sun = new THREE.Vector3(.4, 1, .35).normalize();
++  const p = new THREE.Vector3(), nm = new THREE.Matrix3(), n = new THREE.Vector3(), col = new THREE.Color();
++  root.traverseVisible((o) => {
++    const m = o as THREE.Mesh; if (!m.isMesh || (m as any).isInstancedMesh) return;
++    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as any;
++    if (mat.userData?.haze || mat.userData?.flame || mat.isShaderMaterial || (mat.transparent && mat.opacity < .3)) return;
++    const g = m.geometry, P = g.attributes.position, C = mat.vertexColors ? g.attributes.color : null, I = g.index, N = I ? I.count : P.count;
++    col.copy(mat.color ?? new THREE.Color(.6, .6, .6)); if (tint) col.lerp(tint, .5);
++    const X = new Float32Array(P.count), Y = new Float32Array(P.count), Z = new Float32Array(P.count), wx = new Float32Array(P.count * 3); nm.getNormalMatrix(m.matrixWorld);
++    for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P as any, i).applyMatrix4(m.matrixWorld); wx.set([p.x, p.y, p.z], i * 3); p.sub(look); X[i] = cx + p.dot(R) * scale; Y[i] = cy - p.dot(U) * scale; Z[i] = p.dot(F); }
++    for (let i = 0; i < N; i += 3) {
++      const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2;
++      const A = (X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a]); if (Math.abs(A) < 1e-6) continue;
++      n.set(wx[b * 3] - wx[a * 3], wx[b * 3 + 1] - wx[a * 3 + 1], wx[b * 3 + 2] - wx[a * 3 + 2]).cross(p.set(wx[c * 3] - wx[a * 3], wx[c * 3 + 1] - wx[a * 3 + 1], wx[c * 3 + 2] - wx[a * 3 + 2])).normalize(); if (n.dot(F) < 0) n.negate();
++      const l = .42 + .62 * Math.max(0, n.dot(sun)) + .15 * Math.max(0, n.dot(F));
++      let r = col.r, gg = col.g, bb = col.b; if (C) { r *= (C.getX(a) + C.getX(b) + C.getX(c)) / 3; gg *= (C.getY(a) + C.getY(b) + C.getY(c)) / 3; bb *= (C.getZ(a) + C.getZ(b) + C.getZ(c)) / 3; }
++      const enc = (v: number) => Math.min(255, Math.max(0, 255 * Math.pow(Math.min(1, v * l * .62), 1 / 2.2)));
++      const rr = enc(r), rg = enc(gg), rb = enc(bb);
++      const x0 = Math.max(clip[0], Math.floor(Math.min(X[a], X[b], X[c]))), x1 = Math.min(clip[2] - 1, Math.ceil(Math.max(X[a], X[b], X[c]))), y0 = Math.max(clip[1], Math.floor(Math.min(Y[a], Y[b], Y[c]))), y1 = Math.min(clip[3] - 1, Math.ceil(Math.max(Y[a], Y[b], Y[c])));
++      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
++        const w1 = ((x + .5 - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (y + .5 - Y[a])) / A, w2 = ((X[b] - X[a]) * (y + .5 - Y[a]) - (x + .5 - X[a]) * (Y[b] - Y[a])) / A; if (w1 < 0 || w2 < 0 || w1 + w2 > 1) continue;
++        const z = Z[a] + w1 * (Z[b] - Z[a]) + w2 * (Z[c] - Z[a]), k = y * cv.w + x; if (z <= cv.z[k]) continue; cv.z[k] = z; cv.px[k * 3] = rr; cv.px[k * 3 + 1] = rg; cv.px[k * 3 + 2] = rb;
++      }
++    }
++  });
++}
+diff --git a/scripts/parts/rules-check.ts b/scripts/parts/rules-check.ts
+new file mode 100644
+index 0000000..7e3a65a
+--- /dev/null
++++ b/scripts/parts/rules-check.ts
+@@ -0,0 +1,96 @@
++// 部位损伤的规则检查：打在哪、掉了会怎样、超过载、殉爆、维修、联机两边一致、旧客户端旧快照能用。
++// 用法：npx tsx scripts/parts/rules-check.ts
++import { Vector3 } from 'three';
++import { AIRCRAFT, VEHICLES } from '../../src/shared/vehicles';
++import { Match } from '../../src/shared/match';
++import { Ent } from '../../src/shared/entity';
++import { resolveImpact, segHitEnt } from '../../src/shared/combat';
++import { OVERPULL, PARTS, PI, airMods, airTick, ammoAboard, bit, claimG, freshParts, hasParts, jetMods, partFrac, partsFromWire, partsWire, safeG, type PartName } from '../../src/shared/airparts';
++import { PhysicsFlight } from '../../src/shared/flight/v165';
++import { FULL_MODS, newInput, stepAir, upOf } from '../../src/shared/physics';
++import { bayState, rcsNow, senseOf, stepRadar } from '../../src/shared/airRadar';
++import { applyRepair, gradeDamage } from '../../src/shared/landRepair';
++let ok = 0, bad = 0;
++const T = (c: unknown, s: string) => { if (c) ok++; else { bad++; console.log('不对：' + s); } };
++const RND = (v: number) => () => v;
++let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
++const mk = (id: string, y = 3000) => { const e = new Ent(1, VEHICLES[id], 'veh', 0, 1, 0, y, 0, 0, 0); e.s.gear = false; e.s.speed = 260; e.s.vz = 260; e.s.thr = .9; return e; };
++const shoot = (e: Ent, from: number[], to: number[], d: number, type: any, r = rnd) => { const a = new Vector3(...from as [number, number, number]).applyQuaternion(e.s.q).add(e.pos()), b = new Vector3(...to as [number, number, number]).applyQuaternion(e.s.q).add(e.pos()); const h = segHitEnt(e, a.x, a.y, a.z, b.x, b.y, b.z); return h ? resolveImpact(e, h, 50, d, type, r) : null; };
++const flat = () => ({ heightAt: () => -500, groundAt: () => -500, inBounds: () => true, pointInBuilding: () => false, surfAt: () => 0, half: 9e9 }) as any;
++const kill = (e: Ent, ...ps: PartName[]) => { for (const p of ps) { e.parts!.hp[PI[p]] = 0; e.parts!.lost |= bit(p); if (p.startsWith('wing')) for (const q of ['ail', 'flap']) { const k = (q + p[4]) as PartName; if (e.parts!.max[PI[k]]) { e.parts!.hp[PI[k]] = 0; e.parts!.lost |= bit(k); } } } };
++const fly = (e: Ent, secs: number, inp: Partial<ReturnType<typeof newInput>> = {}, over?: number, pst = false) => { const pf = new PhysicsFlight(e.def, 'half'), w = flat(), i = { ...newInput(), throttle: 1, ...inp }; let nz = 0; pf.pst = pst; for (let k = 0; k < secs * 40; k++) { const md = e.physMods(); if (over) md.over = over; pf.pst = pst; pf.step(e.s, i, 1 / 40, w, md); nz = Math.max(nz, pf.out.nz); } return { nz, pf }; };
++
++// 1 部位有没有、满强度
++for (const d of AIRCRAFT) {
++  const e = mk(d.id), h = hasParts(d);
++  T(e.parts && e.parts.max.every((m, i) => (m > 0) === h[i]), d.id + ' 部位表');
++  T(h[PI.tvc] === !!d.tvc, d.id + ' 矢喷'); T(h[PI.wingL] && h[PI.wingR] && h[PI.mid] && h[PI.tail], d.id + ' 主要部位');
++  T(JSON.stringify(e.physMods()) === JSON.stringify({ ...FULL_MODS }), d.id + ' 完好时飞行系数不变');
++  T(partsWire(e.parts) === 0, d.id + ' 完好时快照是 0');
++  // 2 打左翼、右翼、机头、机尾，掉血的是对应部位
++  const box = d.hitboxes, W = box.find((b) => b.part === 'wing')!, x = W.s[0] * .38, z = W.c[2];
++  for (const s of [1, -1]) { const g = mk(d.id); let tries = 0; while (tries++ < 30) shoot(g, [x * s, 30, z], [x * s, -30, z], 4, 'bullet'); const f = partFrac(g.parts!), mine = s > 0 ? ['wingL', 'ailL', 'flapL'] : ['wingR', 'ailR', 'flapR'], hurt = PARTS.filter((_, i) => f[i] >= 0 && f[i] < 1); T(hurt.length && hurt.every((p) => mine.includes(p)), `${d.id} 从上面打${s > 0 ? '左' : '右'}翼伤到 ${hurt}`); }
++  { const g = mk(d.id); for (let k = 0; k < 12; k++) shoot(g, [0, 0, 60], [0, 0, 0], 4, 'bullet'); const f = partFrac(g.parts!); T(f[PI.nose] < 1 || f[PI.cockpit] < 1, d.id + ' 正面打到机头或座舱'); T(f[PI.engL] === 1, d.id + ' 正面打不到发动机'); }
++  { const g = mk(d.id); for (let k = 0; k < 12; k++) shoot(g, [.6, 0, -60], [.6, 0, 0], 4, 'bullet'); const f = partFrac(g.parts!); T(f[PI.engL] < 1 || (f[PI.tvc] >= 0 && f[PI.tvc] < 1) || f[PI.tail] < 1, d.id + ' 从后面打到发动机'); T(f[PI.nose] === 1, d.id + ' 从后面打不到机头'); }
++}
++// 3 掉到 0 就脱落，机翼带走副翼襟翼和那一侧的弹
++{
++  const e = mk('fa18e'), before = e.wpn.map((w) => w.ammo); let out: any; for (let k = 0; k < 60 && !(e.parts!.lost & bit('wingL')); k++) out = shoot(e, [4.6, 30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2] + 1.2], [4.6, -30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2] + 1.2], 6, 'bullet', RND(.5));
++  T(e.parts!.lost & bit('wingL'), '左翼打到 0 脱落'); T(e.parts!.lost & bit('ailL') && e.parts!.lost & bit('flapL'), '副翼襟翼跟着掉'); T(out?.modules.includes('xwingL'), '命中结果里有 xwingL');
++  T(e.wpn.some((w, i) => w.slot.kind === 'missile' && w.ammo < before[i]), '那一侧的弹没了'); T(e.hp > 0, '掉一侧机翼还没坠毁');
++  T(!shoot(e, [e.def.hitboxes.find((b) => b.part === 'wing')!.s[0] * .45, 30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2]], [e.def.hitboxes.find((b) => b.part === 'wing')!.s[0] * .45, -30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2]], 1, 'bullet'), '掉了的机翼打不到了');
++  T(e.mods.wing === 0, '旧字段 wing 也是 0');
++}
++// 4 后果
++{
++  const roll = (id: string, v: number, ...p: PartName[]) => { const e = mk(id, 5000); e.s.speed = v; e.s.vz = v; kill(e, ...p); fly(e, 3); return upOf(e.s.q, new Vector3()).y; };
++  T(roll('f16c', 260) > .98, '完好的 F-16 松杆平飞'); T(roll('f16c', 170, 'wingL') < .9, '掉左翼的 F-16 会滚'); T(roll('f15ex', 300, 'wingL') > .5, 'F-15 掉一侧机翼，快速时还能勉强稳住 ' + roll('f15ex', 300, 'wingL').toFixed(2));
++  const e = mk('f16c'); e.s.speed = e.s.vz = 170; kill(e, 'wingL'); const pf = new PhysicsFlight(e.def, 'half'); for (let k = 0; k < 20; k++) pf.step(e.s, { ...newInput(), throttle: 1 }, 1 / 40, flat(), e.physMods()); T(pf.body.w.x < 0, '掉左翼往左滚');
++  const sp = (id: string, ...p: PartName[]) => { const g = mk(id); g.s.speed = g.s.vz = 200; kill(g, ...p); fly(g, 6, { ab: true }); return g.s.speed; };
++  const a = sp('f15ex'), b = sp('f15ex', 'engL'), c = sp('f15ex', 'engL', 'engR'); T(a > b + 15 && b > c + 15, `双发掉一台、掉两台越来越慢 ${a.toFixed(0)}/${b.toFixed(0)}/${c.toFixed(0)}`);
++  T(sp('f16c') > sp('f16c', 'engL') + 40, '单发掉发动机没推力'); T(sp('f16c') > sp('f16c', 'nose') + 5, '机头掉了阻力变大');
++  const maxA = (...p: PartName[]) => { const g = mk('f22', 4000); g.s.speed = g.s.vz = 110; kill(g, ...p); const q = new PhysicsFlight(g.def, 'half'); let m = 0; for (let k = 0; k < 160; k++) { q.pst = true; q.step(g.s, { ...newInput(), throttle: 1, ab: true, pitch: 1 }, 1 / 40, flat(), g.physMods()); m = Math.max(m, q.out.alpha); } return m * 57.3; };
++  T(maxA() > maxA('tvc') + 25, `F-22 喷口掉了就做不了超机动 ${maxA().toFixed(0)}° / ${maxA('tvc').toFixed(0)}°`);
++  const turn = (...p: PartName[]) => { const g = mk('f16c'); kill(g, ...p); return fly(g, 1.5, { pitch: 1 }).nz; }; T(turn() > turn('tail') + 1, `机尾掉了拉不动 ${turn().toFixed(1)} / ${turn('tail').toFixed(1)} g`);
++  const m1 = airMods(VEHICLES.f16c, partFrac({ ...freshParts(VEHICLES.f16c, 200)!, hp: freshParts(VEHICLES.f16c, 200)!.max.map((v) => v * .75) })); T(m1 === undefined, '伤不到三成不影响飞行');
++  // 经典飞行模型也一样
++  const k = mk('f16c'); kill(k, 'wingR'); for (let i = 0; i < 40; i++) stepAir(k.s, { ...newInput(), throttle: 1 }, k.def, 1 / 40, flat(), k.physMods()); T(upOf(k.s.q, new Vector3()).y < .95, '经典模型里掉右翼也会滚');
++}
++// 5 超过载
++{
++  const hold = (id: string, hpWing: number, pst: boolean, v = 400, secs = 3) => { const e = mk(id, 1500); e.s.speed = e.s.vz = v; e.parts!.hp[PI.wingL] *= hpWing; const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, () => {}); const pf = new PhysicsFlight(e.def, 'half'), ev: any[] = []; m.event = (x: any) => ev.push(x); let nz = 0; for (let k = 0; k < secs * 40; k++) { const md = e.physMods(); if (pst) md.over = OVERPULL; pf.pst = pst; pf.step(e.s, { ...newInput(), throttle: 1, ab: true, pitch: 1 }, 1 / 40, flat(), md); nz = Math.max(nz, pf.out.nz); airTick(m, e, pf.out.nz, 1 / 40); } return { lost: e.parts!.lost, nz, ev, e }; };
++  let r = hold('f16c', 1, false); T(!r.lost, `完好、限制器开着，拉满杆不会断（${r.nz.toFixed(1)} g）`);
++  r = hold('su57', 1, true, 430, 4); T(r.lost, `关掉限制器高速拉满杆会拉断（${r.nz.toFixed(1)} g）`); T(r.ev.some((x) => x.k === 'part'), '拉断有提示事件');
++  r = hold('f16c', .3, false); T(!r.lost, `电传飞机伤了机翼，飞控自动收到 ${r.nz.toFixed(1)} g，不断`); T(r.nz < 8, '收住了过载');
++  r = hold('mig31', .3, false); const r2 = hold('f14d', .25, false); T(r.lost || r2.lost, `没有限制器的飞机伤了机翼还拉满会断（MiG-31 ${r.nz.toFixed(1)}，F-14 ${r2.nz.toFixed(1)} g）`);
++  for (const d of AIRCRAFT) { const q = hold(d.id, 1, false, 330, 2.5); T(!q.lost, `${d.id} 完好时正常拉杆不会散（${q.nz.toFixed(1)} g）`); }
++  T(safeG(VEHICLES.f16c, partFrac(freshParts(VEHICLES.f16c, 200)!)) >= 9, '完好时安全过载等于限制过载');
++}
++// 6 殉爆
++{
++  const boom = (id: string, n: number, empty: boolean) => { let c = 0; for (let k = 0; k < n; k++) { const e = mk(id); if (empty) e.wpn.forEach((w) => (w.ammo = 0)); const z = -1; shoot(e, [.2, -30, z], [.2, 30, z], 60, 'missile'); if (e.cooked) c++; } return c / n; };
++  const a = boom('f22', 600, false), b = boom('f22', 600, true); T(a > .05 && a < .5, `F-22 弹舱中弹殉爆 ${(a * 100).toFixed(0)}%`); T(b === 0, '弹打光了就不会殉爆');
++  T(ammoAboard(mk('f22')).bay > 0 && ammoAboard(mk('f22')).wing === 0, 'F-22 的弹在弹舱里'); T(ammoAboard(mk('f16c')).wing > 0, 'F-16 的弹在机翼下');
++  const t = new Ent(1, VEHICLES[Object.keys(VEHICLES).find((k) => VEHICLES[k].cls === 'tank')!], 'veh', 0, 1, 0, 0, 0, 0); T(t.parts === null && t.physMods().air === undefined, '坦克不受影响');
++}
++// 7 雷达、弹舱、维修
++{
++  const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, () => {});
++  const e = m.addEnt(VEHICLES.f22, 'veh', 0, 1, 0, 3000, 0, 0), o = m.addEnt(VEHICLES.f15ex, 'veh', 1, 2, 0, 3000, 3000, 0); for (const x of [e, o]) { x.s.onGround = false; x.alive = true; }
++  const look = () => { for (let k = 0; k < 160; k++) { m.t += .025; stepRadar(m, e); } return senseOf(e).contacts.size; };
++  T(look() > 0, '雷达看得见'); kill(e, 'nose'); T(look() === 0, '机头掉了雷达全没'); const r0 = rcsNow(e); kill(e, 'bay'); T(bayState(e) === 2 && rcsNow(e) > r0 * 1.5, '弹舱掉了更显眼');
++  T(gradeDamage(e) === 'major', '掉了部位算大修'); applyRepair(e); T(e.parts!.lost === 0 && partsWire(e.parts) === 0 && gradeDamage(e) === 'none', '修好后全部恢复'); T(look() > 0, '修好后雷达恢复');
++  const h = mk('f22'); h.parts!.hp[PI.cockpit] *= .4; T(gradeDamage(h) === 'medium', '座舱伤过半至少中修'); h.resetModules(); T(partsWire(h.parts) === 0, '维修圈也恢复');
++}
++// 8 联机：两边算的一样；旧客户端、旧快照
++{
++  const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, (_p, x: any) => { if (x.t === 'snap') last = x; }); let last: any;
++  m.addPlayer(1, 'A'); const e: Ent = m.spawnPlayer(m.players.get(1), 'su57', 0, 'air'); m.flush();
++  let row = last.e.find((x: any) => x[0] === e.id); const len0 = row.length, me0 = last.me; T(len0 === 31 && me0.pt === 0, '完好时实体数组长度不变（31 项）'); T(JSON.stringify(jetMods(e.def, partsFromWire(e.def, 0)!)) === JSON.stringify(e.physMods()), '完好时两边一致');
++  e.parts!.hp[PI.wingL] *= .4; e.parts!.hp[PI.engR] *= .2; kill(e, 'ailR', 'tail'); m.flush(); row = last.e.find((x: any) => x[0] === e.id);
++  T(row.length === 32 && row[31] === e.parts!.lost, '掉了部位才多一项'); const c = jetMods(e.def, partsFromWire(e.def, last.me.pt)!), s = e.physMods();
++  T(Object.keys(s.air!).every((k) => Math.abs((s.air as any)[k] - (c.air as any)[k]) < .02), '玩家端算出的飞行系数和服务器一致'); T(partsFromWire(e.def, undefined) === null, '旧服务器没有这一项时退回老算法');
++  const d = [e.s.x, e.s.y, e.s.z, 0, 0, 0, 1, 250, 0, 0, 0, 0, 0, .9, 0, 0, 0, 0, 0, 0, 250]; m.onMessage(1, { t: 'st', d, trig: 0, ws: 0 }); T(e.parts!.n === 1, '旧客户端不报过载就不算');
++  const g = mk('su57'); let n = 0; for (let k = 0; k < 20; k++) { const a = k * .05 * (9.81 * 14 / 400); g.s.vx = 400 * Math.sin(a); g.s.vz = 400 * Math.cos(a); n = claimG(g, k * .05, 1); } T(n > 8, `少报过载没用，服务器自己算出 ${n.toFixed(1)}`); for (let k = 20; k < 40; k++) { g.s.vx = 0; g.s.vz = 400; n = claimG(g, k * .05, 30); } T(n < 3, '多报也没用');
++}
++console.log(`${ok} 项通过，${bad} 项不对`); process.exit(bad ? 1 : 0);
+diff --git a/scripts/parts/sheet.ts b/scripts/parts/sheet.ts
+new file mode 100644
+index 0000000..b8d548b
+--- /dev/null
++++ b/scripts/parts/sheet.ts
+@@ -0,0 +1,27 @@
++// 把每架飞机按指定部位断开画成一张总图，用眼睛检查切口。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/sheet.ts <输出.png> <部位,部位> [top|bottom|rear] [机型,机型] [far]
++import { writeFileSync } from 'node:fs';
++import * as THREE from 'three';
++import { practiceAircraft } from '../../src/client/flightRoster';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++import { PARTS, bit, hasParts, type PartName } from '../../src/shared/airparts';
++import { PART_GEO } from '../../src/shared/airpartsData';
++import { Canvas, draw } from './raster';
++const [out, partArg, v = 'top', only, lod] = process.argv.slice(2), parts = partArg.split(',').filter(Boolean) as PartName[], asked = parts.reduce((a, p) => a | bit(p), 0);
++const ids = practiceAircraft.map((d) => d.id).filter((id) => !only || only === '-' || only.split(',').includes(id));
++const W = ids.length > 12 ? 300 : 620, H = Math.round(W * .74), cols = ids.length > 12 ? 10 : Math.min(3, ids.length), cv = new Canvas(W * cols, H * Math.ceil(ids.length / cols));
++const view = v === 'bottom' ? new THREE.Vector3(.5, -1, .5) : v === 'rear' ? new THREE.Vector3(.7, .55, -1) : new THREE.Vector3(.55, 1, .6);
++let worst = 0; const slow: string[] = [];
++ids.forEach((id, i) => {
++  const h = hasParts(practiceAircraft.find((d) => d.id === id)!), mask = PARTS.reduce((a, p, k) => (h[k] ? a : a & ~bit(p)), asked); // 没有的部位不切
++  const m = createModel(id, undefined, true, false), x = (i % cols) * W, y = Math.floor(i / cols) * H, near = lod !== 'far';
++  m.lod.forEach((o) => (o.visible = near)); m.lodFar.forEach((o) => (o.visible = !near));
++  if (m.gear) m.gearParts.forEach((g) => { if (!g.door) g.o.visible = false; });
++  const t = performance.now(); syncBreak(m, id, mask); const ms = performance.now() - t; if (ms > worst) worst = ms; if (ms > 60) slow.push(`${id} ${ms.toFixed(0)}`);
++  const G = PART_GEO[id], s = Math.min(W * .95, H * 1.25) / Math.max(G.L * 1.05, G.w[1] * 1.7) / (mask ? 1.12 : 1), clip: [number, number, number, number] = [x, y, x + W, y + H];
++  draw(cv, m.root, view, s, x + W / 2, y + H / 2, clip);
++  let had = 0; const col = new THREE.Color(.9, .35, .2);
++  for (const p of piecesFor(mask)) { const q = pieceOf(m, id, p, had, near); had |= bit(p); if (!q) { console.log(id, '没有切出', p); continue; } const g = new THREE.Group(); g.add(q.o); const d = q.at.clone().setY(q.at.y * .2).normalize().multiplyScalar(2.2); if (p === 'bay') d.set(0, -2.5, 0); if (p === 'tail') d.set(0, 1.6, -2.4); q.o.position.copy(q.at).add(d); draw(cv, g, view, s, x + W / 2, y + H / 2, clip, undefined, col); }
++});
++writeFileSync(out, cv.png()); console.log('张数', ids.length, '最慢一次切割', worst.toFixed(0), 'ms', slow.join(' ')); console.log(ids.map((id, i) => (i % cols ? '' : '\n') + id).join(' '));
+diff --git a/scripts/parts/view-check.ts b/scripts/parts/view-check.ts
+new file mode 100644
+index 0000000..1d48bdb
+--- /dev/null
++++ b/scripts/parts/view-check.ts
+@@ -0,0 +1,31 @@
++// 画面这边的检查：状态小图的大小和行数、三种语言的字、残骸会掉落会清掉、机翼断了那一侧的挂弹跟着没。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/view-check.ts
++import * as THREE from 'three';
++import { AIRCRAFT, VEHICLES } from '../../src/shared/vehicles';
++import { PARTS, PI, bit, freshParts, hasParts, partsWire } from '../../src/shared/airparts';
++import { setLang } from '../../src/client/i18n';
++import { partsStatus } from '../../src/client/partsView';
++import { partText, tidy } from '../../src/client/partsWords';
++import { createModel } from '../../src/client/render/models';
++import { AirDebris, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++let ok = 0, bad = 0; const T = (c: unknown, s: string) => { if (c) ok++; else { bad++; console.log('不对：' + s); } };
++for (const d of AIRCRAFT) for (const lang of ['zh-CN', 'en', 'ja'] as const) {
++  setLang(lang, false); const p = freshParts(d, d.hp)!, n = hasParts(d).filter(Boolean).length;
++  T(partsStatus(d, undefined, 1) === null, '旧服务器退回老图');
++  const good = partsStatus(d, partsWire(p), 1)!; T((good.match(/<path/g) ?? []).length === n && !/p-(hurt|bad|off)/.test(good), `${d.id} 完好时画 ${n} 块`);
++  for (let k = 0; k < 40; k++) { const q = freshParts(d, d.hp)!; q.hp = q.max.map((m) => m * (Math.random() < .5 ? 1 : Math.random() * 1.2 - .2)); q.hp.forEach((h, i) => { if (h <= 0 && q.max[i] > 0) q.lost |= 1 << i; q.hp[i] = Math.max(0, Math.min(q.max[i], h)); }); const h = partsStatus(d, partsWire(q), .5, k % 2 ? 12 : 1)!; if ((h.match(/<li/g) ?? []).length > 4 || /undefined|NaN/.test(h)) { T(false, `${d.id} ${lang} 行数或内容`); break; } }
++  const nums = [...good.matchAll(/ d="([^"]+)"/g)].flatMap((m) => m[1].match(/[\d.]+/g)!.map(Number)); T(Math.max(...nums) <= 70, '不出框');
++  for (const p of PARTS) for (const k of ['x', 'h']) T(partText(k + p) && !/[{}]/.test(partText(k + p)!), '词 ' + k + p);
++}
++T(partText('engine') === undefined && partText('crew') === undefined && partText('hull') === undefined, '坦克军舰的词照旧查词典'); T(tidy(['xwingL', 'xailL', 'xflapL', 'xtail']).join() === 'xwingL,xtail', '机翼断了不重复说副翼襟翼'); T(piecesFor(bit('wingL') | bit('ailL') | bit('flapL')).join() === 'wingL', '机翼带着副翼襟翼掉一整块');
++const fx = { n: 0, smokePuff() { this.n++; }, fire() {} };
++for (const d of AIRCRAFT) {
++  const m = createModel(d.id, undefined, true, true), sc = new THREE.Group(), D = new AirDebris(sc, () => 10, fx), before = m.root.children.length;
++  m.root.position.set(0, 800, 0); let nan = false;
++  T(D.shed(m, d.id, 'wingL', 0, true, new THREE.Vector3(0, 0, 220)), d.id + ' 左翼残骸'); syncBreak(m, d.id, bit('wingL') | bit('ailL') | bit('flapL'));
++  const left = (m.stores?.userData.lists as THREE.Object3D[][] | undefined)?.flat().filter((o) => o.visible && o.parent!.visible && (o.parent?.position.x ?? 0) > .9).length ?? 0; T(left === 0, d.id + ' 左翼的挂弹还在 ' + left);
++  D.wreck(m, d.id, bit('wingL') | bit('ailL') | bit('flapL'), false, new THREE.Vector3(0, 0, 220)); T(D.count >= 5, d.id + ' 击毁分成 ' + D.count + ' 块');
++  const y0 = sc.children[0].position.y; for (let k = 0; k < 40; k++) D.update(.05); T(sc.children[0].position.y < y0 - 5, d.id + ' 往下掉'); for (let k = 0; k < 1300; k++) { D.update(.05); for (const o of sc.children) if (!Number.isFinite(o.position.y)) nan = true; } T(!nan && D.count === 0 && sc.children.length === 0, d.id + ' 最后清干净');
++  syncBreak(m, d.id, 0); T(m.root.children.length === before, d.id + ' 修好复原');
++}
++T(fx.n > 0, '有烟'); console.log(`${ok} 项通过，${bad} 项不对`); process.exit(bad ? 1 : 0);
+diff --git a/src/client/game.ts b/src/client/game.ts
+index e20bf13..efc2888 100644
+--- a/src/client/game.ts
++++ b/src/client/game.ts
+@@ -47,6 +47,10 @@ import { disposeHazeScreen } from './render/haze';
+ import { placeLinks, trackPathOf } from './render/models_tank';
+ import {CabinSwitch} from './cabinSwitch';
+ import { animateAir } from './render/airanim';
++import { AirDebris, piecesFor, syncBreak } from './render/airBreak';
++import { partText, tidy, word } from './partsWords';
++import type { Mods } from '../shared/physics';
++import { OVERPULL, bit, jetMods, partsFromWire } from '../shared/airparts';
+ import { flightModel } from './render/stores';
+ import { MISSILES as MISSILE_ART, MissileFX, createMissileVisual, pumpSkinBakes, setSkinBaking, type MissileVisual } from './ext/missiles/index.js';
+ import { AIR_STORES, Item, customWeapons, itemsFromCode } from '../shared/armory';
+@@ -74,7 +78,7 @@ export interface Remote {
+   /** The previous life was superseded at the very same local spawn point. Render-only. */
+   retiredVisual?: boolean;
+   buf: Snap[]; kindLabel: string; deadAt: number; seen: number; lastFire: number;
+-  gunT: number[]; fxT: number; trailT: number; ship?: PhysState; charred: boolean;
++  gunT: number[]; fxT: number; trailT: number; ship?: PhysState; charred: boolean; /** 飞机已经脱落的部位（位） */ lost?: number;
+   /** Aircraft-only visual puffs; independent of movement and audio. */
+   vapour?: CondensationFX;
+   /** ships: equipped weapons (incl. air defence) decoded from the snapshot loadout code, and live AD fire tuples */
+@@ -122,7 +126,7 @@ const GROUND_PRESET = [-1, 0, 0.5, 1];
+ /** zoom magnification limits per vehicle kind */
+ const ZOOM_RANGE = { ship: [2, 16, 6], ground: [1.8, 10, 4.5] } as const;
+ const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+-const modText = (k: string) => tOr('modn.' + k, k);
++const modText = (k: string) => partText(k) ?? tOr('modn.' + k, k);
+ const STAB_D = new THREE.Vector3(), STAB_Q = new THREE.Quaternion(), STAB_Y = new THREE.Vector3(0, 1, 0);
+ const LOD_DIST = { low: 1200, medium: 2500, high: 4500 } as const;
+ // aircraft drop to their simplified hull sooner: the close model carries cockpit, gear bays, stores and fans
+@@ -228,6 +232,9 @@ export class Game {
+   private flightShowRotation = new THREE.Quaternion();
+   /** post-stall physics flight model for our own aircraft (null = classic stepAir) */
+   private pf: PhysicsFlight | null = null;
++  private debris: AirDebris | null = null;
++  /** 自己飞机现在的过载 */
++  get myLoad() { return this.pf?.out.nz ?? 1; }
+   private pfState: PhysState | null = null;
+   private pfSeen = 0;
+   private pfHint: CameraHint = { heading: 0, dist: 1, lift: 0, weight: 0 };
+@@ -495,6 +502,7 @@ export class Game {
+       }
+       const wasAlive = r.alive;
+       r.alive = !!(e[20] & F.alive);
++      this.partsLost(r, typeof e[31] === 'number' ? e[31] : 0, wasAlive);
+       if (wasAlive && !r.alive) this.onRemoteDeath(r);
+     }
+     for (const id of [...this.remotes.keys()]) if (!seen.has(id)) this.removeRemote(id);
+@@ -676,8 +684,27 @@ export class Game {
+     if (this.lockTarget === id) this.lockTarget = -1;
+   }
+ 
++  /** 飞机的外形编号：单机外形用它自己的，不用占位机型的 */
++  private airId(r: Remote): string { return r.model.root.userData.formalAirId ?? r.vid; }
++  /** 快照里脱落的部位变了：新掉的那几块断开往下掉，修好了就恢复 */
++  private partsLost(r: Remote, lost: number, wasAlive: boolean) {
++    const had = r.lost ?? 0, gone = lost & ~had;
++    r.lost = lost;
++    if (!gone || !wasAlive || r.model.kind !== 'air' || this.camera.position.distanceTo(r.pos) > 5000) return;
++    const near = !r.model.lod.length || r.model.lod[0].visible;
++    this.debris ??= new AirDebris(this.scene, (x, z) => this.world.heightAt(x, z), this.fx);
++    let h = had;
++    for (const p of piecesFor(gone)) { this.debris.shed(r.model, this.airId(r), p, h, near, r.vel, p[0] === 'e'); h |= bit(p); }
++    if (r.id === this.myEnt) this.shake = Math.max(this.shake, 1);
++  }
++
+   private onRemoteDeath(r: Remote) {
+     r.deadAt = this.t;
++    if (r.model.kind === 'air' && r.def.id !== 'drone' && !(r.flags & F.ground) && this.camera.position.distanceTo(r.pos) < 3500) {
++      this.debris ??= new AirDebris(this.scene, (x, z) => this.world.heightAt(x, z), this.fx);
++      // 离得近才用精细模型切，远处用简化模型，免得卡一下
++      this.debris.wreck(r.model, this.airId(r), r.lost ?? 0, this.camera.position.distanceTo(r.pos) < 250, r.vel);
++    }
+     this.charModel(r);
+     if (isAir(r.def.cls) && !(r.flags & F.ground)) r.model.root.visible = false;
+     if (this.lockTarget === r.id) this.lockTarget = -1;
+@@ -780,6 +807,7 @@ export class Game {
+     if (this.alive && this.local) { const n = Math.min(16, Math.ceil(dt / (1 / 45))); for (let i = 0; i < n && this.local; i++) this.controlLocal(dt / n); }
+     const rt = this.serverNow() - INTERP;
+     this.updateRemotes(dt, rt);
++    this.debris?.update(dt);
+     this.updateMissiles(dt, rt);
+     this.mfx.frame(dt, this.scene);
+     // a missile type first carried or fired: paint its near skin over the next frames instead of all in one
+@@ -1081,8 +1109,11 @@ export class Game {
+     return out;
+   }
+ 
+-  private myMods() {
++  private myMods(): Mods {
+     const m = this.me?.mods ?? {};
++    // 服务器发来各部位的完好程度时，和服务器用同一套算法；旧服务器没有这一项，照旧用下面三个字段
++    const pt = this.myDef?.cls === 'jet' ? partsFromWire(this.myDef, this.me?.pt) : null;
++    if (pt) { const md = jetMods(this.myDef!, pt); md.over = OVERPULL; return md; }
+     const fl: number[] = this.me?.fd ?? [];
+     const avgFlood = fl.length ? (fl[0] + fl[1] + fl[2]) / 3 : 0;
+     const cls = this.myDef?.cls;
+@@ -1144,7 +1175,7 @@ export class Game {
+     const d = [r(s.x), r(s.y), r(s.z), r(s.q.x, 1e4), r(s.q.y, 1e4), r(s.q.z, 1e4), r(s.q.w, 1e4), r(s.speed), r(s.ty, 1e3), r(s.tp, 1e3), r(s.ax, 10), r(s.ay, 10), r(s.az, 10), r(s.thr), r(s.cp), r(s.cr), r(s.cy), flags];
+     // aircraft: the velocity vector, since the nose and the flight path differ in post-stall flight (older servers ignore it)
+     if (this.kindKey === 'air') { d.push(r(s.vx), r(s.vy), r(s.vz)); if (s.nzp !== undefined) d.push(r(s.nzp, 1e3), r(s.nzy ?? 0, 1e3)); }
+-    this.transport.send({ t: 'st', d, trig, ws: this.ws, lock: this.lockTarget, sh: this.shellIdx });
++    this.transport.send({ t: 'st', d, trig, ws: this.ws, lock: this.lockTarget, sh: this.shellIdx, ...(this.kindKey === 'air' ? { g: s.onGround ? 1 : r(this.myLoad, 10) } : {}) });
+     // This is a receipt for a button press, never a prediction of an accepted
+     // action. Server-side feedback arrives separately through onEvent.
+     if (!this.paused && !s.crashed && (fresh & 2 || (fresh && this.kindKey === 'ship'))) {
+@@ -1518,6 +1549,7 @@ export class Game {
+           if (m.wheelSets[0].visible === turn) { for (const w of m.wheelSets) w.visible = !turn; for (const w of m.wheels) if (w?.parent?.userData.role === 'lod') w.visible = turn; }
+         }
+       }
++      if (air) syncBreak(m, this.airId(r), r.lost ?? 0);
+       if (m.belts.length) {
+         // track links scroll with ground speed; the inner track slows (or reverses) in a turn
+         if (!Number.isNaN(r.yawPrev) && dt > 0) { let dy = r.yaw - r.yawPrev; dy -= Math.round(dy / (Math.PI * 2)) * Math.PI * 2; r.yawRate += (dy / dt - r.yawRate) * Math.min(1, dt * 10); }
+@@ -2374,13 +2406,13 @@ export class Game {
+           this.hud.hitMarker(ev.r);
+           audio.hit();
+           if (!ev.blast) {
+-            const mods = (ev.m ?? []).map(modText).join(t('g.sep'));
++            const mods = tidy(ev.m ?? []).map(modText).join(t('g.sep'));
+             this.hud.note(`${tOr('hit.' + ev.r, t('hit.hit'))}${mods ? ' · ' + esc(mods) : ''}${ev.d ? ' · ' + t('hit.dmg', { d: ev.d }) : ''}`, ev.r === 'pen' ? 'good' : ev.r === 'ricochet' || ev.r === 'nopen' ? 'warn' : 'info');
+           }
+         }
+         if (ev.tgt === this.myEnt && this.myEnt >= 0 && this.alive) {
+           this.shake = Math.max(this.shake, ev.r === 'pen' ? 0.8 : 0.3);
+-          const mods = (ev.m ?? []).map(modText);
++          const mods = tidy(ev.m ?? []).map(modText);
+           if (mods.length) this.hud.note(t('n.damaged', { m: esc(mods.join(t('g.sep'))) }), 'bad');
+           audio.impact(0, true);
+         }
+@@ -2428,7 +2460,7 @@ export class Game {
+         const kv = td(ev.kv ?? ''), vv = td(ev.vv ?? '');
+         const killer = ev.kn ? `${esc(ev.kn)} <i>${esc(kv)}</i>` : '';
+         const ck = ev.c === 'crash' ? 'crash' : ev.c === 'flooding' ? 'sank' : ev.c === 'out of bounds' ? 'oob' : ev.c === 'self' ? 'self' : '';
+-        const cause = ck ? t('kc.' + ck) : '';
++        const cause = ev.c === 'bail' ? word('bail') : ck ? t('kc.' + ck) : '';
+         const text = killer && ev.ke !== ev.ve && ev.c !== 'crash' ? `${killer} <b>✕</b> ${esc(ev.vn)} <i>${esc(vv)}</i>` : `${esc(ev.vn)} <i>${esc(vv)}</i> ${cause || t('kc.destroyed')}`;
+         const mine = ev.kp === this.pid || ev.vp === this.pid;
+         this.hud.kill(text, mine, ev.kt >= 0 ? ev.kt : 1 - ev.vt);
+@@ -2444,6 +2476,7 @@ export class Game {
+       }
+       case 'rep': if (ev.e === this.myEnt) this.hud.note(t('n.repaired'), 'good'); break;
+       case 'svc': if (ev.e === this.myEnt) this.hud.note(t('n.rearmed'), 'good'); break;
++      case 'part': if (ev.e === this.myEnt) { this.hud.note(`${esc(word('over'))} · ${esc(tidy(ev.m ?? []).map(modText).join(t('g.sep')))}`, 'bad'); audio.warn(); } break; // 拉断的
+       case 'lrep': if (ev.e === this.myEnt) {
+         // landing repair: start / grade raised / done / cancelled / minor (no wait)
+         if (ev.a === 'start' || ev.a === 'upgrade') this.hud.note(t('lr.start', { g: t('lr.g.' + ev.g), s: ev.g === 'major' ? 10 : 5 }), 'info');
+diff --git a/src/client/hud.ts b/src/client/hud.ts
+index ad705a5..d5b4658 100644
+--- a/src/client/hud.ts
++++ b/src/client/hud.ts
+@@ -3,6 +3,7 @@ import { lockLabel, radarHints, radarView } from './airLock';
+ import {lookName,extraLook} from './formalAirLooks';
+ import {confirmedManifest,manifestIdentity,snapshotCount} from './manifestView';
+ import { aircraftStatus } from './air-status';
++import { partsStatus } from './partsView';
+ import { CODE_GRADE } from '../shared/landRepair';
+ import { FlightPanel, paintSweep, panelStyle } from './render/flightPanel';
+ // Heads-up display: DOM panels (tickets, objectives, weapons, status, kill feed, minimap, scoreboard)
+@@ -412,7 +413,7 @@ export class Hud {
+     if (me.prot&&rules(g.transport)?.display?.state!=='active') extra += `<div class="row dim">${esc(t('st.prot'))}</div>`;
+     if (me.oob) extra += `<div class="row fire">${esc(t('st.oob', { s: me.oob }))}</div>`;
+     const status = g.kindKey === 'air'
+-      ? aircraftStatus(me.mods, hp, getLang())
++      ? partsStatus(def, me.pt, hp, g.myLoad) ?? aircraftStatus(me.mods, hp, getLang())
+       : `<div class="hp"><i style="width:${hp * 100}%" class="${hp < 0.3 ? 'low' : ''}"></i><b>${Math.round(me.hp)}</b></div><div class="mods">${mods}</div>`;
+     const current=g.remotes.get(me.ent)?.model, look=extraLook(current?.root?.userData?.formalAirId);
+     const html = `<div class="vname">${esc(look?lookName(look):appearance(def,current?.skin))}</div>${status}${extra}`;
+diff --git a/src/client/main.ts b/src/client/main.ts
+index c9d1ef1..27746ac 100644
+--- a/src/client/main.ts
++++ b/src/client/main.ts
+@@ -11,6 +11,7 @@ import {openAirGroundStudy,airStudyName,airStudyActive} from './render/airGround
+ // Entry point: owns the renderer, the network transport and the current match, and wires the UI to them.
+ import * as THREE from 'three';
+ import './style.css';
++import './parts-view.css';
+ import './missionArtifacts/twoIslandsPicker.css';
+ import {showTitleScreen} from './titleScreen';
+ import './titleScreen.css';
+diff --git a/src/client/parts-view.css b/src/client/parts-view.css
+new file mode 100644
+index 0000000..b1a61a4
+--- /dev/null
++++ b/src/client/parts-view.css
+@@ -0,0 +1,12 @@
++/* 部位状态小图。大小和原来的飞机状态图一样，颜色之外再用线条区分：受损是粗虚线边，脱落是空心虚线轮廓。 */
++.parts-view svg path{stroke:#122436;stroke-width:1}
++.parts-view .p-ok{fill:#84c9a1}
++.parts-view .p-hurt{fill:#ffb84e;stroke:#fff3d6;stroke-width:1.2;stroke-dasharray:2.4 1.2}
++.parts-view .p-bad{fill:#f0793e;stroke:#fff;stroke-width:1.5;stroke-dasharray:1.4 1}
++.parts-view .p-off{fill:none;stroke:#ff9b9b;stroke-width:1;stroke-dasharray:2 2}
++/* 不许把状态栏撑宽：手机横屏时它右边就是按键 */
++.parts-view ul{max-width:134px}
++body.touch .parts-view ul{max-width:116px}
++.parts-view li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
++.parts-view .glim{color:#ffcf79}
++.parts-view .glim.over{color:#ff9b9b;font-weight:700}
+diff --git a/src/client/partsView.ts b/src/client/partsView.ts
+new file mode 100644
+index 0000000..cf96ccc
+--- /dev/null
++++ b/src/client/partsView.ts
+@@ -0,0 +1,36 @@
++// 座舱外的飞机状态小图：每个部位一块，按完好程度变色，另外用划线和空心轮廓区分，不靠颜色也能看懂。
++// 占的地方和原来的小图一样大（62×70 的图加几行字），所以手机横屏不会多盖住按钮。
++// 旧服务器不发部位状态时，hud.ts 照旧用 air-status.ts。
++import { N_PARTS, PARTS, hasParts, partsFromWire, safeG, type PartName } from '../shared/airparts';
++import type { VehicleDef } from '../shared/vehicles';
++import { getLang } from './i18n';
++import { partName, word } from './partsWords';
++
++// 俯视图，机头朝上；左翼在画面左边
++const SHAPE: Record<PartName, string> = {
++  nose: 'M31 2Q35 8 35.6 14H26.4Q27 8 31 2Z', cockpit: 'M26.3 15H35.7L36 23H26Z', mid: 'M26 24H36V38H26Z',
++  wingL: 'M25 24.5 4 41V46.5L25 41.5Z', wingR: 'M37 24.5 58 41V46.5L37 41.5Z',
++  ailL: 'M4 47.6 14 45.2V48.6L4 51Z', ailR: 'M58 47.6 48 45.2V48.6L58 51Z', flapL: 'M15 45 25 42.6V46.2L15 48.5Z', flapR: 'M47 45 37 42.6V46.2L47 48.5Z',
++  engL: 'M26 39H30.5V56H26Z', engR: 'M31.5 39H36V56H31.5Z', tvc: 'M27 57.2H35L36 62H26Z', tail: 'M25 51 14 61V65L25 61.5ZM37 51 48 61V65L37 61.5Z', bay: 'M28.6 26.5H33.4V36H28.6Z',
++};
++const state = (f: number) => (f <= 0 ? 'off' : f < .35 ? 'bad' : f < .7 ? 'hurt' : 'ok');
++
++export interface PartsView { html: string; worst: [PartName, number][] }
++/** hp 是整机剩余的比例，f 是各部位完好程度（没有的部位 -1），n 是现在的过载 */
++export function partsStatus(def: VehicleDef, pt: unknown, hp: number, n = 1): string | null {
++  const f = partsFromWire(def, pt); if (!f || f.length !== N_PARTS) return null;
++  const lang = getLang() as 'zh-CN' | 'en' | 'ja', single = !hasParts(def)[12];
++  let g = '';
++  PARTS.forEach((p, i) => {
++    if (f[i] < 0) return;
++    const d = single && p === 'engL' ? 'M26 39H36V56H26Z' : SHAPE[p], s = state(f[i]);
++    g += `<path class="p-${s}" d="${d}"/>`;
++  });
++  const bad = PARTS.map((p, i) => [p, f[i]] as [PartName, number]).filter(([p, v]) => v >= 0 && v < .7 && !(/^(ail|flap)L$/.test(p) && f[5] === 0) && !(/^(ail|flap)R$/.test(p) && f[6] === 0)).sort((a, b) => a[1] - b[1]);
++  const lim = safeG(def, f), gm = def.gmax ?? 9, tight = lim < gm - .05, over = n > lim * 1.22 && n > 2, room = tight || over ? 2 : 3; // 最多四行，和原来一样高
++  const show = bad.slice(0, room), more = bad.length - show.length;
++  const rows = show.map(([p, v], i) => `<li><span>${partName(p, single, lang)}${more > 0 && i === show.length - 1 ? ` <i>+${more}</i>` : ''}</span><b class="${v <= 0 ? 'off' : 'hurt'}">${v <= 0 ? word('off', {}, lang) : Math.round(v * 100) + '%'}</b></li>`).join('');
++  const pct = Math.round(Math.max(0, Math.min(1, hp)) * 100);
++  const say = bad.length ? bad.map(([p, v]) => partName(p, single, lang) + ' ' + (v <= 0 ? word('off', {}, lang) : Math.round(v * 100) + '%')).join(lang === 'en' ? ', ' : '，') : word('ok', {}, lang);
++  return `<section class="air-condition parts-view" aria-label="${word('title', {}, lang)}: ${say}"><svg aria-hidden="true" viewBox="0 0 62 70">${g}</svg><ul>${rows || `<li><span>${word('ok', {}, lang)}</span></li>`}${tight || over ? `<li class="glim${over ? ' over' : ''}"><span>${over ? '⚠ ' : ''}${word('g', { n: lim.toFixed(1) }, lang)}</span></li>` : ''}<li class="overall"><span>${word('overall', {}, lang)}</span><b>${pct}%</b></li></ul></section>`;
++}
+diff --git a/src/client/partsWords.ts b/src/client/partsWords.ts
+new file mode 100644
+index 0000000..25edca6
+--- /dev/null
++++ b/src/client/partsWords.ts
+@@ -0,0 +1,30 @@
++// 部位损伤用到的词，三种语言。单独放一个文件，不动 lang/ 里的大词典。
++import { PARTS, type PartName } from '../shared/airparts';
++import { getLang } from './i18n';
++type L = 'zh-CN' | 'en' | 'ja';
++const NAME: Record<PartName, [string, string, string]> = {
++  nose: ['机头', 'Nose', '機首'], cockpit: ['座舱', 'Cockpit', 'コックピット'], mid: ['中段', 'Mid fuselage', '胴体中央'],
++  flapL: ['左襟翼', 'Left flap', '左フラップ'], flapR: ['右襟翼', 'Right flap', '右フラップ'], wingL: ['左翼', 'Left wing', '左翼'], wingR: ['右翼', 'Right wing', '右翼'],
++  ailL: ['左副翼', 'Left aileron', '左エルロン'], ailR: ['右副翼', 'Right aileron', '右エルロン'], tail: ['机尾', 'Tail', '尾翼'], tvc: ['矢量喷口', 'Vectoring nozzle', '推力偏向ノズル'],
++  engL: ['左发动机', 'Left engine', '左エンジン'], engR: ['右发动机', 'Right engine', '右エンジン'], bay: ['弹舱', 'Weapon bay', '兵器倉'],
++};
++const W = {
++  engine: ['发动机', 'Engine', 'エンジン'], lost: ['{p}脱落', '{p} torn off', '{p}脱落'], hurt: ['{p}受损', '{p} damaged', '{p}損傷'], cook: ['弹药殉爆', 'Ammunition explosion', '弾薬誘爆'],
++  title: ['飞机状态', 'Aircraft condition', '機体状態'], overall: ['整体', 'Overall', '機体全体'], ok: ['各部位完好', 'All parts sound', '全部位正常'], off: ['脱落', 'Gone', '脱落'],
++  g: ['最多 {n} g', 'Max {n} g', '最大 {n} g'], over: ['过载过大，正在损坏机体', 'Too much g: the airframe is breaking', '荷重過大、機体損傷中'], bail: ['弃机', 'abandoned', '機体放棄'],
++} as const;
++const at = (l: L) => (l === 'zh-CN' ? 0 : l === 'ja' ? 2 : 1);
++export const partName = (p: PartName, single = false, l = getLang() as L) => (single && p === 'engL' ? W.engine : NAME[p])[at(l)];
++export const word = (k: keyof typeof W, a: Record<string, string | number> = {}, l = getLang() as L) => W[k][at(l)].replace(/\{(\w+)\}/g, (_, n) => String(a[n]));
++/** 命中提示里的部位代号：x开头是脱落，h开头是受损，cook 是殉爆。别的返回 undefined，照旧查词典。single：单发机。 */
++export function partText(k: string, single = false): string | undefined {
++  if (k === 'cook') return word('cook');
++  const p = k.slice(1) as PartName;
++  if ((k[0] !== 'x' && k[0] !== 'h') || !(PARTS as readonly string[]).includes(p)) return undefined;
++  return word(k[0] === 'x' ? 'lost' : 'hurt', { p: partName(p, single) });
++}
++/** 一次命中的部位代号变成要显示的词：机翼断了就不再单独说它的副翼襟翼 */
++export function tidy(list: string[]): string[] {
++  const has = (k: string) => list.includes(k);
++  return list.filter((k) => !((/^x(ail|flap)L$/.test(k) && has('xwingL')) || (/^x(ail|flap)R$/.test(k) && has('xwingR')) || (k === 'xtvc' && (has('xengL') || has('xengR')))));
++}
+diff --git a/src/client/render/airBreak.ts b/src/client/render/airBreak.ts
+new file mode 100644
+index 0000000..509017e
+--- /dev/null
++++ b/src/client/render/airBreak.ts
+@@ -0,0 +1,376 @@
++// 飞机部位脱落的画面：把机体模型按部位切开，掉下来的那块变成单独的残骸往下掉，断口补一层烧黑的面。
++// 80 架飞机的外形写法各不相同，所以不靠“这块零件叫什么”，而是按 airpartsData 里的机翼、尾翼、发动机位置切三角形；
++// 能动的零件（副翼、襟翼、平尾、喷口、可变翼）整个拿走。结果按几何体缓存，同一型号第二次切不花时间。
++import * as THREE from 'three';
++import { PART_GEO, type PartGeo } from '../../shared/airpartsData';
++import { PARTS, PI, bit, type PartName } from '../../shared/airparts';
++import type { VModel } from './models';
++
++/** 一个凸体：每个面 [nx,ny,nz,d]，n·p+d≥0 的一侧在里面 */
++type Vol = number[][];
++const mir = (v: Vol): Vol => v.map(([x, y, z, d]) => [-x, y, z, d]);
++interface Shape { bottom: number; top: number; /** 翼身交界处离中线多远 */ body: number }
++
++/** 某个部位占的空间（机体坐标，米） */
++export function volumesOf(g: PartGeo, part: PartName, sh: Shape): Vol[] {
++  const w = g.w, side = /R$/.test(part) ? -1 : 1, wide = !(g.b & 1) && !(g.b & 8); // 飞翼：没有尾翼
++  const xr = Math.max(sh.body, w[0] + .12, .95, wide ? w[1] * .3 : 0), span = w[1] - w[0], put = (v: Vol) => [side > 0 ? v : mir(v)];
++  const line = (z0: number, z1: number) => { const s = (z1 - z0) / span; return [s, z0 - s * w[0]]; }; // z = s·x + b
++  const ahead = (l: number[], m: number) => [-l[0], 0, 1, -l[1] + m], behind = (l: number[], m: number) => [l[0], 0, -1, l[1] + m];
++  const le = line(w[2], w[3]), te = line(w[2] - w[4], w[3] - w[5]);
++  const yLo = Math.min(w[6], w[7]) - .45, yHi = Math.max(w[6], w[7]) + .45, bw = Math.max(Math.min(1.7, Math.max(.95, w[0])), g.n > 1 && g.nz < -g.L * .36 ? g.nx + .85 : 0);
++  switch (part) {
++    case 'wingL': case 'wingR': return put([[1, 0, 0, -xr], ahead(te, .3), behind(le, g.b & 2 ? .35 : g.L > 26 ? 4.5 : 1.6)]);
++    case 'ailL': case 'ailR': case 'flapL': case 'flapR': {
++      const a = part[0] === 'a' ? g.a : g.f;
++      if (!a) return [];
++      const x0 = Math.max(w[0] + span * a[0], xr), x1 = w[0] + span * a[1], h = line(w[2] - w[4] * a[2], w[3] - w[5] * a[2]);
++      return put([[1, 0, 0, -x0], [-1, 0, 0, x1], behind(h, 0), ahead(te, .25), [0, 1, 0, -yLo], [0, -1, 0, yHi]]);
++    }
++    case 'tail': {
++      if (wide) return [];
++      const cut = [0, 0, -1, g.t], s: Vol = [[1, 0, 0, -bw - .05], cut, behind(te, -.3)];
++      return [s, mir(s), [[0, 1, 0, -sh.top], cut]];
++    }
++    case 'nose': return [[[0, 0, 1, -g.c[0] - .35]]];
++    case 'engL': case 'engR': case 'tvc': {
++      const z = part === 'tvc' ? g.nz + .5 : g.nz + Math.max(1.1, g.L * .075), mid = g.nz > -g.L * .36, hi = mid ? .15 : Math.min(sh.top, 1.1); // mid：喷口在机身中部，后面还有尾梁，尾梁要留下
++      const v: Vol = [[0, 0, -1, z], [0, -1, 0, hi], [0, 1, 0, 2.2], [-1, 0, 0, g.nx + 1]];
++      if (mid) v.push([0, 0, 1, 1.4 - g.nz]);
++      if (part === 'tvc' || g.n < 2) return [[...v, [1, 0, 0, g.nx + 1]]];
++      return put([...v, [1, 0, 0, 0]]);
++    }
++    case 'bay': { const zf = Math.min(g.c[1] + .3, g.L * .2), zr = Math.max(g.t, zf - g.L * .28); return [[[0, -1, 0, sh.bottom + .3], [0, 0, -1, zf], [0, 0, 1, -zr], [1, 0, 0, .8], [-1, 0, 0, .8]]]; }
++    default: return [];
++  }
++}
++
++const local = (v: Vol, m: THREE.Matrix4): Vol => { const e = m.elements; return v.map(([x, y, z, d]) => [x * e[0] + y * e[1] + z * e[2], x * e[4] + y * e[5] + z * e[6], x * e[8] + y * e[9] + z * e[10], x * e[12] + y * e[13] + z * e[14] + d]); };
++
++interface Cut { keep: THREE.BufferGeometry | null; piece: THREE.BufferGeometry | null; edges: number[]; same: boolean }
++const EPS = 1e-4;
++/** 把几何体切成留下的和切掉的。edges 是断口的线段（根坐标），给断面封口用。 */
++export function cutGeometry(src: THREE.BufferGeometry, vols: Vol[], toRoot: THREE.Matrix4, wantPiece: boolean): Cut {
++  const names = Object.keys(src.attributes), pos = src.attributes.position, nV = pos.count;
++  const idx = src.index, nI = idx ? idx.count : nV, at = (i: number) => (idx ? idx.getX(i) : i);
++  // 每个顶点到每个面的距离
++  const L = vols.map((v) => local(v, toRoot)), D = L.map((v) => v.map((p) => { const o = new Float32Array(nV); for (let i = 0; i < nV; i++) o[i] = p[0] * pos.getX(i) + p[1] * pos.getY(i) + p[2] * pos.getZ(i) + p[3]; return o; }));
++  const extra: number[][] = []; // 新顶点：[a, b, t, …]，按三角形三个顶点的重心坐标存
++  // 绝大多数三角形原样留下：先写进定长数组，切出来的零头另放
++  const kept = new Uint32Array(nI); let nk = 0;
++  const keepI: number[] = [], pieceI: number[] = [], edges: number[] = [];
++  const _v = new THREE.Vector3();
++  const add = (tri: number[], b: number[]) => { for (let k = 0; k < 3; k++) if (b[k] > 1 - 1e-7) return tri[k]; extra.push([tri[0], tri[1], tri[2], b[0], b[1], b[2]]); return nV + extra.length - 1; };
++  const root = (tri: number[], b: number[]) => { _v.set(0, 0, 0); let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { x += b[k] * pos.getX(tri[k]); y += b[k] * pos.getY(tri[k]); z += b[k] * pos.getZ(tri[k]); } _v.set(x, y, z).applyMatrix4(toRoot); return [_v.x, _v.y, _v.z]; };
++  const fan = (out: number[], tri: number[], poly: number[][]) => { const id = poly.map((b) => add(tri, b)); for (let k = 1; k + 1 < id.length; k++) if (id[0] !== id[k] && id[k] !== id[k + 1] && id[0] !== id[k + 1]) out.push(id[0], id[k], id[k + 1]); };
++  let same = true;
++  for (let i = 0; i < nI; i += 3) {
++    const t0 = at(i), t1 = at(i + 1), t2 = at(i + 2);
++    let clear = true;
++    for (let v = 0; v < D.length && clear; v++) { let miss = false; for (const d of D[v]) if (d[t0] < -EPS && d[t1] < -EPS && d[t2] < -EPS) { miss = true; break; } if (!miss) clear = false; }
++    if (clear) { kept[nk++] = t0; kept[nk++] = t1; kept[nk++] = t2; continue; }
++    const tri = [t0, t1, t2];
++    let polys: number[][][] | null = null, gone = false;
++    for (let v = 0; v < L.length; v++) {
++      const dv = D[v]; let miss = false, all = true;
++      for (const d of dv) { const a = d[tri[0]] >= -EPS, b = d[tri[1]] >= -EPS, c = d[tri[2]] >= -EPS; if (!a && !b && !c) { miss = true; break; } if (!(a && b && c)) all = false; }
++      if (miss) continue;
++      if (all) { gone = true; if (!polys) { if (wantPiece) pieceI.push(...tri); } else if (wantPiece) for (const p of polys) fan(pieceI, tri, p); polys = []; break; }
++      const next: number[][][] = [];
++      for (let poly of polys ?? [[[1, 0, 0], [0, 1, 0], [0, 0, 1]]]) {
++        const start = poly, outs: number[][][] = [];
++        for (const d of dv) {
++          const f = (b: number[]) => b[0] * d[tri[0]] + b[1] * d[tri[1]] + b[2] * d[tri[2]], fs = poly.map(f), inn: number[][] = [], out: number[][] = [];
++          for (let k = 0; k < poly.length; k++) {
++            const q = (k + 1) % poly.length, A = fs[k], B = fs[q];
++            (A >= -EPS ? inn : out).push(poly[k]); if (Math.abs(A) <= EPS) (A >= -EPS ? out : inn).push(poly[k]);
++            if ((A > EPS && B < -EPS) || (A < -EPS && B > EPS)) { const t = A / (A - B), m = poly[k].map((x, j) => x + (poly[q][j] - x) * t); inn.push(m); out.push(m); }
++          }
++          if (out.length >= 3 && fs.some((x) => x < -EPS)) outs.push(out);
++          poly = inn; if (poly.length < 3) break;
++        }
++        if (poly.length < 3) { next.push(start); continue; }
++        next.push(...outs); gone = true;
++        if (wantPiece) fan(pieceI, tri, poly);
++        for (const d of dv) { const f = poly.map((b) => Math.abs(b[0] * d[tri[0]] + b[1] * d[tri[1]] + b[2] * d[tri[2]]) < 2 * EPS); for (let k = 0; k < poly.length; k++) { const q = (k + 1) % poly.length; if (f[k] && f[q] && !f.every(Boolean)) edges.push(...root(tri, poly[k]), ...root(tri, poly[q])); } }
++      }
++      polys = next;
++    }
++    if (!gone && !polys) keepI.push(...tri);
++    else if (!gone) keepI.push(...tri);
++    else { same = false; if (polys) for (const p of polys) fan(keepI, tri, p); }
++  }
++  if (same) return { keep: src, piece: null, edges, same };
++  const nE = extra.length;
++  const lerp = (a: THREE.BufferAttribute, o: Float32Array, k: number, e: number[], n: number) => { for (let c = 0; c < n; c++) o[k * n + c] = e[3] * a.getComponent(e[0], c) + e[4] * a.getComponent(e[1], c) + e[5] * a.getComponent(e[2], c); };
++  let keep: THREE.BufferGeometry | null = null, piece: THREE.BufferGeometry | null = null;
++  if (nk + keepI.length) {
++    keep = new THREE.BufferGeometry();
++    for (const n of names) {
++      const a = src.attributes[n] as THREE.BufferAttribute, s = a.itemSize;
++      if (!nE) { keep.setAttribute(n, a); continue; } // 没有新顶点就和原来共用，不占内存
++      const o = new Float32Array((nV + nE) * s);
++      if (a.array instanceof Float32Array && !(a as any).isInterleavedBufferAttribute) o.set(a.array.subarray(0, nV * s)); else for (let i = 0; i < nV; i++) for (let c = 0; c < s; c++) o[i * s + c] = a.getComponent(i, c);
++      for (let k = 0; k < nE; k++) lerp(a, o, nV + k, extra[k], s);
++      keep.setAttribute(n, new THREE.BufferAttribute(o, s));
++    }
++    const I = new Uint32Array(nk + keepI.length); I.set(kept.subarray(0, nk)); I.set(keepI, nk);
++    keep.setIndex(new THREE.BufferAttribute(I, 1));
++    if (!src.boundingSphere) src.computeBoundingSphere();
++    keep.boundingSphere = src.boundingSphere!.clone();
++  }
++  if (wantPiece && pieceI.length) {
++    piece = new THREE.BufferGeometry();
++    const re = new Map<number, number>(), map: number[] = [], I = pieceI.map((v) => { let n = re.get(v); if (n === undefined) { n = map.length; re.set(v, n); map.push(v); } return n; });
++    for (const n of names) {
++      const a = src.attributes[n] as THREE.BufferAttribute, s = a.itemSize, o = new Float32Array(map.length * s);
++      map.forEach((v, k) => { if (v < nV) for (let c = 0; c < s; c++) o[k * s + c] = a.getComponent(v, c); else lerp(a, o, k, extra[v - nV], s); });
++      piece.setAttribute(n, new THREE.BufferAttribute(o, s));
++    }
++    piece.setIndex(I); piece.computeBoundingSphere();
++  }
++  return { keep, piece, edges, same };
++}
++
++// ------------------------------------------------------------------------------------------------ 断口
++let capMat: THREE.MeshStandardMaterial | null = null;
++const burnt = () => (capMat ??= Object.assign(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, metalness: .15, side: THREE.DoubleSide, emissive: 0x2a0d02, emissiveIntensity: .5 }), { name: 'air:torn' }));
++/** 断口的线段连成圈，每圈从中心铺成一个面 */
++function capGeometry(edges: number[]): THREE.BufferGeometry | null {
++  const n = edges.length / 6; if (!n) return null;
++  const up: number[] = [], key = new Map<string, number>(), find = (a: number): number => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; };
++  const node = (o: number) => { const k = `${Math.round(edges[o] * 60)},${Math.round(edges[o + 1] * 60)},${Math.round(edges[o + 2] * 60)}`; let i = key.get(k); if (i === undefined) { i = up.length; up.push(i); key.set(k, i); } return i; };
++  const E: number[] = []; for (let i = 0; i < n; i++) { const a = node(i * 6), b = node(i * 6 + 3); up[find(a)] = find(b); E.push(a); }
++  const sum = new Map<number, number[]>();
++  E.forEach((a, i) => { const r = find(a), s = sum.get(r) ?? [0, 0, 0, 0]; for (let c = 0; c < 3; c++) s[c] += (edges[i * 6 + c] + edges[i * 6 + 3 + c]) / 2; s[3]++; sum.set(r, s); });
++  const P: number[] = [], C: number[] = [], N: number[] = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
++  E.forEach((r0, i) => {
++    const s = sum.get(find(r0))!; if (s[3] < 3) return;
++    a.set(s[0] / s[3], s[1] / s[3], s[2] / s[3]); b.fromArray(edges, i * 6); c.fromArray(edges, i * 6 + 3);
++    P.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
++    const j = .5 + .5 * Math.abs(Math.sin(i * 12.9)); C.push(.012, .01, .01, .16 * j, .13 * j, .11 * j, .16 * j, .13 * j, .11 * j);
++    const nn = b.clone().sub(a).cross(c.clone().sub(a)).normalize(); if (nn.x + nn.y * .5 - nn.z < 0) nn.negate(); for (let k = 0; k < 3; k++) N.push(nn.x, nn.y, nn.z);
++  });
++  if (!P.length) return null;
++  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
++  return g;
++}
++
++// ------------------------------------------------------------------------------------------------ 模型
++interface Item { mesh: THREE.Mesh; geo: THREE.BufferGeometry; toRoot: THREE.Matrix4; near: boolean; /** 整块拿走：属于哪些部位（位），0 表示按位置切 */ own: number; skip: boolean }
++interface State { items: Item[]; g: PartGeo; sh: Shape; id: string; mask: number; nearMask: number; caps: THREE.Mesh[]; hid: Set<THREE.Mesh>; stores: THREE.Object3D | undefined }
++const states = new WeakMap<VModel, State>();
++const W = { L: bit('wingL'), R: bit('wingR') }, sideBit = (l: PartName, r: PartName, s: number) => bit(s > 0 ? l : r);
++
++function csOwner(kind: string, side: number, g: PartGeo): number {
++  const wing = side > 0 ? W.L : W.R;
++  switch (kind) {
++    case 'ail': return sideBit('ailL', 'ailR', side) | wing;
++    case 'elevon': return sideBit('ailL', 'ailR', side) | wing;
++    case 'flap': return (g.f ? sideBit('flapL', 'flapR', side) : sideBit('ailL', 'ailR', side)) | wing;
++    case 'spoiler': return wing;
++    case 'stab': case 'rud': case 'fin': return bit('tail');
++    default: return 0;
++  }
++}
++/** 看一遍模型：每个网格在根坐标里的位置、属于哪个部位 */
++function scan(m: VModel, id: string): State | null {
++  const g = PART_GEO[id]; if (!g) return null;
++  const root = m.root; root.updateMatrixWorld(true);
++  const inv = root.matrixWorld.clone().invert(), items: Item[] = [], box = new THREE.Box3(), c = new THREE.Vector3();
++  const low = new Float32Array(10).fill(9), deck: number[] = [], zf = Math.min(g.c[1] + .3, g.L * .2), zr = Math.max(g.t, zf - g.L * .28); const hi = new Float32Array(60).fill(-9), lo = new Float32Array(60).fill(9), zq = g.w[2] - g.w[4] * .55; const v = new THREE.Vector3(), n = new THREE.Vector3();
++  const walk = (o: THREE.Object3D, near: boolean, own: number, skip: boolean, whole: boolean) => {
++    const role = (o.userData.role as string | undefined) ?? '', [k, a, b] = role.split(':');
++    if (k === 'lodfar') near = false;
++    if (k === 'stores' || o === m.stores) return; // 挂弹由服务器按剩余件数显示，这里不切
++    if (k === 'flame' || k === 'haze') skip = true;
++    if (k === 'canopy' || k === 'canopyHinge' || k === 'fixedCanopy' || k === 'cockpit' || k === 'pilotHead') { own = bit('cockpit'); whole = true; }
++    if (k === 'cs') { own = csOwner(a, +b, g); whole = true; }
++    if (k === 'swing') { own = +a > 0 ? W.L : W.R; whole = true; }
++    if (k === 'gleg' || k === 'gdoor' || k === 'noz' || k === 'fan' || k === 'ramp') whole = true;
++    const mesh = o as THREE.Mesh;
++    if (mesh.isMesh && !skip) {
++      const toRoot = new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld), geo = mesh.geometry;
++      if (!geo.boundingBox) geo.computeBoundingBox();
++      box.copy(geo.boundingBox!).applyMatrix4(toRoot); box.getCenter(c);
++      let mine = own;
++      if (own && elevon(o) && g.f && g.a && (Math.abs(c.x) - g.w[0]) / (g.w[1] - g.w[0]) < (g.f[1] + g.a[0]) / 2) mine = sideBit('flapL', 'flapR', c.x) | (c.x > 0 ? W.L : W.R); // 三角翼：里面那段升降副翼当襟翼算
++      if (whole && !mine) {
++        if (k === 'noz' || role === '' && isNoz(o)) { const s = c.x; mine = (g.n > 1 ? sideBit('engL', 'engR', s) : bit('engL')) | bit('tvc'); }
++        else mine = k === 'fan' ? -2 : -1; // 按中心点落在哪个部位里决定；螺旋桨和风扇在机翼前面，机翼断了要跟着走
++      } else if (!whole && (mesh as any).isInstancedMesh || Array.isArray(mesh.material)) mine = -1;
++      items.push({ mesh, geo, toRoot, near, own: mine, skip: false });
++      if (near && !whole && geo.attributes.position) {
++        const p = geo.attributes.position, nn = geo.attributes.normal, rot = new THREE.Matrix3().getNormalMatrix(toRoot);
++        for (let i = 0; i < p.count; i += 2) {
++          v.fromBufferAttribute(p, i).applyMatrix4(toRoot);
++          // 机腹：弹舱那一段每一小截的最低点，取中间值，免得被天线、尾钩带偏
++          if (Math.abs(v.x) < .5 && v.z < zf && v.z > zr) { const b = Math.min(9, Math.floor(((v.z - zr) / (zf - zr)) * 10)); low[b] = Math.min(low[b], v.y); }
++          // 机尾上甲板：只看朝上的面，垂尾的面是朝侧面的
++          if (nn && v.z < g.t + 1 && Math.abs(v.x) < Math.max(1, g.w[0]) + .3 && n.fromBufferAttribute(nn, i).applyMatrix3(rot).normalize().y > .75) deck.push(v.y);
++          const q = Math.floor(Math.abs(v.x) * 5); if (q < 60 && Math.abs(v.z - zq) < Math.max(1.2, g.w[4] * .3)) { hi[q] = Math.max(hi[q], v.y); lo[q] = Math.min(lo[q], v.y); }
++        }
++      }
++    }
++    for (const ch of o.children) walk(ch, near, own, skip, whole);
++  };
++  walk(root, true, 0, false, false);
++  deck.sort((a, b) => a - b); const top = deck.length ? deck[Math.floor(deck.length * .97)] : .8;
++  // 从中线往外找：机体厚度降到只剩机翼那么薄的地方，就是切口
++  const thick = Math.max(.42, Math.min(.8, (Math.max(hi[0], hi[1]) - Math.min(lo[0], lo[1])) * .32)), x0 = Math.floor((g.w[0] + .12) * 5), x9 = (g.w[0] + (g.w[1] - g.w[0]) * .3) * 5;
++  let bq = x0; while (bq < x9 && bq < 58 && (hi[bq] < -8 || hi[bq] - lo[bq] > thick)) bq++;
++  return { items, g, sh: { body: Math.min(bq, x9) / 5, bottom: [...low].filter((x) => x < 9).sort((a, b) => a - b)[Math.floor(low.filter((x) => x < 9).length / 2)] ?? -.8, top: Math.min(Math.max(1.8, g.L * .09), Math.max(.3, top + .05)) }, id, mask: 0, nearMask: 0, caps: [], hid: new Set(), stores: m.stores };
++}
++const elevon = (o: THREE.Object3D | null): boolean => !!o && (((o.userData.role as string | undefined) ?? '').startsWith('cs:elevon') || elevon(o.parent));
++const isNoz = (o: THREE.Object3D | null): boolean => !!o && (((o.userData.role as string | undefined) ?? '').startsWith('noz') || isNoz(o.parent));
++const stateOf = (m: VModel, id: string) => { let s = states.get(m); if (!s) { const n = scan(m, id); if (!n) return null; states.set(m, (s = n)); } return s; };
++
++const cache = new Map<string, Cut>(), CACHE_MAX = 260;
++function cached(it: Item, id: string, key: string, vols: Vol[], piece: boolean): Cut {
++  const k = `${it.geo.uuid}|${id}|${key}|${piece ? 1 : 0}|${it.toRoot.elements[12].toFixed(2)},${it.toRoot.elements[13].toFixed(2)},${it.toRoot.elements[14].toFixed(2)}`;
++  let c = cache.get(k);
++  if (c) { cache.delete(k); cache.set(k, c); return c; }
++  c = cutGeometry(it.geo, vols, it.toRoot, piece);
++  cache.set(k, c);
++  if (cache.size > CACHE_MAX) { const [ok, oc] = cache.entries().next().value!; cache.delete(ok); if (oc.keep && !oc.same) oc.keep.dispose(); oc.piece?.dispose(); }
++  return c;
++}
++/** 包围盒碰不到就不用切 */
++function touches(it: Item, vols: Vol[]): boolean {
++  const b = new THREE.Box3().copy(it.geo.boundingBox!).applyMatrix4(it.toRoot);
++  return vols.some((v) => v.every(([x, y, z, d]) => x * (x > 0 ? b.max.x : b.min.x) + y * (y > 0 ? b.max.y : b.min.y) + z * (z > 0 ? b.max.z : b.min.z) + d >= 0));
++}
++const inside = (it: Item, vols: Vol[]) => {
++  if (it.own === -2) vols = vols.map((v) => v.filter((_, i) => !(v.length === 3 && i === 2)));
++   const c = new THREE.Box3().copy(it.geo.boundingBox!).applyMatrix4(it.toRoot).getCenter(new THREE.Vector3()); return vols.some((v) => v.every(([x, y, z, d]) => x * c.x + y * c.y + z * c.z + d >= 0)); };
++const volsFor = (s: State, mask: number) => PARTS.flatMap((p, i) => (mask & (1 << i) ? volumesOf(s.g, p, s.sh) : []));
++
++function restore(s: State, near: boolean) {
++  for (const it of s.items) if (it.near === near) { it.mesh.geometry = it.geo; if (s.hid.has(it.mesh)) { it.mesh.visible = true; s.hid.delete(it.mesh); } }
++  s.caps = s.caps.filter((c) => { if (c.userData.near !== near) return true; c.removeFromParent(); c.geometry.dispose(); return false; });
++}
++function apply(m: VModel, s: State, mask: number, near: boolean) {
++  restore(s, near);
++  if (!mask) return;
++  const vols = volsFor(s, mask), edges: number[] = []; let host: THREE.Object3D = m.root;
++  for (const it of s.items) {
++    if (it.near !== near) continue;
++    let gone = it.own > 0 && !!(it.own & mask);
++    if (it.own < 0) gone = inside(it, vols);
++    if (!gone && it.own === 0 && touches(it, vols)) {
++      const c = cached(it, s.id, String(mask), vols, false);
++      edges.push(...c.edges);
++      if (c.keep) it.mesh.geometry = c.keep; else gone = true;
++    }
++    if (gone && it.mesh.visible) { it.mesh.visible = false; s.hid.add(it.mesh); }
++    let p: THREE.Object3D | null = it.mesh; while (p && p.userData.role !== (near ? 'lod' : 'lodfar')) p = p.parent; if (p) host = p;
++  }
++  const cg = capGeometry(edges);
++  if (cg) { const cap = new THREE.Mesh(cg, burnt()); cap.userData.near = near; cap.name = 'torn'; host.add(cap); s.caps.push(cap); }
++}
++/** 每帧调用：掉了哪些部位有变化才动手。近景远景分开切，看不见的那套先不切。id 是外形的编号。 */
++export function syncBreak(m: VModel, id: string, mask: number) {
++  if (!mask && !states.has(m)) return;
++  const s = stateOf(m, id); if (!s) return;
++  if (!mask && s.mask) m.stores?.children.forEach((c) => (c.visible = true));
++  if (mask !== s.mask) { apply(m, s, mask, false); s.mask = mask; }
++  if (mask !== s.nearMask && (!m.lod.length || m.lod[0].visible)) { apply(m, s, mask, true); s.nearMask = mask; }
++  if (mask & (W.L | W.R)) moveStores(m, mask);
++  // 停了的发动机没有火焰（动画每帧会把它点亮，所以每帧都要关）
++  if (mask & (bit('engL') | bit('engR'))) m.flames.forEach((f, i) => { const x = f.position.x, off = s.g.n < 2 ? mask & bit('engL') : mask & (x > 0 ? bit('engL') : bit('engR')); if (off) { f.visible = false; const e = m.eng?.items[i]; if (e) e.mesh.visible = false; if (m.hazes[i]) m.hazes[i].visible = false; } });
++}
++
++/** 机翼断了，那一侧的挂弹也没了；剩下的几枚都画在还在的那一侧和机身下面 */
++function moveStores(m: VModel, mask: number) {
++  const lists = m.stores?.userData.lists as THREE.Object3D[][] | undefined; if (!lists) return;
++  for (const l of lists) {
++    let n = l.filter((o) => o.visible).length;
++    for (const o of l) { const x = o.parent?.position.x ?? 0, off = Math.abs(x) > .9 && !!(mask & (x > 0 ? W.L : W.R)); o.visible = !off && n-- > 0; }
++  }
++  for (const st of m.stores!.children) { const x = st.position.x, off = Math.abs(x) > .9 && !!(mask & (x > 0 ? W.L : W.R)); st.visible = !off; }
++}
++/** 掉下来的那一块，自带断口。had 是之前已经掉了的部位。near 用精细模型还是远景模型。原点移到这块的中心，返回它在机体里的位置。 */
++export function pieceOf(m: VModel, id: string, part: PartName | 'body', had: number, near: boolean): { o: THREE.Group; at: THREE.Vector3; size: number } | null {
++  const s = stateOf(m, id); if (!s) return null;
++  if (near && !s.items.some((i) => i.near)) near = false; if (!near && !s.items.some((i) => !i.near)) near = true;
++  const o = new THREE.Group(), edges: number[] = [], body = part === 'body', mask = body ? had : bit(part);
++  const vols = volsFor(s, mask), before = body ? [] : volsFor(s, had & ~mask);
++  const put = (geo: THREE.BufferGeometry, it: Item) => { const q = new THREE.Mesh(geo, it.mesh.material); q.matrixAutoUpdate = false; q.matrix.copy(it.toRoot); o.add(q); };
++  for (const it of s.items) {
++    if (it.near !== near) continue;
++    if (it.own > 0) { const lostNow = !!(it.own & mask), lostBefore = !body && !!(it.own & had & ~mask); if (body ? !lostNow : lostNow && !lostBefore) put(it.geo, it); continue; }
++    if (it.own < 0) { if (body ? !inside(it, vols) : inside(it, vols) && !inside(it, before)) put(it.geo, it); continue; }
++    if (!touches(it, vols)) { if (body) put(it.geo, it); continue; }
++    const c = cached(it, s.id, String(mask), vols, !body);
++    edges.push(...c.edges);
++    let g = body ? c.keep : c.piece; if (!g) continue;
++    if (before.length) { const r = cutGeometry(g, before, it.toRoot, false); g = r.keep; if (!g) continue; }
++    put(g, it);
++  }
++  if (!o.children.length) return null;
++  const cg = capGeometry(edges); if (cg) { const cap = new THREE.Mesh(cg, burnt()); cap.userData.own = true; o.add(cap); }
++  const box = new THREE.Box3(), t = new THREE.Box3();
++  for (const c of o.children as THREE.Mesh[]) { if (!c.geometry.boundingBox) c.geometry.computeBoundingBox(); box.union(t.copy(c.geometry.boundingBox!).applyMatrix4(c.matrix)); }
++  const at = box.getCenter(new THREE.Vector3()), mv = new THREE.Matrix4().makeTranslation(-at.x, -at.y, -at.z);
++  for (const c of o.children) { c.matrixAutoUpdate = false; c.matrix.premultiply(mv); }
++  return { o, at, size: box.getSize(t.min).length() };
++}
++/** 新掉的部位里，哪些要各自变成一块残骸：机翼带着它的副翼襟翼，不再单独掉 */
++export function piecesFor(gone: number): PartName[] {
++  let k = gone;
++  if (k & W.L) k &= ~(bit('ailL') | bit('flapL')); if (k & W.R) k &= ~(bit('ailR') | bit('flapR'));
++  if (k & (bit('engL') | bit('engR'))) k &= ~bit('tvc');
++  return PARTS.filter((p, i) => k & (1 << i) && p !== 'cockpit' && p !== 'mid');
++}
++
++// ------------------------------------------------------------------------------------------------ 残骸往下掉
++interface Bit { o: THREE.Group; v: THREE.Vector3; ax: THREE.Vector3; w: number; t: number; puff: number; size: number; vt: number; down: boolean; burn: boolean }
++export interface DebrisFx { smokePuff(x: number, y: number, z: number, size: number, dark: number, life?: number, vy?: number): void; fire(x: number, y: number, z: number, size: number): void }
++export class AirDebris {
++  private bits: Bit[] = [];
++  constructor(private scene: THREE.Object3D, private groundAt: (x: number, z: number) => number, private fx: DebrisFx, private max = 36) {}
++  get count() { return this.bits.length; }
++  /** 从模型上掉一块下来 */
++  shed(m: VModel, id: string, part: PartName | 'body', had: number, near: boolean, vel: THREE.Vector3, burn = false): boolean {
++    const p = pieceOf(m, id, part, had, near) ?? pieceOf(m, id, part, had, true); if (!p) return false;
++    const r = m.root; r.updateMatrixWorld(true);
++    p.o.quaternion.copy(r.quaternion); p.o.scale.copy(r.scale); p.o.position.copy(p.at).applyMatrix4(r.matrixWorld);
++    p.o.traverse((q) => { q.castShadow = false; });
++    this.scene.add(p.o);
++    const out = p.at.clone().setY(p.at.y * .5 + .6).normalize().applyQuaternion(r.quaternion), k = Math.random;
++    const vt = part === 'body' ? 95 : part === 'nose' || part[0] === 'e' ? 80 : 38; // 收尾的下落速度：机翼飘，发动机和机身沉
++    this.bits.push({ o: p.o, v: vel.clone().multiplyScalar(part === 'body' ? .96 : .86).addScaledVector(out, 6 + k() * 8), ax: new THREE.Vector3(k() - .5, (k() - .5) * .6, k() - .5).normalize(), w: (part === 'body' ? .7 : 2.5) + k() * (part === 'body' ? 1 : 4), t: 0, puff: 0, size: Math.min(8, p.size), vt, down: false, burn });
++    while (this.bits.length > this.max) this.drop(this.bits.shift()!);
++    return true;
++  }
++  update(dt: number) {
++    dt = Math.min(dt, .1);
++    this.bits = this.bits.filter((b) => {
++      b.t += dt;
++      const p = b.o.position;
++      if (b.down) { if (b.t < 9) return true; this.drop(b); return false; }
++      const sp = b.v.length(), drag = 9.81 * sp / (b.vt * b.vt);
++      b.v.multiplyScalar(Math.max(0, 1 - Math.min(.9, drag * dt))); b.v.y -= 9.81 * dt;
++      p.addScaledVector(b.v, dt); b.o.rotateOnWorldAxis(b.ax, b.w * dt);
++      b.puff -= dt;
++      if (b.puff <= 0 && b.t < (b.burn ? 9 : 2.5)) { b.puff = b.burn ? .07 : .12; this.fx.smokePuff(p.x, p.y, p.z, b.burn ? 2.4 : 1.1, b.burn ? .12 : .4, b.burn ? 4 : 1.6, .5); if (b.burn && b.t < 6) this.fx.fire(p.x, p.y, p.z, 1.6); }
++      const gh = this.groundAt(p.x, p.z);
++      if (p.y < Math.max(gh, 0) + .4) {
++        if (gh <= 0) { this.drop(b); return false; }
++        p.y = gh + .3; b.down = true; b.t = 0; this.fx.smokePuff(p.x, p.y + 1, p.z, 3, .5, 3, 2);
++      }
++      if (b.t > 40) { this.drop(b); return false; }
++      return true;
++    });
++  }
++  private drop(b: Bit) { this.scene.remove(b.o); b.o.children.forEach((c) => { if (c.userData.own) (c as THREE.Mesh).geometry.dispose(); }); }
++  clear() { this.bits.forEach((b) => this.drop(b)); this.bits = []; }
++  /** 空中被打爆：不再凭空消失，断成机头、机翼、机尾和机身几块 */
++  wreck(m: VModel, id: string, lost: number, near: boolean, vel: THREE.Vector3) {
++    let had = lost, n = 0;
++    for (const p of ['nose', 'wingL', 'wingR', 'tail'] as PartName[]) if (!(lost & bit(p)) && this.shed(m, id, p, had, near, vel, p !== 'tail' && Math.random() < .4)) { had |= bit(p); n++; if (p === 'wingL') had |= bit('ailL') | bit('flapL'); if (p === 'wingR') had |= bit('ailR') | bit('flapR'); }
++    if (this.shed(m, id, 'body', had, near, vel, true)) n++;
++    return n;
++  }
++}
++export const PART_INDEX = PI;
+diff --git a/src/client/render/models.ts b/src/client/render/models.ts
+index 4619662..348b3f0 100644
+--- a/src/client/render/models.ts
++++ b/src/client/render/models.ts
+@@ -384,7 +384,7 @@ export function createModel(vid: string, skinId?: string, inMatch = false, withP
+       if (k !== key) {
+         if (cur) near.remove(cur.g);
+         cur = buildStores(def, seats, items); key = k;
+-        near.add(cur.g); m.stores = cur.g;
++        near.add(cur.g); m.stores = cur.g; cur.g.userData.lists = cur.lists;
+       }
+       // pylon stores are launched before the internal ones
+       cur!.lists.forEach((l, i) => l.forEach((o, j) => (o.visible = j < vis[i] - cur!.internal[i])));
+diff --git a/src/shared/ai.ts b/src/shared/ai.ts
+index fcc0bb7..516ab60 100644
+--- a/src/shared/ai.ts
++++ b/src/shared/ai.ts
+@@ -11,6 +11,7 @@ import { ALL_VEHICLES, MissileSpec, VEHICLES, isAir, isGround, isNaval } from '.
+ import { segParam } from './world';
+ import { findGroundPath, findShipPath } from './nav';
+ import type { PhysicsFlight } from './flight/v165';
++import { easePull, limpHome } from './airpartsBot';
+ 
+ interface Brain {
+   kind: string; trig: number; ws: number; t: number;
+@@ -177,6 +178,7 @@ function objectivePoint(m: Match, e: Ent, kind: 'land' | 'sea'): [number, number
+ const airReach = (m: Match, e: Ent) => { const r = m.w.half > 20000 ? senseOf(e).radar : null; return Math.max(7500, r ? detectRange(r, m.w.half) * 0.8 : 0); };
+ 
+ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
++  if (limpHome(m, e, dt)) return;
+   const s = e.s, def = e.def, inp = e.inp;
+   const pos = e.pos();
+   const fwd = forwardOf(s.q, new Vector3());
+@@ -393,6 +395,7 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
+   const ctl = airAutopilot(s, dir);
+   const shake = (1 - skill) * 0.25;
+   inp.pitch = clamp(ctl.pitch + (m.rnd() - 0.5) * shake, -1, 1); inp.roll = ctl.roll; inp.yaw = ctl.yaw;
++  if (e.parts) easePull(e, 1);
+   // energy: below corner speed (where the wing reaches the g limit) a full pull only bleeds speed, so the turn gets
+   // slower rather than tighter, and bots ended up circling at 1.5 to 2 times their stall speed. Pull no harder than
+   // the load the jet can hold in afterburner without slowing (less than that well below corner speed, to gain speed),
+diff --git a/src/shared/airRadar.ts b/src/shared/airRadar.ts
+index 174376d..ab29032 100644
+--- a/src/shared/airRadar.ts
++++ b/src/shared/airRadar.ts
+@@ -10,7 +10,9 @@ import { Item, airframe, assignStations } from './armory';
+ import { AamInfo, aamFor } from './aamSpecs';
+ import { BayState, Radar, detectRange, groundBehind, hasRwr, radarOf, rcsFactor, rcsOf, scanTarget, searchHeard } from './radar';
+ import type { RadarWire } from './radarWire';
++import { bit } from './airparts';
+ 
++const NOSE_BIT = bit('nose'), BAY_BIT = bit('bay');
+ export const MACH = 330; // 游戏里 1 马赫，米每秒
+ const LOOK_HZ = 10, DOOR_S = 0.5, DOOR_HOLD_S = 1;
+ /** 锁定断了以后还记得多久（秒） */
+@@ -80,7 +82,7 @@ export function needsDoor(e: Ent, slot: number): boolean {
+   const inside = bayCounts(e, s)[slot];
+   return inside > 0 && storesLeft(w) <= inside;
+ }
+-export const bayState = (e: Ent): BayState => { const s = senseOf(e); return !s.hasBay ? 0 : s.door > 0.05 ? 2 : 1; };
++export const bayState = (e: Ent): BayState => { const s = senseOf(e); return !s.hasBay ? 0 : s.door > 0.05 || (e.parts && e.parts.lost & BAY_BIT) ? 2 : 1; }; // 弹舱掉了和开着门一样显眼
+ /** 现在的正面反射面积（平方米）。挂载和弹舱门没变就用上次的数。 */
+ export function rcsNow(e: Ent): number {
+   const s = senseOf(e), bay = bayState(e);
+@@ -130,7 +132,7 @@ export function stepRadar(m: Match, e: Ent) {
+   const dt = Math.min(0.5, s.last ? m.t - s.last : 0.1);
+   s.last = m.t; s.next = m.t + 1 / LOOK_HZ - 1e-6;
+   for (const [k, w] of s.warn) if (w.until < m.t) s.warn.delete(k);
+-  const r = s.radar;
++  const r = e.parts && e.parts.lost & NOSE_BIT ? null : s.radar; // 机头没了，雷达就没了
+   if (s.lockId !== e.lockTarget) { s.lockId = e.lockTarget; s.lock = 0; }
+   if (!r || r.scan === 3 || e.s.onGround) { if (s.contacts.size) s.contacts.clear(); s.lock = 0; return; }
+   const half = m.w.half, single = r.tracks === 1 && s.lock >= 1, base = detectRange(r, half), reach = base * 2.1;
+diff --git a/src/shared/airparts.ts b/src/shared/airparts.ts
+new file mode 100644
+index 0000000..49e8efc
+--- /dev/null
++++ b/src/shared/airparts.ts
+@@ -0,0 +1,377 @@
++// 飞机分部位损伤：每架飞机的机头、座舱、中段、左右襟翼、左右主翼、左右副翼、机尾、矢量喷口、发动机、弹舱各有自己的
++// 结构强度，打到 0 就脱落。这里只有规则和数字，服务器和客户端用同一份；画面在 client/render/airBreak.ts。
++//
++// 接进对局的地方很少：
++//   combat.ts resolveImpact  → airImpact（命中之后，签名没变）
++//   match.ts  damageRaw      → airSpread（爆炸、激光、起火这类没有命中点的伤害）
++//   match.ts  updateEntity   → stepParts（超过载、起火引爆挂弹）
++//   entity.ts physMods、game.ts myMods → jetMods（部位坏掉以后怎么飞，两边必须一样）
++import { PART_GEO, type PartGeo } from './airpartsData';
++import { airframe, assignStations, type Item } from './armory';
++import type { StationKind } from './missiles';
++import type { AirMods, Mods, PhysState } from './physics';
++import type { VehicleDef } from './vehicles';
++import type { Ent } from './entity';
++import type { HitInfo, DamageOut } from './combat';
++import type { Match } from './match';
++
++export const PARTS = ['nose', 'cockpit', 'mid', 'flapL', 'flapR', 'wingL', 'wingR', 'ailL', 'ailR', 'tail', 'tvc', 'engL', 'engR', 'bay'] as const;
++export type PartName = (typeof PARTS)[number];
++export const N_PARTS = PARTS.length;
++export const PI = Object.fromEntries(PARTS.map((p, i) => [p, i])) as Record<PartName, number>;
++export const bit = (p: PartName) => 1 << PI[p];
++const { nose, cockpit, mid, flapL, flapR, wingL, wingR, ailL, ailR, tail, tvc, engL, engR, bay } = PI;
++
++/** 每个部位的结构强度，占整机血量的比例。加起来比 1 大：整机血量照旧，部位强度决定先掉哪一块。 */
++export const PART_SHARE: Record<PartName, number> = {
++  nose: .34, cockpit: .42, mid: .85, flapL: .18, flapR: .18, wingL: .44, wingR: .44, ailL: .15, ailR: .15, tail: .47, tvc: .22, engL: .34, engR: .34, bay: .36,
++};
++/** 整机血量承受的伤害打几折：部位会让飞机提前失去战斗力，用这一项把总的耐打程度拉回原来附近（见说明.md 的对战数据）。 */
++export const BODY_TAKE = .9;
++
++/** 有弹舱的机型（游戏里的对战机型和 armory.ts 的 BAYS 一致，其余只在练习里用到） */
++const WITH_BAY = new Set(['f22', 'f35a', 'su57', 'j20', 'j35', 'f117', 'b1a', 'b1b', 'b2', 'b21', 'tu22m', 'h6k', 'h6n', 'yf23', 'yf12', 'f102', 'f106', 'f111', 'f105', 'a10x', 'manta']);
++WITH_BAY.delete('a10x');
++/** 没有电传限制器的机型：飞控不会替你收杆，机翼伤了还猛拉就会断 */
++const NO_LIMITER = new Set(['f4e', 'f14d', 'mig31', 'mig21', 'mig15', 'mig17', 'mig19', 'mig23', 'mig25', 'mig27', 'su7', 'su9', 'su15', 'su17', 'su24', 'su25', 'yak38', 'tu128', 'f86', 'f100', 'f101', 'f102', 'f104', 'f105', 'f106', 'f111', 'f8', 'a4', 'a6', 'a7', 'yf12', 'f5e', 'f20', 'viggen', 'mirage3c', 'meteorf8', 't4', 'h6k', 'h6n', 'tu22m', 'b1a', 'b1b', 'a10', 'av8b', 'f15a', 'f15c', 'mig29']);
++/** 机身本身能出不少升力的机型：掉一侧机翼还有机会稳住（真机有过先例的是 F-15） */
++const LIFT_BODY = new Set(['f15ex', 'f15a', 'f15c', 'f15e', 'f14d', 'su57', 'su35', 'su27', 'su27ub', 'su30sm', 'su33', 'su34', 'su47', 'j11b', 'j15', 'j16', 'mig29', 'f22', 'j20', 'mig144', 'yf23']);
++
++export const geoOf = (def: VehicleDef): PartGeo | undefined => PART_GEO[def.id];
++const hasCache = new WeakMap<VehicleDef, boolean[]>();
++/** 这型飞机有哪些部位。单发机只有“发动机”（记在 engL），没有襟翼、矢喷、弹舱的机型就没有那一项。 */
++export function hasParts(def: VehicleDef): boolean[] {
++  let h = hasCache.get(def);
++  if (!h) {
++    const g = geoOf(def), all = !!g;
++    h = PARTS.map((p) => !all ? false : p === 'flapL' || p === 'flapR' ? !!g!.f : p === 'ailL' || p === 'ailR' ? !!g!.a : p === 'tvc' ? !!def.tvc : p === 'engR' ? g!.n > 1 : p === 'tail' ? !!(g!.b & 9) : p === 'bay' ? WITH_BAY.has(def.id) : true);
++    hasCache.set(def, h);
++  }
++  return h;
++}
++/** 部位的满强度；没有的部位是 0 */
++export const partMax = (def: VehicleDef, hp = def.hp) => { const h = hasParts(def); return PARTS.map((p, i) => (h[i] ? hp * PART_SHARE[p] : 0)); };
++
++/** 新飞机或修好以后：所有部位恢复。没有部位数据的（无人机）返回 null，照旧只有一条血。 */
++export function freshParts(def: VehicleDef, hp: number): AirParts | null {
++  if (!geoOf(def)) return null;
++  const max = partMax(def, hp);
++  return { hp: max.slice(), max, lost: 0, firePart: mid, tough: 1, n: 1, spot: mid };
++}
++export interface AirParts {
++  hp: number[]; max: number[];
++  /** 已经脱落的部位，一位一个 */
++  lost: number;
++  /** 哪里在烧 */
++  firePart: number;
++  /** 这架飞机的结构离标准值差多少（每架略有不同，所以超过载是“可能”断） */
++  tough: number;
++  /** 现在的过载（服务器核对过的） */
++  n: number;
++  /** 激光或近防炮正照着的部位 */
++  spot: number;
++  /** 电脑飞机重伤撤退了多少秒 */
++  limp?: number;
++  /** 联机核对过载用：前一小段时间里的速度 */
++  track?: { t: number; vx: number; vy: number; vz: number }[];
++}
++/** 0 到 1 的完好程度；没有的部位是 -1 */
++export const partFrac = (p: AirParts) => p.max.map((m, i) => (m > 0 ? Math.max(0, p.hp[i] / m) : -1));
++
++// ------------------------------------------------------------------------------------------ 坏了以后怎么飞
++const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
++/** 完好程度 → 还剩多少功能：七成以上不受影响，往下逐渐变差，掉了是 0 */
++const work = (f: number) => (f < 0 || f >= .7 ? 1 : f <= 0 ? 0 : .5 + f * .5 / .7);
++/** 部位还能承受多大过载，占满强度的比例 */
++const strength = (f: number) => (f < 0 ? 1 : f <= 0 ? 99 : .3 + .7 * Math.min(1, f));
++/** 完好的机体在限制过载的 1.5 倍时断裂（真机的设计惯例） */
++export const ULTIMATE = 1.5;
++/** 限制器关掉（超机动开关）以后，拉杆最多能拉到限制过载的几倍 */
++export const OVERPULL = 1.85;
++const G_PARTS: [number, number][] = [[wingL, 1], [wingR, 1], [tail, 1.1], [mid, 1.25]];
++
++/** 现在能安全拉多少 g */
++export function safeG(def: VehicleDef, f: number[]): number {
++  const gm = def.gmax ?? 9;
++  let s = gm;
++  for (const [i, k] of G_PARTS) if (f[i] > 0) s = Math.min(s, gm * ULTIMATE * strength(f[i]) * k / 1.2);
++  if (f[wingL] === 0 || f[wingR] === 0) s = Math.min(s, 4);
++  return Math.max(1.8, s);
++}
++export const autoLimiter = (def: VehicleDef) => !NO_LIMITER.has(def.id);
++
++/** 部位完好程度 → 飞行模型要用的系数。服务器（电脑对手）和客户端（自己的飞机）都从这里算。 */
++export function airMods(def: VehicleDef, f: number[]): AirMods | undefined {
++  if (!f.some((v) => v >= 0 && v < .7)) return undefined;
++  const g = geoOf(def)!, w = f.map(work), stab = !!(g.b & 1), can = !!(g.b & 2), ele = !!(g.b & 4);
++  const lostW = (i: number) => f[i] === 0, L = lostW(wingL), R = lostW(wingR);
++  // 发动机：每侧单独出力，全停了还有一点惯性推力，够滑回去
++  const twin = f[engR] >= 0, eL = w[engL], eR = twin ? w[engR] : eL;
++  const engine = Math.max(twin ? .1 : .15, (eL + eR) / 2);
++  const pitchLost = stab ? (can ? .55 : .3) : can || ele ? .8 : .4;
++  const roll = clamp(1 - .36 * (1 - w[ailL]) - .36 * (1 - w[ailR]) - (stab ? .16 : 0) * (1 - w[tail]), .15, 1);
++  // 左右升力差：正数往右滚
++  const side = (l: number, r: number, k: number) => ((1 - w[l]) - (1 - w[r])) * -k;
++  const body = LIFT_BODY.has(def.id) ? .45 : 1;
++  const wingOff = (R ? 1 : (1 - w[wingR]) * .12) - (L ? 1 : (1 - w[wingL]) * .12);
++  const pilot = f[cockpit] >= 0 && f[cockpit] < .4 ? .85 : 1;
++  return {
++    engine,
++    yaw2: twin ? clamp((eL - eR) / 2 * Math.min(1, g.nx / (g.L * .06)), -.5, .5) : 0, // 左边推力大，机头往右偏
++    pitch: (pitchLost + (1 - pitchLost) * w[tail]) * pilot, roll: roll * pilot, yaw: .3 + .7 * w[tail],
++    lift: (L && R ? .25 : L || R ? .62 : 1) * (1 - .05 * (2 - w[flapL] - w[flapR])),
++    roll2: wingOff * body + side(flapL, flapR, .07) + side(ailL, ailR, .08),
++    drag: 1 + (L || R ? .35 : 0) + (1 - w[nose]) * .5 + (1 - w[tail]) * .15 + (1 - w[bay]) * .3 + (1 - w[flapL]) * .08 + (1 - w[flapR]) * .08 + (1 - w[mid]) * .2,
++    tvc: f[tvc] < 0 ? 1 : f[tvc] === 0 || (eL + eR === 0) ? 0 : w[tvc],
++    // 机尾伤了，配平的力气不够，本来就拉不到那么大
++    gLim: Math.min(autoLimiter(def) ? safeG(def, f) : 99, (def.gmax ?? 9) * (.3 + .7 * (pitchLost + (1 - pitchLost) * w[tail]))),
++  };
++}
++/** 飞机的 Mods：完好时和原来一样是全 1 */
++export function jetMods(def: VehicleDef, f: number[]): Mods {
++  const air = airMods(def, f);
++  return { engine: air?.engine ?? 1, tracks: 1, turret: 1, control: 1, flood: 0, air };
++}
++/** 旧字段（发动机、操纵、机翼三项）照样填，旧客户端和降落维修还在用 */
++export function syncMods(e: Ent) {
++  const p = e.parts; if (!p) return;
++  const f = partFrac(p), step = (v: number) => (v < 0 || v >= .7 ? 1 : v <= 0 ? 0 : .5);
++  const eng = f[engR] >= 0 ? (f[engL] <= 0 && f[engR] <= 0 ? 0 : Math.min(step(f[engL]), step(f[engR])) < 1 ? .5 : 1) : step(f[engL]);
++  e.mods.engine = eng;
++  e.mods.control = f[tail] <= 0 ? 0 : Math.min(step(f[tail]), Math.max(.5, step(f[ailL])), Math.max(.5, step(f[ailR])));
++  e.mods.wing = Math.min(step(f[wingL]), step(f[wingR]));
++}
++
++// ---------------------------------------------------------------------------------------------- 打在哪里
++/** 机体坐标（+z 机头，+x 左翼，+y 上）里的一点属于哪个部位 */
++export function partAt(def: VehicleDef, x: number, y: number, z: number, r = .5): number {
++  const g = geoOf(def)!, h = hasParts(def), w = g.w, ax = Math.abs(x), left = x > 0;
++  const bodyW = Math.min(1.6, Math.max(.95, w[0]));
++  // 平尾：在机尾那一段，而且在机翼后缘后面（三角翼没有平尾，只有垂尾算机尾）
++  const teX = clamp((ax - w[0]) / (w[1] - w[0]), 0, 1), te = w[2] + (w[3] - w[2]) * teX - w[4] - (w[5] - w[4]) * teX;
++  if (h[tail] && z < g.t && (y > 1 || (g.b & 1 && ax > bodyW + .2 && z < te + .3))) return tail;
++  if (ax > bodyW) {
++    const s = clamp((ax - w[0]) / (w[1] - w[0]), 0, 1), le = w[2] + (w[3] - w[2]) * s, c = w[4] + (w[5] - w[4]) * s, q = (le - z) / Math.max(.5, c);
++    if (g.a && h[ailL] && s >= g.a[0] && s <= g.a[1] && q > g.a[2] - .06) return left ? ailL : ailR;
++    if (g.f && h[flapL] && s >= g.f[0] && s <= g.f[1] && q > g.f[2] - .06) return left ? flapL : flapR;
++    return left ? wingL : wingR;
++  }
++  if (z > g.c[0] + .3) return nose;
++  if (z >= g.c[1] - .2) return y > -.35 || r < .4 ? cockpit : mid;
++  const engZ = Math.min(g.t + 1, g.nz + g.L * .24);
++  if (z < engZ) {
++    if (h[tvc] && z < g.nz + 1.1 && r < .55) return tvc;
++    return h[engR] && !left ? engR : engL;
++  }
++  if (h[bay] && y < .5 && z < g.c[1] && r < .6) return bay;
++  return mid;
++}
++const NEXT: Record<number, number[]> = {
++  [nose]: [cockpit], [cockpit]: [nose, mid], [mid]: [wingL, wingR, cockpit, bay], [flapL]: [wingL, ailL], [flapR]: [wingR, ailR], [wingL]: [ailL, flapL, mid], [wingR]: [ailR, flapR, mid],
++  [ailL]: [wingL, flapL], [ailR]: [wingR, flapR], [tail]: [engL, engR, tvc], [tvc]: [engL, engR, tail], [engL]: [mid, tail, engR], [engR]: [mid, tail, engL], [bay]: [mid, wingL, wingR],
++};
++/** 部位掉了以后，打在那里的伤害算到连着它的部位上 */
++const HOLDER: Record<number, number> = { [flapL]: wingL, [flapR]: wingR, [ailL]: wingL, [ailR]: wingR, [wingL]: mid, [wingR]: mid, [tail]: mid, [tvc]: engL, [engL]: mid, [engR]: mid, [bay]: mid, [nose]: cockpit };
++
++/** 脱落以后那块碰撞盒就没了：机翼盒只剩一半，机尾盒消失。返回 null 表示这个盒子不用再测。 */
++export function trimBox<B extends { part: string; c: [number, number, number]; s: [number, number, number] }>(lost: number, hb: B): B | null {
++  const L = lost & (1 << wingL), R = lost & (1 << wingR);
++  if (hb.part === 'tail') return lost & (1 << tail) ? null : hb;
++  if (hb.part === 'wing') {
++    if (L && R) return null;
++    if (!L && !R) return hb;
++    const half = hb.s[0] / 2, stub = 1.6; // 翼根还留一截
++    return { ...hb, c: [(L ? -1 : 1) * (half - stub) / 2, hb.c[1], hb.c[2]], s: [half + stub, hb.s[1], hb.s[2]] };
++  }
++  return hb;
++}
++
++/** 部位掉血；掉到 0 就脱落，连带它上面的东西。返回这次新掉的部位。 */
++function hurt(e: Ent, i: number, d: number): number {
++  const p = e.parts!;
++  while (p.max[i] <= 0 || p.lost & (1 << i)) { if (i === mid || HOLDER[i] === undefined) return 0; i = HOLDER[i]; }
++  p.hp[i] -= d;
++  return p.hp[i] <= 0 ? lose(e, i) : 0;
++}
++function lose(e: Ent, i: number): number {
++  const p = e.parts!, before = p.lost;
++  const drop = (k: number) => { if (p.max[k] > 0) { p.hp[k] = 0; p.lost |= 1 << k; } };
++  drop(i);
++  if (i === wingL) { drop(flapL); drop(ailL); dropStores(e, 1); }
++  if (i === wingR) { drop(flapR); drop(ailR); dropStores(e, -1); }
++  if (i === bay) dropStores(e, 0);
++  if ((i === engL || i === engR) && p.max[tvc] > 0 && (p.max[engR] <= 0 || (p.hp[engL] <= 0 && p.hp[engR] <= 0))) drop(tvc);
++  if (i === engL || i === engR || i === mid) { e.fire = Math.max(e.fire, 6); p.firePart = i; }
++  if (i === nose) e.mods.gun = 0; // 机炮跟着机头没了
++  if (i === cockpit || i === mid) e.hp = Math.min(e.hp, 0); // 飞行员没了，或机身断成两截
++  return p.lost & ~before;
++}
++
++// ---------------------------------------------------------------------------------------------- 弹药
++interface Sites { key: unknown; kinds: StationKind[][] }
++const sites = new WeakMap<Ent, Sites>();
++/** 每个武器槽的每一件挂在哪：先打外面的，所以弹舱里的排在前面、最后才用掉 */
++function storeSites(e: Ent): StationKind[][] {
++  let s = sites.get(e);
++  if (s?.key === e.weapons) return s.kinds;
++  const items: Item[] = [], at: number[] = [], kinds: StationKind[][] = e.wpn.map(() => []);
++  e.wpn.forEach((w, i) => { const sl = w.slot; if ((sl.kind === 'missile' || sl.kind === 'bomb') && sl.stores) { items.push([sl.missile.id, sl.stores]); at.push(i); } });
++  const as = items.length ? assignStations(airframe(e.def), items) : null;
++  const inside = (k: StationKind) => (k === 'bay' || k === 'side' ? 0 : 1);
++  at.forEach((i, k) => {
++    const st = as?.[k] ?? [], n = items[k][1];
++    kinds[i] = Array.from({ length: n }, (_, q) => st[Math.floor(q * st.length / n)] ?? 'wing').sort((a, b) => inside(a) - inside(b));
++  });
++  s = { key: e.weapons, kinds }; sites.set(e, s);
++  return kinds;
++}
++const left = (w: Ent['wpn'][number]) => { const sl = w.slot; return (sl.kind === 'missile' || sl.kind === 'bomb') && sl.stores ? Math.ceil((w.ammo / Math.max(1, sl.count)) * sl.stores - 1e-6) : 0; };
++export interface Ammo { bay: number; wing: number; body: number; gun: number; blast: number }
++/** 还带着多少会炸的东西，按位置分 */
++export function ammoAboard(e: Ent): Ammo {
++  const kinds = storeSites(e), a: Ammo = { bay: 0, wing: 0, body: 0, gun: 0, blast: 0 };
++  e.wpn.forEach((w, i) => {
++    if (w.slot.kind === 'gun') { a.gun = Math.max(a.gun, w.ammo / Math.max(1, w.slot.ammo)); return; }
++    const n = left(w); if (!n) return;
++    const dmg = (w.slot as { missile?: { dmg: number } }).missile?.dmg ?? 100;
++    for (let k = 0; k < n; k++) { const q = kinds[i][k]; if (q === 'bay' || q === 'side') a.bay++; else if (q === 'fus' || q === 'belly') a.body++; else a.wing++; a.blast += Math.min(400, dmg); }
++  });
++  return a;
++}
++/** 机翼断了，那一侧挂的弹跟着没了；弹舱掉了，舱里的都没了 */
++function dropStores(e: Ent, side: number) {
++  const kinds = storeSites(e);
++  e.wpn.forEach((w, i) => {
++    const n = left(w); if (!n) return;
++    const sl = w.slot as { count: number; stores?: number };
++    let off = 0;
++    for (let k = 0; k < n; k++) { const q = kinds[i][k], inBay = q === 'bay' || q === 'side'; if (side === 0 ? inBay : !inBay && q !== 'fus' && q !== 'belly') off++; }
++    if (side !== 0) off = side > 0 ? Math.ceil(off / 2) : Math.floor(off / 2);
++    if (!off) return;
++    w.ammo = Math.max(0, w.ammo - off * (sl.count / Math.max(1, sl.stores ?? 1)));
++    w.ready = Math.min(w.ready, w.ammo);
++  });
++}
++/** 每 100 点伤害引爆一处弹药的机会（满挂时）。弹舱最危险，机翼挂架次之，机头只有炮弹。都是估的。 */
++export const COOK = { bay: .4, body: .25, wing: .05, gun: .08, fire: .02 };
++
++/** 打在 i 号部位的 d 点伤害会不会引爆弹药 */
++function cookOff(e: Ent, i: number, d: number, rnd: () => number, out: DamageOut | null): number {
++  const a = ammoAboard(e), k = d / 100;
++  const fill = (n: number, full: number) => Math.min(1, n / full);
++  if ((i === bay || i === mid) && (a.bay || a.body)) {
++    const chance = k * (i === bay ? COOK.bay * fill(a.bay, 4) : COOK.bay * .4 * fill(a.bay, 4) + COOK.body * fill(a.body, 4));
++    if (rnd() < chance) { boom(e, out); return 0; }
++  }
++  if ((i === wingL || i === wingR) && a.wing && rnd() < k * COOK.wing * fill(a.wing, 4)) {
++    // 一枚挂弹炸了：这一侧机翼直接断，机身也受伤，不一定当场坠毁
++    e.hp -= e.maxHp * .2; out?.modules.push('cook');
++    return lose(e, i);
++  }
++  if (i === nose && a.gun > .1 && rnd() < k * COOK.gun * a.gun) { out?.modules.push('cook'); e.fire = Math.max(e.fire, 6); e.parts!.firePart = nose; return hurt(e, nose, e.parts!.max[nose] * .6); }
++  return 0;
++}
++/** 弹舱或机腹挂弹殉爆：整架飞机没了 */
++function boom(e: Ent, out: DamageOut | null) { e.hp = Math.min(e.hp, 0); e.cooked = true; if (out) { out.ammoRack = true; out.modules.push('cook'); } }
++
++// ---------------------------------------------------------------------------------------------- 伤害入口
++/** 命中飞机。gun 打一个点，导弹和高爆弹还会伤到旁边的部位。 */
++export function airImpact(e: Ent, hit: HitInfo, d: number, type: string, rnd: () => number, out: DamageOut): DamageOut {
++  const p = e.parts!, big = type === 'missile' || type === 'blast' || type === 'HE' || type === 'HESH' || type === 'HEAT' || d > 60;
++  out.result = 'hit'; out.dmg = d;
++  // 沿着弹道往里走一段，从后面打也能打到机翼和机身中段，不只是最外面那一层
++  const deep = big ? 0 : rnd() * Math.min(5, e.def.size * .25), hx = e.def.size / 2;
++  const x = hit.lx + hit.dx * deep, y = hit.ly + hit.dy * deep, z = clamp(hit.lz + hit.dz * deep, -hx, hx);
++  const i = partAt(e.def, x, y, z, rnd());
++  const was = p.hp.slice(), half = (k: number) => p.max[k] > 0 && was[k] > p.max[k] * .5 && p.hp[k] <= p.max[k] * .5;
++  let gone = 0;
++  e.hp -= d * BODY_TAKE;
++  if (big) {
++    gone |= hurt(e, i, d * .55);
++    const near = NEXT[i].filter((k) => p.max[k] > 0 && !(p.lost & (1 << k)));
++    for (const k of near) gone |= hurt(e, k, d * .45 / near.length);
++  } else gone |= hurt(e, i, d);
++  if ((i === engL || i === engR || i === mid || i === tvc) && rnd() < .05 + d / 400) { e.fire = Math.max(e.fire, 8); p.firePart = i; }
++  if (e.hp > 0) gone |= cookOff(e, i, d, rnd, out);
++  if (big) for (const k of NEXT[i]) if (e.hp > 0 && p.max[k] > 0) gone |= cookOff(e, k, d * .4, rnd, out);
++  for (let k = 0; k < N_PARTS; k++) if (gone & (1 << k)) out.modules.push('x' + PARTS[k]); else if (half(k)) out.modules.push('h' + PARTS[k]);
++  syncMods(e);
++  return out;
++}
++
++/** 没有命中点的伤害：爆炸按爆点方向分给最近的部位，激光烧机身，起火烧着火的地方。整机血量已经扣过。 */
++export function airSpread(e: Ent, d: number, cause: string, at: readonly number[] | undefined, rnd: () => number) {
++  const p = e.parts!;
++  if (cause === 'fire') { hurt(e, p.firePart, d * .5); }
++  else if (at) {
++    const q = e.s.q, ix = at[0] - e.s.x, iy = at[1] - e.s.y, iz = at[2] - e.s.z;
++    // 世界坐标转到机体坐标（四元数的逆）
++    const tx = 2 * (-q.y * iz + q.z * iy), ty = 2 * (-q.z * ix + q.x * iz), tz = 2 * (-q.x * iy + q.y * ix);
++    const lx = ix + q.w * tx + (-q.y * tz + q.z * ty), ly = iy + q.w * ty + (-q.z * tx + q.x * tz), lz = iz + q.w * tz + (-q.x * ty + q.y * tx);
++    const g = geoOf(e.def)!, i = partAt(e.def, clamp(lx, -g.w[1], g.w[1]), clamp(ly, -1, 2), clamp(lz, -g.L / 2, g.L / 2), rnd());
++    hurt(e, i, d * .6); for (const k of NEXT[i]) if (p.max[k] > 0) hurt(e, k, d * .4 / NEXT[i].length);
++  } else {
++    // 激光和近防炮：打在机身上哪里全凭运气，持续照同一处
++    if (rnd() < .06 || !(p.max[p.spot] > 0)) p.spot = [mid, wingL, wingR, tail, engL, mid][Math.floor(rnd() * 6)];
++    hurt(e, p.spot, d * .8);
++  }
++  syncMods(e);
++}
++
++// ---------------------------------------------------------------------------------------------- 每步
++/**
++ * 过载和起火。n 是现在的过载。超过某个部位现在能承受的，那个部位就开始裂，拉得越狠裂得越快；松杆就停。
++ * 返回新掉的部位。
++ */
++export function stepParts(e: Ent, n: number, dt: number, rnd: () => number): number {
++  const p = e.parts!;
++  if (p.tough === 1) p.tough = .96 + rnd() * .1;
++  p.n = n;
++  let gone = 0;
++  const gm = e.def.gmax ?? 9, an = Math.abs(n);
++  if (!e.s.onGround && an > gm * .4) for (const [i, k] of G_PARTS) {
++    if (p.max[i] <= 0 || p.hp[i] <= 0) continue;
++    const over = an / (gm * ULTIMATE * strength(p.hp[i] / p.max[i]) * k * p.tough);
++    if (over > 1) gone |= hurt(e, i, p.max[i] * dt * (.5 + 3 * (over - 1)));
++  }
++  if (e.fire > 0 && e.hp > 0) { const a = ammoAboard(e); if ((a.bay || a.body) && rnd() < COOK.fire * dt * Math.min(1, (a.bay * 2 + a.body) / 4)) boom(e, null); }
++  if (gone) syncMods(e);
++  return gone;
++}
++
++/**
++ * 联机：玩家的飞机在自己的电脑上飞，服务器用收到的速度自己算一遍过载，再和玩家报上来的数核对，少报也没用。
++ * 旧客户端不报过载，就不算超过载。
++ */
++export function claimG(e: Ent, t: number, claimed: unknown): number {
++  const p = e.parts!, s: PhysState = e.s, tr = (p.track ??= []);
++  tr.push({ t, vx: s.vx, vy: s.vy, vz: s.vz });
++  while (tr.length > 2 && t - tr[1].t >= .35) tr.shift();
++  const a = tr[0], dt = t - a.t;
++  if (typeof claimed !== 'number' || !isFinite(claimed) || dt < .25) return 1;
++  const ax = (s.vx - a.vx) / dt, ay = (s.vy - a.vy) / dt + 9.81, az = (s.vz - a.vz) / dt, est = Math.hypot(ax, ay, az) / 9.81;
++  return clamp(Math.abs(claimed), est * .7 - .5, est * 1.3 + 1);
++}
++
++/** 快照里自己飞机的部位状态：都完好就是 0，不占带宽；否则每个部位 0 到 100，没有的部位 -1 */
++export const partsWire = (p: AirParts | null): number[] | 0 => {
++  if (!p || p.hp.every((h, i) => h >= p.max[i] - 1e-6)) return 0;
++  return partFrac(p).map((v) => (v < 0 ? -1 : v <= 0 ? 0 : Math.max(1, Math.round(v * 100))));
++};
++/** 反过来：快照的 pt → 完好程度。旧服务器没有这一项，返回 null，照旧用三个老字段。 */
++export function partsFromWire(def: VehicleDef, pt: unknown): number[] | null {
++  if (pt === undefined || !geoOf(def)) return null;
++  if (Array.isArray(pt) && pt.length === N_PARTS) return pt.map((v) => (v < 0 ? -1 : v / 100));
++  return hasParts(def).map((h) => (h ? 1 : -1));
++}
++
++/** 飞机每步：过载、起火引爆。match.updateEntity 里只调这一句。n 是这一步的过载。 */
++export function airTick(m: Match, e: Ent, n: number, dt: number) {
++  const gone = stepParts(e, n, dt, m.rnd);
++  if (gone) m.event({ k: 'part', e: e.id, m: PARTS.filter((_, i) => gone & (1 << i)).map((p) => 'x' + p) });
++  if (e.cooked) m.kill(e, e.lastDamager, 'ammo detonation');
++}
++/** 殉爆时炸到旁边的飞机（敌我都算） */
++export const COOK_BLAST = { radius: 45, dmg: 90 };
++/** 掉了部位以后坠毁，算在打伤它的人头上，时限放宽到这么多秒（完好的飞机仍是 25 秒） */
++export const CREDIT_S = 90;
+diff --git a/src/shared/airpartsBot.ts b/src/shared/airpartsBot.ts
+new file mode 100644
+index 0000000..49593cb
+--- /dev/null
++++ b/src/shared/airpartsBot.ts
+@@ -0,0 +1,48 @@
++// 电脑飞机受伤以后怎么飞：还能飞就轻点拉杆往自家机场方向撤，飞不住了就弃机，功劳算给打伤它的人。
++import type { Ent } from './entity';
++import type { Match } from './match';
++import { Vector3 } from 'three';
++import { airAutopilot, forwardOf, pitchForLoad } from './physics';
++import { autoLimiter, bit, partFrac, safeG } from './airparts';
++
++const WINGS = bit('wingL') | bit('wingR'), TAIL = bit('tail'), ENGS = bit('engL') | bit('engR');
++/** 掉了这些就没法再打了：一侧机翼、机尾，或者发动机全没 */
++export function crippled(e: Ent): boolean {
++  const p = e.parts;
++  if (!p?.lost) return false;
++  return !!(p.lost & (WINGS | TAIL)) || (p.hp[11] <= 0 && (p.max[12] <= 0 || p.hp[12] <= 0)) && !!(p.lost & ENGS);
++}
++/** 撤退多少秒以后弃机（电脑不会降落） */
++const BAIL_S = 25;
++
++/** 受了重伤的电脑飞机这一步怎么飞。返回 true 表示已经处理完，不用再走平时的空战逻辑。 */
++export function limpHome(m: Match, e: Ent, dt: number): boolean {
++  const p = e.parts;
++  if (!p || !crippled(e) || e.s.onGround) { if (p) p.limp = 0; return false; }
++  const s = e.s, inp = e.inp;
++  p.limp = (p.limp ?? 0) + dt;
++  const agl = s.y - Math.max(0, m.w.heightAt(s.x, s.z));
++  // 掉了机翼翻滚起来、又低又救不回来，或者已经撤了一阵子：弃机
++  if (p.limp > BAIL_S || (p.limp > 4 && agl < 350 && s.vy < -25)) { m.kill(e, -1, 'bail'); return true; }
++  const af = m.w.airfields[m.w.spawns[e.team].airfield], home = af ? [af.x, af.z] : [m.w.spawns[e.team].air[0].x, m.w.spawns[e.team].air[0].z];
++  const f = forwardOf(s.q, new Vector3()), d = new Vector3(home[0] - s.x, 0, home[1] - s.z).normalize();
++  // 慢慢转，不急拉
++  const h = Math.hypot(f.x, f.z) || 1, dir = new Vector3(f.x / h * 1.6 + d.x, 0, f.z / h * 1.6 + d.z).normalize();
++  dir.y = agl < 900 ? 0.18 : 0.02;
++  const c = airAutopilot(s, dir.normalize());
++  inp.throttle = 1; inp.ab = s.speed < e.def.maxSpeed * .8; inp.brake = false; inp.steer = 0;
++  inp.pitch = Math.max(-.4, Math.min(.35, c.pitch)); inp.roll = c.roll; inp.yaw = c.yaw * .5;
++  inp.ax = s.x + f.x * 2000; inp.ay = s.y + f.y * 2000; inp.az = s.z + f.z * 2000;
++  if (e.flight) e.flight.pst = false;
++  if (m.miss.some((x) => x.target === e.id && x.warn) && m.rnd() < dt * .8) m.entAction(e, 'flare');
++  if (e.brain) e.brain.trig = 0;
++  return true;
++}
++
++/** 没有电传限制器的飞机：机翼伤了以后，电脑飞行员自己收着点拉，不把自己的翅膀拉断 */
++export function easePull(e: Ent, control: number) {
++  const p = e.parts;
++  if (!p || autoLimiter(e.def)) return;
++  const g = safeG(e.def, partFrac(p));
++  if (g < (e.def.gmax ?? 9)) e.inp.pitch = Math.min(e.inp.pitch, pitchForLoad(e.def, e.s, g, control));
++}
+diff --git a/src/shared/airpartsData.ts b/src/shared/airpartsData.ts
+new file mode 100644
+index 0000000..0149439
+--- /dev/null
++++ b/src/shared/airpartsData.ts
+@@ -0,0 +1,107 @@
++// GENERATED by scripts/parts/build-airparts-data.ts from the aircraft exteriors. Do not edit by hand.
++// Metres in the aircraft's own frame: +z nose, +x left wing, +y up; the origin is half way along the airframe.
++export interface PartGeo {
++  /** overall length */
++  L: number;
++  /** wing: root x, tip x, leading edge z at root and tip, chord at root and tip, y at root and tip */
++  w: number[];
++  /** aileron and flap (outer / inner elevon on a delta): from, to as shares of the wing span, hinge as a share of the chord */
++  a: number[] | null; f: number[] | null;
++  /** canopy: front and rear z */
++  c: number[];
++  /** z where the tail starts */
++  t: number;
++  /** engine sides (1 = one engine on the centre line, 2 = left and right), their x, nozzle z */
++  n: number; nx: number; nz: number;
++  /** 1 tailplane, 2 canard, 4 elevons, 8 fin, 16 swing wing */
++  b: number;
++}
++export const PART_GEO: Record<string, PartGeo> = {
++  f22: {L: 18.9, w: [1.4,6.78,2.77,-2.41,8.88,1.75,0.04,-0.15], a: [0.55,0.95,0.78], f: [0.08,0.52,0.78], c: [6.3,2.8], t: -2.73, n: 2, nx: 0.64, nz: -8.75, b: 9},
++  f35a: {L: 15.7, w: [1.3,5.35,1.57,-1.13,5.7,1.65,0.09,-0.1], a: [0.5,0.95,0.72], f: [0.1,0.48,0.74], c: [5.4,2.07], t: -2.44, n: 1, nx: 0, nz: -7.04, b: 9},
++  f15ex: {L: 19.4, w: [1.6,6.5,1.89,-3.01,6,1.1,0.05,-0.05], a: [0.62,0.95,0.74], f: [0.06,0.6,0.76], c: [6.25,2.22], t: -4.58, n: 2, nx: 0.74, nz: -8.89, b: 9},
++  f16c: {L: 15, w: [0.7,4.7,0.55,-2.81,4.35,1,0,0], a: [0.12,0.62,0.72], f: null, c: [4.74,1.59], t: -2.31, n: 1, nx: 0, nz: -6.79, b: 9},
++  fa18e: {L: 18.3, w: [1.3,6.3,0.52,-1.21,4.8,1.73,0.05,0.05], a: [0.62,0.95,0.74], f: [0.08,0.6,0.74], c: [5.89,2.43], t: -3.13, n: 2, nx: 0.58, nz: -8.41, b: 9},
++  f14d: {L: 19.1, w: [2.75,9.75,2.67,0.22,3.08,1.25,0.12,0.27], a: null, f: [0.08,0.92,0.72], c: [6.28,1.28], t: -4.19, n: 2, nx: 1.25, nz: -8.81, b: 25},
++  typhoon: {L: 15.96, w: [0.8,5.2,1.11,-4.73,7.28,1.24,-0.15,-0.2], a: [0.5,0.94,0.8], f: [0.06,0.5,0.8], c: [5.11,2.04], t: -2.55, n: 2, nx: 0.42, nz: -7.3, b: 14},
++  rafale: {L: 15.27, w: [0.8,5,0.76,-3.64,6.31,1.05,-0.12,-0.15], a: [0.5,0.94,0.8], f: [0.06,0.5,0.8], c: [4.96,1.9], t: -2.3, n: 2, nx: 0.45, nz: -6.95, b: 14},
++  gripen: {L: 14.1, w: [0.7,4,0.09,-2.88,4.71,0.84,-0.12,-0.15], a: [0.5,0.94,0.8], f: [0.06,0.5,0.8], c: [4.57,1.71], t: -2.3, n: 1, nx: 0, nz: -6.4, b: 14},
++  m2000: {L: 14.36, w: [0.62,4.55,2.16,-4.12,7.25,0.72,-0.18,-0.22], a: [0.5,0.95,0.84], f: [0.05,0.48,0.84], c: [4.71,1.86], t: -1.66, n: 1, nx: 0, nz: -6.47, b: 12},
++  su57: {L: 20.1, w: [2,7.05,1.59,-3.67,7.14,1.5,-0.05,-0.12], a: [0.55,0.95,0.76], f: [0.06,0.52,0.76], c: [6.86,2.91], t: -4.61, n: 2, nx: 1.3, nz: -9.31, b: 9},
++  su35: {L: 21.9, w: [2.13,7.3,0.95,-3.15,6.74,1.83,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.35,2.66], t: -4.12, n: 2, nx: 1.4, nz: -9.65, b: 9},
++  mig31: {L: 22.7, w: [1.8,6.73,-0.05,-4.08,5.74,2.09,0.45,0.2], a: [0.6,0.95,0.74], f: [0.06,0.58,0.74], c: [7.51,1.76], t: -5.15, n: 2, nx: 0.78, nz: -10.42, b: 9},
++  j20: {L: 21.2, w: [1.42,6.5,0.51,-5.42,8.95,1.5,0.07,-0.08], a: [0.55,0.95,0.78], f: [0.08,0.52,0.78], c: [7.3,3.41], t: -4.82, n: 2, nx: 0.62, nz: -9.79, b: 10},
++  j16: {L: 21.9, w: [2.3,6.95,0.95,-3.55,6,1.6,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.35,0.75], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 9},
++  j10c: {L: 16.9, w: [0.7,4.7,1.06,-3.57,6.18,0.86,-0.05,-0.12], a: [0.5,0.94,0.8], f: [0.06,0.5,0.8], c: [5.49,2.14], t: -2.26, n: 1, nx: 0, nz: -7.71, b: 14},
++  su34: {L: 23.34, w: [2.4,7,0.87,-3.53,6,1.7,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [7.77,3.27], t: -5.33, n: 2, nx: 1.45, nz: -9.93, b: 11},
++  f4e: {L: 19.2, w: [1.3,5.95,1.04,-3.13,5.57,1.59,-0.38,0.03], a: [0.6,0.96,0.75], f: [0.06,0.55,0.76], c: [6.02,0.65], t: -3.93, n: 2, nx: 0.6, nz: -8.7, b: 9},
++  t4: {L: 39, w: [1.55,10.88,3.32,-9.96,18.6,1.28,-0.1,-0.06], a: [0.63,0.98,0.82], f: [0.23,0.63,0.82], c: [11.56,8.32], t: -7.7, n: 2, nx: 1.89, nz: -18.5, b: 14},
++  h6k: {L: 34, w: [1.75,13.1,5.2,-3.34,10.1,1.95,0.1,0.37], a: [0.68,0.95,0.75], f: [0.2,0.66,0.69], c: [13.3,10.04], t: -6.9, n: 2, nx: 2.1, nz: -6.1, b: 9},
++  h6n: {L: 34, w: [1.75,13.1,5.2,-3.34,10.1,1.95,0.1,0.37], a: [0.68,0.95,0.75], f: [0.2,0.66,0.69], c: [13.3,10.04], t: -6.9, n: 2, nx: 2.1, nz: -6.1, b: 9},
++  tu22m: {L: 38, w: [4.4,16.4,2.46,-20.55,6.64,1.63,0.12,0.51], a: [0.79,0.97,0.72], f: [0.44,0.76,0.71], c: [14.24,10.59], t: -5.69, n: 2, nx: 0.9, nz: -18.68, b: 25},
++  b1a: {L: 42, w: [4.35,22.25,8.11,-2.39,9.8,2.26,0.12,0.39], a: [0.67,0.98,0.63], f: [0.27,0.67,0.68], c: [16.42,11.95], t: -11.1, n: 2, nx: 3.11, nz: -12.6, b: 25},
++  b1b: {L: 45, w: [4.35,23.35,8.01,-17.09,9.8,2.2,0.12,0.32], a: [0.66,0.98,0.63], f: [0.26,0.67,0.68], c: [17.4,12.5], t: -8.1, n: 2, nx: 3.11, nz: -13.5, b: 25},
++  b2: {L: 26, w: [1.03,24.9,10.73,-5.7,23.4,0.8,0,0.31], a: [0.8,0.98,0.71], f: [0.12,0.34,0.81], c: [9.3,5.75], t: -12, n: 2, nx: 0, nz: -13, b: 4},
++  b21: {L: 20, w: [0.82,18.7,8.2,-3.8,17.8,0.79,0.04,0.21], a: [0.72,0.97,0.73], f: [0.12,0.45,0.79], c: [7.3,3.85], t: -9, n: 2, nx: 0, nz: -10, b: 4},
++  meteorf8: {L: 13.2, w: [0.27,5.93,2.56,1.49,3.4,1.18,-0.24,-0.02], a: [0.57,0.96,0.73], f: [0.09,0.28,0.74], c: [4.66,2.3], t: -2.96, n: 2, nx: 2.65, nz: -2.23, b: 9},
++  mirage3c: {L: 14.4, w: [0.5,4.29,2.76,-3.78,7.59,0.91,-0.2,-0.28], a: [0.48,0.96,0.76], f: [0.11,0.47,0.8], c: [5.05,2.74], t: -1.3, n: 1, nx: 0, nz: -6.74, b: 12},
++  manta: {L: 27, w: [1.22,19.23,11.11,-4.28,22.28,1.29,0.17,0.45], a: [0.77,0.96,0.65], f: [0.17,0.48,0.77], c: [8.5,5.3], t: -12.5, n: 2, nx: 2.31, nz: -7.96, b: 4},
++  horizon: {L: 39, w: [1.34,17.7,5.3,-3.6,8.22,1.74,-0.75,0.22], a: [0.72,0.94,0.73], f: [0.1,0.69,0.74], c: [16.2,12.6], t: -10.2, n: 2, nx: 0, nz: -19.5, b: 9},
++  heron: {L: 30, w: [1.35,15.3,5.6,2.68,7.13,2.68,1.27,0.83], a: [0.74,0.94,0.72], f: [0.09,0.69,0.73], c: [11.98,8.71], t: -5.9, n: 2, nx: 0, nz: -15, b: 9},
++  swan: {L: 42, w: [6.92,21.02,6.66,2.72,8.24,2.11,0.12,0.81], a: [0.67,0.94,0.72], f: [0.09,0.61,0.74], c: [14.03,10.37], t: -8.25, n: 2, nx: 4.74, nz: -13.28, b: 25},
++  j35: {L: 18.9, w: [1.25,6.34,2.45,-1.68,6.92,2.04,0.07,0.02], a: [0.55,0.95,0.78], f: [0.08,0.52,0.78], c: [6.53,2.8], t: -3.09, n: 2, nx: 0.62, nz: -8.64, b: 9},
++  kestrel: {L: 13.2, w: [0.7,5.03,0.52,-0.27,3.8,1.27,0,0.28], a: [0.12,0.62,0.72], f: null, c: [4.19,0.41], t: -1.97, n: 1, nx: 0, nz: -5.89, b: 9},
++  ternjet: {L: 16.1, w: [1.3,6.17,0.5,0.16,4.2,1.41,0.05,0.28], a: [0.62,0.95,0.74], f: [0.08,0.6,0.74], c: [5.2,0.83], t: -2.69, n: 2, nx: 0.58, nz: -7.31, b: 9},
++  f16a: {L: 15, w: [0.7,4.7,0.55,-2.81,4.35,1,0,0], a: [0.12,0.62,0.72], f: null, c: [4.74,1.79], t: -2.75, n: 1, nx: 0, nz: -6.79, b: 9},
++  f16b: {L: 15, w: [0.7,4.7,0.55,-2.81,4.35,1,0,0], a: [0.12,0.62,0.72], f: null, c: [4.74,0.28], t: -2.75, n: 1, nx: 0, nz: -6.79, b: 9},
++  f16d: {L: 15, w: [0.7,4.7,0.55,-2.81,4.35,1,0,0], a: [0.12,0.62,0.72], f: null, c: [4.74,0], t: -2.31, n: 1, nx: 0, nz: -6.79, b: 9},
++  f15a: {L: 19.4, w: [1.6,6.5,1.89,-3.01,6,1.1,0.05,-0.05], a: [0.62,0.95,0.74], f: [0.06,0.6,0.76], c: [6.18,3.06], t: -4.58, n: 2, nx: 0.74, nz: -8.89, b: 9},
++  f15c: {L: 19.4, w: [1.6,6.5,1.89,-3.01,6,1.1,0.05,-0.05], a: [0.62,0.95,0.74], f: [0.06,0.6,0.76], c: [6.18,2.83], t: -4.58, n: 2, nx: 0.74, nz: -8.89, b: 9},
++  f15e: {L: 19.4, w: [1.6,6.5,1.89,-3.01,6,1.1,0.05,-0.05], a: [0.62,0.95,0.74], f: [0.06,0.6,0.76], c: [6.25,1.92], t: -4.58, n: 2, nx: 0.74, nz: -8.89, b: 9},
++  su27: {L: 21.9, w: [2.3,6.99,0.95,-3.39,6,1.4,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.49,2.58], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 9},
++  su27ub: {L: 21.9, w: [2.3,6.99,0.95,-3.39,6,1.4,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.49,0.89], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 9},
++  su30sm: {L: 21.9, w: [2.3,6.99,0.95,-3.53,6,1.52,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.49,0.6], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 11},
++  su33: {L: 21.9, w: [2.3,7.51,0.95,-3.61,6.47,1.72,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.32,2.66], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 11},
++  j11b: {L: 21.9, w: [2.3,6.99,0.95,-3.39,6,1.4,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.47,2.77], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 9},
++  j15: {L: 21.9, w: [2.3,7.47,0.95,-3.35,6.64,1.66,0.05,-0.05], a: [0.6,0.95,0.76], f: [0.05,0.58,0.76], c: [6.53,2.49], t: -4.95, n: 2, nx: 1.4, nz: -9.65, b: 11},
++  mig29: {L: 17.32, w: [1.6,5.68,-0.34,-4.01,4.4,1.3,-0.05,-0.2], a: [0.62,0.96,0.74], f: [0.06,0.58,0.72], c: [5.76,2.26], t: -2.94, n: 2, nx: 0.93, nz: -7.89, b: 9},
++  mig21: {L: 14.7, w: [0.6,3.58,1.57,-2.93,5.59,0.98,-0.18,-0.28], a: [0.56,0.95,0.75], f: [0.08,0.5,0.72], c: [4.41,1.86], t: -1.18, n: 1, nx: 0, nz: -6.92, b: 9},
++  su25: {L: 15.53, w: [0.9,6.98,1.26,-0.95,3.4,1.25,0.4,0.05], a: [0.7,0.96,0.72], f: [0.06,0.66,0.7], c: [4.37,2.17], t: -3.43, n: 2, nx: 0.76, nz: -6.83, b: 9},
++  a10: {L: 16.26, w: [0.8,8.77,1.53,0.83,3.05,1.85,-0.55,-0.05], a: [0.64,0.97,0.72], f: [0.08,0.6,0.72], c: [5.73,3.43], t: -5.27, n: 2, nx: 1.45, nz: -5.17, b: 9},
++  av8b: {L: 14.12, w: [0.5,4.63,1.46,-1.49,3.5,1.2,0.62,-0.25], a: [0.62,0.93,0.75], f: [0.1,0.6,0.68], c: [5.06,2.36], t: -3.54, n: 2, nx: 1.22, nz: -1.54, b: 9},
++  tornado: {L: 16.72, w: [2.05,6.95,0.41,-1.87,2.9,1.2,0.12,0.22], a: null, f: [0.12,0.95,0.72], c: [4.76,0.86], t: -2.04, n: 2, nx: 0.6, nz: -7.99, b: 25},
++  f117: {L: 20.09, w: [1.4,6.6,6.65,-5.9,15,1.95,-0.15,-0.25], a: [0.64,0.95,0.8], f: [0.36,0.62,0.84], c: [6.45,3.45], t: -4.55, n: 2, nx: 0.95, nz: -9.26, b: 12},
++  f5e: {L: 14.45, w: [0.8,3.85,0.71,-1.16,3.35,0.94,-0.25,-0.35], a: [0.6,0.95,0.75], f: [0.1,0.55,0.72], c: [4.27,1.8], t: -2.25, n: 2, nx: 0.32, nz: -6.88, b: 9},
++  viggen: {L: 16.4, w: [0.9,5.3,0.2,-5.44,7.7,1.86,-0.3,-0.38], a: [0.52,0.97,0.8], f: [0.1,0.5,0.82], c: [4.9,2.2], t: -2.3, n: 1, nx: 0, nz: -7.8, b: 14},
++  kf21: {L: 16.9, w: [1.7,5.6,0.25,-3.02,5.2,1.5,-0.05,-0.1], a: [0.55,0.95,0.75], f: [0.08,0.52,0.72], c: [5.55,1.85], t: -3.45, n: 2, nx: 0.62, nz: -8, b: 9},
++  mig15: {L: 10.08, w: [0.55,5.04,1.56,-1.51,2.88,1.44,-0.2,-0.36], a: [0.6,0.96,0.74], f: [0.06,0.56,0.74], c: [3.35,1.56], t: -1.07, n: 1, nx: 0, nz: -3, b: 9},
++  mig17: {L: 11.26, w: [0.55,4.82,1.78,-2.47,3.2,1.3,-0.2,-0.36], a: [0.6,0.96,0.74], f: [0.06,0.56,0.74], c: [4.18,2.23], t: -1.47, n: 1, nx: 0, nz: -3.42, b: 9},
++  mig19: {L: 12.54, w: [0.7,4.5,1.87,-3.32,3.9,1.2,-0.22,-0.38], a: [0.62,0.96,0.74], f: [0.06,0.58,0.74], c: [4.77,2.77], t: -1.57, n: 2, nx: 0.37, nz: -6.02, b: 9},
++  mig23: {L: 16.7, w: [2.24,6.99,1.18,-0.18,3.4,1.45,0.12,0.34], a: [0.55,0.95,0.72], f: [0.08,0.85,0.7], c: [4.95,2.35], t: -1.65, n: 1, nx: 0, nz: -7.95, b: 25},
++  mig25: {L: 19.75, w: [1.65,7,0.97,-3.12,6,1.75,0.58,0.08], a: [0.6,0.97,0.74], f: [0.06,0.56,0.72], c: [6.38,3.97], t: -4.12, n: 2, nx: 0.86, nz: -9.52, b: 9},
++  mig27: {L: 17.08, w: [2.24,6.99,1.12,-0.24,3.4,1.45,0.12,0.34], a: [0.55,0.95,0.72], f: [0.08,0.85,0.7], c: [5.34,2.94], t: -1.76, n: 1, nx: 0, nz: -8.08, b: 25},
++  su7: {L: 16.8, w: [0.75,4.66,1.92,-4.55,5.38,1.3,-0.3,-0.42], a: [0.58,0.95,0.74], f: [0.08,0.55,0.72], c: [4.12,1.43], t: -2.36, n: 1, nx: 0, nz: -8.09, b: 9},
++  su9: {L: 16.77, w: [0.75,4.22,2.12,-3.85,6.96,0.8,-0.3,-0.4], a: [0.55,0.92,0.82], f: [0.08,0.5,0.8], c: [4.21,1.82], t: -2.36, n: 1, nx: 0, nz: -8.08, b: 9},
++  su15: {L: 19.56, w: [1.15,4.72,1.48,-2.82,6.2,1.4,-0.1,-0.25], a: [0.55,0.95,0.74], f: [0.05,0.45,0.72], c: [5.78,3.38], t: -3.72, n: 2, nx: 0.46, nz: -9.42, b: 9},
++  su17: {L: 18.75, w: [2.99,6.84,-2.62,-4.84,3.1,1.4,0.12,-0.3], a: [0.5,0.95,0.72], f: [0.06,0.45,0.7], c: [4.88,2.18], t: -2.82, n: 1, nx: 0, nz: -9.07, b: 25},
++  su24: {L: 22.67, w: [3.02,8.82,1.75,0.09,3.8,1.55,0.12,0.5], a: [0.6,0.95,0.72], f: [0.06,0.9,0.7], c: [7.44,4.64], t: -3.16, n: 2, nx: 0.76, nz: -10.91, b: 25},
++  yak38: {L: 16.37, w: [0.85,3.66,0.79,-1.31,3.7,1.45,0.05,-0.08], a: [0.6,0.95,0.74], f: [0.08,0.58,0.72], c: [5.29,3.09], t: -3.01, n: 2, nx: 1.02, nz: -1.51, b: 9},
++  tu128: {L: 30.06, w: [1.4,8.77,2.43,-6.57,7.4,2.4,0.25,-0.2], a: [0.6,0.96,0.72], f: [0.06,0.56,0.7], c: [11.33,6.83], t: -7.57, n: 2, nx: 0.72, nz: -14.62, b: 9},
++  mig144: {L: 19, w: [1.4,7.5,1.6,-4.79,9.59,1.6,0,-0.1], a: [0.57,0.95,0.82], f: [0.12,0.55,0.84], c: [6.4,3.2], t: -5.29, n: 2, nx: 0.74, nz: -9.19, b: 14},
++  su47: {L: 22.6, w: [2.3,7.58,-1.9,-0.1,6.4,1.8,0.02,-0.08], a: [0.62,0.96,0.74], f: [0.06,0.58,0.72], c: [7.9,4.4], t: -5.3, n: 2, nx: 0.92, nz: -9.45, b: 11},
++  f86: {L: 11.4, w: [0.6,5.66,1.83,-1.59,2.92,1.29,-0.4,-0.2], a: [0.55,0.96,0.74], f: [0.06,0.52,0.74], c: [3.82,1.44], t: -2.43, n: 1, nx: 0, nz: -5.38, b: 9},
++  f100: {L: 15.2, w: [0.7,5.91,1.8,-3.25,4.2,1.4,-0.4,-0.45], a: [0.42,0.7,0.74], f: [0.06,0.4,0.74], c: [4.3,1.5], t: -2.8, n: 1, nx: 0, nz: -7.38, b: 9},
++  f101: {L: 20.55, w: [1,6.05,1.38,-2.32,5.4,1.6,-0.2,-0.3], a: [0.6,0.96,0.74], f: [0.06,0.56,0.72], c: [6.68,2.88], t: -4.12, n: 2, nx: 0.52, nz: -6.02, b: 9},
++  f102: {L: 20.84, w: [0.95,5.81,2.22,-6.18,11,1.1,-0.25,-0.32], a: [0.52,0.94,0.84], f: [0.12,0.5,0.86], c: [6.92,4.52], t: -2.78, n: 1, nx: 0, nz: -10.08, b: 12},
++  f104: {L: 16.66, w: [0.55,3.18,0.73,-0.52,2.85,1.15,-0.2,-0.55], a: [0.45,0.9,0.74], f: [0.06,0.43,0.72], c: [4.83,2.43], t: -4.07, n: 1, nx: 0, nz: -8.07, b: 9},
++  f105: {L: 19.63, w: [0.95,5.33,0.62,-3.69,4.6,1.5,-0.35,-0.45], a: [0.6,0.9,0.76], f: [0.06,0.58,0.74], c: [6.11,3.22], t: -3.99, n: 1, nx: 0, nz: -9.49, b: 9},
++  f106: {L: 21.55, w: [0.95,5.81,2.18,-6.22,11.2,1.1,-0.25,-0.32], a: [0.52,0.94,0.84], f: [0.12,0.5,0.86], c: [6.88,4.48], t: -3.42, n: 1, nx: 0, nz: -10.42, b: 12},
++  f111: {L: 22.4, w: [2.72,9.6,-0.41,-2.38,4.2,1.2,0.12,0.37], a: [0.7,0.95,0.7], f: [0.06,0.95,0.7], c: [7.3,4.6], t: -4.4, n: 2, nx: 0.74, nz: -10.85, b: 25},
++  f8: {L: 16.53, w: [0.3,5.44,1.68,-3.01,4.59,1.6,0.76,0.42], a: [0.36,0.68,0.76], f: [0.06,0.34,0.74], c: [6.27,3.87], t: -2.82, n: 1, nx: 0, nz: -7.99, b: 9},
++  a4: {L: 12.22, w: [0.62,4.19,1.56,-0.82,4.35,0.99,-0.42,-0.5], a: [0.55,0.92,0.78], f: [0.06,0.52,0.76], c: [3.74,1.66], t: -2.05, n: 1, nx: 0, nz: -5.71, b: 9},
++  a6: {L: 16.69, w: [1,8.07,2.55,-0.75,4.3,1.6,-0.1,-0.05], a: [0.84,0.97,0.74], f: [0.06,0.8,0.74], c: [6.25,3.25], t: -3.95, n: 2, nx: 0.92, nz: -1.35, b: 9},
++  a7: {L: 14.06, w: [0.3,5.9,2.13,-1.77,4.1,1.5,0.78,0.45], a: [0.55,0.85,0.76], f: [0.06,0.5,0.74], c: [4.73,2.43], t: -1.97, n: 1, nx: 0, nz: -6.77, b: 9},
++  yf12: {L: 30.97, w: [1.5,8.48,1.29,-10.91,14.6,1.3,-0.05,-0.15], a: [0.52,0.92,0.84], f: [0.08,0.3,0.85], c: [10.49,6.89], t: -8.71, n: 2, nx: 3.25, nz: -15.12, b: 12},
++  yf23: {L: 20.6, w: [1.8,6.65,1.9,-2.2,9.6,1.3,0.05,-0.05], a: [0.62,0.96,0.8], f: [0.08,0.58,0.78], c: [7.2,3.5], t: -3.2, n: 2, nx: 1.3, nz: -9.3, b: 8},
++  f20: {L: 14.19, w: [0.8,4.1,0.55,-1.33,3.37,0.94,-0.25,-0.35], a: [0.6,0.95,0.75], f: [0.1,0.55,0.72], c: [4.12,1.64], t: -2.42, n: 1, nx: 0, nz: -6.78, b: 9},
++};
+diff --git a/src/shared/combat.ts b/src/shared/combat.ts
+index e6d142b..ac8843c 100644
+--- a/src/shared/combat.ts
++++ b/src/shared/combat.ts
+@@ -4,6 +4,7 @@ import { Ent } from './entity';
+ import { clamp } from './noise';
+ import { ShellSpec, VehicleDef, isNaval } from './vehicles';
+ import { HullForm, hullForm, segHull } from './hull';
++import { airImpact, trimBox } from './airparts';
+ 
+ const forms = new WeakMap<VehicleDef, HullForm>();
+ const formOf = (def: VehicleDef) => { let f = forms.get(def); if (!f) { f = hullForm(def); forms.set(def, f); } return f; };
+@@ -42,8 +43,9 @@ export function segHitEnt(e: Ent, ax: number, ay: number, az: number, bx: number
+       best = { t: h.t, part: lz > L * 0.16 ? 'bow' : lz < -L * 0.16 ? 'stern' : 'mid', nx: h.deck ? 0 : h.side, ny: h.deck ? 1 : 0, nz: 0, lx, ly, lz, dx: dl.x, dy: dl.y, dz: dl.z };
+     }
+   }
+-  for (const hb of e.def.hitboxes) {
+-    if (naval && HULL_PARTS.has(hb.part)) continue;
++  for (const box of e.def.hitboxes) {
++    const hb = e.parts?.lost ? trimBox(e.parts.lost, box) : box;
++    if (!hb || naval && HULL_PARTS.has(hb.part)) continue;
+     let oa = a, ob = b;
+     let ca = 1, sa = 0;
+     if (hb.part === 'turret' && tp && e.s.ty) {
+@@ -90,6 +92,7 @@ export function resolveImpact(e: Ent, hit: HitInfo, pen: number, dmg: number, ty
+   const angle = Math.acos(clamp(cosA, 0, 1));
+   if (c === 'jet') {
+     let d = dmg * mul;
++    if (e.parts) return airImpact(e, hit, d, type, rnd, out);
+     out.result = 'hit';
+     if (hit.part === 'wing' && rnd() < 0.25 + d / 200) { e.mods.wing = Math.max(0, (e.mods.wing ?? 1) - 0.5); out.modules.push('wing'); }
+     if (hit.part === 'tail' && rnd() < 0.3 + d / 200) { e.mods.control = Math.max(0, (e.mods.control ?? 1) - 0.5); out.modules.push('controls'); }
+diff --git a/src/shared/entity.ts b/src/shared/entity.ts
+index f56e118..6ee6dbc 100644
+--- a/src/shared/entity.ts
++++ b/src/shared/entity.ts
+@@ -7,6 +7,7 @@ import { Item, customWeapons, itemsCode } from './armory';
+ import { LandRepair } from './landRepair';
+ import type { Sense } from './airRadar';
+ import type { AamState } from './aam';
++import { type AirParts, freshParts, jetMods, partFrac } from './airparts';
+ 
+ export type EntKind = 'veh' | 'drone' | 'site';
+ 
+@@ -82,6 +83,10 @@ export class Ent {
+   sense: Sense | null = null;
+   /** Post-stall flight model for a bot-flown aircraft (src/shared/flight/v165.ts), made on its first air step. */
+   flight: any = null;
++  /** aircraft: structural strength of each part and which are gone (airparts.ts); null for the drone */
++  parts: AirParts | null = null;
++  /** aircraft: its own ammunition went off */
++  cooked = false;
+   netFlags = 0;
+   destroyedAt = 0;
+   constructor(id: number, def: VehicleDef, kind: EntKind, team: number, owner: number, x: number, y: number, z: number, heading: number, loadout = 0, ad: string[] = []) {
+@@ -117,6 +122,7 @@ export class Ent {
+   resetModules() {
+     const c = this.def.cls;
+     this.mods = c === 'jet' ? { engine: 1, control: 1, wing: 1 } : isNaval(c) ? { engine: 1, turret: 1, radar: 1 } : { engine: 1, tracks: 1, turret: 1, gun: 1, ammo: 1, launcher: 1 };
++    if (c === 'jet') this.parts = freshParts(this.def, this.maxHp);
+     this.crew = this.maxCrew = this.def.crew ?? 1;
+     if (isNaval(c)) {
+       this.comp = [this.maxHp * 0.3, this.maxHp * 0.4, this.maxHp * 0.3];
+@@ -151,6 +157,7 @@ export class Ent {
+     this.laser = ls ? { heat: 0, power: 1, overheated: false, firing: false, target: -1, tx: 0, ty: 0, tz: 0, onTarget: 0 } : null;
+   }
+   physMods(): Mods {
++    if (this.parts) return jetMods(this.def, partFrac(this.parts));
+     const m = this.mods;
+     const avgFlood = this.flood.length ? (this.flood[0] + this.flood[1] + this.flood[2]) / 3 : 0;
+     return {
+diff --git a/src/shared/flight/body.ts b/src/shared/flight/body.ts
+index fbd2721..1b3fdda 100644
+--- a/src/shared/flight/body.ts
++++ b/src/shared/flight/body.ts
+@@ -30,6 +30,10 @@ export interface Env {
+   /** 0..1: at a hand-over from another flight model, blend in the lift still missing to hold the flight path while
+    * the FCS raises the nose to its trim AoA (the old model had no AoA, so the nose starts on the path) */
+   holdPath?: number;
++  /** 部位损伤的系数（见 physics.ts 的 AirMods），完好时没有 */
++  air?: { yaw2: number; pitch: number; roll: number; yaw: number; lift: number; roll2: number; drag: number; tvc: number; gLim: number };
++  /** 关掉限制器（pst）以后最多拉到限制过载的几倍 */
++  over?: number;
+ }
+ 
+ export interface Telemetry {
+@@ -82,6 +86,8 @@ const C = {
+   kq: 9, kalpha: 3.8, kp: 10, kr: 7, kbeta: 2.5, lag: 0.05,
+   groundTorque: 1.4,
+ };
++/** 整侧机翼没了，1 g 平飞时的滚转力矩（和 C 里的常数同一单位）。估的：慢了压不住，快了能勉强飞平。 */
++const ROLL_LOSS = 60;
+ 
+ export class FlightBody {
+   p!: Profile;
+@@ -130,7 +136,7 @@ export class FlightBody {
+ 
+   private sub(inp: FlightInput, dt: number, env: Env) {
+     const p = this.p, g = this.game, o = this.out;
+-    const engine = env.engine ?? 1, control = env.control ?? 1;
++    const engine = env.engine ?? 1, control = env.control ?? 1, A = env.air;
+     const { a: sound, sigma } = atmosphere(this.pos.y);
+     // engine: same throttle follow and afterburner rule as the V165 model
+     this.thr = approach(this.thr, clamp(inp.throttle, 0, 1), dt * 0.8);
+@@ -146,7 +152,7 @@ export class FlightBody {
+     const M = V / sound;
+     const qn = (sigma * V * V) / p.Vs2;                        // dynamic pressure relative to stall speed at SL
+     const vn = (Math.sqrt(sigma) * V) / p.Vs;                  // for damping (∝ ρV)
+-    const Q = (G0 * qn / p.clMax) * p.massK * aeroOn;          // lift acceleration per unit CL
++    const Q = (G0 * qn / p.clMax) * p.massK * aeroOn * (A?.lift ?? 1); // lift acceleration per unit CL
+     const co = coeffs(p, alpha);
+     const T = g.thrust(this.thr, this.ab, sigma, M) * p.massK * engine;
+     const Tpos = Math.max(0, T);
+@@ -162,9 +168,9 @@ export class FlightBody {
+     const gL = G0 * worldL.y;                                   // lift-direction accel needed to hold the path
+     const aLiftNow = Q * co.cl + T * dot(t, L);
+     const pathRate = V > 3 ? (aLiftNow - gL) / V : 0;
+-    const pst = !!inp.pst && !env.onGround && p.aPST > p.aNorm + 2 * DEG;
++    const pst = !!inp.pst && !env.onGround && p.aPST > p.aNorm + 2 * DEG && !(A?.tvc === 0); // 喷口掉了就做不了超机动
+     const stick = clamp(inp.pitch, -1, 1), ail = clamp(inp.roll, -1, 1), rud = clamp(inp.yaw, -1, 1);
+-    const tvOnP = p.tvc.type === '2d' || p.tvc.type === 'canted';
++    const tvOnP = (p.tvc.type === '2d' || p.tvc.type === 'canted') && A?.tvc !== 0;
+     let qCmd: number, aLim = pst ? p.aPST : p.aNorm, kulbitOn = false;
+     if (env.onGround) {
+       qCmd = stick * g.pitchRate * 0.55;
+@@ -178,7 +184,7 @@ export class FlightBody {
+         this.pathI = clamp(this.pathI + (pathRate - wCmd) * dt, -0.25, 0.25);
+         wCmd -= 3 * this.pathI;
+       } else this.pathI *= Math.exp(-dt * 4);
+-      const nMax = p.gmax, nMin = -3;
++      const nMax = pst ? p.gmax * (env.over ?? 1) : Math.min(p.gmax, A?.gLim ?? 99), nMin = -3;
+       let aReq = V * wCmd + gL;
+       aReq = clamp(aReq, nMin * G0, nMax * G0);
+       const clReq = Q > 0.3 ? (aReq - T * L.z) / Q /* undeflected thrust only: nozzle motion must not feed the AoA command */ : (stick > 0 ? 9 : stick < 0 ? -9 : 0);
+@@ -221,14 +227,14 @@ export class FlightBody {
+     if (!env.onGround) rCmd += -beta * C.kbeta * (pst ? 0.35 : 1 - 0.65 * yawHi) * aeroOn;
+     // --- control power ---------------------------------------------------------
+     const eff = co.eff * control * aeroOn;
+-    const aP = (C.ctrlP * (g.pitchRate / 0.6) * qn * eff) / p.Ip;
+-    const aR = (C.dampR * (g.rollRate / 1.6) * qn * eff) / p.Ir;
++    const aP = (C.ctrlP * (g.pitchRate / 0.6) * qn * eff) / p.Ip * (A?.pitch ?? 1);
++    const aR = (C.dampR * (g.rollRate / 1.6) * qn * eff) / p.Ir * (A?.roll ?? 1);
+     const effY = (1 - 0.75 * (1 - 0.7 * (p.tune.yawHi ?? 0)) * smoothstep(25 * DEG, 60 * DEG, Math.abs(alpha))) * control * aeroOn;
+-    const aY = (C.ctrlY * (g.yawRate / 0.3) * qn * effY) / p.Iy;
+-    const tv = p.tvc, tvOn = tv.type === '2d' || tv.type === 'canted';
+-    const tP = tvOn ? Tpos * p.armP : 0; // TVC pitch accel per unit sin(δ)
+-    const tY = tv.type === 'canted' ? Tpos * p.armY : 0;
+-    const tR = tvOn ? Tpos * p.armR : 0;
++    const aY = (C.ctrlY * (g.yawRate / 0.3) * qn * effY) / p.Iy * (A?.yaw ?? 1);
++    const tv = p.tvc, tvOn = tvOnP, tvK = A?.tvc ?? 1;
++    const tP = tvOn ? Tpos * p.armP * tvK : 0; // TVC pitch accel per unit sin(δ)
++    const tY = tvOn && tv.type === 'canted' ? Tpos * p.armY * tvK : 0;
++    const tR = tvOn ? Tpos * p.armR * tvK : 0;
+     // --- natural moments -------------------------------------------------------
+     // relaxed stability: pitch-up that grows to 45° (the FCS holds it back below the limiter); past the pitch-down
+     // break aPD the tail / body give a strong nose-down moment, which is what ends a cobra
+@@ -241,7 +247,7 @@ export class FlightBody {
+     }
+     // directional stability fades with AoA (fin in the wake) and reverses past cnFade -> wing rock / falling leaf
+     const fade = p.tune.cnFade * DEG;
+-    const cnb = C.cnb * (1 - 1.6 * smoothstep(fade * 0.7, fade * 1.25, Math.abs(alpha)));
++    const cnb = C.cnb * (A?.yaw ?? 1) * (1 - 1.6 * smoothstep(fade * 0.7, fade * 1.25, Math.abs(alpha)));
+     let natY = (-cnb * qn * Math.sin(beta) * aeroOn) / p.Iy - (C.dampY * vn * this.w.z * (1 - 0.7 * hiA)) / p.Iy;
+     let natR = (C.dihedral * qn * Math.sin(beta) * aeroOn * Math.cos(alpha)) / p.Ir - (C.dampR * vn * this.w.x) / p.Ir;
+     // departure: autorotation once yaw builds post-stall on aircraft without vectoring
+@@ -252,9 +258,16 @@ export class FlightBody {
+     // so the airframe's own tendencies (nose-down break, wing rock) still show
+     // (full cancellation well inside the stall, so very stable heavy jets still reach their g limit)
+     const ff = (1 - hiA) * (1 - 0.2 * smoothstep(p.aStall * 0.5, p.aStall, Math.abs(alpha)));
++    // 掉了一侧机翼、襟翼或副翼：升力一边大一边小，拉得越狠滚得越凶；一侧发动机停了机头会偏。飞控能抵掉九成，
++    // 剩下的要自己压杆；速度慢、舵面力气不够时就压不住
++    let upR = 0, upY = 0;
++    if (A) {
++      const mR = (A.roll2 * ROLL_LOSS * clamp((Q * co.cl) / G0, -4, 9)) / p.Ir, mY = (A.yaw2 * Tpos * 0.15) / p.Iy;
++      natR += mR; natY += mY; upR = mR * 0.1; upY = mY;
++    }
+     const needP = C.kq * (qCmd - this.w.y) - natP * ff;
+-    const needR = C.kp * (pCmd - this.w.x) - natR * ff;
+-    const needY = C.kr * (rCmd - this.w.z) - natY * ff;
++    const needR = C.kp * (pCmd - this.w.x) - (natR - upR) * ff;
++    const needY = C.kr * (rCmd - this.w.z) - (natY - upY) * ff;
+     const ueT = aP > 1e-6 ? clamp(needP / aP, -1, 1) : 0;
+     const uaT = aR > 1e-6 ? clamp(needR / aR, -1, 1) : 0;
+     const urT = aY > 1e-6 ? clamp(needY / aY, -1, 1) : 0;
+@@ -282,7 +295,7 @@ export class FlightBody {
+     // --- linear acceleration (body frame), then world ----------------------------
+     const a = this._a;
+     const lift = Q * co.cl + (env.holdPath ? env.holdPath * Math.max(0, gL - aLiftNow) : 0);
+-    const par = g.parasite(sigma, V, M) * p.massK * (1 + 1.2 * Math.sin(alpha) ** 2) * (env.gear ? 1.6 : 1) * (inp.brake && !env.onGround ? 4 : 1);
++    const par = g.parasite(sigma, V, M) * p.massK * (1 + 1.2 * Math.sin(alpha) ** 2) * (env.gear ? 1.6 : 1) * (inp.brake && !env.onGround ? 4 : 1) * (A?.drag ?? 1);
+     const drag = Q * co.cd + par;
+     const side = -Q * C.sideCY * p.clMax * Math.sin(beta);
+     a.x = L.x * lift - u.x * drag + side + t.x * T;
+diff --git a/src/shared/flight/v165.ts b/src/shared/flight/v165.ts
+index da4fa00..3b23f26 100644
+--- a/src/shared/flight/v165.ts
++++ b/src/shared/flight/v165.ts
+@@ -73,7 +73,7 @@ export class PhysicsFlight {
+     const fi: FlightInput = { pitch: inp.pitch, roll: inp.roll, yaw: inp.yaw, throttle: inp.throttle, ab: inp.ab, brake: inp.brake, pst: this.pst };
+     const x0 = s.x, y0 = s.y, z0 = s.z;
+     this.hold = Math.max(0, this.hold - dt / 0.9);
+-    const o = b.step(fi, dt, { onGround: s.onGround, gear: s.gear, engine: mods.engine, control: mods.control, holdPath: this.hold * this.hold });
++    const o = b.step(fi, dt, { onGround: s.onGround, gear: s.gear, engine: mods.engine, control: mods.control, holdPath: this.hold * this.hold, air: mods.air, over: mods.over });
+     if (s.onGround) {
+       // nose-wheel steering, as in stepAir
+       const yr = clamp(inp.yaw + inp.roll * 0.6 + inp.steer, -1, 1) * 0.45 * clamp(len(b.vel) / 8, 0, 1);
+diff --git a/src/shared/landRepair.ts b/src/shared/landRepair.ts
+index 5f6b996..1b49f3e 100644
+--- a/src/shared/landRepair.ts
++++ b/src/shared/landRepair.ts
+@@ -42,7 +42,9 @@ export type RepairRules = typeof REPAIR_RULES;
+ export const RF = { repair: 4096, medium: 131072, major: 262144 } as const;
+ 
+ /** The damage fields of a jet entity (Ent in entity.ts). */
+-export interface Damageable { hp: number; maxHp: number; mods: Record<string, number>; fire: number }
++export interface Damageable { hp: number; maxHp: number; mods: Record<string, number>; fire: number;
++  /** 各部位的结构强度（airparts.ts），没有的机型不填 */
++  parts?: { hp: number[]; max: number[]; lost: number } | null }
+ 
+ const JET_MODS = ['engine', 'control', 'wing'];
+ 
+@@ -62,6 +64,9 @@ export function gradeDamage(d: Damageable, R: RepairRules = REPAIR_RULES): Repai
+     if (v <= 0) broken++;
+     else if (v < 1) hit++;
+   }
++  // 掉了东西算大修，有部位伤到一半以下至少中修
++  const P = d.parts;
++  if (P) { if (P.lost) broken++; else if (!hit && P.hp.some((h, i) => h < P.max[i] * 0.5)) hit = 1; }
+   if (broken > 0 || hit >= 2 || share < R.majorHp) return 'major';
+   if (hit === 1 || (d.fire || 0) > 0 || share < R.mediumHp) return 'medium';
+   if (share < R.ignoreHp) return 'minor';
+@@ -72,6 +77,7 @@ export function gradeDamage(d: Damageable, R: RepairRules = REPAIR_RULES): Repai
+ export function applyRepair(d: Damageable) {
+   d.hp = d.maxHp;
+   for (const k of Object.keys(d.mods)) d.mods[k] = 1;
++  if (d.parts) { d.parts.hp = d.parts.max.slice(); d.parts.lost = 0; }
+   d.fire = 0;
+ }
+ 
+diff --git a/src/shared/match.ts b/src/shared/match.ts
+index e11a5e9..92d5645 100644
+--- a/src/shared/match.ts
++++ b/src/shared/match.ts
+@@ -14,6 +14,7 @@ import { muzzlePos, barrelMuzzle, Body, DRAG_SCALE, gearHeight, SIM_DT, hullCaps
+ const _sh = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 };
+ import { F, MODE_CLASSES, PlayerInfo, RoomOpts, SpawnAt } from './protocol';
+ import { onOwnAirfield } from './landRepair';
++import { COOK_BLAST, CREDIT_S, airSpread, airTick, claimG, partsWire } from './airparts';
+ import { AD_SYSTEMS, AdSlot, adCode, sanitizeAd } from './naval';
+ import { sanitizeSkin, skinIndex, skinsFor } from './skins';
+ import { LOOK_BASE, lookLoadout, mixedLoadout, sanitizeLoadout } from './armory';
+@@ -386,6 +387,7 @@ export class Match {
+       else { s.nzp = undefined; s.nzy = undefined; }
+     } else { s.vx = fwd.x * s.speed; s.vz = fwd.z * s.speed; s.vy = isAir(e.def.cls) ? fwd.y * s.speed : 0; }
+     s.yaw = Math.atan2(fwd.x, fwd.z);
++    if (e.parts) e.parts.n = claimG(e, this.t, m.g);
+     e.lockTarget = typeof m.lock === 'number' ? m.lock : -1;
+     if (typeof m.sh === 'number') { const w = e.wpn.find((w) => w.slot.kind === 'cannon'); if (w) w.shell = clamp(m.sh | 0, 0, 2); }
+     // Keep state updates from pre-fix clients above water as well. One
+@@ -519,6 +521,7 @@ export class Match {
+     e.rwr = Math.max(0, e.rwr - dt); e.mws = Math.max(0, e.mws - dt); e.laserWarn = Math.max(0, e.laserWarn - dt); e.tws = Math.max(0, e.tws - dt);
+     // aircraft radar, bay doors
+     if (isAir(e.def.cls) && e.kind === 'veh') { stepDoors(this, e, p && !p.bot ? p.ws : e.brain?.ws ?? 1, dt); stepRadar(this, e); }
++    if (e.parts) { airTick(this, e, p && !p.bot ? e.parts.n : s.onGround ? 1 : e.flight?.out.nz ?? 1, dt); if (!e.alive) return; }
+     // weapons
+     this.updateLock(e, p, dt);
+     e.wpn.forEach((w, i) => {
+@@ -889,14 +892,15 @@ export class Match {
+         if (pen * f > top && this.rnd() < 0.3) { e.mods.tracks = 0; }
+       } else if (isNaval(e.def.cls)) dealt *= 0.5;
+       if (dealt < 0.5) continue;
+-      this.damageRaw(e, dealt, shooter, 'blast');
++      this.damageRaw(e, dealt, shooter, 'blast', [x, y, z]);
+       this.event({ k: 'hit', p: [r2(e.s.x), r2(e.s.y + 2), r2(e.s.z)], r: 'hit', s: 0, tgt: e.id, by: shooter, d: Math.round(dealt), blast: 1 });
+     }
+   }
+ 
+-  damageRaw(e: Ent, dmg: number, by: number, cause: string) {
++  damageRaw(e: Ent, dmg: number, by: number, cause: string, at?: readonly number[]) {
+     if (!e.alive) return;
+     e.hp -= dmg;
++    if (e.parts) airSpread(e, dmg, cause, at, this.rnd);
+     if (e.comp.length) { const i = this.rng.int(0, 2); e.comp[i] -= dmg; }
+     this.noteDamage(e, by, dmg);
+     if (e.hp <= 0) this.kill(e, by, cause);
+@@ -1221,7 +1225,7 @@ export class Match {
+         if (this.t >= tg.protectUntil) {
+           const mult = tg.kind === 'drone' ? 2.5 : 1;
+           this.damageRaw(tg, dmg * mult, e.id, 'laser');
+-          if (tg.alive && this.rnd() < dt * 0.15) { tg.mods.control = Math.max(0, (tg.mods.control ?? 1) - 0.5); }
++          if (tg.alive && !tg.parts && this.rnd() < dt * 0.15) { tg.mods.control = Math.max(0, (tg.mods.control ?? 1) - 0.5); }
+         }
+       }
+     }
+@@ -1440,7 +1444,7 @@ export class Match {
+     e.alive = false; e.destroyedAt = this.t; e.hp = 0;
+     e.s.speed = isAir(e.def.cls) ? e.s.speed : 0;
+     let killerEnt = by >= 0 ? this.ents.get(by) : undefined;
+-    if ((!killerEnt || killerEnt.team === e.team) && e.lastDamager >= 0 && this.t - e.lastDamageTime < 25) killerEnt = this.ents.get(e.lastDamager);
++    if ((!killerEnt || killerEnt.team === e.team) && e.lastDamager >= 0 && this.t - e.lastDamageTime < (e.parts?.lost ? CREDIT_S : 25)) killerEnt = this.ents.get(e.lastDamager);
+     const victimP = this.players.get(e.owner);
+     const killerP = killerEnt ? this.players.get(killerEnt.owner) : undefined;
+     if (victimP && victimP.ent === e) {
+@@ -1460,6 +1464,7 @@ export class Match {
+     const vname = victimP?.name ?? (e.kind === 'site' ? (e.team === 0 ? 'Blue' : 'Red') + ' laser site' : e.kind === 'drone' ? 'Drone' : '?');
+     this.event({ k: 'kill', ke: killerEnt?.id ?? -1, ve: e.id, kn: kname, vn: vname, kt: killerEnt?.team ?? -1, vt: e.team, kv: killerEnt?.def.name ?? '', vv: e.def.name, c: cause, kp: killerP?.id ?? 0, vp: victimP?.id ?? 0 });
+     this.event({ k: 'boom', p: v3(e.pos()), s: isNaval(e.def.cls) ? 3 : 2, air: isAir(e.def.cls) && !e.s.onGround ? 1 : 0, dead: e.id });
++    if (e.cooked) this.splash(e.s.x, e.s.y, e.s.z, COOK_BLAST.radius, COOK_BLAST.dmg, 0, killerEnt?.id ?? -1, -1, e.id);
+     this.playersDirty = true;
+   }
+ 
+@@ -1527,7 +1532,7 @@ export class Match {
+       if (e.hp < e.maxHp * 0.5) flags |= F.damaged;
+       if (e.hp < e.maxHp * 0.25) flags |= F.lowHp;
+       const extra = e.laser?.firing ? [r2(e.laser.tx), r2(e.laser.ty), r2(e.laser.tz)] : e.autoTarget ? e.autoTarget.map(r2) : 0;
+-      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0, e.sense && e.sense.door > 0.05 ? 1 : 0]);
++      ents.push([e.id, VID_INDEX[e.def.id], e.team, r2(s.x), r2(s.y), r2(s.z), r4(s.q.x), r4(s.q.y), r4(s.q.z), r4(s.q.w), r2(s.speed), r3(s.ty), r3(s.tp), r1(s.ax), r1(s.ay), r1(s.az), r2(s.thr), r2(s.cp), r2(s.cr), r2(s.cy), flags, Math.round(clamp(e.hp / e.maxHp, 0, 1) * 255), extra, e.owner, e.ad.length ? adCode(e.ad) : 0, e.adFire.length ? e.adFire.slice() : 0, skinIndex(e.def, e.skin), e.storeCode(), isAir(e.def.cls) ? [r1(s.vx), r1(s.vy), r1(s.vz)] : 0, isAir(e.def.cls) && e.def.tvc && s.nzp !== undefined ? [r3(s.nzp), r3(s.nzy ?? 0)] : 0, e.sense && e.sense.door > 0.05 ? 1 : 0, ...(e.parts?.lost ? [e.parts.lost] : [])]);
+     }
+     const ms = this.miss.map((m) => [m.id, r2(m.x), r2(m.y), r2(m.z), r3(m.dx), r3(m.dy), r3(m.dz), r1(m.speed), m.team, m.spec.id, m.target]);
+     const caps = this.caps.map((c) => [c.id, c.owner, r2(c.prog), c.contested ? 1 : 0]);
+@@ -1559,7 +1564,7 @@ export class Match {
+         for (const m of w.mt) { heat = Math.max(heat, m.heat); over += m.over ? 1 : 0; mag += m.mag / per; rl = Math.max(rl, m.reloadUntil ? m.reloadUntil - this.t : 0); pw = Math.min(pw, m.power); firing += m.firing ? 1 : 0; }
+         return [r2(heat), over, r2(mag / w.mt.length), r1(rl), r2(pw), firing];
+       }),
+-      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode, rdr: radarWire(this, e, p.ws),
++      aa: [e.adAuto ? 1 : 0, e.adPri], tw: e.tws > 0 ? 1 : 0, lo: e.loadout, adl: e.ad, cl: e.customCode, rdr: radarWire(this, e, p.ws), pt: e.parts ? partsWire(e.parts) : undefined,
+     };
+   }
+ }
+diff --git a/src/shared/physics.ts b/src/shared/physics.ts
+index c6205a3..33393c8 100644
+--- a/src/shared/physics.ts
++++ b/src/shared/physics.ts
+@@ -41,7 +41,13 @@ export interface Input {
+   ax: number; ay: number; az: number;
+ }
+ 
+-export interface Mods { engine: number; tracks: number; turret: number; control: number; flood: number }
++export interface Mods { engine: number; tracks: number; turret: number; control: number; flood: number;
++  /** 飞机：掉了或伤了部位以后的飞行系数（airparts.ts），完好时没有这一项 */
++  air?: AirMods;
++  /** 飞机：关掉限制器以后最多拉到限制过载的几倍，没有这一项就仍按 gmax 封顶 */
++  over?: number }
++/** 部位损伤对飞行的影响。乘数 1 是完好；yaw2、roll2 正数是往右偏、往右滚。 */
++export interface AirMods { engine: number; yaw2: number; pitch: number; roll: number; yaw: number; lift: number; roll2: number; drag: number; tvc: number; gLim: number }
+ export const FULL_MODS: Mods = { engine: 1, tracks: 1, turret: 1, control: 1, flood: 0 };
+ 
+ export const newInput = (): Input => ({ throttle: 0, steer: 0, pitch: 0, roll: 0, yaw: 0, ab: false, brake: false, ax: 0, ay: 0, az: 0 });
+@@ -245,7 +251,8 @@ export function stepAir(s: PhysState, inp: Input, def: VehicleDef, dt: number, w
+   let eff = clamp((spd - stall * 0.45) / (stall * 1.0), 0.12, 1);
+   // controls stiffen through the transonic region (shock-induced loss of elevator authority, heavier stick)
+   eff *= 1 - 0.28 * clamp((M - 0.9) / 0.5, 0, 1);
+-  if (def.tvc) eff = Math.max(eff, 0.55 * s.thr);
++  const A = mods.air;
++  if (def.tvc && A?.tvc !== 0) eff = Math.max(eff, 0.55 * s.thr);
+   eff *= mods.control;
+   s.ab = inp.ab && mods.engine > 0.3;
+   s.brk = inp.brake;
+@@ -253,12 +260,13 @@ export function stepAir(s: PhysState, inp: Input, def: VehicleDef, dt: number, w
+   let pr = inp.pitch * (def.pitchRate ?? 0.5) * eff;
+   let rr = inp.roll * (def.rollRate ?? 3) * eff * (0.6 + 0.4 * mods.control);
+   let yr = inp.yaw * (def.yawRate ?? 0.3) * eff;
++  if (A) { pr *= A.pitch; rr = rr * A.roll + A.roll2 * (def.rollRate ?? 3) * 0.7 * clamp(3 * stall / Math.max(spd, 1), 0.3, 1.4); yr = yr * A.yaw + A.yaw2 * 0.12 * s.thr; }
+   // load-factor limits: above corner speed the structure (gmax), so the same stick input gives a wider turn; below it
+   // the wing, whose lift can only reach (v / stall speed)² g, so a slow aircraft cannot haul hard g it could never
+   // generate (and dump its energy doing so)
+-  const gmax = def.gmax ?? 9;
++  const gmax = Math.min(def.gmax ?? 9, A?.gLim ?? 99);
+   if (!s.onGround && spd > 1) {
+-    const nAvail = Math.min(gmax, Math.max(0.15, (spd / stall) ** 2 - 1));
++    const nAvail = Math.min(gmax, Math.max(0.15, (spd / stall) ** 2 * (A?.lift ?? 1) - 1));
+     const prMax = (nAvail * 9.81) / spd; pr = clamp(pr, -prMax * 0.6, prMax);
+   }
+   s.cp = approach(s.cp, inp.pitch, dt * 6); s.cr = approach(s.cr, inp.roll, dt * 6); s.cy = approach(s.cy, inp.yaw, dt * 6);
+@@ -276,7 +284,7 @@ export function stepAir(s: PhysState, inp: Input, def: VehicleDef, dt: number, w
+   // density and v², plus wave drag through Mach 1. The afterburner replaces dry thrust with the much larger wet figure.
+   const prop = propulsion(def);
+   const thrust = thrustAcc(def, s.thr, s.ab, sigma, M) * mods.engine;
+-  let acc = thrust - prop.K * sigma * dragMul(def, M) * spd * spd * (s.gear ? 1.6 : 1) * (inp.brake ? AIR_BRAKE : 1) - 9.81 * f.y;
++  let acc = thrust - prop.K * sigma * dragMul(def, M) * spd * spd * (s.gear ? 1.6 : 1) * (inp.brake ? AIR_BRAKE : 1) * (A?.drag ?? 1) - 9.81 * f.y;
+   if (!s.onGround) {
+     // induced drag at the load factor flown, plus a little for yawing
+     const n = 1 + (Math.abs(pr) * spd) / 9.81;
+@@ -286,7 +294,7 @@ export function stepAir(s: PhysState, inp: Input, def: VehicleDef, dt: number, w
+   s.speed = Math.max(0, spd + acc * dt);
+   s.mach = s.speed / sound;
+   // lift & stall
+-  const lift = clamp((s.speed - stall * 0.7) / (stall * 0.55), 0, 1);
++  const lift = clamp((s.speed * Math.sqrt(A?.lift ?? 1) - stall * 0.7) / (stall * 0.55), 0, 1);
+   const sinkTarget = 9.81 * (1 - lift) * 2.5;
+   s.sink = approach(s.sink, sinkTarget, 9.81 * dt);
+   if (lift < 0.7 && !s.onGround) {

@@ -1,0 +1,39 @@
+{
+  "browser": "138.0.7204.0",
+  "gallery": [
+    "Do 335",
+    "BV 222",
+    "Ar 232",
+    "H VII",
+    "He 219",
+    "Me 323",
+    "Si 204",
+    "Ju 352"
+  ],
+  "desktop3D": 64,
+  "records": 8,
+  "mobile3D": 8,
+  "minLodMaskIoU": 0.9444,
+  "mostSimilarTop": [
+    0.8633839318770825,
+    "Si 204",
+    "Ju 352"
+  ],
+  "requests": [
+    "atelier.mjs",
+    "index.mjs",
+    "node_modules/three/build/three.core.js",
+    "node_modules/three/build/three.module.js",
+    "outlines.mjs",
+    "preview.html",
+    "viewer.mjs"
+  ],
+  "errors": [],
+  "interactions": [
+    "next",
+    "previous",
+    "rotate",
+    "wheel",
+    "reset"
+  ]
+}

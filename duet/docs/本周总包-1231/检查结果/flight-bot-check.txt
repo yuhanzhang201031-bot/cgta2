@@ -1,0 +1,22 @@
+  pacific  classic 2582 jet-s, crashes 0, shot down 9, post-stall 0 times (0 s, peak AoA 0°), 0.56 ms/tick
+PASS pacific classic: no NaN
+  pacific  physics 2635 jet-s, crashes 0, shot down 4, post-stall 0 times (0 s, peak AoA 36°), 0.58 ms/tick
+PASS pacific physics: no NaN
+  desert   classic 2579 jet-s, crashes 1, shot down 9, post-stall 0 times (0 s, peak AoA 0°), 0.34 ms/tick
+PASS desert classic: no NaN
+  desert   physics 2563 jet-s, crashes 0, shot down 11, post-stall 0 times (0 s, peak AoA 36°), 0.38 ms/tick
+PASS desert physics: no NaN
+  alpine   classic 2602 jet-s, crashes 0, shot down 8, post-stall 0 times (0 s, peak AoA 0°), 0.38 ms/tick
+PASS alpine classic: no NaN
+  alpine   physics 2644 jet-s, crashes 0, shot down 3, post-stall 0 times (0 s, peak AoA 36°), 0.48 ms/tick
+PASS alpine physics: no NaN
+  metro    classic 2565 jet-s, crashes 0, shot down 11, post-stall 0 times (0 s, peak AoA 0°), 0.33 ms/tick
+PASS metro classic: no NaN
+  metro    physics 2587 jet-s, crashes 0, shot down 8, post-stall 0 times (0 s, peak AoA 36°), 0.36 ms/tick
+PASS metro physics: no NaN
+PASS crashes per jet-hour no worse than the classic model (+25%, +2) - physics 0.0, classic 0.3
+PASS server tick no more than 1.5 ms slower - physics 0.45 ms, classic 0.40 ms
+FAIL bots use post-stall in air battles - 0 times
+PASS close duel: bots go post-stall and come back out - 36 times, peak AoA 180°, nose on target 7.5 s, lost 0 jets, moves cobra bell herbst
+1 FAIL
+exit 1

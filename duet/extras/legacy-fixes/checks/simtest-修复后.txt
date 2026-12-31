@@ -1,0 +1,28 @@
+
+Pacific Island [combined] sim 180s in 8578ms (avg 1.19ms, worst 139.1ms) NaN=0 tickets=945,934 state=playing
+ events {"spawn":38,"msg":1,"shot":273,"msl":219,"flare":110,"imp":252,"laserkill":37,"boom":240,"ciwskill":17,"hit":117,"sammiss":7,"kill":21,"gone":20,"rep":1}
+ kills by cause {"Aster 30":6,"PL-10":1,"laser":6,"AIM-7M":1,"blast":1,"KD-88":1,"ESSM-style SAM":3,"HHQ-9B":1,"S-300F Fort":1}
+ hit results {"hit":49,"nopen":41,"pen":13,"ricochet":14}
+ alive {"laser/site":2,"destroyer":2,"tank":8,"laser":1,"atgm":1,"battleship":2,"cruiser":1} caps A:-1 B:-1 C:-1 D:-1
+ top [AI] Viper(type45) k5 d0 | [AI] Lynx(type055) k2 d1 | [AI] Hammer(laser_aa) k2 d0 | [AI] Cobra(type90) k2 d2 | [AI] Orca(kgv) k1 d1
+
+Desert Frontier [combined] sim 180s in 6303ms (avg 0.88ms, worst 152.6ms) NaN=0 tickets=943,916 state=playing
+ events {"spawn":37,"msg":1,"shot":270,"msl":153,"nolock":2,"imp":210,"hit":99,"flare":78,"laserkill":30,"boom":170,"sammiss":18,"ciwskill":7,"kill":17,"gone":17,"rep":1,"overheat":1,"cap":2}
+ kills by cause {"Aster 30":1,"destroyed":4,"SM-2":2,"laser":1,"ESSM-style SAM":6,"fire":1,"AIM-9X":1,"PL-15":1}
+ hit results {"nopen":24,"hit":41,"ricochet":22,"pen":12}
+ alive {"laser/site":2,"tank":8,"battleship":3,"atgm":1,"laser":1,"jet/drone":3,"jet":2} caps A:-1 B:1 C:0 D:-1
+ top [AI] Viper(bismarck) k5 d1 | [AI] Bishop(sodak) k2 d0 | [AI] Talon(chally2) k2 d2 | [AI] Mako(leo2a7) k2 d1 | [AI] Orca(j10c) k1 d2
+
+Alpine Coast [combined] sim 180s in 3736ms (avg 0.52ms, worst 68.0ms) NaN=0 tickets=970,914 state=playing
+ events {"spawn":28,"msg":1,"shot":431,"nolock":2,"msl":26,"flare":13,"imp":402,"hit":23,"boom":35,"kill":9,"sammiss":3,"ciwskill":4,"gone":9,"laserkill":4,"cap":1,"overheat":1}
+ kills by cause {"destroyed":1,"ESSM-style SAM":6,"laser":2}
+ hit results {"hit":10,"pen":6,"nopen":6,"ricochet":1}
+ alive {"laser/site":2,"tank":8,"battleship":2,"atgm":2,"laser":1,"frigate":1,"jet":1,"jet/drone":2} caps A:-1 B:0 C:-1 D:-1 E:-1
+ top [AI] Kodiak(type10) k2 d1 | [AI] Saber(yamato) k1 d0 | [AI] Orca(fremm) k0 d0 | [AI] Viper(leclerc) k0 d0 | [AI] Hammer(ariete) k0 d0
+
+Coastal Metropolis [combined] sim 180s in 7339ms (avg 1.02ms, worst 127.5ms) NaN=0 tickets=960,868 state=playing
+ events {"spawn":34,"msg":1,"shot":469,"msl":105,"flare":30,"laserkill":17,"boom":120,"imp":342,"hit":136,"kill":15,"ciwskill":12,"gone":15,"rep":3,"cap":2,"sammiss":2,"smoke":1,"nolock":2}
+ kills by cause {"ESSM-style SAM":7,"fire":1,"laser":1,"ammo detonation":1,"destroyed":3,"Spike-LR2 (top attack)":2}
+ hit results {"hit":32,"nopen":39,"pen":25,"ricochet":40}
+ alive {"laser/site":2,"tank":9,"atgm":1,"battleship":3,"destroyer":1,"jet/drone":2,"jet":1} caps A:1 B:-1 C:0 D:-1 E:-1
+ top [AI] Hammer(montana) k3 d1 | [AI] Bishop(su34) k2 d1 | [AI] Raven(wheeled_atgm) k2 d0 | [AI] Viper(k2) k1 d0 | [AI] Kodiak(richelieu) k1 d0

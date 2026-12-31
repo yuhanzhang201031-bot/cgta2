@@ -1,0 +1,31 @@
+/* Engine stop panel (engineHud.ts): low centre, under the gun sight and above the flight readouts. */
+#hud .h-engine {
+  left: 50%; bottom: 74px; transform: translateX(-50%);
+  display: none; flex-direction: column; align-items: stretch; gap: 4px;
+  width: max-content; max-width: min(330px, 78vw); box-sizing: border-box; padding: 7px 12px;
+  background: rgba(12, 14, 18, 0.72); border: 1px solid rgba(255, 178, 86, 0.6); border-radius: 10px;
+  color: #ffe2b8; font-size: 13px; line-height: 1.3; text-align: center;
+}
+#hud .h-engine.on { display: flex; }
+#hud .h-engine.bad { border-color: #ff5a48; }
+#hud .h-engine.part { padding: 3px 10px; opacity: 0.9; }
+#hud .h-engine b { font-size: 16px; color: #fff; }
+#hud .h-engine.part b { font-size: 13px; }
+#hud .h-engine .eg-bar { height: 7px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.16); }
+#hud .h-engine .eg-bar i { display: block; height: 100%; background: #ffb256; }
+#hud .h-engine.bad .eg-bar i { background: #ff5a48; }
+#hud .h-engine .eg-go {
+  pointer-events: auto; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  margin-top: 2px; padding: 5px 14px; border-radius: 8px; font-weight: 700; font-size: 14px;
+  color: #10240f; background: #9fe08a;
+}
+#hud .h-engine .eg-go.no { color: #cfd8e2; background: rgba(255, 255, 255, 0.16); }
+/* phones: it has to fit between the two thumb pads */
+body.touch #hud .h-engine { bottom: 8px; max-width: 176px; padding: 5px 9px; font-size: 11px; gap: 3px; }
+body.touch #hud .h-engine b { font-size: 13px; }
+body.touch #hud .h-engine .eg-go { min-height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+/* portrait: the pads fill the bottom, so it sits above the speed keys */
+@media (max-width: 540px) {
+  /* phones: it has to fit between the two thumb pads */
+body.touch #hud .h-engine { bottom: calc(min(65.2vw, 292px) + 66px); }
+}

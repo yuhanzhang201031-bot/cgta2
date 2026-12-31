@@ -1,0 +1,49 @@
+--- a/src/client/render/galleryCabin.ts
++++ b/src/client/render/galleryCabin.ts
+@@ -1,2 +1,3 @@
++import {createE5Panel} from '../ext/e5-cockpit/index';
+ import {ownershipPlate,sovietCabins} from './ownershipPlate';
+ /** Display-only scenery for the local seat. Coordinates in artwork pixels with
+@@ -190,6 +191,9 @@
+  const fold=solid?chooseFold(spec.inst,spec.plates):undefined;
+  const outline=solid?outlineOf(spec.shape,spec.plates):undefined;
+- const p3=solid?panel3d(spec.inst,live,make,fold!,{gloss:classic?0:.1,outline}):undefined;
+- if(p3)group.add(p3.group);
++ // Explicit art review only. All other seats retain the original rendering path.
++ const preview=seat.userData.e5CockpitPreview===true ? createE5Panel(id,make,detail) : undefined;
++ const p3=solid&&!preview?panel3d(spec.inst,live,make,fold!,{gloss:classic?0:.1,outline}):undefined;
++ if(preview)group.add(preview.group);
++ else if(p3)group.add(p3.group);
+  else{const page=new T.Mesh(new T.PlaneGeometry(W,H),live);page.position.set(0,-H/2,0);page.name='gallery-glass';group.add(page);}
+  const part=new Part(),metal=new T.MeshStandardMaterial({vertexColors:true,roughness:classic?.66:.43,metalness:.3});
+@@ -279,5 +283,5 @@
+   block(432,236,4,848,9,13,0x2c3640);
+  }else{
+-  for(const i of spec.inst)dress(i,block,cap,ringAt,cab,frame);
++  if(!preview)for(const i of spec.inst)dress(i,block,cap,ringAt,cab,frame);
+  }
+  part.build(group,false);
+@@ -301,6 +305,6 @@
+  const shieldTopPx=cab.hood==='tall'?33:cab.hood==='split'?21:18;
+  const hud=hudCombiner(id,seat,{glareTop:group.position.y+shieldTopPx*unit,panelDepth:depth-.03,make});
+- const face=legacy?undefined:facePainter(spec,make);
+- const bg=face?face.background():background(classic,make);
++ const face=legacy||preview?undefined:facePainter(spec,make);
++ const bg=preview?undefined:face?face.background():background(classic,make);
+  // Converted open-source cockpit (fgCockpit.ts, GPL; credits in licenses/OPEN-SOURCE-MODELS.json) takes over the
+  // panel, interior, grips and sight once its data and atlas have loaded; until then (or if loading fails) the
+@@ -314,8 +318,13 @@
+  }).catch(()=>{});
+  return {
+-  draw(c:Pen,f:Values){if(fg){fg.update(f);return;}if(face)face.draw(c,bg,f);else paintLegacy(c,bg,classic,f);controls?.update(f);hud?.update(f,0);},
++  draw(c:Pen,f:Values){
++   if(fg){fg.update(f);return;}
++   if(bg){if(face)face.draw(c,bg,f);else paintLegacy(c,bg,classic,f);}
++   controls?.update(f);hud?.update(f,0);
++  },
+   hud,
+   dispose(){
+    for(const o of hidden)o.visible=true;
++   preview?.dispose();
+    gone=true;fg?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();
+    for(const part of [group,edge])if(part){

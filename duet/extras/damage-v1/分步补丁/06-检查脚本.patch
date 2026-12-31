@@ -1,0 +1,353 @@
+diff --git a/scripts/parts/battle.ts b/scripts/parts/battle.ts
+new file mode 100644
+index 0000000..9295a4b
+--- /dev/null
++++ b/scripts/parts/battle.ts
+@@ -0,0 +1,26 @@
++// 电脑对电脑的空战：耐打程度、哪些部位掉了、怎么死的。装补丁前后都能跑（没有部位数据时只出前半）。
++// 用法：npx tsx scripts/parts/battle.ts [秒数=150] [种子=1000] [地图=...全部]
++import { performance } from 'node:perf_hooks';
++import { Match, TICK_HZ } from '../../src/shared/match';
++import { isAir } from '../../src/shared/vehicles';
++const secs = Number(process.argv[2] ?? 150), seed = Number(process.argv[3] ?? 1000), maps = process.argv[4] ? process.argv[4].split(',') : ['pacific', 'desert', 'alpine', 'metro'];
++let kills = 0, share = 0, shots = 0, hits = 0, cook = 0, crippled = 0, missKill = 0, hitPlanes = 0, bytes = 0, snaps = 0, nan = 0; const lost: Record<string, number> = {}, cause: Record<string, number> = {}, ms: number[] = [];
++let pst = 0, cookMods = 0, alive = 0, aliveSteps = 0;
++for (const map of maps) {
++  (globalThis as any).__matchSeed = seed;
++  const taken = new Map<number, { dmg: number; hits: number }>(), wounded = new Set<number>();
++  const m: any = new Match({ name: 't', map, mode: 'air', objective: 'tdm', isPublic: true, maxPlayers: 12, teamSize: 12, bots: true, difficulty: 'normal', timeLimit: 3600 } as any, (_p: number, msg: any) => { if (msg.t === 'snap') { bytes += JSON.stringify(msg).length; snaps++; } });
++  const ev = m.event.bind(m);
++  m.event = (e: any) => {
++    if (e.k === 'msl') shots++;
++    for (const x of e.m ?? []) if (x === 'cook') cookMods++; else if (typeof x === 'string' && x[0] === 'x') { lost[x.slice(1)] = (lost[x.slice(1)] ?? 0) + 1; wounded.add(e.tgt ?? e.e); }
++    if (e.k === 'hit' && e.d) { const v = m.ents.get(e.tgt); if (v && isAir(v.def.cls)) { const t = taken.get(e.tgt) ?? { dmg: 0, hits: 0 }; t.dmg += e.d / v.maxHp; t.hits++; taken.set(e.tgt, t); if (t.hits === 1) hitPlanes++; if (e.d > 60) hits++; } }
++    if (e.k === 'kill' && isAir(m.ents.get(e.ve)?.def.cls ?? 'tank')) { kills++; cause[e.c] = (cause[e.c] ?? 0) + 1; share += taken.get(e.ve)?.dmg ?? 0; if (m.ents.get(e.ve)?.cooked) cook++; if (wounded.has(e.ve)) crippled++; }
++    ev(e);
++  };
++  m.addPlayer(1, 'Observer');
++  const t0 = performance.now(), N = secs * TICK_HZ;
++  for (let i = 0; i < N; i++) { m.step(1 / TICK_HZ); for (const e of m.ents.values()) { const on = !!e.flight?.pst; if (on && !e._pst) pst++; e._pst = on; } if (i % 40 === 0) for (const e of m.ents.values()) { if (!Number.isFinite(e.s.x + e.s.y + e.s.z + e.hp)) nan++; if (e.alive) alive++; } if (i % 40 === 0) aliveSteps++; }
++  ms.push((performance.now() - t0) / N);
++}
++console.log(JSON.stringify({ seed, kills, shots, bigHits: hits, hitPlanes, dmgPerKill: +(share / Math.max(1, kills)).toFixed(2), cook, cookMods, lostBeforeDeath: crippled, lost, cause, ms: +(ms.reduce((a, b) => a + b) / ms.length).toFixed(2), bytes: Math.round(bytes / snaps), nan, pst }));
+diff --git a/scripts/parts/cut-check.ts b/scripts/parts/cut-check.ts
+new file mode 100644
+index 0000000..ac0d356
+--- /dev/null
++++ b/scripts/parts/cut-check.ts
+@@ -0,0 +1,35 @@
++// 逐架逐部位检查切口：切得出来、左右没切反、大小合理、切下来的加留下来的面积等于原来（没有多也没有少）、修好以后恢复原样。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/cut-check.ts [第几份=0] [共几份=1]
++import * as THREE from 'three';
++import { practiceAircraft } from '../../src/client/flightRoster';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, syncBreak } from '../../src/client/render/airBreak';
++import { PARTS, PI, bit, hasParts, type PartName } from '../../src/shared/airparts';
++const [part = 0, of = 1] = process.argv.slice(2).map(Number);
++const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
++const area = (root: THREE.Object3D, inv: THREE.Matrix4, skip = 'torn') => { let s = 0; root.updateMatrixWorld(true); root.traverseVisible((o) => { const m = o as THREE.Mesh; if (!m.isMesh || m.name === skip || m.userData.own || (m as any).isInstancedMesh || (m.material as any).userData?.haze || (m.material as any).isShaderMaterial) return; const M = inv.clone().multiply(m.matrixWorld), P = m.geometry.attributes.position, I = m.geometry.index, n = I ? I.count : P.count; for (let i = 0; i < n; i += 3) { const k = (j: number) => (I ? I.getX(i + j) : i + j); a.fromBufferAttribute(P as any, k(0)).applyMatrix4(M); b.fromBufferAttribute(P as any, k(1)).applyMatrix4(M).sub(a); c.fromBufferAttribute(P as any, k(2)).applyMatrix4(M).sub(a); s += b.cross(c).length() / 2; } }); return s; };
++const bad: string[] = []; let n = 0, checks = 0, tMax = 0, tSum = 0;
++practiceAircraft.forEach((def, di) => {
++  if (di % of !== part) return;
++  n++;
++  const id = def.id, h = hasParts(def), I = new THREE.Matrix4();
++  for (const near of [true, false]) {
++    const m = createModel(id, undefined, true, false); m.lod.forEach((o) => (o.visible = near)); m.lodFar.forEach((o) => (o.visible = !near));
++    const all = area(m.root, I); if (!near && !m.lodFar.length) continue;
++    for (const p of PARTS) {
++      if (!h[PI[p]] || p === 'cockpit' || p === 'mid') continue;
++      const t = performance.now(); syncBreak(m, id, bit(p)); const ms = performance.now() - t; tMax = Math.max(tMax, ms); tSum += ms; checks++;
++      const q = pieceOf(m, id, p as PartName, 0, near), say = (s: string) => bad.push(`${id} ${p} ${near ? '近' : '远'}：${s}`);
++      if (!q) { say('没有切出来'); syncBreak(m, id, 0); continue; }
++      const cut = area(q.o, I), rest = area(m.root, I), side = /L$/.test(p) ? 1 : /R$/.test(p) ? -1 : 0;
++      if (Math.abs(cut + rest - all) > all * .012 && near) say(`面积对不上 ${(100 * (cut + rest - all) / all).toFixed(1)}%`);
++      if (side && (p !== 'engL' || h[PI.engR]) && q.at.x * side < .05) say(`左右不对 x=${q.at.x.toFixed(2)}`);
++      if (/^wing/.test(p) && cut < all * .035) say(`机翼太小 ${(100 * cut / all).toFixed(1)}%`);
++      if (cut > all * .45) say(`切掉太多 ${(100 * cut / all).toFixed(0)}%`);
++      if ([...q.o.children].some((o) => [...((o as THREE.Mesh).geometry.attributes.position.array as any)].some((v) => !Number.isFinite(v)))) say('坏点');
++      syncBreak(m, id, 0);
++      if (Math.abs(area(m.root, I) - all) > 1e-3 * all) say('修好以后没恢复');
++    }
++  }
++});
++console.log(`${n} 架，${checks} 次切割，平均 ${(tSum / checks).toFixed(1)} ms，最慢 ${tMax.toFixed(0)} ms，问题 ${bad.length} 处`); bad.forEach((x) => console.log('  ' + x));
+diff --git a/scripts/parts/node-stub.mjs b/scripts/parts/node-stub.mjs
+new file mode 100644
+index 0000000..b37ba63
+--- /dev/null
++++ b/scripts/parts/node-stub.mjs
+@@ -0,0 +1,9 @@
++import { registerHooks } from 'node:module';
++registerHooks({ load(url, ctx, next) { if (url.startsWith('file:') && /\.(css|webp|png|jpg|svg|mp4)$/.test(url)) return { format: 'module', source: 'export default "";', shortCircuit: true }; return next(url, ctx); } });
++const ctx2d = () => new Proxy({ canvas: null, measureText: (t) => ({ width: String(t).length * 6 }), getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), createPattern: () => ({}) }, { get: (o, k) => k in o ? o[k] : (() => {}), set: (o, k, v) => { o[k] = v; return true; } });
++const canvas = () => { const c = { width: 1, height: 1, style: {}, getContext: () => c._x ??= ctx2d(), toDataURL: () => '', addEventListener() {} }; return c; };
++const el = () => Object.assign(canvas(), { appendChild() {}, setAttribute() {}, classList: { add() {}, remove() {}, toggle() {} }, dataset: {} });
++globalThis.document ??= { documentElement: { dataset: {}, style: {} }, createElement: el, createElementNS: el, body: el(), addEventListener() {}, querySelector: () => null, getElementById: () => null };
++globalThis.window ??= globalThis;
++globalThis.innerWidth ??= 1280; globalThis.innerHeight ??= 720;
++globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+diff --git a/scripts/parts/pictures.ts b/scripts/parts/pictures.ts
+new file mode 100644
+index 0000000..ed46445
+--- /dev/null
++++ b/scripts/parts/pictures.ts
+@@ -0,0 +1,36 @@
++// 脱落效果图的素材：几架飞机断开的样子，加上对应的状态小图（HTML 存进 json，由外面的排版脚本配字）。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/pictures.ts <输出目录>
++import { writeFileSync } from 'node:fs';
++import * as THREE from 'three';
++import { VEHICLES } from '../../src/shared/vehicles';
++import { PI, bit, freshParts, partsWire, type PartName } from '../../src/shared/airparts';
++import { partsStatus } from '../../src/client/partsView';
++import { setLang } from '../../src/client/i18n';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++import { Canvas, draw } from './raster';
++setLang('zh-CN', false);
++const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), W = 1800, H = 1160, out = process.argv[2];
++const list: { id: string; lost: PartName[]; hurt?: Partial<Record<PartName, number>>; view: THREE.Vector3; scale: number; wreck?: boolean; bank?: number }[] = [
++  { id: 'f16c', lost: ['wingL', 'ailL'], hurt: { tail: .5 }, view: V(.5, .75, .75), scale: 78, bank: .35 },
++  { id: 'su35', lost: ['tail'], hurt: { engL: .3, wingR: .6 }, view: V(-.75, .6, -.8), scale: 62 },
++  { id: 'f15ex', lost: ['engR', 'ailL'], hurt: { bay: .4 }, view: V(-.55, .5, -1), scale: 66 },
++  { id: 'f22', lost: ['bay'], hurt: { flapL: .4, mid: .6 }, view: V(.55, -.9, .45), scale: 68 },
++  { id: 'j20', lost: ['nose', 'flapR', 'ailR'], view: V(-.7, .8, .55), scale: 60 },
++  { id: 'mig31', lost: [], view: V(.6, .8, .7), scale: 52, wreck: true },
++];
++const html: Record<string, string> = {};
++list.forEach((c, n) => {
++  const cv = new Canvas(W, H, [142, 172, 204]); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 3, t = y / H; cv.px[k] = 118 + 74 * t; cv.px[k + 1] = 152 + 56 * t; cv.px[k + 2] = 190 + 34 * t; }
++  const m = createModel(c.id, undefined, true, true), d = VEHICLES[c.id]; m.lodFar.forEach((o) => (o.visible = false)); m.gearParts.forEach((g) => { if (!g.door) g.o.visible = false; });
++  let mask = c.lost.reduce((a, p) => a | bit(p), 0); const q = c.bank ? new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), c.bank) : new THREE.Quaternion(); m.root.quaternion.copy(q);
++  const parts = c.wreck ? (['nose', 'wingL', 'wingR', 'tail'] as PartName[]) : piecesFor(mask); let had = 0; const all: [string, ReturnType<typeof pieceOf>][] = [];
++  for (const p of parts) { all.push([p, pieceOf(m, c.id, p, had, true)]); had |= bit(p); if (p.startsWith('wing')) had |= bit(('ail' + p[4]) as PartName) | bit(('flap' + p[4]) as PartName); }
++  if (c.wreck) mask = had;
++  syncBreak(m, c.id, mask); draw(cv, m.root, c.view, c.scale * .84, W * .55, H * .42, [0, 0, W, H]);
++  const go: Record<string, [THREE.Vector3, THREE.Euler]> = { wingL: [V(3.6, -1.4, -2.2), new THREE.Euler(.25, .3, -.7)], wingR: [V(-3.4, -.8, -2), new THREE.Euler(-.2, -.3, .6)], tail: [V(0, 1.6, -3), new THREE.Euler(.5, 0, .1)], nose: [V(0, -.6, 3.2), new THREE.Euler(.5, .3, 0)], engR: [V(-1, -1.2, -3.2), new THREE.Euler(-.4, .2, .3)], ailL: [V(1.4, .8, -2.2), new THREE.Euler(.8, .2, .4)], ailR: [V(-1.5, .9, -2.3), new THREE.Euler(.8, .1, .5)], flapR: [V(-.6, -.4, -2.9), new THREE.Euler(-.7, 0, .3)], bay: [V(6.5, -2.5, 4.5), new THREE.Euler(.5, .4, .7)] };
++  for (const [p, x] of all) { if (!x) { console.log(c.id, p, '没有'); continue; } const g = new THREE.Group(), [mv, r] = go[p]; x.o.position.copy(x.at).add(mv); x.o.rotation.copy(r); g.add(x.o); g.quaternion.copy(q); draw(cv, g, c.view, c.scale * .84, W * .55, H * .42, [0, 0, W, H]); }
++  writeFileSync(`${out}/p${n}.png`, cv.png());
++  const pp = freshParts(d, d.hp)!; for (const p of [...c.lost, ...(c.lost.includes('wingL') ? ['flapL'] : [])]) pp.hp[PI[p as PartName]] = 0; for (const [p, v] of Object.entries(c.hurt ?? {})) pp.hp[PI[p as PartName]] *= v as number; html['p' + n] = c.wreck ? '' : partsStatus(d, partsWire(pp), .62)!;
++});
++writeFileSync(`${out}/html.json`, JSON.stringify(html));
+diff --git a/scripts/parts/raster.ts b/scripts/parts/raster.ts
+new file mode 100644
+index 0000000..0a5abf1
+--- /dev/null
++++ b/scripts/parts/raster.ts
+@@ -0,0 +1,45 @@
++// 没有显卡也能看模型：把 three.js 场景用纯 CPU 画成 PNG（平行投影、深度缓冲、简单光照、没有贴图）。只给检查脚本用。
++import { deflateSync } from 'node:zlib';
++import * as THREE from 'three';
++export class Canvas {
++  px: Uint8Array; z: Float32Array;
++  constructor(public w: number, public h: number, bg = [196, 210, 224]) { this.px = new Uint8Array(w * h * 3); for (let i = 0; i < w * h; i++) this.px.set(bg, i * 3); this.z = new Float32Array(w * h).fill(-1e9); }
++  png(): Buffer {
++    const raw = Buffer.alloc((this.w * 3 + 1) * this.h);
++    for (let y = 0; y < this.h; y++) Buffer.from(this.px.buffer, y * this.w * 3, this.w * 3).copy(raw, y * (this.w * 3 + 1) + 1);
++    const T = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
++    const crc = (b: Buffer) => { let c = 0xffffffff; for (const v of b) c = T[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
++    const chunk = (t: string, d: Buffer) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(crc(b), 4 + b.length); return o; };
++    const ih = Buffer.alloc(13); ih.writeUInt32BE(this.w); ih.writeUInt32BE(this.h, 4); ih[8] = 8; ih[9] = 2;
++    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', deflateSync(raw, { level: 6 })), chunk('IEND', Buffer.alloc(0))]);
++  }
++}
++/** view: 从哪个方向看（指向镜头）；scale: 每米几个像素；画在 (cx, cy) 为中心、裁在格子里 */
++export function draw(cv: Canvas, root: THREE.Object3D, view: THREE.Vector3, scale: number, cx: number, cy: number, clip: [number, number, number, number], look = new THREE.Vector3(), tint?: THREE.Color) {
++  root.updateMatrixWorld(true);
++  const F = view.clone().normalize(), R = new THREE.Vector3(0, 1, 0).cross(F).normalize(), U = F.clone().cross(R), sun = new THREE.Vector3(.4, 1, .35).normalize();
++  const p = new THREE.Vector3(), nm = new THREE.Matrix3(), n = new THREE.Vector3(), col = new THREE.Color();
++  root.traverseVisible((o) => {
++    const m = o as THREE.Mesh; if (!m.isMesh || (m as any).isInstancedMesh) return;
++    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as any;
++    if (mat.userData?.haze || mat.userData?.flame || mat.isShaderMaterial || (mat.transparent && mat.opacity < .3)) return;
++    const g = m.geometry, P = g.attributes.position, C = mat.vertexColors ? g.attributes.color : null, I = g.index, N = I ? I.count : P.count;
++    col.copy(mat.color ?? new THREE.Color(.6, .6, .6)); if (tint) col.lerp(tint, .5);
++    const X = new Float32Array(P.count), Y = new Float32Array(P.count), Z = new Float32Array(P.count), wx = new Float32Array(P.count * 3); nm.getNormalMatrix(m.matrixWorld);
++    for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P as any, i).applyMatrix4(m.matrixWorld); wx.set([p.x, p.y, p.z], i * 3); p.sub(look); X[i] = cx + p.dot(R) * scale; Y[i] = cy - p.dot(U) * scale; Z[i] = p.dot(F); }
++    for (let i = 0; i < N; i += 3) {
++      const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2;
++      const A = (X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a]); if (Math.abs(A) < 1e-6) continue;
++      n.set(wx[b * 3] - wx[a * 3], wx[b * 3 + 1] - wx[a * 3 + 1], wx[b * 3 + 2] - wx[a * 3 + 2]).cross(p.set(wx[c * 3] - wx[a * 3], wx[c * 3 + 1] - wx[a * 3 + 1], wx[c * 3 + 2] - wx[a * 3 + 2])).normalize(); if (n.dot(F) < 0) n.negate();
++      const l = .42 + .62 * Math.max(0, n.dot(sun)) + .15 * Math.max(0, n.dot(F));
++      let r = col.r, gg = col.g, bb = col.b; if (C) { r *= (C.getX(a) + C.getX(b) + C.getX(c)) / 3; gg *= (C.getY(a) + C.getY(b) + C.getY(c)) / 3; bb *= (C.getZ(a) + C.getZ(b) + C.getZ(c)) / 3; }
++      const enc = (v: number) => Math.min(255, Math.max(0, 255 * Math.pow(Math.min(1, v * l * .62), 1 / 2.2)));
++      const rr = enc(r), rg = enc(gg), rb = enc(bb);
++      const x0 = Math.max(clip[0], Math.floor(Math.min(X[a], X[b], X[c]))), x1 = Math.min(clip[2] - 1, Math.ceil(Math.max(X[a], X[b], X[c]))), y0 = Math.max(clip[1], Math.floor(Math.min(Y[a], Y[b], Y[c]))), y1 = Math.min(clip[3] - 1, Math.ceil(Math.max(Y[a], Y[b], Y[c])));
++      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
++        const w1 = ((x + .5 - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (y + .5 - Y[a])) / A, w2 = ((X[b] - X[a]) * (y + .5 - Y[a]) - (x + .5 - X[a]) * (Y[b] - Y[a])) / A; if (w1 < 0 || w2 < 0 || w1 + w2 > 1) continue;
++        const z = Z[a] + w1 * (Z[b] - Z[a]) + w2 * (Z[c] - Z[a]), k = y * cv.w + x; if (z <= cv.z[k]) continue; cv.z[k] = z; cv.px[k * 3] = rr; cv.px[k * 3 + 1] = rg; cv.px[k * 3 + 2] = rb;
++      }
++    }
++  });
++}
+diff --git a/scripts/parts/rules-check.ts b/scripts/parts/rules-check.ts
+new file mode 100644
+index 0000000..7e3a65a
+--- /dev/null
++++ b/scripts/parts/rules-check.ts
+@@ -0,0 +1,96 @@
++// 部位损伤的规则检查：打在哪、掉了会怎样、超过载、殉爆、维修、联机两边一致、旧客户端旧快照能用。
++// 用法：npx tsx scripts/parts/rules-check.ts
++import { Vector3 } from 'three';
++import { AIRCRAFT, VEHICLES } from '../../src/shared/vehicles';
++import { Match } from '../../src/shared/match';
++import { Ent } from '../../src/shared/entity';
++import { resolveImpact, segHitEnt } from '../../src/shared/combat';
++import { OVERPULL, PARTS, PI, airMods, airTick, ammoAboard, bit, claimG, freshParts, hasParts, jetMods, partFrac, partsFromWire, partsWire, safeG, type PartName } from '../../src/shared/airparts';
++import { PhysicsFlight } from '../../src/shared/flight/v165';
++import { FULL_MODS, newInput, stepAir, upOf } from '../../src/shared/physics';
++import { bayState, rcsNow, senseOf, stepRadar } from '../../src/shared/airRadar';
++import { applyRepair, gradeDamage } from '../../src/shared/landRepair';
++let ok = 0, bad = 0;
++const T = (c: unknown, s: string) => { if (c) ok++; else { bad++; console.log('不对：' + s); } };
++const RND = (v: number) => () => v;
++let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
++const mk = (id: string, y = 3000) => { const e = new Ent(1, VEHICLES[id], 'veh', 0, 1, 0, y, 0, 0, 0); e.s.gear = false; e.s.speed = 260; e.s.vz = 260; e.s.thr = .9; return e; };
++const shoot = (e: Ent, from: number[], to: number[], d: number, type: any, r = rnd) => { const a = new Vector3(...from as [number, number, number]).applyQuaternion(e.s.q).add(e.pos()), b = new Vector3(...to as [number, number, number]).applyQuaternion(e.s.q).add(e.pos()); const h = segHitEnt(e, a.x, a.y, a.z, b.x, b.y, b.z); return h ? resolveImpact(e, h, 50, d, type, r) : null; };
++const flat = () => ({ heightAt: () => -500, groundAt: () => -500, inBounds: () => true, pointInBuilding: () => false, surfAt: () => 0, half: 9e9 }) as any;
++const kill = (e: Ent, ...ps: PartName[]) => { for (const p of ps) { e.parts!.hp[PI[p]] = 0; e.parts!.lost |= bit(p); if (p.startsWith('wing')) for (const q of ['ail', 'flap']) { const k = (q + p[4]) as PartName; if (e.parts!.max[PI[k]]) { e.parts!.hp[PI[k]] = 0; e.parts!.lost |= bit(k); } } } };
++const fly = (e: Ent, secs: number, inp: Partial<ReturnType<typeof newInput>> = {}, over?: number, pst = false) => { const pf = new PhysicsFlight(e.def, 'half'), w = flat(), i = { ...newInput(), throttle: 1, ...inp }; let nz = 0; pf.pst = pst; for (let k = 0; k < secs * 40; k++) { const md = e.physMods(); if (over) md.over = over; pf.pst = pst; pf.step(e.s, i, 1 / 40, w, md); nz = Math.max(nz, pf.out.nz); } return { nz, pf }; };
++
++// 1 部位有没有、满强度
++for (const d of AIRCRAFT) {
++  const e = mk(d.id), h = hasParts(d);
++  T(e.parts && e.parts.max.every((m, i) => (m > 0) === h[i]), d.id + ' 部位表');
++  T(h[PI.tvc] === !!d.tvc, d.id + ' 矢喷'); T(h[PI.wingL] && h[PI.wingR] && h[PI.mid] && h[PI.tail], d.id + ' 主要部位');
++  T(JSON.stringify(e.physMods()) === JSON.stringify({ ...FULL_MODS }), d.id + ' 完好时飞行系数不变');
++  T(partsWire(e.parts) === 0, d.id + ' 完好时快照是 0');
++  // 2 打左翼、右翼、机头、机尾，掉血的是对应部位
++  const box = d.hitboxes, W = box.find((b) => b.part === 'wing')!, x = W.s[0] * .38, z = W.c[2];
++  for (const s of [1, -1]) { const g = mk(d.id); let tries = 0; while (tries++ < 30) shoot(g, [x * s, 30, z], [x * s, -30, z], 4, 'bullet'); const f = partFrac(g.parts!), mine = s > 0 ? ['wingL', 'ailL', 'flapL'] : ['wingR', 'ailR', 'flapR'], hurt = PARTS.filter((_, i) => f[i] >= 0 && f[i] < 1); T(hurt.length && hurt.every((p) => mine.includes(p)), `${d.id} 从上面打${s > 0 ? '左' : '右'}翼伤到 ${hurt}`); }
++  { const g = mk(d.id); for (let k = 0; k < 12; k++) shoot(g, [0, 0, 60], [0, 0, 0], 4, 'bullet'); const f = partFrac(g.parts!); T(f[PI.nose] < 1 || f[PI.cockpit] < 1, d.id + ' 正面打到机头或座舱'); T(f[PI.engL] === 1, d.id + ' 正面打不到发动机'); }
++  { const g = mk(d.id); for (let k = 0; k < 12; k++) shoot(g, [.6, 0, -60], [.6, 0, 0], 4, 'bullet'); const f = partFrac(g.parts!); T(f[PI.engL] < 1 || (f[PI.tvc] >= 0 && f[PI.tvc] < 1) || f[PI.tail] < 1, d.id + ' 从后面打到发动机'); T(f[PI.nose] === 1, d.id + ' 从后面打不到机头'); }
++}
++// 3 掉到 0 就脱落，机翼带走副翼襟翼和那一侧的弹
++{
++  const e = mk('fa18e'), before = e.wpn.map((w) => w.ammo); let out: any; for (let k = 0; k < 60 && !(e.parts!.lost & bit('wingL')); k++) out = shoot(e, [4.6, 30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2] + 1.2], [4.6, -30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2] + 1.2], 6, 'bullet', RND(.5));
++  T(e.parts!.lost & bit('wingL'), '左翼打到 0 脱落'); T(e.parts!.lost & bit('ailL') && e.parts!.lost & bit('flapL'), '副翼襟翼跟着掉'); T(out?.modules.includes('xwingL'), '命中结果里有 xwingL');
++  T(e.wpn.some((w, i) => w.slot.kind === 'missile' && w.ammo < before[i]), '那一侧的弹没了'); T(e.hp > 0, '掉一侧机翼还没坠毁');
++  T(!shoot(e, [e.def.hitboxes.find((b) => b.part === 'wing')!.s[0] * .45, 30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2]], [e.def.hitboxes.find((b) => b.part === 'wing')!.s[0] * .45, -30, e.def.hitboxes.find((b) => b.part === 'wing')!.c[2]], 1, 'bullet'), '掉了的机翼打不到了');
++  T(e.mods.wing === 0, '旧字段 wing 也是 0');
++}
++// 4 后果
++{
++  const roll = (id: string, v: number, ...p: PartName[]) => { const e = mk(id, 5000); e.s.speed = v; e.s.vz = v; kill(e, ...p); fly(e, 3); return upOf(e.s.q, new Vector3()).y; };
++  T(roll('f16c', 260) > .98, '完好的 F-16 松杆平飞'); T(roll('f16c', 170, 'wingL') < .9, '掉左翼的 F-16 会滚'); T(roll('f15ex', 300, 'wingL') > .5, 'F-15 掉一侧机翼，快速时还能勉强稳住 ' + roll('f15ex', 300, 'wingL').toFixed(2));
++  const e = mk('f16c'); e.s.speed = e.s.vz = 170; kill(e, 'wingL'); const pf = new PhysicsFlight(e.def, 'half'); for (let k = 0; k < 20; k++) pf.step(e.s, { ...newInput(), throttle: 1 }, 1 / 40, flat(), e.physMods()); T(pf.body.w.x < 0, '掉左翼往左滚');
++  const sp = (id: string, ...p: PartName[]) => { const g = mk(id); g.s.speed = g.s.vz = 200; kill(g, ...p); fly(g, 6, { ab: true }); return g.s.speed; };
++  const a = sp('f15ex'), b = sp('f15ex', 'engL'), c = sp('f15ex', 'engL', 'engR'); T(a > b + 15 && b > c + 15, `双发掉一台、掉两台越来越慢 ${a.toFixed(0)}/${b.toFixed(0)}/${c.toFixed(0)}`);
++  T(sp('f16c') > sp('f16c', 'engL') + 40, '单发掉发动机没推力'); T(sp('f16c') > sp('f16c', 'nose') + 5, '机头掉了阻力变大');
++  const maxA = (...p: PartName[]) => { const g = mk('f22', 4000); g.s.speed = g.s.vz = 110; kill(g, ...p); const q = new PhysicsFlight(g.def, 'half'); let m = 0; for (let k = 0; k < 160; k++) { q.pst = true; q.step(g.s, { ...newInput(), throttle: 1, ab: true, pitch: 1 }, 1 / 40, flat(), g.physMods()); m = Math.max(m, q.out.alpha); } return m * 57.3; };
++  T(maxA() > maxA('tvc') + 25, `F-22 喷口掉了就做不了超机动 ${maxA().toFixed(0)}° / ${maxA('tvc').toFixed(0)}°`);
++  const turn = (...p: PartName[]) => { const g = mk('f16c'); kill(g, ...p); return fly(g, 1.5, { pitch: 1 }).nz; }; T(turn() > turn('tail') + 1, `机尾掉了拉不动 ${turn().toFixed(1)} / ${turn('tail').toFixed(1)} g`);
++  const m1 = airMods(VEHICLES.f16c, partFrac({ ...freshParts(VEHICLES.f16c, 200)!, hp: freshParts(VEHICLES.f16c, 200)!.max.map((v) => v * .75) })); T(m1 === undefined, '伤不到三成不影响飞行');
++  // 经典飞行模型也一样
++  const k = mk('f16c'); kill(k, 'wingR'); for (let i = 0; i < 40; i++) stepAir(k.s, { ...newInput(), throttle: 1 }, k.def, 1 / 40, flat(), k.physMods()); T(upOf(k.s.q, new Vector3()).y < .95, '经典模型里掉右翼也会滚');
++}
++// 5 超过载
++{
++  const hold = (id: string, hpWing: number, pst: boolean, v = 400, secs = 3) => { const e = mk(id, 1500); e.s.speed = e.s.vz = v; e.parts!.hp[PI.wingL] *= hpWing; const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, () => {}); const pf = new PhysicsFlight(e.def, 'half'), ev: any[] = []; m.event = (x: any) => ev.push(x); let nz = 0; for (let k = 0; k < secs * 40; k++) { const md = e.physMods(); if (pst) md.over = OVERPULL; pf.pst = pst; pf.step(e.s, { ...newInput(), throttle: 1, ab: true, pitch: 1 }, 1 / 40, flat(), md); nz = Math.max(nz, pf.out.nz); airTick(m, e, pf.out.nz, 1 / 40); } return { lost: e.parts!.lost, nz, ev, e }; };
++  let r = hold('f16c', 1, false); T(!r.lost, `完好、限制器开着，拉满杆不会断（${r.nz.toFixed(1)} g）`);
++  r = hold('su57', 1, true, 430, 4); T(r.lost, `关掉限制器高速拉满杆会拉断（${r.nz.toFixed(1)} g）`); T(r.ev.some((x) => x.k === 'part'), '拉断有提示事件');
++  r = hold('f16c', .3, false); T(!r.lost, `电传飞机伤了机翼，飞控自动收到 ${r.nz.toFixed(1)} g，不断`); T(r.nz < 8, '收住了过载');
++  r = hold('mig31', .3, false); const r2 = hold('f14d', .25, false); T(r.lost || r2.lost, `没有限制器的飞机伤了机翼还拉满会断（MiG-31 ${r.nz.toFixed(1)}，F-14 ${r2.nz.toFixed(1)} g）`);
++  for (const d of AIRCRAFT) { const q = hold(d.id, 1, false, 330, 2.5); T(!q.lost, `${d.id} 完好时正常拉杆不会散（${q.nz.toFixed(1)} g）`); }
++  T(safeG(VEHICLES.f16c, partFrac(freshParts(VEHICLES.f16c, 200)!)) >= 9, '完好时安全过载等于限制过载');
++}
++// 6 殉爆
++{
++  const boom = (id: string, n: number, empty: boolean) => { let c = 0; for (let k = 0; k < n; k++) { const e = mk(id); if (empty) e.wpn.forEach((w) => (w.ammo = 0)); const z = -1; shoot(e, [.2, -30, z], [.2, 30, z], 60, 'missile'); if (e.cooked) c++; } return c / n; };
++  const a = boom('f22', 600, false), b = boom('f22', 600, true); T(a > .05 && a < .5, `F-22 弹舱中弹殉爆 ${(a * 100).toFixed(0)}%`); T(b === 0, '弹打光了就不会殉爆');
++  T(ammoAboard(mk('f22')).bay > 0 && ammoAboard(mk('f22')).wing === 0, 'F-22 的弹在弹舱里'); T(ammoAboard(mk('f16c')).wing > 0, 'F-16 的弹在机翼下');
++  const t = new Ent(1, VEHICLES[Object.keys(VEHICLES).find((k) => VEHICLES[k].cls === 'tank')!], 'veh', 0, 1, 0, 0, 0, 0); T(t.parts === null && t.physMods().air === undefined, '坦克不受影响');
++}
++// 7 雷达、弹舱、维修
++{
++  const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, () => {});
++  const e = m.addEnt(VEHICLES.f22, 'veh', 0, 1, 0, 3000, 0, 0), o = m.addEnt(VEHICLES.f15ex, 'veh', 1, 2, 0, 3000, 3000, 0); for (const x of [e, o]) { x.s.onGround = false; x.alive = true; }
++  const look = () => { for (let k = 0; k < 160; k++) { m.t += .025; stepRadar(m, e); } return senseOf(e).contacts.size; };
++  T(look() > 0, '雷达看得见'); kill(e, 'nose'); T(look() === 0, '机头掉了雷达全没'); const r0 = rcsNow(e); kill(e, 'bay'); T(bayState(e) === 2 && rcsNow(e) > r0 * 1.5, '弹舱掉了更显眼');
++  T(gradeDamage(e) === 'major', '掉了部位算大修'); applyRepair(e); T(e.parts!.lost === 0 && partsWire(e.parts) === 0 && gradeDamage(e) === 'none', '修好后全部恢复'); T(look() > 0, '修好后雷达恢复');
++  const h = mk('f22'); h.parts!.hp[PI.cockpit] *= .4; T(gradeDamage(h) === 'medium', '座舱伤过半至少中修'); h.resetModules(); T(partsWire(h.parts) === 0, '维修圈也恢复');
++}
++// 8 联机：两边算的一样；旧客户端、旧快照
++{
++  const m: any = new Match({ name: 't', map: 'pacific', mode: 'air', objective: 'tdm', maxPlayers: 2, teamSize: 1, bots: false, timeLimit: 99 } as any, (_p, x: any) => { if (x.t === 'snap') last = x; }); let last: any;
++  m.addPlayer(1, 'A'); const e: Ent = m.spawnPlayer(m.players.get(1), 'su57', 0, 'air'); m.flush();
++  let row = last.e.find((x: any) => x[0] === e.id); const len0 = row.length, me0 = last.me; T(len0 === 31 && me0.pt === 0, '完好时实体数组长度不变（31 项）'); T(JSON.stringify(jetMods(e.def, partsFromWire(e.def, 0)!)) === JSON.stringify(e.physMods()), '完好时两边一致');
++  e.parts!.hp[PI.wingL] *= .4; e.parts!.hp[PI.engR] *= .2; kill(e, 'ailR', 'tail'); m.flush(); row = last.e.find((x: any) => x[0] === e.id);
++  T(row.length === 32 && row[31] === e.parts!.lost, '掉了部位才多一项'); const c = jetMods(e.def, partsFromWire(e.def, last.me.pt)!), s = e.physMods();
++  T(Object.keys(s.air!).every((k) => Math.abs((s.air as any)[k] - (c.air as any)[k]) < .02), '玩家端算出的飞行系数和服务器一致'); T(partsFromWire(e.def, undefined) === null, '旧服务器没有这一项时退回老算法');
++  const d = [e.s.x, e.s.y, e.s.z, 0, 0, 0, 1, 250, 0, 0, 0, 0, 0, .9, 0, 0, 0, 0, 0, 0, 250]; m.onMessage(1, { t: 'st', d, trig: 0, ws: 0 }); T(e.parts!.n === 1, '旧客户端不报过载就不算');
++  const g = mk('su57'); let n = 0; for (let k = 0; k < 20; k++) { const a = k * .05 * (9.81 * 14 / 400); g.s.vx = 400 * Math.sin(a); g.s.vz = 400 * Math.cos(a); n = claimG(g, k * .05, 1); } T(n > 8, `少报过载没用，服务器自己算出 ${n.toFixed(1)}`); for (let k = 20; k < 40; k++) { g.s.vx = 0; g.s.vz = 400; n = claimG(g, k * .05, 30); } T(n < 3, '多报也没用');
++}
++console.log(`${ok} 项通过，${bad} 项不对`); process.exit(bad ? 1 : 0);
+diff --git a/scripts/parts/sheet.ts b/scripts/parts/sheet.ts
+new file mode 100644
+index 0000000..b8d548b
+--- /dev/null
++++ b/scripts/parts/sheet.ts
+@@ -0,0 +1,27 @@
++// 把每架飞机按指定部位断开画成一张总图，用眼睛检查切口。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/sheet.ts <输出.png> <部位,部位> [top|bottom|rear] [机型,机型] [far]
++import { writeFileSync } from 'node:fs';
++import * as THREE from 'three';
++import { practiceAircraft } from '../../src/client/flightRoster';
++import { createModel } from '../../src/client/render/models';
++import { pieceOf, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++import { PARTS, bit, hasParts, type PartName } from '../../src/shared/airparts';
++import { PART_GEO } from '../../src/shared/airpartsData';
++import { Canvas, draw } from './raster';
++const [out, partArg, v = 'top', only, lod] = process.argv.slice(2), parts = partArg.split(',').filter(Boolean) as PartName[], asked = parts.reduce((a, p) => a | bit(p), 0);
++const ids = practiceAircraft.map((d) => d.id).filter((id) => !only || only === '-' || only.split(',').includes(id));
++const W = ids.length > 12 ? 300 : 620, H = Math.round(W * .74), cols = ids.length > 12 ? 10 : Math.min(3, ids.length), cv = new Canvas(W * cols, H * Math.ceil(ids.length / cols));
++const view = v === 'bottom' ? new THREE.Vector3(.5, -1, .5) : v === 'rear' ? new THREE.Vector3(.7, .55, -1) : new THREE.Vector3(.55, 1, .6);
++let worst = 0; const slow: string[] = [];
++ids.forEach((id, i) => {
++  const h = hasParts(practiceAircraft.find((d) => d.id === id)!), mask = PARTS.reduce((a, p, k) => (h[k] ? a : a & ~bit(p)), asked); // 没有的部位不切
++  const m = createModel(id, undefined, true, false), x = (i % cols) * W, y = Math.floor(i / cols) * H, near = lod !== 'far';
++  m.lod.forEach((o) => (o.visible = near)); m.lodFar.forEach((o) => (o.visible = !near));
++  if (m.gear) m.gearParts.forEach((g) => { if (!g.door) g.o.visible = false; });
++  const t = performance.now(); syncBreak(m, id, mask); const ms = performance.now() - t; if (ms > worst) worst = ms; if (ms > 60) slow.push(`${id} ${ms.toFixed(0)}`);
++  const G = PART_GEO[id], s = Math.min(W * .95, H * 1.25) / Math.max(G.L * 1.05, G.w[1] * 1.7) / (mask ? 1.12 : 1), clip: [number, number, number, number] = [x, y, x + W, y + H];
++  draw(cv, m.root, view, s, x + W / 2, y + H / 2, clip);
++  let had = 0; const col = new THREE.Color(.9, .35, .2);
++  for (const p of piecesFor(mask)) { const q = pieceOf(m, id, p, had, near); had |= bit(p); if (!q) { console.log(id, '没有切出', p); continue; } const g = new THREE.Group(); g.add(q.o); const d = q.at.clone().setY(q.at.y * .2).normalize().multiplyScalar(2.2); if (p === 'bay') d.set(0, -2.5, 0); if (p === 'tail') d.set(0, 1.6, -2.4); q.o.position.copy(q.at).add(d); draw(cv, g, view, s, x + W / 2, y + H / 2, clip, undefined, col); }
++});
++writeFileSync(out, cv.png()); console.log('张数', ids.length, '最慢一次切割', worst.toFixed(0), 'ms', slow.join(' ')); console.log(ids.map((id, i) => (i % cols ? '' : '\n') + id).join(' '));
+diff --git a/scripts/parts/view-check.ts b/scripts/parts/view-check.ts
+new file mode 100644
+index 0000000..1d48bdb
+--- /dev/null
++++ b/scripts/parts/view-check.ts
+@@ -0,0 +1,31 @@
++// 画面这边的检查：状态小图的大小和行数、三种语言的字、残骸会掉落会清掉、机翼断了那一侧的挂弹跟着没。
++// 用法：npx tsx --import ./scripts/parts/node-stub.mjs scripts/parts/view-check.ts
++import * as THREE from 'three';
++import { AIRCRAFT, VEHICLES } from '../../src/shared/vehicles';
++import { PARTS, PI, bit, freshParts, hasParts, partsWire } from '../../src/shared/airparts';
++import { setLang } from '../../src/client/i18n';
++import { partsStatus } from '../../src/client/partsView';
++import { partText, tidy } from '../../src/client/partsWords';
++import { createModel } from '../../src/client/render/models';
++import { AirDebris, piecesFor, syncBreak } from '../../src/client/render/airBreak';
++let ok = 0, bad = 0; const T = (c: unknown, s: string) => { if (c) ok++; else { bad++; console.log('不对：' + s); } };
++for (const d of AIRCRAFT) for (const lang of ['zh-CN', 'en', 'ja'] as const) {
++  setLang(lang, false); const p = freshParts(d, d.hp)!, n = hasParts(d).filter(Boolean).length;
++  T(partsStatus(d, undefined, 1) === null, '旧服务器退回老图');
++  const good = partsStatus(d, partsWire(p), 1)!; T((good.match(/<path/g) ?? []).length === n && !/p-(hurt|bad|off)/.test(good), `${d.id} 完好时画 ${n} 块`);
++  for (let k = 0; k < 40; k++) { const q = freshParts(d, d.hp)!; q.hp = q.max.map((m) => m * (Math.random() < .5 ? 1 : Math.random() * 1.2 - .2)); q.hp.forEach((h, i) => { if (h <= 0 && q.max[i] > 0) q.lost |= 1 << i; q.hp[i] = Math.max(0, Math.min(q.max[i], h)); }); const h = partsStatus(d, partsWire(q), .5, k % 2 ? 12 : 1)!; if ((h.match(/<li/g) ?? []).length > 4 || /undefined|NaN/.test(h)) { T(false, `${d.id} ${lang} 行数或内容`); break; } }
++  const nums = [...good.matchAll(/ d="([^"]+)"/g)].flatMap((m) => m[1].match(/[\d.]+/g)!.map(Number)); T(Math.max(...nums) <= 70, '不出框');
++  for (const p of PARTS) for (const k of ['x', 'h']) T(partText(k + p) && !/[{}]/.test(partText(k + p)!), '词 ' + k + p);
++}
++T(partText('engine') === undefined && partText('crew') === undefined && partText('hull') === undefined, '坦克军舰的词照旧查词典'); T(tidy(['xwingL', 'xailL', 'xflapL', 'xtail']).join() === 'xwingL,xtail', '机翼断了不重复说副翼襟翼'); T(piecesFor(bit('wingL') | bit('ailL') | bit('flapL')).join() === 'wingL', '机翼带着副翼襟翼掉一整块');
++const fx = { n: 0, smokePuff() { this.n++; }, fire() {} };
++for (const d of AIRCRAFT) {
++  const m = createModel(d.id, undefined, true, true), sc = new THREE.Group(), D = new AirDebris(sc, () => 10, fx), before = m.root.children.length;
++  m.root.position.set(0, 800, 0); let nan = false;
++  T(D.shed(m, d.id, 'wingL', 0, true, new THREE.Vector3(0, 0, 220)), d.id + ' 左翼残骸'); syncBreak(m, d.id, bit('wingL') | bit('ailL') | bit('flapL'));
++  const left = (m.stores?.userData.lists as THREE.Object3D[][] | undefined)?.flat().filter((o) => o.visible && o.parent!.visible && (o.parent?.position.x ?? 0) > .9).length ?? 0; T(left === 0, d.id + ' 左翼的挂弹还在 ' + left);
++  D.wreck(m, d.id, bit('wingL') | bit('ailL') | bit('flapL'), false, new THREE.Vector3(0, 0, 220)); T(D.count >= 5, d.id + ' 击毁分成 ' + D.count + ' 块');
++  const y0 = sc.children[0].position.y; for (let k = 0; k < 40; k++) D.update(.05); T(sc.children[0].position.y < y0 - 5, d.id + ' 往下掉'); for (let k = 0; k < 1300; k++) { D.update(.05); for (const o of sc.children) if (!Number.isFinite(o.position.y)) nan = true; } T(!nan && D.count === 0 && sc.children.length === 0, d.id + ' 最后清干净');
++  syncBreak(m, d.id, 0); T(m.root.children.length === before, d.id + ' 修好复原');
++}
++T(fx.n > 0, '有烟'); console.log(`${ok} 项通过，${bad} 项不对`); process.exit(bad ? 1 : 0);

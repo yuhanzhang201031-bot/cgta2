@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · F31 · 民用车场</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<header><b><i>F31</i> 和平之翼 <span> / </span> 民用车场</b><small>TRANSPORT ARCHIVE　·　1940s</small></header>
+<main>
+ <aside>
+  <h2>车辆目录 <span>08</span></h2>
+  <nav aria-label="车辆目录" id="list"></nav>
+  <footer>二战时代风格 · 虚构民用外观<br>仅供独立美术预览</footer>
+ </aside>
+ <article>
+  <section id="stage">
+   <canvas id="view" aria-label="可拖动旋转、滚轮缩放的三维车辆"></canvas>
+   <div id="caption"><span id="ref"></span><h1></h1><div id="eng"></div></div>
+   <button type="button" id="compare" aria-pressed="false">查看 v0</button>
+   <div id="empty" hidden>v0 未收录此外观<small>此处仅显示空展台</small></div>
+   <div id="brief"></div><div id="stat"></div>
+  </section>
+  <section id="bar">
+   <div id="angles" role="group" aria-label="视角"><button data-v="front">前侧</button><button data-v="side">侧面</button><button data-v="rear">后侧</button><button data-v="top">俯视</button></div>
+   <div id="levels" role="group" aria-label="细节档位"><button data-l="0">近景</button><button data-l="1">中景</button><button data-l="2">远景</button></div>
+   <button id="reset" type="button">复位</button>
+  </section>
+ </article>
+</main>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

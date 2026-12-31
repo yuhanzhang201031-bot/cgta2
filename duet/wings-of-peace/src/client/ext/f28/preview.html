@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · F28 车体展台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="preview.css">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <svg width="48" height="30" viewBox="0 0 48 30" aria-hidden="true"><path d="M1 4l20 5 3 6 3-6 20-5-7 8-12 4-4 11-4-11-12-4z" fill="currentColor"/><path d="M11 15l7 3 2 5zM37 15l-7 3-2 5z" fill="currentColor"/></svg>
+  <b>和平之翼</b><span class="en">WINGS OF PEACE</span><span class="series">F28 &nbsp; / &nbsp; 车体外观</span>
+</header>
+<main id="gallery">
+  <aside><h2>步战车图录 <span>08</span></h2><nav id="menu"></nav></aside>
+  <section>
+    <div id="info"><div><small id="origin"></small><h1 id="name"></h1><p id="form"></p></div>
+      <div id="level"><button data-level="near">近景</button><button data-level="far">远景</button></div>
+    </div>
+    <div id="viewer" aria-label="车体展示，拖动旋转，滚轮缩放"></div>
+    <footer><div id="color"></div>
+      <div id="angles"><button data-angle="front">前侧</button><button data-angle="side">正侧</button><button data-angle="rear">后侧</button><button data-angle="top">俯视</button></div>
+      <span class="help">拖动旋转 · 滚轮缩放</span>
+    </footer>
+  </section>
+</main>
+<div id="sheet" hidden></div>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

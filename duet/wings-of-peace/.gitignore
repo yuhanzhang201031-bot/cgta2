@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+maps/
+.env
+.env.*
+!.env.example

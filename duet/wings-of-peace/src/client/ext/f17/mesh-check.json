@@ -1,0 +1,117 @@
+{
+  "three": "186",
+  "results": [
+    {
+      "id": "f17-yak6",
+      "near": {
+        "triangles": 6876,
+        "meshes": 4,
+        "positionSHA256": "0d74230293f74688190e47edae2ca2a922524bae97db3cbb6410b8fe2dd7d6b7"
+      },
+      "far": {
+        "triangles": 1148,
+        "meshes": 1,
+        "positionSHA256": "755079fba09cccbddedeee4deea900339fd8a49f8f7f2d96134acd056c6ef098"
+      },
+      "maxAxisDelta": 0.0098
+    },
+    {
+      "id": "f17-shche2",
+      "near": {
+        "triangles": 6750,
+        "meshes": 4,
+        "positionSHA256": "f6663d553dc24ca2918941246ea9af6ab0dbc99bcdbf7c86e85d5a631d1bce24"
+      },
+      "far": {
+        "triangles": 1252,
+        "meshes": 1,
+        "positionSHA256": "926328b4943ff72c13fe9343992eb1941df72c1ccd21213b082286155ea808e5"
+      },
+      "maxAxisDelta": 0.0091
+    },
+    {
+      "id": "f17-il12",
+      "near": {
+        "triangles": 7284,
+        "meshes": 4,
+        "positionSHA256": "36b61559ca9a6c6048e7548b444eb20cc983858133df96d8458071a6b0546699"
+      },
+      "far": {
+        "triangles": 1416,
+        "meshes": 1,
+        "positionSHA256": "d4e092ea04aa387d6fbd24ccb6b4a26a5133869c654b92e2f7cabadbe1d2f791"
+      },
+      "maxAxisDelta": 0.0048
+    },
+    {
+      "id": "f17-tu70",
+      "near": {
+        "triangles": 8146,
+        "meshes": 4,
+        "positionSHA256": "3e3c26ede408955c202ba4686b96da1bda002fe69c4aeace16692b432c5b9f04"
+      },
+      "far": {
+        "triangles": 1680,
+        "meshes": 1,
+        "positionSHA256": "bff15360f27838fa30bc2246b4e08a96acf8ccdf09c3f59b73b64b60dc5a4006"
+      },
+      "maxAxisDelta": 0.0017
+    },
+    {
+      "id": "f17-yak12",
+      "near": {
+        "triangles": 5124,
+        "meshes": 4,
+        "positionSHA256": "5265fde21e0d2677dae19b54f7700868c1a6721112fbec9d92dd311c5955e00d"
+      },
+      "far": {
+        "triangles": 972,
+        "meshes": 1,
+        "positionSHA256": "82bdb4bef43e7a33b434c1f179e8e6b38adf571721ec900dbdb857cf645eec29"
+      },
+      "maxAxisDelta": 0.0103
+    },
+    {
+      "id": "f17-su12",
+      "near": {
+        "triangles": 7500,
+        "meshes": 4,
+        "positionSHA256": "23a78ef4dc6e1ecd37092b9739bc6b69c1d4dc981e32032cf1b23ab80c47e55a"
+      },
+      "far": {
+        "triangles": 1292,
+        "meshes": 1,
+        "positionSHA256": "0de6d8b59b3a31143ad5302ed7b27b495b7ab8998be442d283fe5b9969716c72"
+      },
+      "maxAxisDelta": 0.0032
+    },
+    {
+      "id": "f17-an2",
+      "near": {
+        "triangles": 26254,
+        "meshes": 4,
+        "positionSHA256": "9704a604dc34bac8b997f41bdf3fa6726dfb575c9d54b569b5aeb60d1e36f121"
+      },
+      "far": {
+        "triangles": 640,
+        "meshes": 1,
+        "positionSHA256": "74da66031d1eb00d53f7705a7ae935da23b00bb7d3aa65baed69470b2596b8fc"
+      },
+      "maxAxisDelta": 0.0082
+    },
+    {
+      "id": "f17-be8",
+      "near": {
+        "triangles": 5576,
+        "meshes": 4,
+        "positionSHA256": "e3545b2183d93dd10237ef58e054c21cc02ceff6c3609039f562d5bde025514d"
+      },
+      "far": {
+        "triangles": 1296,
+        "meshes": 1,
+        "positionSHA256": "d037bb1f5419ba2a9514e07bd146b676a4546319765f82d6cabf8cd6f9322bc0"
+      },
+      "maxAxisDelta": 0.0011
+    }
+  ]
+}

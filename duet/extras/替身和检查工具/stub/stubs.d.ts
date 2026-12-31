@@ -1,0 +1,18 @@
+declare module 'three';
+declare module 'three/*';
+declare module 'node:*';
+declare module 'fs';
+declare module 'path';
+declare module 'url';
+declare module 'zlib';
+declare module 'ws';
+declare module 'esbuild';
+declare module 'playwright-core';
+declare module '@napi-rs/canvas';
+declare module '@dimforge/*';
+declare module 'cannon-es';
+declare var process: any;
+declare var Buffer: any;
+declare var require: any;
+declare var __dirname: string;
+declare var global: any;

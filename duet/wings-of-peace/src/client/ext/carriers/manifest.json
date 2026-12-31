@@ -1,0 +1,268 @@
+{
+  "format": "glTF 2.0 binary",
+  "units": "m",
+  "up": "+Y",
+  "forward": "+X",
+  "starboard": "+Z",
+  "validatedWith": "gltf-validator 2.0.0-dev.3.10",
+  "assets": {
+    "ford": {
+      "file": "models/ford.glb",
+      "bytes": 1718812,
+      "sha256": "1107bb5357ba045cbf63aeff1f8e1b4778c730b2aca57364349fe6083dc0e4e8",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 2,
+      "credits": "A4 original. See SOURCES.md",
+      "name": "福特号",
+      "kind": "carrier",
+      "triangles": 22823,
+      "primitives": 4,
+      "boundsMin": [
+        -167.0675,
+        -10.8223,
+        -44.946
+      ],
+      "boundsMax": [
+        166.62,
+        63.07,
+        37.946
+      ],
+      "rotors": [],
+      "deckSpot": [
+        12,
+        18.705,
+        12
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    },
+    "fujian": {
+      "file": "models/fujian.glb",
+      "bytes": 1721804,
+      "sha256": "bd204ebe9394dc15902820d50f70ed08e75e239eacca79bce6c47035ba7a994d",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 2,
+      "credits": "A4 original. See SOURCES.md",
+      "name": "福建舰",
+      "kind": "carrier",
+      "triangles": 23844,
+      "primitives": 4,
+      "boundsMin": [
+        -158.78,
+        -10.8223,
+        -43.946
+      ],
+      "boundsMax": [
+        158.12,
+        59.37,
+        39.946
+      ],
+      "rotors": [],
+      "deckSpot": [
+        -87,
+        18.455,
+        15
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    },
+    "ka27": {
+      "file": "models/ka27.glb",
+      "bytes": 1983420,
+      "sha256": "d35db7516cb1176644e97d55440cf86f4a33afdca1ce70861a183169aed19496",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 8,
+      "credits": "mgg8 / Aviation Gazetteer, CC0-1.0, modified for A4. See SOURCES.md",
+      "name": "卡-27",
+      "kind": "helicopter",
+      "triangles": 40233,
+      "primitives": 10,
+      "boundsMin": [
+        -7.95,
+        0.0011,
+        -7.0455
+      ],
+      "boundsMax": [
+        7.95,
+        5.4198,
+        7.0455
+      ],
+      "rotors": [
+        {
+          "name": "RotorLower",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "rpm": -225,
+          "pivot": [
+            0,
+            3.965,
+            0
+          ]
+        },
+        {
+          "name": "RotorUpper",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "rpm": 225,
+          "pivot": [
+            0,
+            5.08,
+            0
+          ]
+        }
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    },
+    "mh60r": {
+      "file": "models/mh60r.glb",
+      "bytes": 3820664,
+      "sha256": "28752e5f9f2ac6cfa3a23c4fafc8394119fc1dc1daf5733ed0de812ec0a7a017",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 8,
+      "credits": "mgg8 / Aviation Gazetteer, CC0-1.0, modified for A4. See SOURCES.md",
+      "name": "MH-60R",
+      "kind": "helicopter",
+      "triangles": 77396,
+      "primitives": 10,
+      "boundsMin": [
+        -9.7267,
+        0.0037,
+        -7.8898
+      ],
+      "boundsMax": [
+        9.7267,
+        5.1231,
+        7.8898
+      ],
+      "rotors": [
+        {
+          "name": "RotorMain",
+          "axis": [
+            0.04362,
+            0.99896,
+            -0.0131
+          ],
+          "rpm": 250,
+          "pivot": [
+            1.861,
+            3.608,
+            0
+          ]
+        },
+        {
+          "name": "RotorTail",
+          "axis": [
+            0,
+            0.35837,
+            0.93358
+          ],
+          "rpm": -1120,
+          "pivot": [
+            -8.05,
+            3.5445,
+            0.42
+          ]
+        }
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    },
+    "shandong": {
+      "file": "models/shandong.glb",
+      "bytes": 1777584,
+      "sha256": "97f5927027e4d54d50c082d1ada51809ff4fa7bfc8b1d4676027e03a61ac1d8c",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 2,
+      "credits": "A4 original. See SOURCES.md",
+      "name": "山东舰",
+      "kind": "carrier",
+      "triangles": 25256,
+      "primitives": 4,
+      "boundsMin": [
+        -153.4175,
+        -10.8223,
+        -41.946
+      ],
+      "boundsMax": [
+        152.62,
+        59.7,
+        38.7707
+      ],
+      "rotors": [],
+      "deckSpot": [
+        -85,
+        17.205,
+        16
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    },
+    "z20": {
+      "file": "models/z20.glb",
+      "bytes": 898940,
+      "sha256": "39f42b6824cd399f87143aa597620678a8d13ecebbf6fbeacb1d451ab87fe403",
+      "errors": 0,
+      "warnings": 0,
+      "embeddedPreviewMatch": true,
+      "images": 1,
+      "credits": "A4 original. See SOURCES.md",
+      "name": "直-20",
+      "kind": "helicopter",
+      "triangles": 19117,
+      "primitives": 5,
+      "boundsMin": [
+        -9.9203,
+        0,
+        -7.1853
+      ],
+      "boundsMax": [
+        9.0127,
+        5.5729,
+        8.1068
+      ],
+      "rotors": [
+        {
+          "name": "RotorMain",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "rpm": 255,
+          "pivot": [
+            1.02,
+            3.747,
+            0
+          ]
+        },
+        {
+          "name": "RotorTail",
+          "axis": [
+            0,
+            0.342,
+            0.93969
+          ],
+          "rpm": -1070,
+          "pivot": [
+            -8.395,
+            4.132,
+            0.487
+          ]
+        }
+      ],
+      "loader": "three.js r180 GLTFLoader OK"
+    }
+  }
+}

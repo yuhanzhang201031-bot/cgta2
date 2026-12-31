@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · E8 机身外观隔离检查</title>
+<style>
+ body{background:#142229;color:#e5e9e4;font:16px/1.6 system-ui,sans-serif;margin:2.5rem auto;padding:0 1rem;max-width:75rem}
+ h1{font-size:1.6rem}p{color:#f1ce8c}main{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+ figure{margin:0;background:#22363d}figcaption{padding:.6rem}canvas{width:100%;display:block}
+</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/":"/node_modules/three/examples/"}}
+</script>
+<h1>和平之翼 · E8 机身外观隔离检查</h1>
+<p>正在加载原版外形构建器与 E8 机身材质…</p><main></main>
+<script type="module">
+import * as THREE from 'three';
+import { buildJet } from '../../newjets/buildJet.js';
+import { studies } from '../../newjets/studies.js';
+import { schemes } from '../schemes.js';
+const report=document.querySelector('p'), container=document.querySelector('main');
+const verify=(condition,msg)=>{ if(!condition) throw new Error(msg); };
+async function run(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setSize(720,252);
+  renderer.setClearColor(0xc9d4d5);
+  const scene=new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xebf6ff,0xecdac4,2.05));
+  const sun=new THREE.DirectionalLight(0xfff0dd,2.32);
+  sun.position.set(6,9,6);scene.add(sun);
+  const ids=Object.keys(schemes);
+  verify(ids.length===29,'E8 清单条数不符');
+  let done=0;
+  for(const id of ids){
+    const spec=studies.find(x=>x.id===id);
+    verify(spec,id+' 缺少 v0 外形');
+    const {root,near,far}=buildJet(spec);
+    root.traverse(o=>{if(o.name==='gear')o.visible=false;});
+    const marked=g=>g.children.filter(o=>o.userData.e8Fuselage===id);
+    const a=marked(near),b=marked(far);
+    verify(a.length===1&&b.length===1,id+' 未发现两档独立机身，请核对补丁及 Canvas 2D 兼容性');
+    const mat=a[0].material;
+    verify(mat===b[0].material&&mat.name==='jet:paint'&&mat.map?.generateMipmaps,id+' 材质或 LOD 不符');
+    const tile=document.createElement('figure');
+    tile.innerHTML='<figcaption></figcaption>';
+    const {tris}=root.userData.air;
+    tile.firstChild.textContent=spec.name+'　近 / 远　'+tris.near+' / '+tris.far;
+    scene.add(root);
+    for(const mesh of [a[0],b[0]]){
+      const g=mesh.geometry,attr=g.attributes;
+      for(const key of ['position','normal','uv']) verify(attr[key].array.every(Number.isFinite),id+' '+key);
+      verify(attr.uv.count===attr.position.count,id+' UV');
+      near.visible=mesh===a[0];far.visible=!near.visible;
+      const box=new THREE.Box3().setFromObject(near),center=box.getCenter(new THREE.Vector3());
+      const w=spec.L*.55;
+      const cam=new THREE.OrthographicCamera(-w,w,.35*w,-.35*w,.1,200);
+      center.y=spec.L*.049;
+      cam.position.copy(center).add(new THREE.Vector3(85,2.2,0));cam.lookAt(center);
+      renderer.render(scene,cam);
+      verify(renderer.getContext().getError()===0,id+' WebGL');
+      const frame=document.createElement('canvas');
+      frame.width=720;frame.height=252;
+      frame.getContext('2d').drawImage(renderer.domElement,0,0);
+      tile.append(frame);
+    }
+    container.append(tile);scene.remove(root);
+    root.traverse(o=>{if(o.isMesh)o.geometry.dispose()});
+    mat.dispose();
+    report.textContent='已检查 '+(++done)+' / '+ids.length;
+    await new Promise(requestAnimationFrame);
+  }
+  renderer.dispose();
+  report.textContent='29 个配置通过，上图为近景，下图为远景网格放大。';
+  document.body.dataset.status='pass';
+}
+run().catch(e=>{report.textContent=String(e);document.body.dataset.status='fail';console.error(e);});
+</script>
+</html>

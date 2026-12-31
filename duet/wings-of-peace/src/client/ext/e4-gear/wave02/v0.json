@@ -1,0 +1,12 @@
+{
+  "ext/newjets/bay12.js": "9d431d67cf2ab135e20d326b204e6aa914d1ed258dcddcf7233e9e3248e8a145",
+  "ext/newjets/buildJet.js": "2655b0c1978664b77e4a83e79f2f8c73c29f1807e7d29089d8e42fd70bac2245",
+  "ext/newjets/contours.js": "56633c49143732eac7635fd91430614336dd7bfea56714edb5ee236934810cc0",
+  "ext/newjets/finish.js": "c20778e8e46a1434da195bb10b6b52ffea598f6ae726afd11be6fe778181ffc4",
+  "ext/newjets/gear11.js": "d4a4b7cc05e03f3563302e881e924dc60222992482f814af39185f8b4057728d",
+  "ext/newjets/panel10.js": "159ce54fd802a97fac75f9d8542be0a141f284aba77e9914569da84c415a6a9b",
+  "ext/newjets/specs.js": "cf2ced45f6c60d04c2165c2fb40452b50f0febd6d603d12cc7bfa89f274ca891",
+  "ext/coldwar/kit.js": "599c66c695b0bb76c6b17a617ffb1fdb97088297d6ec053d2d5b1fc00e4731ff",
+  "ext/coldwar/shape.js": "2bdd25c30d1461fcb554ff0e68c29cb559e38b0e72dacddbdf004e396a18b9e8",
+  "ext/coldwar/specs.js": "1cc76668813f03bba40cce0dc8c91d8400ecd911f3cf56c9a82096515ad999f0"
+}

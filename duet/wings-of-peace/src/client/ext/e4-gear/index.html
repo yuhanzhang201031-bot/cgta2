@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · E4 起落架画室</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#ecf2f5;--muted:#a8bbc6;--stroke:#314353;--mint:#79dfc9}
+body{font:15px system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);margin:0;background:#101923;display:grid;height:100dvh;grid-template-rows:auto 1fr auto}
+header,footer,nav,.row,.control,aside{display:flex;align-items:center;gap:12px}
+header,footer{padding:18px 26px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--stroke)}
+h1{font-size:20px;font-weight:600;letter-spacing:.03em;margin:0}
+small{color:var(--muted);font-size:13px}
+b,output,kbd{font-family:ui-monospace,monospace;font-weight:600;font-size:14px;letter-spacing:.04em}
+header b{font-size:17px;background:var(--mint);color:#142632;padding:6px 9px;border-radius:5px}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:8px 13px;background:#1a2939;border:1px solid #435968;border-radius:7px}
+button[aria-pressed=true]{color:var(--mint);background:#1b383d;border-color:#458b85}
+button:hover,select:hover{border-color:var(--mint)}
+button:disabled{opacity:.4;cursor:default}
+nav{gap:6px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1fr 1fr;column-gap:2px;min-height:0;position:relative;overflow:hidden}
+canvas{grid-column:1/-1;grid-row:1;display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:linear-gradient(166deg,#b3c7d1,#ebedea 85%)}
+aside{grid-row:1;position:relative;align-self:stretch;align-items:end;pointer-events:none;border-right:2px solid #172734;padding:17px}
+aside:last-child{grid-column:2;border-right:0}
+aside:first-of-type{grid-column:1}
+aside span{border-radius:6px;padding:9px 14px;background:#132537ec;box-shadow:0 4px 24px #13253718;letter-spacing:.06em;font-size:14px}
+aside:last-child b{color:var(--mint)}
+aside b{margin-right:10px}
+section.solo aside:first-of-type{display:none}
+section.solo aside:last-child{grid-column:1/-1}
+footer{gap:15px;border-top:1px solid var(--stroke)}
+.control{gap:10px;min-width:240px;flex:auto}
+.control input{flex:1;min-width:64px;accent-color:var(--mint)}
+.control output{color:var(--mint);min-width:4ch;font-size:15px;text-align:right}
+.row{gap:10px;flex-wrap:wrap}
+.note{width:100%;border-top:1px solid var(--stroke);padding-top:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#issue{background:#872829;color:white;padding:12px;position:absolute;inset:0 0 auto;z-index:2}
+@media(max-width:900px){header,footer{padding:11px;gap:9px}button,select{font-size:13px;padding:6px 8px}h1{font-size:15px}aside{padding:7px}aside span{font-size:12px;padding:6px 8px}.control{min-width:160px}.note{padding-top:5px}small{font-size:11px}}
+</style></head>
+<body>
+<header>
+<div class="row"><b>E4</b><h1>和平之翼 · 起落架画室</h1></div>
+<div class="row">
+<select id="air" aria-label="样板机型"></select>
+<nav aria-label="观察位置">
+<button data-view="main">主轮</button><button data-view="nose">前轮</button><button data-view="tip">翼下轮</button>
+<button data-view="belly">腹面</button><button data-view="wide">全组</button>
+</nav>
+</div>
+<div class="row">
+<button id="lod" aria-pressed="false">远景 LOD</button>
+<button id="solo" aria-pressed="false">仅看 E4</button>
+<button id="reset">重置</button>
+</div>
+</header>
+<section>
+<canvas aria-label="起落架三维外观，拖动旋转，滚轮缩放" tabindex="0"></canvas>
+<aside><span><b>v0</b>原版展开</span></aside>
+<aside><span><b>E4</b><i style="font-style:normal" id="status"></i></span></aside>
+</section>
+<footer>
+<label class="control">收起<input id="open" type="range" value="100" min="0" max="100" aria-label="收放展示">放下<output id="a"></output></label>
+<label class="control">接地沉降<input id="settle" type="range" value="0" min="0" max="100" aria-label="接地沉降展示"><output id="b"></output></label>
+<div class="note"><small id="description"></small><small>拖动旋转 · 滚轮缩放 · 展开放到底后可调沉降 · 纯外观演示</small></div>
+</footer>
+<pre id="issue" hidden></pre>
+<script type="module" src="./studio.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+seed 1000:
+seed 2000:
+seed 3000:
+FAIL only 0 of 12 battles reported
+FAIL ships reached the sea point in 0 of 0 battles (want at least 4)
+FAIL the sea point changed hands in 0 of 0 battles (want at least 2)
+3 FAIL
+exit 0

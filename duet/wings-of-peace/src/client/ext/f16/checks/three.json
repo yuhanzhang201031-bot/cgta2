@@ -1,0 +1,103 @@
+{
+  "three": "0.186.1",
+  "results": [
+    {
+      "id": "f16-nyp",
+      "level": 0,
+      "occupied": 34140,
+      "triangles": 14615
+    },
+    {
+      "id": "f16-nyp",
+      "level": 1,
+      "occupied": 30544,
+      "triangles": 3136
+    },
+    {
+      "id": "f16-dox",
+      "level": 0,
+      "occupied": 46542,
+      "triangles": 23026
+    },
+    {
+      "id": "f16-dox",
+      "level": 1,
+      "occupied": 40817,
+      "triangles": 6564
+    },
+    {
+      "id": "f16-hp42",
+      "level": 0,
+      "occupied": 38336,
+      "triangles": 50780
+    },
+    {
+      "id": "f16-hp42",
+      "level": 1,
+      "occupied": 34512,
+      "triangles": 4654
+    },
+    {
+      "id": "f16-mc72",
+      "level": 0,
+      "occupied": 58825,
+      "triangles": 11004
+    },
+    {
+      "id": "f16-mc72",
+      "level": 1,
+      "occupied": 50124,
+      "triangles": 4444
+    },
+    {
+      "id": "f16-geebee",
+      "level": 0,
+      "occupied": 48969,
+      "triangles": 16838
+    },
+    {
+      "id": "f16-geebee",
+      "level": 1,
+      "occupied": 44257,
+      "triangles": 4435
+    },
+    {
+      "id": "f16-beech17",
+      "level": 0,
+      "occupied": 56818,
+      "triangles": 35389
+    },
+    {
+      "id": "f16-beech17",
+      "level": 1,
+      "occupied": 50976,
+      "triangles": 6131
+    },
+    {
+      "id": "f16-dh88",
+      "level": 0,
+      "occupied": 28386,
+      "triangles": 19709
+    },
+    {
+      "id": "f16-dh88",
+      "level": 1,
+      "occupied": 25685,
+      "triangles": 3189
+    },
+    {
+      "id": "f16-electra",
+      "level": 0,
+      "occupied": 42417,
+      "triangles": 61120
+    },
+    {
+      "id": "f16-electra",
+      "level": 1,
+      "occupied": 37522,
+      "triangles": 6722
+    }
+  ],
+  "errors": [],
+  "unexpected": []
+}

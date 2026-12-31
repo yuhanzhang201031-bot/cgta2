@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · 盖板样片 / E3</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#e3eaf1;--mute:#91a4b7;--line:#384651;--warm:#f0bd78}
+body{margin:0;background:#10171f;color:var(--ink);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--warm)}
+button,a{border:1px solid var(--line);background:#151f29;border-radius:5px;padding:9px 16px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+button[aria-pressed=true],button:hover,a:hover{background:#243545;border-color:#84a3bc}
+button:focus-visible,a:focus-visible{outline:2px solid var(--warm)}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.06em}
+small,.small{font:12px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--mute)}
+b{color:var(--warm)}
+#viewer{height:100dvh;min-height:545px;display:flex;flex-direction:column}
+header,nav,footer,.row{display:flex;align-items:center;gap:12px}
+header,footer{padding:18px 3vw;justify-content:space-between}
+header .identity{display:flex;align-items:center;gap:16px}
+nav{padding:0 3vw 15px;gap:7px;flex-wrap:wrap}
+#scene,.plate,#map{background:radial-gradient(ellipse at 44% 42%,#3a4b5c,#202e3c 60%,#15202b 100%);overflow:hidden}
+#scene{position:relative;flex:1;min-height:240px;border-block:1px solid var(--line)}
+#scene canvas{height:100%;width:100%;display:block;touch-action:none;cursor:grab}
+.tag,.bottom{position:absolute;left:3vw;pointer-events:none;text-shadow:0 2px 8px #0a111d,0 0 7px #152233}
+.tag{top:22px}.tag h2{font-size:26px}.tag p{font-size:14px}.bottom{bottom:19px}
+#views{position:absolute;right:3vw;bottom:19px;display:flex;gap:6px}
+#readout{position:absolute;right:3vw;top:24px;color:var(--warm);padding:6px 12px;background:#111b24e6;border-radius:5px}
+footer>div{display:flex;align-items:center;gap:9px}
+#toggle{background:var(--warm);color:#151b24;font-weight:700;border-color:var(--warm);min-width:112px}
+#slider{width:min(27vw,360px)}
+#value{font:14px ui-monospace,monospace;min-width:43px;text-align:right}
+[hidden]{display:none!important}
+#err{padding:20px;color:var(--warm)}
+#sheet{width:2376px;height:1240px;padding:50px 60px 34px}
+#mast{height:304px;display:grid;grid-template-columns:1fr 534px;gap:40px}
+#mast h1{font:600 70px/1.24 system-ui;letter-spacing:-.03em;margin:18px 0}
+#mast h1 span{font:400 26px/1 monospace;color:var(--warm);letter-spacing:0;margin-left:24px}
+#mast p{font-size:24px;color:#cedce5}#mast small{font-size:19px}
+#mast .hint{color:#98abbb;font-size:19px;margin-top:27px}
+#map{position:relative;border-radius:9px;height:275px}
+#map span{position:absolute;bottom:14px;left:17px;font-size:17px;color:#bacbd9}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.plate{border-radius:8px;height:765px;position:relative}
+.plate canvas,#map canvas{width:100%;height:100%;display:block}
+.plate label{position:absolute;top:16px;left:18px;background:#121c28e6;border:1px solid #586774;border-radius:5px;padding:6px 13px;font-size:20px}
+.plate label b{font:17px monospace;margin-right:12px}
+#foot{color:#9aabbb;margin-top:24px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font-size:18px}
+@media(max-width:850px){
+ header,footer{padding:12px 14px;gap:8px}header .identity{gap:8px}h1{font-size:16px}
+ nav{padding:0 12px 12px;gap:5px}button,a{font-size:13px;padding:8px 10px}
+ footer{flex-wrap:wrap;justify-content:center}footer .small,header small,.bottom{display:none}
+ .tag h2{font-size:19px}.tag{top:10px}.tag p{font-size:12px}#views{bottom:8px}#readout{top:10px;font-size:12px}
+ #slider{width:min(36vw,280px)}
+}
+</style>
+</head>
+<body>
+<div id="err" hidden role="alert"></div>
+<main id="viewer">
+<header><div class="identity"><b>E3</b><h1>和平之翼 · 盖板样片</h1><small>FORM STUDY &nbsp; / &nbsp; 05</small></div><a id="compare">查看对照图 ↗</a></header>
+<nav id="list" aria-label="机型"></nav>
+<section id="scene">
+<div class="tag"><h2 id="model"></h2><p id="design"></p></div>
+<div id="readout" aria-live="polite"></div>
+<div class="bottom">拖动旋转　滚轮缩放　双击复位</div>
+<div id="views"><button id="belly">正视</button><button id="angle">斜视</button><button id="wide">全机定位</button></div>
+</section>
+<footer>
+<div><button id="base">v0 原表面</button><button id="stamp">v0 原盖</button><button id="toggle">展开盖板</button></div>
+<div><label for="slider">开度</label><input type="range" id="slider" min="0" max="100" value="0"><output id="value" for="slider"></output></div>
+<div class="small">仅装饰展示 · 全机为简化轮廓</div>
+</footer>
+</main>
+<main id="sheet" hidden>
+<div id="mast"><div><small><b>和平之翼　/　E3</b>　　 外观样板　　 <span id="index"></span>　/　05</small>
+<h1 id="headline"></h1><p id="subtitle"></p><div class="hint">同一局部网格与光照　·　前腹近景　·　机头朝上</div></div>
+<div id="map"><span>前腹位置　/　简化外形</span></div></div>
+<div id="cards"></div>
+<div id="foot"><span>01 为未切分外壳。02 仅提取原盖外表面并描边，和 05 同角度。各栏统一使用预览光照。装饰暗面来自贴图。</span><span>WINGS OF PEACE　 /　 E3-BAY</span></div>
+</main>
+<script type="module" src="./studio.js"></script>
+</body></html>

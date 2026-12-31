@@ -1,0 +1,145 @@
+{
+  "scope": "Independent static civilian art and ordinary offline display, not game implementation.",
+  "files": [
+    {
+      "path": "gpt/PA-0101-bronzelantern/build.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "a996ea6ee21a7f33c537784c9ad84f0691ae2094714b79b51526fba26ee9a359",
+      "bytes": 24035
+    },
+    {
+      "path": "gpt/PA-0101-bronzelantern/texture.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "d264a883a425b2c139e1dc8686dc5029b6989a0d0784e74c62d01e693904bbe9",
+      "bytes": 2222
+    },
+    {
+      "path": "gpt/PA-0101-bronzelantern/verify.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "f7da278407a0ea3ef4914bb7fc03ed9956ba8b38b3ba5fcb0f6513543164afd8",
+      "bytes": 4803
+    },
+    {
+      "path": "gpt/PA-0101-bronzelantern/render.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "f9902080a6a8304dee2a709daa191f663047055abc3d2e881d7946cc3d2207d5",
+      "bytes": 4804
+    },
+    {
+      "path": "gpt/PA-0101-bronzelantern/portability.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "874cc62ebdccba72bde88f4a1da1f7dd63fc25649384e6e0badae140f82a94f2",
+      "bytes": 1085
+    },
+    {
+      "path": "gpt/PA-0101-bronzelantern/compare.py",
+      "source_archive": "PA-186-BronzeLantern.zip",
+      "source_archive_sha256": "0bcd81bad0b002f499e9e7e9f1c1ce77bcc948f023726c1ede790f03f499066e",
+      "sha256": "63bd4b0baf6ecbf976d2f516bbf9708f891884fd0475e5c0adfc899f63db96a1",
+      "bytes": 2981
+    },
+    {
+      "path": "gpt/PA-187-TerracottaSplice/build.py",
+      "source_archive": "PA187-陶汀双叠全新民用错位办公楼候选.zip",
+      "source_archive_sha256": "2c6a4f243eee041dc4ede7c7846c9a5de3a57880b33ccb87a168473b4034a2ed",
+      "sha256": "76a59a11f3dbf451b2a192b57d9f773341b1e457e7ab87ad4a21f643f6d28224",
+      "bytes": 13012
+    },
+    {
+      "path": "gpt/PA-187-TerracottaSplice/render.py",
+      "source_archive": "PA187-陶汀双叠全新民用错位办公楼候选.zip",
+      "source_archive_sha256": "2c6a4f243eee041dc4ede7c7846c9a5de3a57880b33ccb87a168473b4034a2ed",
+      "sha256": "1d414eecaf8654aa7d49451f35b80f2b73f37dd6e2c4efa44199f0f4406edb94",
+      "bytes": 5459
+    },
+    {
+      "path": "gpt/PA-187-TerracottaSplice/check_editable.py",
+      "source_archive": "PA187-陶汀双叠全新民用错位办公楼候选.zip",
+      "source_archive_sha256": "2c6a4f243eee041dc4ede7c7846c9a5de3a57880b33ccb87a168473b4034a2ed",
+      "sha256": "c39dd1bd94d3b3c2778ca3ea582f8c0748036aa7135e71549a1052c78d304fdb",
+      "bytes": 848
+    },
+    {
+      "path": "gpt/PA-187-TerracottaSplice/verify.py",
+      "source_archive": "PA187-陶汀双叠全新民用错位办公楼候选.zip",
+      "source_archive_sha256": "2c6a4f243eee041dc4ede7c7846c9a5de3a57880b33ccb87a168473b4034a2ed",
+      "sha256": "6da210f9f946a05bb645a35a147c9fb4607274d047e7624645916ef04ed7d469",
+      "bytes": 6088
+    },
+    {
+      "path": "gpt/PA188-morrow-court/build.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "60846c68504558ceea4f8e4199610d836d4c2d90a39e1bc17775bac0d1e255c7",
+      "bytes": 18926
+    },
+    {
+      "path": "gpt/PA188-morrow-court/glb_audit.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "9b11e2663b8a4f79b3a7f30dbc71b92080f87c3dd4bdeacff53af7bc9f45e4d0",
+      "bytes": 3387
+    },
+    {
+      "path": "gpt/PA188-morrow-court/render.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "4a5ca13cbb0459c5ce6a868e636facfe3e248755741ab0604ed653970b9ee2cf",
+      "bytes": 6938
+    },
+    {
+      "path": "gpt/PA188-morrow-court/review.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "be23fd4ebc265620f4955e887438cfed0b4ceeeb7f17c76d2d2d7e0268313938",
+      "bytes": 3399
+    },
+    {
+      "path": "gpt/PA188-morrow-court/textures.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "5275203e61e57750ae9a9a3f69cdab68aa585d2cbdf28d08a75175fc752ed9e4",
+      "bytes": 3406
+    },
+    {
+      "path": "gpt/PA188-morrow-court/verify_editable.py",
+      "source_archive": "PA188-MorrowCourt-IndependentArt.zip",
+      "source_archive_sha256": "665634e56bda6d0313065d082dae79e2d919b7cfbe7d926fece23366699ff2c6",
+      "sha256": "c44f0140a774c9d1e17cad2bf97358be9e17f5933a401cd6dc6f143375fd8a7c",
+      "bytes": 1485
+    },
+    {
+      "path": "gpt/PA-189-ObsidianCornice/build.py",
+      "source_archive": "PA189-黑铜檐ArtDeco民用单塔候选.zip",
+      "source_archive_sha256": "a898926e03372ad2e6f4cfaafea917f447aeebe1224221e68386723b062fe55c",
+      "sha256": "4831498de0ce32ccef21642408adac87019c057d903fd1b68cebcf8328480fa3",
+      "bytes": 13586
+    },
+    {
+      "path": "gpt/PA-189-ObsidianCornice/render.py",
+      "source_archive": "PA189-黑铜檐ArtDeco民用单塔候选.zip",
+      "source_archive_sha256": "a898926e03372ad2e6f4cfaafea917f447aeebe1224221e68386723b062fe55c",
+      "sha256": "b9b4c5d57ec4cd8086ce6446702791e0a0ab33862babd865c27ac0030f8a1cb0",
+      "bytes": 5546
+    },
+    {
+      "path": "gpt/PA-189-ObsidianCornice/check_editable.py",
+      "source_archive": "PA189-黑铜檐ArtDeco民用单塔候选.zip",
+      "source_archive_sha256": "a898926e03372ad2e6f4cfaafea917f447aeebe1224221e68386723b062fe55c",
+      "sha256": "c39dd1bd94d3b3c2778ca3ea582f8c0748036aa7135e71549a1052c78d304fdb",
+      "bytes": 848
+    },
+    {
+      "path": "gpt/PA-189-ObsidianCornice/verify.py",
+      "source_archive": "PA189-黑铜檐ArtDeco民用单塔候选.zip",
+      "source_archive_sha256": "a898926e03372ad2e6f4cfaafea917f447aeebe1224221e68386723b062fe55c",
+      "sha256": "b4fc20bef30b9e87a1ea8625d9e8aca870b8b5daf685b56a30f64b294ce80d4e",
+      "bytes": 6597
+    }
+  ]
+}

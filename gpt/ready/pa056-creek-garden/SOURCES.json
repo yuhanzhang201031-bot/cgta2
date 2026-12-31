@@ -1,0 +1,107 @@
+{
+  "id": "pa056-creek-garden",
+  "name": "溪畔花境 · 乔木、绿篱及草本组合",
+  "changes": "PA56 自制几何与植物排列，使用 EZ Tree 叶片和 ambientCG 树皮。远档调整冠层抽稀及边缘，保留叶片纹理。",
+  "original_sources": [
+    {
+      "author": "ambientCG / Lennart Demes",
+      "license": "CC0-1.0",
+      "source": "https://github.com/dgreenheck/ez-tree/blob/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/app/public/textures/bark/Bark001_1K-JPG/Bark001_1K-JPG_Color.jpg",
+      "sha256": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474"
+    },
+    {
+      "title": "EZ Tree leaf textures",
+      "author": "Daniel Greenheck",
+      "license": "MIT",
+      "policy": "The leaf textures in `leaves/` are bundled with the EZ-Tree demo app and are\nlicensed under the project's own license (see repository LICENSE).",
+      "source": "https://github.com/dgreenheck/ez-tree/tree/dcf309bd86bd521083d9c70f01f2de45fdc7c457/src/app/public/textures/leaves",
+      "source_sha256": {
+        "bark": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474",
+        "ash": "5ec987db3829a839856c32c79b18a33a78f209e911cad55c65abfb77f30e2d29",
+        "oak": "24451223cf396d22910a4932b8bb996a7274e63d81e24128c96a430ab67822b1"
+      }
+    }
+  ],
+  "archived_evidence": [
+    {
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "licenses/来源.md",
+      "bytes": 2732,
+      "sha256": "e7ea5ba96ae8814978f2017f8b1ce8f280b2011aad97dce925a19e474a91cc09"
+    },
+    {
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "licenses/EZ-Tree-MIT.txt",
+      "bytes": 1073,
+      "sha256": "20e4afadfb10c67952b3d73cd2982d21d165ab4ae82b0dd9e4d6f2166ee349b6"
+    },
+    {
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "licenses/Foliage-and-bark-policy.md",
+      "bytes": 1378,
+      "sha256": "c4c67cf955536e61d9ac3fdf13830114edcd4c19c9aa0356ed0862cedf64140a"
+    },
+    {
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "licenses/上游纹理SHA256.txt",
+      "bytes": 223,
+      "sha256": "7dd197c9e69fc8ca162a5573bccddac7e80b21b9a5a39ca32516d5f2d50f9301"
+    },
+    {
+      "archive": "PA-1231-石脊草坡-v2-候选美术.zip",
+      "archive_sha256": "63ab6796d1daea52eabd16b3c3ef8c0d1db7c80cfc002162ac4dbe5db002635d",
+      "member": "sources/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ],
+  "files": {
+    "near.glb": {
+      "bytes": 4989620,
+      "sha256": "b10a2b453795b734b411cd3486602a81feabe930cade46aadd1c8391550467ca",
+      "meshes": 12,
+      "instances": 12,
+      "triangles_unique": 58052,
+      "triangles_instanced": 58052,
+      "zero_area_unique": 0,
+      "embedded_images": 3,
+      "external_refs": 0,
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "CreekGarden_LOD0.glb",
+      "sha_record": {
+        "archive": "PA56-CreekGarden-LOD-v2.zip",
+        "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+        "member": "verification.json",
+        "bytes": 3012,
+        "sha256": "dc7488943bc4e0777c1e6fc13d2f6634d0d2cc3da21fbfa907a52e67bc751a39"
+      }
+    },
+    "far.glb": {
+      "bytes": 2007320,
+      "sha256": "4d2b60786501ec0966e749313714e8b29eebffc6f8e260561c072dd3147765fa",
+      "meshes": 12,
+      "instances": 12,
+      "triangles_unique": 11658,
+      "triangles_instanced": 11658,
+      "zero_area_unique": 0,
+      "embedded_images": 3,
+      "external_refs": 0,
+      "archive": "PA56-CreekGarden-LOD-v2.zip",
+      "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+      "member": "CreekGarden_LOD2.glb",
+      "sha_record": {
+        "archive": "PA56-CreekGarden-LOD-v2.zip",
+        "archive_sha256": "337ffa77bbb2e35784103e0eccca79c8e231c2bdef4d5344bee76af315d0ea9f",
+        "member": "verification.json",
+        "bytes": 3012,
+        "sha256": "dc7488943bc4e0777c1e6fc13d2f6634d0d2cc3da21fbfa907a52e67bc751a39"
+      }
+    }
+  },
+  "textures": "Both GLBs are self-contained. See textures.json for decoded image formats, dimensions, bindings and hashes."
+}

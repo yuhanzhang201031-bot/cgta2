@@ -1,0 +1,154 @@
+{
+  "near.glb": [
+    {
+      "name": "Bark_Mat_normal",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 472874,
+      "sha256": "f9d25f0e907a162c0beabee6c7f504e53e59eb5415cfe625d632990f03c7375b",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "Bark_Mat_metallicRoughness",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 167040,
+      "sha256": "64e6bc3cf296235a025c0d1891bed69a3e1805691534a87532607defd633cd7e",
+      "materials": [
+        "0/occlusionTexture",
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "Bark_Mat_baseColor",
+      "mime": "image/jpeg",
+      "width": 850,
+      "height": 850,
+      "channels": "RGB",
+      "bytes": 337692,
+      "sha256": "24dcb41dd6258a270012d624e78165c493ff106b6a9705e893d4b96c71d5f917",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_normal",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 214597,
+      "sha256": "280d63747948a982c4abf097666dc18aeecb65d5a37c1395e30d470e5b66031f",
+      "materials": [
+        "1/normalTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_metallicRoughness",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 78341,
+      "sha256": "fae020b151100849275bf54f34e72deeaf7d1cc080cf7700ca9449d900398298",
+      "materials": [
+        "1/occlusionTexture",
+        "1/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_baseColor",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 442760,
+      "sha256": "3029d6a2d12bbbb2d5092362ce12f25c467fe93913910685276c5889ea658f1b",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "Bark_Mat_normal",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 472874,
+      "sha256": "f9d25f0e907a162c0beabee6c7f504e53e59eb5415cfe625d632990f03c7375b",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "Bark_Mat_metallicRoughness",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 167040,
+      "sha256": "64e6bc3cf296235a025c0d1891bed69a3e1805691534a87532607defd633cd7e",
+      "materials": [
+        "0/occlusionTexture",
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "Bark_Mat_baseColor",
+      "mime": "image/jpeg",
+      "width": 850,
+      "height": 850,
+      "channels": "RGB",
+      "bytes": 337692,
+      "sha256": "24dcb41dd6258a270012d624e78165c493ff106b6a9705e893d4b96c71d5f917",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_normal",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 214597,
+      "sha256": "280d63747948a982c4abf097666dc18aeecb65d5a37c1395e30d470e5b66031f",
+      "materials": [
+        "1/normalTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_metallicRoughness",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 512,
+      "channels": "RGB",
+      "bytes": 78341,
+      "sha256": "fae020b151100849275bf54f34e72deeaf7d1cc080cf7700ca9449d900398298",
+      "materials": [
+        "1/occlusionTexture",
+        "1/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "Cluster_Mat_baseColor",
+      "mime": "image/png",
+      "width": 768,
+      "height": 768,
+      "channels": "RGBA",
+      "bytes": 442760,
+      "sha256": "3029d6a2d12bbbb2d5092362ce12f25c467fe93913910685276c5889ea658f1b",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    }
+  ]
+}

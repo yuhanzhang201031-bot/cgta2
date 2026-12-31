@@ -1,0 +1,150 @@
+{
+  "near.glb": [
+    {
+      "name": "ground-normal",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1075,
+      "channels": "RGB",
+      "bytes": 1470842,
+      "sha256": "577edc4ced7d49cb4a98411a5e054befe3facd64dd00723b754fd6b7af978409",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "ground-color",
+      "mime": "image/jpeg",
+      "width": 2560,
+      "height": 1792,
+      "channels": "RGB",
+      "bytes": 2718119,
+      "sha256": "2221b3320c4d29e010978247b565e26327c0650953b1a06b309ec8f7ec098fd0",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "ground-rough",
+      "mime": "image/png",
+      "width": 900,
+      "height": 630,
+      "channels": "RGB",
+      "bytes": 563813,
+      "sha256": "6e4baba2da4f5c8cc053376d6f011644b94fd653217a38e3ecd5cc9324aaeaf5",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "fallenLeaf-v2",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 436309,
+      "sha256": "6ef6f15d9f29c4eab8b38853c677dce391a6f4aeadd7e5a671aec67435e23b48",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "bark",
+      "mime": "image/jpeg",
+      "width": 512,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 831490,
+      "sha256": "2a7e8c742aa0110057d7a3ff0e8ec193c26ef23b77bc778fb9258c0e41b29474",
+      "materials": [
+        "3/baseColorTexture"
+      ]
+    },
+    {
+      "name": "stone",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 168878,
+      "sha256": "de68e02be70ad870e148112b731ed98cc83513bb6001b86feecda1763d0183b5",
+      "materials": [
+        "4/baseColorTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "ground-normal",
+      "mime": "image/jpeg",
+      "width": 384,
+      "height": 269,
+      "channels": "RGB",
+      "bytes": 94086,
+      "sha256": "e14580fb17a8878d881b1698bde34d7fe3a2eda47d45e08367560847f681adaa",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "ground-color",
+      "mime": "image/jpeg",
+      "width": 384,
+      "height": 269,
+      "channels": "RGB",
+      "bytes": 54397,
+      "sha256": "fc8cbc0a6190dc2469c5e498048dcab6082919b4b4693722730bdd6c483c4f28",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "ground-rough",
+      "mime": "image/jpeg",
+      "width": 384,
+      "height": 269,
+      "channels": "RGB",
+      "bytes": 29382,
+      "sha256": "3ba38a9f92f6ddec265eb262ff7da917e6c889dd080e45c429bd0e2ed03498c0",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "fallenLeaf-v2",
+      "mime": "image/jpeg",
+      "width": 384,
+      "height": 384,
+      "channels": "RGB",
+      "bytes": 40807,
+      "sha256": "aed2c3610ade6947921033e7bbfa7e2b24211b934f63d29b4a8f28536a0ed801",
+      "materials": [
+        "1/baseColorTexture"
+      ]
+    },
+    {
+      "name": "bark",
+      "mime": "image/jpeg",
+      "width": 192,
+      "height": 384,
+      "channels": "RGB",
+      "bytes": 47162,
+      "sha256": "ebd5536a10f6bbe58956775ac538cdd250ef2df80e2ed0eb1ca4834ee1e82af2",
+      "materials": [
+        "2/baseColorTexture"
+      ]
+    },
+    {
+      "name": "stone",
+      "mime": "image/jpeg",
+      "width": 384,
+      "height": 384,
+      "channels": "RGB",
+      "bytes": 66220,
+      "sha256": "934b454093607f123a7c5dbb656b7848be494244f1c148adba9242c9c0cf922d",
+      "materials": [
+        "3/baseColorTexture"
+      ]
+    }
+  ]
+}

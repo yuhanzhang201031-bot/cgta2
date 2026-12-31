@@ -1,0 +1,150 @@
+{
+  "near.glb": [
+    {
+      "name": "leafy-surface-normal",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 753653,
+      "sha256": "7f49176e6c8023bbbae650ef6b9926b3d25571a101e9bf55b6db78d999ab79a6",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "leafy-surface-color",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 727277,
+      "sha256": "0cf79eff0b17b640cca2b6201a67fcaed013bc6351619e95fefe810908f85df6",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "leafy-surface-rough",
+      "mime": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 878553,
+      "sha256": "d415902621908d008af0ed54af043eb122bd3daca133b358438afb086eb3a0f5",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 301618,
+      "sha256": "a88e1a4aa7e620e48b8e9aaed59ce7306118d130f9d0ccca6e1a5c7fad11ba47",
+      "materials": [
+        "6/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 913462,
+      "sha256": "17a4d3e1c1d7c18a33f10a0c237e69272075faddec31a3f5a8f46ad88a7c89ab",
+      "materials": [
+        "6/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 150555,
+      "sha256": "6921b8442ff020dbf8100093d4d2f2cdc4994f157fa52fc89cbfc88de9b758b3",
+      "materials": [
+        "6/metallicRoughnessTexture"
+      ]
+    }
+  ],
+  "far.glb": [
+    {
+      "name": "leafy-surface-normal",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 753653,
+      "sha256": "7f49176e6c8023bbbae650ef6b9926b3d25571a101e9bf55b6db78d999ab79a6",
+      "materials": [
+        "0/normalTexture"
+      ]
+    },
+    {
+      "name": "leafy-surface-color",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 727277,
+      "sha256": "0cf79eff0b17b640cca2b6201a67fcaed013bc6351619e95fefe810908f85df6",
+      "materials": [
+        "0/baseColorTexture"
+      ]
+    },
+    {
+      "name": "leafy-surface-rough",
+      "mime": "image/png",
+      "width": 1536,
+      "height": 1024,
+      "channels": "RGB",
+      "bytes": 878553,
+      "sha256": "d415902621908d008af0ed54af043eb122bd3daca133b358438afb086eb3a0f5",
+      "materials": [
+        "0/metallicRoughnessTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_nor_gl_1k",
+      "mime": "image/jpeg",
+      "width": 768,
+      "height": 768,
+      "channels": "RGB",
+      "bytes": 301618,
+      "sha256": "a88e1a4aa7e620e48b8e9aaed59ce7306118d130f9d0ccca6e1a5c7fad11ba47",
+      "materials": [
+        "6/normalTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_diff_1k",
+      "mime": "image/png",
+      "width": 940,
+      "height": 940,
+      "channels": "RGBA",
+      "bytes": 913462,
+      "sha256": "17a4d3e1c1d7c18a33f10a0c237e69272075faddec31a3f5a8f46ad88a7c89ab",
+      "materials": [
+        "6/baseColorTexture"
+      ]
+    },
+    {
+      "name": "grass_medium_01_arm_1k",
+      "mime": "image/jpeg",
+      "width": 640,
+      "height": 640,
+      "channels": "RGB",
+      "bytes": 150555,
+      "sha256": "6921b8442ff020dbf8100093d4d2f2cdc4994f157fa52fc89cbfc88de9b758b3",
+      "materials": [
+        "6/metallicRoughnessTexture"
+      ]
+    }
+  ]
+}

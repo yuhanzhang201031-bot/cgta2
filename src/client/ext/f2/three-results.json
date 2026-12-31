@@ -1,0 +1,146 @@
+[
+  {
+    "id": "q5",
+    "lod": "near",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 11556,
+    "triangles": 17432,
+    "geometrySHA256": "a3c5dcf0bcbdc868ad709f6a4ac5776a39f601db34daea0c5b662ef971b758de",
+    "visible": 145240,
+    "drawCalls": 14,
+    "rendered": 17432,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  },
+  {
+    "id": "q5",
+    "lod": "far",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 1264,
+    "triangles": 1524,
+    "geometrySHA256": "a51b4ab9e60f801ae110f1567fb76bf070a1fdf0ab5aab93f27d5c4c83fc8242",
+    "visible": 143942,
+    "drawCalls": 11,
+    "rendered": 1524,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  },
+  {
+    "id": "jh7",
+    "lod": "near",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 11706,
+    "triangles": 17416,
+    "geometrySHA256": "7d8a8d95663563421b4856420fb8b2f26beb50e448394fde4b68b8eaf0786134",
+    "visible": 159259,
+    "drawCalls": 14,
+    "rendered": 17416,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  },
+  {
+    "id": "jh7",
+    "lod": "far",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 1244,
+    "triangles": 1484,
+    "geometrySHA256": "02c6f716991ef11d99ad54fe006a9254fa6ef287f9ac8c6d3d4eec6746920ad1",
+    "visible": 157872,
+    "drawCalls": 11,
+    "rendered": 1484,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  },
+  {
+    "id": "jf17",
+    "lod": "near",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 10116,
+    "triangles": 15928,
+    "geometrySHA256": "b4e096d95d0a5db11ad9b9a754e7405cbf4f00851c9869b43514e111d758ead1",
+    "visible": 164474,
+    "drawCalls": 14,
+    "rendered": 15928,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  },
+  {
+    "id": "jf17",
+    "lod": "far",
+    "baseline": {
+      "geometries": 0,
+      "textures": 1
+    },
+    "three": "186",
+    "bad": 0,
+    "zeroNormals": 0,
+    "degenerate": 0,
+    "vertices": 1206,
+    "triangles": 1464,
+    "geometrySHA256": "5dd46c353f6ee3420c6a69d9fcd7ef627a42404387983a5bd6ba13ce1ff5fb70",
+    "visible": 162864,
+    "drawCalls": 11,
+    "rendered": 1464,
+    "error": 0,
+    "release": {
+      "detached": true,
+      "textures": 1,
+      "geometries": 0
+    }
+  }
+]

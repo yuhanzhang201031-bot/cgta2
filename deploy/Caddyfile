@@ -1,0 +1,8 @@
+{$DOMAIN} {
+	# Compress the ~1 MB of JavaScript to roughly a quarter for slow mobile links.
+	encode zstd gzip
+	# Caddy proxies WebSocket upgrades on /ws automatically.
+	reverse_proxy game:8080 {
+		health_uri /health
+	}
+}

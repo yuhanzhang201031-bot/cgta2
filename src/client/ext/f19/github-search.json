@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-26",
+  "repositoryQueries": {
+    "Curtiss Hawk III": [],
+    "Northrop Gamma": [],
+    "Martin B-10": [
+      "Lemon-boi1000/Lemon-boi1000.github.io",
+      "preethpjm/GD_2021_18BCG10069",
+      "millem2/benjix1000",
+      "brandonmartin101/brandonmartin101.github.io-OLD",
+      "Afeka-DevTools/26b-10142-bash-martin-grimberg-1",
+      "clara1405/Clara_Martina_Julia_VicenteB_104",
+      "martinavallandro/Martina_Julia_Clara_VicenteBeltrao_104",
+      "MexicoLayonzz/Practica1-Bootstrap-10-sep-2024-Aguilar-Martinez-Fernando",
+      "Afeka-DevTools/26b-10142-unittesting-martin_grimberg"
+    ],
+    "Mitsubishi A5M": [],
+    "Mitsubishi G3M": [],
+    "Nakajima E8N": [],
+    "Mitsubishi Ki-15": [],
+    "Savoia S.72": [],
+    "Savoia Marchetti SM72": [],
+    "Savoia-Marchetti": [
+      "swampmo/sm79",
+      "NC-687/sm79"
+    ],
+    "Hawk-III aircraft": [],
+    "BF2C aircraft": [],
+    "S72 FlightGear": [],
+    "Gamma-2E aircraft": [],
+    "Martin 139WC": [],
+    "A5M FlightGear": [],
+    "G3M FlightGear": [],
+    "E8N FlightGear": [],
+    "Ki15 aircraft": [],
+    "A5M aircraft": [],
+    "G3M aircraft": [],
+    "E8N aircraft": [],
+    "Ki-15 flightgear": [
+      "riktov/Ki-15"
+    ]
+  },
+  "webQueries": [
+    "site:github.com \"Curtiss Hawk III\" model .ac OR .obj OR .blend OR gltf",
+    "site:github.com \"BF2C\" 3d model aircraft FlightGear",
+    "site:github.com \"Northrop Gamma\" model aircraft .blend OR .ac OR .glb",
+    "site:github.com \"Martin 139\" OR \"Martin B-10\" 3D model .blend OR .obj OR Flightgear",
+    "site:github.com \"Mitsubishi A5M\" 3d model .ac OR .blend OR .obj OR gltf",
+    "site:github.com \"Mitsubishi G3M\" model 3D .blend OR .obj OR FlightGear",
+    "site:github.com \"Nakajima E8N\" 3d model .obj OR .ac OR gltf OR flightgear",
+    "site:github.com \"Mitsubishi Ki-15\" 3d model .blend OR .obj OR flightgear",
+    "site:github.com \"Savoia-Marchetti S.72\" OR \"Savoia SM.72\" 3d model .ac OR .obj OR FlightGear"
+  ],
+  "adopted": [
+    "riktov/Ki-15"
+  ],
+  "remarks": "以检索时展示的候选为准。SM.79 是另一型号。Martin B-10 返回无关项目。未引入拆包内容。"
+}

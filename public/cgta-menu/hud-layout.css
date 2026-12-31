@@ -1,0 +1,89 @@
+/* CGTA / hosting 173. CSS only. h-mini is the existing minimap canvas.
+   Never touch scene canvases, interactions, menus or the expanded map. */
+
+/* Reduce padding and empty space. Do not truncate, hide or rescale text. */
+body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)) > .h-net {
+  padding: 2px 5px;
+  gap: 4px;
+  border-radius: 4px;
+  background: rgba(7,19,29,.66);
+  font-variant-numeric: tabular-nums;
+}
+body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)) > .h-status {
+  left: max(8px,env(safe-area-inset-left,0px));
+  bottom: auto;
+  padding: 4px 7px;
+  min-width: 166px;
+  border-radius: 4px;
+  background: rgba(7,19,29,.65);
+  box-shadow: inset 2px 0 #9ed0d8;
+  font-variant-numeric: tabular-nums;
+}
+body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)) > .h-status .vname {margin-bottom:2px}
+body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)) > .h-status .mods:empty {margin:0}
+
+@media (orientation:landscape) {
+  body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)) > .h-net {
+    top:max(6px,env(safe-area-inset-top,0px));
+    left:max(8px,env(safe-area-inset-left,0px));
+  }
+}
+/* Keep the right thumb bank and two shortcut rows clear. On short
+   or narrow screens and during modal views keep the host position. */
+@media (orientation:landscape) and (min-width:740px) and (min-height:360px) {
+  body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:not(:has(> .h-manifest[open], > .h-wbar > :nth-child(9))) > canvas.h-mini:not(.big) {
+    --cgta-edge:clamp(68px,min(9vw,19vh),100px);
+    top:auto;
+    right:max(270px,calc(var(--thumb-width,340px) + 8px),env(safe-area-inset-right,0px));
+    bottom:max(108px,calc(86px + env(safe-area-inset-bottom,0px)));
+    width:var(--cgta-edge);
+    height:var(--cgta-edge);
+    box-shadow:0 0 0 1px #cce7f480,0 3px 12px #04132580;
+  }
+}
+/* Keep the host rotate prompt. Release the stretched status panel.
+   Only use the free space beside the top button row when the map moves. */
+@media (orientation:portrait) and (min-width:360px) and (max-width:540px) and (min-height:740px) {
+  body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:has(> canvas.h-mini:not(.big)):not(:has(> .h-manifest[open], > .h-cabin-switch:not([hidden]), > .h-wbar > :nth-child(9))) > .h-net {
+    left:188px;
+    top:max(44px,env(safe-area-inset-top,0px));
+  }
+  body.touch #app:has(> #touch[data-kind="air"]):not(:has(> #ui > *)) > #hud:not(:has(> .h-manifest[open], > .h-cabin-switch:not([hidden]), > .h-wbar > :nth-child(9))) > canvas.h-mini:not(.big) {
+    top:auto;
+    right:max(10px,env(safe-area-inset-right,0px));
+    bottom:calc(min(65.12vw,292px) + max(9px,env(safe-area-inset-bottom,0px)) + 105px);
+    width:76px;
+    height:76px;
+  }
+}
+@media (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
+  body:not(.touch) #app:not(:has(> #ui > *)) > #hud:not(:has(> .h-manifest[open])) > canvas.h-mini:not(.big) {
+    --cgta-edge:clamp(136px,min(15vw,19vh),188px);
+    top:auto;
+    right:max(16px,env(safe-area-inset-right,0px));
+    bottom:max(202px,calc(26vh + env(safe-area-inset-bottom,0px)));
+    width:var(--cgta-edge);
+    height:var(--cgta-edge);
+  }
+}
+
+/* Brief view is opt-in by existing markup. Focus the existing information
+   control, use keyboard focus, or expand a host panel for full labels.
+   There is no new tap target. Unknown/abnormal states stay expanded. */
+body.touch #app:has(> #touch[data-kind="air"] .b-score:not([hidden],:disabled,[aria-disabled="true"],[style*="none"])):not(:has(> #ui > *, > #touch .b-score:is(:active,:focus,.on), > #hud .h-manifest[open], > #hud .h-board:not([hidden]):not([style*="none"]))) > #hud:has(> canvas.h-mini:not(.big)) {
+  /* Healthy indicator only. Error and reconnecting notices remain visible. */
+  & > .h-net:has(> .dot:is(.online,.local):only-child:first-child:not(.error,.offline,.connecting,.reconnecting)) {
+    width:16px;
+    padding-inline:4px;
+    white-space:nowrap;
+    overflow:hidden;
+    & > .dot {flex-shrink:0}
+  }
+  /* Fold a plain caption only, never a status row or a value. */
+  & > .h-status:has(> .hp):not(:has(> .mods:not(:empty), > .row[class*=" "])) > .vname:not(:has(*)) {
+    max-height:0;
+    margin:0;
+    overflow:hidden;
+  }
+  & > .h-top .tk:has(> b:not(:empty)) > .bar {max-width:32px}
+}

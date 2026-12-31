@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>和平之翼 · F9 原型机展厅</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 46 34" aria-hidden="true"><path fill="currentColor" d="M1 13L44 2 26 28l-4-12-21-3Zm23 4 11-9-14 6Z" fill-rule="evenodd"/><path fill="currentColor" d="M8 19l12 1 2 10z"/></svg>和平之翼</div>
+  <nav aria-label="机型"></nav>
+  <span class="folio">F9 <i></i> 原型机展厅</span>
+</header>
+<main>
+  <div class="card" aria-live="polite">
+    <span class="eyebrow" id="number"></span>
+    <h1></h1><h2></h2>
+    <p id="note"></p>
+  </div>
+  <div id="stage">
+    <canvas tabindex="0" aria-label="模型视窗，可拖动旋转，方向键旋转，按加减缩放，按 0 复位"></canvas>
+  </div>
+  <div class="views" role="group" aria-label="视角">
+    <button data-view="gallery">斜视</button>
+    <button data-view="top">俯视</button>
+    <button data-view="side">侧视</button>
+    <button data-view="rear">后视</button>
+    <button data-view="below">仰视</button>
+  </div>
+  <div class="controls">
+    <div id="level" role="group" aria-label="模型细节">
+      <button data-level="near">近景</button><button data-level="far">远景</button>
+    </div>
+    <span id="count"></span>
+    <div class="zoom">
+      <button id="out" aria-label="缩小">−</button>
+      <button id="reset" aria-label="恢复默认视角">复位</button>
+      <button id="in" aria-label="放大">+</button>
+    </div>
+  </div>
+</main>
+<footer><span>拖动旋转　滚轮缩放　方向键微调</span><span>独立美术预览　·　原创比例与涂装</span></footer>
+<script src="./shell.js"></script>
+<script src="./raster.js"></script>
+<script src="./studio.js"></script>
+</body></html>

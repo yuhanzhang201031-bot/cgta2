@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和平之翼 · F13 外观档案</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px "Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#193848;
+background:#dfebef;--orange:#ba4925;--dim:#4f6876;--line:#2845572b}
+main{display:flex;flex-direction:column;height:100%;overflow:hidden}
+header,footer,.row,.seg,nav,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px;padding:0 3vw}
+header{height:78px;flex:none;border-bottom:1px solid var(--line);background:#f4f6f4}
+.brand{gap:12px;font-weight:700;letter-spacing:.17em;font-size:17px}
+.brand small{border-left:1px solid var(--line);padding-left:16px}
+small,.index,.meta,.kicker{font:600 11px/1.6 ui-monospace,"Liberation Mono",monospace;letter-spacing:.12em}
+button{color:inherit;font:inherit;background:none;cursor:pointer;border:none;white-space:nowrap;padding:10px 16px;border-radius:5px}
+button:focus-visible{outline:2px solid #a3452e;outline-offset:2px}
+button:hover{background:#1938480e}
+nav{gap:8px}
+nav button{display:flex;gap:12px;align-items:baseline;font-weight:700}
+button[aria-pressed=true]{color:white;background:#1c3c4c}
+nav button span{opacity:.7}
+#stage{display:flex;flex:1;min-height:0}
+#viewer{position:relative;flex:1;min-width:0;overflow:hidden;
+background:radial-gradient(ellipse at 68% 74%,#fff9e7ab,transparent 53%),
+linear-gradient(157deg,#b8d1df 0%,#dce9ee 51%,#f6ede2 100%)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;position:relative}
+canvas:active{cursor:grabbing}
+#heading,.meta,#info{position:absolute;pointer-events:none;z-index:1}
+#heading{top:5.2%;left:3.1vw}
+h1,h2,p{margin:0}
+h1{font:700 clamp(30px,3.4vw,66px)/1.3 "Noto Sans CJK SC",sans-serif;letter-spacing:-.04em}
+.kicker{color:#863b29;display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.kicker::before{content:"";width:26px;height:3px;background:#d35830}
+.meta{color:var(--dim);bottom:4%;right:3vw;text-align:right}
+#info{left:3.1vw;bottom:4%;font-weight:600;color:var(--dim);letter-spacing:.08em;font-size:12px}
+aside{width:30%;max-width:480px;background:#17394a;color:#edf5f7;padding:6vh 3vw;overflow:auto}
+aside h2{font-size:clamp(22px,2.2vw,40px);font-weight:600;line-height:1.4;margin:2vh 0 4vh}
+aside p{font-size:clamp(14px,1.12vw,21px);line-height:1.9;color:#d8e9f0;margin:1vh 0 4vh}
+aside .index{color:#ffc493}
+aside hr{height:1px;background:#ffffff35;border:0;margin:3vh 0}
+aside .muted{font-size:12px;color:#bbd0da;line-height:1.9}
+footer{min-height:84px;flex:none;border-top:1px solid var(--line);background:#f4f6f4}
+.seg{gap:4px}
+#compare{border:1px solid #1c3c4c53}
+.close #heading,.close #info{display:none}
+.close .meta{background:#f4f6f4db;border-radius:4px;padding:6px 9px}
+#error{position:absolute;bottom:12%;left:8%;right:8%;color:#953521;font-weight:bold}
+@media(max-width:940px){button{padding:9px 10px}footer{gap:4px}.brand small{display:none}}
+@media(max-width:720px){header{height:64px}footer{padding:10px 3vw;flex-wrap:wrap;gap:6px;justify-content:space-between}
+#views button{padding:8px 6px}#views{order:3;width:100%;justify-content:space-between}body{font-size:12px}nav{gap:4px}
+.brand{font-size:14px;gap:6px}.brand svg{width:26px}nav button{gap:4px}nav button span{display:none}
+#stage{flex-direction:column}aside{width:100%;height:29%;max-width:none;padding:12px 5vw}
+aside h2{font-size:17px;margin:5px 0}aside p{font-size:12px;margin:5px 0 8px}aside hr{margin:8px 0}
+#heading,#info{left:5vw}.meta{right:5vw;font-size:10px}.kicker,#info{font-size:10px}
+#info{bottom:6%}#heading{top:4%}h1{font-size:27px}.kicker{margin-bottom:3px}}
+</style>
+<script type="importmap">{"imports":{"three":"../../../../node_modules/three/build/three.module.js"}}</script>
+</head>
+<body><main>
+<header>
+<div class="brand"><svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path fill="#214654" d="M0 9l22 5L42 2 21 26z"/><path fill="#db603a" d="M2 2l19 8-4 1zM30 22l10-10-6 12-7 5z"/></svg>和平之翼<small>F13 &nbsp; / &nbsp; 外观档案</small></div>
+<nav aria-label="选择外观"><button data-id="kj500"><span class="index">01</span>空警-500</button><button data-id="a50"><span class="index">02</span>A-50</button></nav>
+</header>
+<div id="stage">
+<aside hidden id="record">
+<div class="index">01 &nbsp; / &nbsp; V0 原始目录</div>
+<h2>未见完整对应外观</h2>
+<p id="before"></p><hr>
+<div class="index">02 &nbsp; / &nbsp; F13 独立新增</div><p id="after"></p>
+<div class="muted">原版依据为外观目录及几何定义。原包无该型号可供同机位截图。此页只渲染新增模型。</div>
+</aside>
+<div id="viewer">
+<div id="heading"><div id="edition" class="kicker"></div><h1></h1></div>
+<div id="info"></div><div class="meta" id="stats"></div>
+<canvas aria-label="三维外观，可拖动旋转并滚轮缩放"></canvas>
+<div id="error" role="alert">正在加载外观。若页面停留于此，请按说明启动本地预览，并确认浏览器启用 WebGL 2。</div>
+</div></div>
+<footer>
+<div class="seg" aria-label="细节层级"><button data-level="near">近景</button><button data-level="far">远景</button></div>
+<div class="seg" id="views" aria-label="视角"><button data-view="hero">斜前</button><button data-view="front">正面</button><button data-view="side">侧视</button><button data-view="plan">俯视</button><button data-view="rear">斜后</button><button data-view="lower">仰视</button><button data-view="detail">近看</button></div>
+<button id="compare" aria-pressed="false">原版对照</button>
+</footer></main>
+<script type="module" src="./preview.js"></script></body></html>

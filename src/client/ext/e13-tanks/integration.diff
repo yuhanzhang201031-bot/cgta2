@@ -1,0 +1,14 @@
+--- a/src/client/render/models_tank.ts
++++ b/src/client/render/models_tank.ts
+@@ -9,2 +9,3 @@
+ import * as THREE from 'three';
++import { dressHull, patinaTreads } from '../ext/e13-tanks';
+ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+@@ -143,2 +144,3 @@
+   wornEdges(g);
++  patinaTreads(g, tw, pitch);
+   return g;
+@@ -887,2 +889,3 @@
+   fieldSkirts(g,kind,hNear,hFar,gear);
++  dressHull(kind, g, gear, hNear, hFar, camo, nearG);
+   // turret ring collar

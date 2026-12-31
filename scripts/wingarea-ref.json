@@ -1,0 +1,19 @@
+{
+  "f22": { "area": 78.04, "src": "https://milavia.net/aircraft/f-22/f-22_specs.htm (sweeps: en.wikipedia.org Lockheed_Martin_F-22_Raptor, 'leading edge swept 42°, trailing edge swept −17°')" },
+  "f35": { "area": 42.7, "src": "https://aerospaceweb.org/aircraft/fighter/f35/ (F-35A); second source Lockheed Martin F-35 Fast Facts, March 2021 ('Wing area 460 ft2 / 42.7 m2')" },
+  "f15": { "area": 56.5, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_f15_en.php (F-15E; leading edge 45° on en.wikipedia.org McDonnell_Douglas_F-15_Eagle); trailing edge taken as straight from 'a modified cropped delta shape with a leading-edge sweepback angle of 45°', https://www.globalsecurity.org/military/systems/aircraft/f-15-design.htm; second source https://aerospaceweb.org/aircraft/fighter/f15 (F-15C, '608 ft² (56.48 m²)')" },
+  "f16": { "area": 27.9, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_f16_en.php (F-16C Block 50; sweeps: en.wikipedia.org General_Dynamics_F-16_Fighting_Falcon, 'leading-edge sweep of 40° and a straight trailing edge')" },
+  "f18": { "area": 46.5, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_mdd_f18e_en.php (F/A-18E)" },
+  "f14": { "area": 52.5, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_f14_en.php (F-14A); second source https://aerospaceweb.org/aircraft/fighter/f14/ (F-14A and D, '565 ft² (52.49 m²)')" },
+  "typhoon": { "area": 50.0, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_ef2000_en.php (EF 2000; leading edge 53° on en.wikipedia.org Eurofighter_Typhoon); https://aerospaceweb.org/aircraft/fighter/typhoon/ gives '551.1 ft² (51.2 m²)'" },
+  "rafale": { "area": 45.7, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_rafale_en.php (Rafale C); https://aerospaceweb.org/aircraft/fighter/rafale gives '494 ft² (46.00 m²)' with the note 'including canards?'" },
+  "gripen": { "area": 25.54, "src": "https://aerospaceweb.org/aircraft/fighter/gripen" },
+  "m2000": { "area": 41, "src": "https://www.wikiwand.com/en/articles/Mirage_2000 ('leading-edge sweep back of 58° and a trailing-edge forward sweep of 3.5°')" },
+  "su35": { "area": 62, "src": "https://en.wikipedia.org/wiki/Sukhoi_Su-35" },
+  "mig31": { "area": 61.6, "src": "https://en.wikipedia.org/wiki/Mikoyan_MiG-31" },
+  "j20": { "area": 73, "src": "https://en.wikipedia.org/wiki/Chengdu_J-20" },
+  "j10c": { "area": 37, "src": "https://en.wikipedia.org/wiki/J-10B (redirects to the J-10 article; figures for the J-10 in general)" },
+  "f4e": { "area": 49.2, "src": "https://www.flugzeuginfo.net/acdata_php/acdata_f4_en.php (F-4E)" },
+  "su34": { "area": 62.04, "src": "https://en.wikipedia.org/wiki/Sukhoi_Su-34 ('Wing area: 62.04 m2 (667.8 sq ft)')" },
+  "j16": { "area": 62, "src": "https://en.wikipedia.org/wiki/Shenyang_J-16 ('Wing area: 62 m2 (670 sq ft)')" }
+}

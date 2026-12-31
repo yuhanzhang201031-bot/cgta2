@@ -1,0 +1,189 @@
+{
+  "base": {
+    "file": "Wings-of-Peace-Merged-Source.zip",
+    "version": 0,
+    "bytes": 21972211,
+    "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+    "crcEntries": 1018
+  },
+  "entry": "loadCockpit -> FlightPanel.show -> galleryCabin",
+  "profile": "Chromium 143.0.7499.0 / ANGLE SwiftShader, WebGL2, three 0.186.1",
+  "fixedTime": "2020-01-01T08:42:00Z",
+  "caseCount": 26,
+  "panels": [
+    {
+      "id": "f14d",
+      "triangles": [
+        9255,
+        2264
+      ],
+      "meshes": [
+        3,
+        2
+      ],
+      "texture": [
+        [
+          2592,
+          864
+        ],
+        [
+          1296,
+          432
+        ]
+      ],
+      "uniqueStrings": 44,
+      "scripts": "en",
+      "compact": false,
+      "rgbSHA256": {
+        "before": "7a7630d0c1844c8bcf8862ff3a99d7e1a259fe4534a8c447792cca6f8fd09022",
+        "off": "7a7630d0c1844c8bcf8862ff3a99d7e1a259fe4534a8c447792cca6f8fd09022",
+        "after": "99b49ccf151c18d4b331a7def05461226f4265a3ccbc76ba9df7eae4458257c7",
+        "oblique": "1916c9e46f379cc4469abbd8b0d44612c4a540672e9658e720b51c38f031b2d3",
+        "low": "114e814a8124f805f7c96f3c1004b43fcadc4f8a1c0a322a263d45a4da08e7fd"
+      },
+      "disabledPixelDifferences": 0
+    },
+    {
+      "id": "su35",
+      "triangles": [
+        5884,
+        1072
+      ],
+      "meshes": [
+        3,
+        2
+      ],
+      "texture": [
+        [
+          2592,
+          864
+        ],
+        [
+          1296,
+          432
+        ]
+      ],
+      "uniqueStrings": 37,
+      "scripts": "ru",
+      "compact": false,
+      "rgbSHA256": {
+        "before": "ac947a36fff3500bb20c26fe07bdea1efc4b25b7e8cbb1bb0985df1a4614da03",
+        "off": "ac947a36fff3500bb20c26fe07bdea1efc4b25b7e8cbb1bb0985df1a4614da03",
+        "after": "e044758077f17f0a1978b6654fbbab1ec26d30efe18386fe11e0d137389b2f0e",
+        "oblique": "94794c26be6317b75ac392f3eaa2b41ce49e302a845febd72a74175960864cc5",
+        "low": "6fe4c5c3e5c783a398f34acdcee61155c69b00ceafa2a2f8dfb5f6c82e69220d"
+      },
+      "disabledPixelDifferences": 0
+    },
+    {
+      "id": "av8b",
+      "triangles": [
+        7830,
+        1688
+      ],
+      "meshes": [
+        3,
+        2
+      ],
+      "texture": [
+        [
+          2592,
+          864
+        ],
+        [
+          1296,
+          432
+        ]
+      ],
+      "uniqueStrings": 42,
+      "scripts": "en",
+      "compact": true,
+      "rgbSHA256": {
+        "before": "ed5b561da62343c34838fd11fae01a1c1b40d2b0fdd94df6f7bfab39db55b5f6",
+        "off": "ed5b561da62343c34838fd11fae01a1c1b40d2b0fdd94df6f7bfab39db55b5f6",
+        "after": "a2c4db39a6b57270ee0e54eaf8f30cf1bd6cdcd3859824b74052e002eda81b3f",
+        "oblique": "35dd7473f311109b1fbc7dd83431a8c4b7d8ca02ba85f9be02e65e77eec2f18a",
+        "low": "f5d092367cc2f48f45fa1243739ae906f41bcbf034f917c10e6889f9b6a737d2"
+      },
+      "disabledPixelDifferences": 0
+    },
+    {
+      "id": "f117",
+      "triangles": [
+        7755,
+        1670
+      ],
+      "meshes": [
+        3,
+        2
+      ],
+      "texture": [
+        [
+          2592,
+          864
+        ],
+        [
+          1296,
+          432
+        ]
+      ],
+      "uniqueStrings": 42,
+      "scripts": "en",
+      "compact": true,
+      "rgbSHA256": {
+        "before": "de7f36b4de6010291b38c328cf2b1efde35fb225a1d58a85a4df2f55cca62b41",
+        "off": "de7f36b4de6010291b38c328cf2b1efde35fb225a1d58a85a4df2f55cca62b41",
+        "after": "3a65324286dc3732957032e480f49618e66b9475f6e3e90f660238d390899477",
+        "oblique": "10578bad2c356cfa3d4a0dd75a624086dd7f65890e084ee488b6b72bd60dfe0e",
+        "low": "019e53fc87f32ea19aa1777b0d82221e6038ad0cd55f19912522bb4f18b41038"
+      },
+      "disabledPixelDifferences": 0
+    },
+    {
+      "id": "mig29",
+      "triangles": [
+        9282,
+        2152
+      ],
+      "meshes": [
+        3,
+        2
+      ],
+      "texture": [
+        [
+          2592,
+          864
+        ],
+        [
+          1296,
+          432
+        ]
+      ],
+      "uniqueStrings": 31,
+      "scripts": "ru",
+      "compact": true,
+      "rgbSHA256": {
+        "before": "7d2c999a8b54e26b574c818be677bcbca2915aaee89bdf87b0abfb0f107e9150",
+        "off": "7d2c999a8b54e26b574c818be677bcbca2915aaee89bdf87b0abfb0f107e9150",
+        "after": "6e3706c7a262ed991204fc5eb8987d2d92808a6d5da9b73c4821ce290150b016",
+        "oblique": "3293b03a6ea65afce9ea15b9cc958f91e72249ac3733d0a3ba68ff57d2e958f6",
+        "low": "1a3a4a275a8a44d7d633085816db75f46a3d3c03fb231900bca55d65c54e9102"
+      },
+      "disabledPixelDifferences": 0
+    }
+  ],
+  "outside": {
+    "id": "f16c",
+    "kind": "outside",
+    "triangles": 2166,
+    "draws": 7,
+    "size": null,
+    "tracked": 0,
+    "labels": 0
+  },
+  "evidence": {
+    "name": "Wings-of-Peace-E5-Cockpit-Comparisons.zip",
+    "bytes": 9940740,
+    "sha256": "a13f4c636a0a5632bfd874691fb97a2bbd56d42feafcf47680907d8c50108e80"
+  }
+}

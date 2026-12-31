@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和平之翼 · F30 车身造型室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#213b3b;font:14px/1.45 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(1220px,96vw);margin:auto;padding:18px 0}
+header,nav,footer,section,aside,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 0 13px;border-bottom:1px solid #b7b9ac}b{font-size:17px;letter-spacing:.12em}
+em{background:#214343;color:white;padding:5px 10px 6px;letter-spacing:.08em;font:600 15px monospace;font-style:normal}
+small{letter-spacing:.1em;font:12px monospace;color:#586962}
+section{padding:17px 0}button,a{color:inherit;font:inherit}
+button{border:1px solid #b7b9ac;border-radius:4px;background:transparent;padding:9px 15px;cursor:pointer}
+button:hover{border-color:#284341;background:#e9e9df}button[aria-pressed=true]{background:#234543;color:#fff;border-color:#234543}
+button:focus-visible,canvas:focus-visible{outline:3px solid #cd662f;outline-offset:2px}
+h1{font-size:clamp(24px,2.5vw,37px);margin:0;letter-spacing:.12em}h1 span{font-size:16px;letter-spacing:.01em;font-weight:450}
+figure{margin:0;position:relative;background:#e6e5d9;overflow:hidden;border-radius:6px}
+canvas{cursor:grab;display:block;width:100%;height:clamp(310px,57vh,700px);touch-action:none}canvas:active{cursor:grabbing}
+aside{position:absolute;left:17px;right:17px;bottom:12px;font-size:12px;color:#52625c;pointer-events:none}
+footer{padding:13px 0;font-size:13px}nav{display:grid;grid-template-columns:repeat(6,1fr);padding-top:8px}
+nav button{text-align:left;line-height:1.65;padding:12px}i{display:inline-block;width:18px;height:12px;margin-right:5px;border-radius:1px}
+nav strong{font-size:16px}nav small{display:block;color:inherit;opacity:.84;letter-spacing:0}nav button[aria-pressed=true]{background:#e8e8db;color:#193b38;box-shadow:inset 0 -3px #193b38}
+.row{justify-content:flex-start;flex-wrap:wrap;gap:6px}.muted{color:#57665e;font-size:13px}
+#message{text-align:center;color:#974127;padding:8px}
+@media(max-width:780px){nav{grid-template-columns:repeat(3,1fr);gap:5px}header small,footer .muted{display:none}section,footer{align-items:flex-start;flex-direction:column}section{gap:8px;padding:9px 0}main{padding:9px 0}canvas{height:43vh}aside{font-size:11px;left:9px;right:9px}button{padding:7px 11px}b{font-size:14px}nav button{padding:7px 8px}nav small{font-size:10px}nav strong{font-size:14px}h1 span{font-size:14px}footer{padding:7px 0}header{padding-bottom:9px}}
+</style>
+<main>
+<header><div class="row"><em>F30</em>　<b>和平之翼　车身造型室</b></div><small>WINGS OF PEACE　/　HERITAGE SERIES</small><span class="muted">虚构外壳 · 静态展示</span></header>
+<section><div><h1 id="name"></h1><div id="note" class="muted"></div></div>
+<div class="row"><button id="near">近景</button><button id="far">远景</button><button id="ink">剪影</button><button id="before">查看原版</button></div></section>
+<div id="message">请用本地静态服务器打开本页，步骤见 README.md。</div>
+<figure><canvas tabindex="0" aria-label="拖动旋转车身，滚轮缩放，左右键切换车辆"></canvas><aside><span id="status"></span><span id="stats"></span></aside></figure>
+<footer><div class="row"><button id="home">三分之四视角</button><button id="side">侧视</button><button id="back">后视</button><button id="top">俯视</button></div>
+<span class="muted">拖动旋转　/　滚轮缩放　/　← → 切换车辆</span></footer>
+<nav aria-label="选择车身"></nav>
+</main>
+<script type="module">
+import {catalogue,mesh} from './index.js';
+import {render} from './studio.js';
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const nav=document.querySelector('nav');
+let selected=0,lod='near',ink=false,blank=false,yaw=31,pitch=17,zoom=1,model,key,queued,drag;
+catalogue.forEach((m,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<i style="background:#'+m.palette[0]+'"></i> <strong>'+m.name+'</strong><small>0'+(i+1)+'　'+m.en+'</small>';
+ b.onclick=()=>select(i);nav.append(b);
+});
+function select(i){selected=(i+catalogue.length)%catalogue.length;blank=false;zoom=1;draw()}
+function draw(fast=false){
+  const item=catalogue[selected];
+  if(key!==item.id+lod){model=mesh(item.id,lod);key=item.id+lod}
+  const scale=fast?Math.min(.72,620/canvas.clientWidth):Math.min(2,2100/canvas.clientWidth);
+  canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale);
+  const {pixels}=render(ctx,model,{yaw,pitch,zoom,ink,fast,blank});
+  canvas.dataset.pixels=pixels;
+  $('name').innerHTML=item.name+' <span>'+item.en+'</span>';
+  $('note').textContent=item.family+'　/　'+item.note;
+  $('status').textContent=blank?'v0　未收录该外观':'0'+(selected+1)+' / 06　'+item.id;
+  $('stats').textContent=blank?'':(lod==='near'?'近景':'远景')+' · '+(model.position.length/9).toLocaleString('en-US')+' 三角面';
+  $('before').textContent=blank?'返回 F30':'查看原版';
+  for(const [id,on] of Object.entries({near:lod==='near',far:lod==='far',ink,before:blank}))$(id).setAttribute('aria-pressed',on);
+  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+  $('message').hidden=true;
+}
+function pose(a,b){yaw=a;pitch=b;zoom=1;draw()}
+$('home').onclick=()=>pose(31,17);$('side').onclick=()=>pose(0,1);$('back').onclick=()=>pose(-36,15);$('top').onclick=()=>pose(0,89);
+$('before').onclick=()=>{blank=!blank;draw()};
+for(const level of ['near','far'])$(level).onclick=()=>{lod=level;blank=false;draw()};
+$('ink').onclick=()=>{ink=!ink;blank=false;draw()};
+function quick(){if(!queued)queued=requestAnimationFrame(()=>{queued=0;draw(!!drag)})}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.5;pitch=Math.min(89,Math.max(1,drag[3]+(e.clientY-drag[1])*.37));quick()}};
+canvas.onlostpointercapture=()=>{drag=null;quick()};
+let timer;
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();zoom=Math.min(2.3,Math.max(.55,zoom*Math.exp(-e.deltaY*.001)));
+  draw(true);clearTimeout(timer);timer=setTimeout(()=>draw(),130);
+},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(selected+(e.key==='ArrowLeft'?-1:1))}});
+addEventListener('resize',quick);
+draw();
+</script>
+</html>

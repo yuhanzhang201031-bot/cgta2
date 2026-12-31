@@ -1,0 +1,219 @@
+{
+  "source": "Wings-of-Peace-Merged-Source.zip",
+  "version": 0,
+  "bytes": 21972211,
+  "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+  "files": 974,
+  "directories": 44,
+  "terms": [
+    "f30-tin-egret",
+    "f30-ochre-badger",
+    "f30-jade-sturgeon",
+    "f30-maple-gale",
+    "f30-dune-swift",
+    "f30-dusk-whale",
+    "锡鹭",
+    "Tin Egret",
+    "棕獾",
+    "Ochre Badger",
+    "青鲟",
+    "Jade Sturgeon",
+    "赤枫",
+    "Maple Gale",
+    "砂燕",
+    "Dune Swift",
+    "暮鲸",
+    "Dusk Whale",
+    "自行火炮",
+    "火箭炮",
+    "自走砲",
+    "自走榴弾砲",
+    "自走ロケット砲",
+    "selfpropelledartillery",
+    "rocketartillery",
+    "mlrs",
+    "howitzer"
+  ],
+  "artCatalog": [
+    {
+      "id": "m1a2",
+      "en": "M1A2 Abrams",
+      "zh": "M1A2 艾布拉姆斯",
+      "ja": "M1A2 エイブラムス",
+      "label": "M1A2 SEP v2 Abrams",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "leo2a7",
+      "en": "Leopard 2A7",
+      "zh": "豹 2A7",
+      "ja": "レオパルト 2A7",
+      "label": "Leopard 2A7",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "chally2",
+      "en": "Challenger 2",
+      "zh": "挑战者 2",
+      "ja": "チャレンジャー 2",
+      "label": "Challenger 2",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "leclerc",
+      "en": "Leclerc",
+      "zh": "勒克莱尔",
+      "ja": "ルクレール",
+      "label": "Leclerc",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "t90m",
+      "en": "T-90M",
+      "zh": "T-90M",
+      "ja": "T-90M",
+      "label": "T-90M Proryv",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "t80bvm",
+      "en": "T-80BVM",
+      "zh": "T-80BVM",
+      "ja": "T-80BVM",
+      "label": "T-80BVM",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "t72b3",
+      "en": "T-72B3",
+      "zh": "T-72B3",
+      "ja": "T-72B3",
+      "label": "T-72B3",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "type99a",
+      "en": "Type 99A",
+      "zh": "99A 式",
+      "ja": "99A式",
+      "label": "ZTZ-99A",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "type96b",
+      "en": "Type 96B",
+      "zh": "96B 式",
+      "ja": "96B式",
+      "label": "ZTZ-96B",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "type10",
+      "en": "Type 10",
+      "zh": "10 式",
+      "ja": "10式戦車",
+      "label": "Type 10",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "type90",
+      "en": "Type 90",
+      "zh": "90 式",
+      "ja": "90式戦車",
+      "label": "Type 90",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "k2",
+      "en": "K2 Black Panther",
+      "zh": "K2 黑豹",
+      "ja": "K2 ブラックパンサー",
+      "label": "K2 Black Panther",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "merkava4",
+      "en": "Merkava Mk.4",
+      "zh": "梅卡瓦 Mk.4",
+      "ja": "メルカバ Mk.4",
+      "label": "Merkava Mk 4",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "ariete",
+      "en": "Ariete",
+      "zh": "公羊",
+      "ja": "アリエテ",
+      "label": "C1 Ariete",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "strv122",
+      "en": "Strv 122",
+      "zh": "Strv 122",
+      "ja": "Strv 122",
+      "label": "Stridsvagn 122",
+      "geometry": "tankgeo → models_tank"
+    },
+    {
+      "id": "m3a3",
+      "en": "M3A3 Bradley",
+      "zh": "M3A3 布雷德利",
+      "ja": "M3A3 ブラッドレー",
+      "label": "M3A3 Bradley",
+      "geometry": "models_ground"
+    },
+    {
+      "id": "bmp2m",
+      "en": "BMP-2M Berezhok",
+      "zh": "BMP-2M 海岸",
+      "ja": "BMP-2M ベレジョーク",
+      "label": "BMP-2M Berezhok",
+      "geometry": "models_ground"
+    },
+    {
+      "id": "wheeled_atgm",
+      "en": "Skorpion 8x8 ATGM Carrier",
+      "zh": "蝎子 8x8 反坦克导弹车",
+      "ja": "スコルピオン 8x8 対戦車ミサイル車",
+      "label": "Skorpion 8x8 ATGM Carrier",
+      "geometry": "models_ground"
+    },
+    {
+      "id": "laser_aa",
+      "en": "HELIOS-M Laser Air Defense",
+      "zh": "HELIOS-M 激光防空车",
+      "ja": "HELIOS-M レーザー防空車",
+      "label": "HELIOS-M Laser Air Defense",
+      "geometry": "models_ground"
+    }
+  ],
+  "sourceMatches": {
+    "src/client/lang/data_zh.ts": [],
+    "src/client/lang/data_ja.ts": [],
+    "src/client/lang/zh.ts": [],
+    "src/client/lang/en.ts": [],
+    "src/client/lang/ja.ts": [],
+    "public/exhibits/f4c.html": [],
+    "public/exhibits/models/britannia.html": [],
+    "public/exhibits/models/j5.html": [],
+    "public/exhibits/models/f117.html": [],
+    "public/exhibits/models/mig15bis.html": [],
+    "public/exhibits/models/f104c.html": [],
+    "public/exhibits/archive.html": [],
+    "public/exhibits/me262.html": [],
+    "src/client/render/models_ground.ts": [],
+    "src/client/render/models_tank.ts": [],
+    "src/client/render/models.ts": [],
+    "src/client/render/ifvDetail.ts": [],
+    "src/client/render/groundFinish.ts": [],
+    "src/client/render/inspectionCart.ts": [],
+    "src/client/render/standins.ts": [],
+    "src/client/render/skins.ts": [],
+    "src/client/render/register.ts": [],
+    "asset-audit.json": [],
+    "src/shared/vehicles.ts": [],
+    "src/shared/tankgeo.ts": []
+  },
+  "looseModelFiles": []
+}

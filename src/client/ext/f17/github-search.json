@@ -1,0 +1,118 @@
+[
+  {
+    "model": "Yakovlev Yak-6",
+    "queries": [
+      "\"Yak-6\" Yakovlev",
+      "org:FGMEMBERS \"Yak-6\"",
+      "site:github.com \"Yak-6\" Yakovlev \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [
+      "Leonid-Yakovlev63",
+      "Yakovlevich67",
+      "Leonid-Yakovlev63.github.io"
+    ],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Shcherbakov Shche-2",
+    "queries": [
+      "\"Shche-2\" Shcherbakov",
+      "org:FGMEMBERS \"Shche-2\"",
+      "site:github.com \"Shche-2\" Shcherbakov \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [
+      "shcherbakov23.github.io"
+    ],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Ilyushin Il-12",
+    "queries": [
+      "\"Il-12\" Ilyushin",
+      "org:FGMEMBERS \"Il-12\"",
+      "site:github.com \"Il-12\" Ilyushin \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Tupolev Tu-70",
+    "queries": [
+      "\"Tu-70\" Tupolev",
+      "org:FGMEMBERS \"Tu-70\"",
+      "site:github.com \"Tu-70\" Tupolev \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Yakovlev Yak-12",
+    "queries": [
+      "\"Yak-12\" Yakovlev",
+      "org:FGMEMBERS \"Yak-12\"",
+      "site:github.com \"Yak-12\" Yakovlev \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [
+      "yakovlev1235"
+    ],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Sukhoi Su-12",
+    "queries": [
+      "\"Su-12\" Sukhoi",
+      "org:FGMEMBERS \"Su-12\"",
+      "site:github.com \"Su-12\" Sukhoi \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  },
+  {
+    "model": "Antonov An-2",
+    "queries": [
+      "\"An-2\" Antonov",
+      "org:FGMEMBERS \"An-2\"",
+      "site:github.com \"An-2\" Antonov \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [
+      "Antonov-An-2",
+      "An-24",
+      "AN-225-Mrija",
+      "An-24RV",
+      "an2",
+      "AN-24RV-CE",
+      "AN-22A",
+      "Antonov2504",
+      "antonova2030",
+      "antonov24"
+    ],
+    "fgNamesFirst10": [
+      "an24b",
+      "an2",
+      "Antares23E",
+      "AN-225",
+      "ANT-20",
+      "Antonov-An-22",
+      "AN-22A",
+      "AN-225-Mrija"
+    ],
+    "taken": "FGMEMBERS/an2"
+  },
+  {
+    "model": "Beriev Be-8",
+    "queries": [
+      "\"Be-8\" Beriev",
+      "org:FGMEMBERS \"Be-8\"",
+      "site:github.com \"Be-8\" Beriev \"FlightGear\" OR blender OR \"3D model\" OR .glb"
+    ],
+    "repoNamesFirst10": [],
+    "fgNamesFirst10": [],
+    "taken": "original"
+  }
+]

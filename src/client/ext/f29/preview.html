@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>和平之翼 · F29 云幕支援车队</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.5 "Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#112636;background:#f5f6f4}
+body{margin:0}button{appearance:none;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:8px 14px;border-radius:6px;white-space:nowrap}
+button:focus-visible,canvas:focus-visible{outline:3px solid #139ca4;outline-offset:1px}
+button:hover{background:#dae5e9}
+header,footer,.strip,.tools,.brand,.controls{display:flex;align-items:center;gap:12px}
+header,footer,.strip{justify-content:space-between}
+header{padding:14px 4%;background:#122c3c;color:#f6f7f8}
+.brand{font-weight:700;letter-spacing:.16em}.brand svg{width:42px;height:28px}
+header small{font:12px monospace;letter-spacing:.14em;color:#a8bfd0}
+main{max-width:1530px;padding:2.1vh 3.7vw 18px;margin:auto}
+.strip{margin:0 0 1.9vh}
+h1{font-size:clamp(21px,2.25vw,34px);letter-spacing:.06em;margin:0}
+.switch{display:flex;padding:4px;background:#e2e9ec;border-radius:9px;gap:2px}
+.switch button{font-size:14px;min-width:67px}.switch button[aria-pressed=true]{color:white;background:#18384c}
+#save{background:#14655c;color:white;padding:10px 18px}#save:hover{background:#0b504d}
+.stage{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;border:1px solid #b9cbd5}
+#art{width:100%;height:clamp(350px,58vh,745px);display:block;cursor:grab;touch-action:none}
+#art:active{cursor:grabbing}
+.caption,.measures,.hint{pointer-events:none;position:absolute}
+.caption{left:3%;top:6%}.caption strong{font-size:clamp(24px,2.7vw,44px);line-height:1.27}
+.caption small{display:block;text-transform:uppercase;font:700 12px/2 monospace;letter-spacing:.09em}
+.caption p{margin:.7em 0 0;font-size:14px;line-height:1.8}
+#number{display:inline-block;border-left:5px solid var(--paint);padding:0 9px;font:bold 16px monospace;vertical-align:super}
+.measures{right:3%;top:6%;font:600 12px/1.8 monospace;letter-spacing:.09em;text-align:right}
+.hint{bottom:5%;left:3%;font-size:13px;letter-spacing:.04em}
+.tools{position:absolute;bottom:4%;right:2.5%;gap:4px;background:#ffffffc9;border-radius:9px;color:#122d44;padding:3px}
+.tools button{font-size:13px;padding:7px 11px}.tools button[aria-pressed=true]{background:#1b4355;color:white}
+.night{color:#e4e9ed}
+#fleet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:1.8vh 0}
+#fleet button{text-align:left;font-weight:bold;display:flex;align-items:center;gap:10px;border:1px solid #c6d1d7;background:#fff;padding:13px 9%;border-radius:10px}
+#fleet button:hover{border-color:#41687f}
+#fleet button[aria-pressed=true]{background:#122c3c;color:white;border-color:#122c3c}
+#fleet span{border-bottom:4px solid var(--paint);font:700 15px/1.6 monospace}
+footer{font-size:13px;color:#586c77}
+#error{position:absolute;inset:0;place-items:center;background:#e5eff3;padding:5%}
+@media(max-width:950px){.caption p,.hint{display:none}.controls{gap:6px}.controls button{padding:8px}.measures{font-size:10px}.caption small{font-size:10px}.tools{bottom:2%;gap:0}.tools button{padding:5px 8px}.caption,.measures{top:3%}#fleet{gap:6px}#fleet button{padding:9px 10px}}
+@media(max-width:680px){
+ header{padding:10px 4%}header small{font-size:10px;letter-spacing:0}
+ .strip{align-items:stretch;flex-direction:column;gap:9px}
+ .controls{justify-content:space-between}.controls button{min-width:55px;font-size:13px}#save{padding:9px}
+ #art{height:clamp(330px,48svh,530px)}
+ #fleet{grid-template-columns:repeat(3,1fr)}#fleet button{font-size:14px;justify-content:center;padding:9px 2px}
+ .tools{left:50%;right:auto;transform:translateX(-50%)}.tools button{padding:7px 6px;font-size:12px}
+ .caption strong{font-size:21px}.caption small{font-size:9px}.measures{font-size:9px}
+ footer{font-size:11px;gap:7px;flex-wrap:wrap}#number{font-size:12px}.brand{font-size:13px;gap:7px}.brand svg{width:30px}
+}
+@media(max-width:370px){
+ .controls{gap:3px}.controls button{min-width:42px;padding:8px 5px;font-size:12px}#save{padding:8px}
+ .tools button{font-size:11px;padding:5px 4px}#fleet{gap:5px}#fleet button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 66 40" aria-hidden="true"><path fill="#f1bc5e" d="M3 16 32 4l31 12-9 4-22-8-20 8z"/><path fill="#e6f7f6" d="M13 24 32 17l21 7-20 13z"/></svg>和平之翼</div>
+ <small>F29 &nbsp; / &nbsp; CLOUD SHELTER</small>
+</header>
+<main>
+<div class="strip">
+ <h1>云幕支援车队</h1>
+ <div class="controls">
+   <div class="switch" role="group" aria-label="模型细节"><button id="near">近景</button><button id="far">远景</button></div>
+   <div class="switch" role="group" aria-label="呈现方式"><button id="night">夜色</button><button id="mono">剪影</button></div>
+   <button id="save">导出 GLB ↓</button>
+ </div>
+</div>
+<section class="stage">
+ <canvas id="art" tabindex="0" aria-label="车辆展示，拖动旋转，滚轮缩放"></canvas>
+ <div class="caption" aria-live="polite">
+   <div><span id="number"></span><strong id="name"></strong></div>
+   <small id="en"></small>
+   <p><span id="profile"></span><br><span id="finish"></span></p>
+ </div>
+ <div class="measures"><span id="code"></span><br><span id="tris"></span></div>
+ <div class="hint">拖动旋转 · 滚轮缩放</div>
+ <div class="tools" role="group" aria-label="视角">
+   <button id="front">正面</button><button id="side">侧面</button><button id="back">后侧</button><button id="top">俯视</button><button id="reset">复位</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button>
+ </div>
+ <div id="error" hidden role="alert"></div>
+</section>
+<nav id="fleet" aria-label="车辆"></nav>
+<footer><span>虚构防空支援车 · 静态外观展示</span><span>数字键 1–6 选车　← → 旋转　0 复位</span></footer>
+</main>
+<script src="./fleet.js"></script>
+<script src="./stage.js"></script>
+<script src="./glb.js"></script>
+<script src="./preview.js"></script>
+</body></html>

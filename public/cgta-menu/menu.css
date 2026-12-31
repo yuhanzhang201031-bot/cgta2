@@ -1,0 +1,40 @@
+/* Made by CGTA. V169 static menu. The foreground and controls retain their original layout. */
+#ui .screen.main:has(.sh-menu-board) {
+  background:
+    linear-gradient(90deg, #0a111aec 0%, #0a111ac0 32%, #0a111a22 64%, transparent 84%),
+    url("./menu-sky.webp") center / cover no-repeat;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  #ui .screen.main:has(.sh-menu-board) {
+    background:
+      linear-gradient(0deg, #0a111a, #0a111af0 48%, #0a111a22 76%, #0a111a92),
+      linear-gradient(#06101ee8, #06101ec7 9%, transparent 22%),
+      url("./menu-sky.webp") 62% center / cover no-repeat;
+  }
+}
+
+/* The English title already exists in two parts. Keep the native text, spacing and accent. */
+#ui .screen.main:has(.sh-menu-board) .brand > h1 {
+  font-style: italic;
+}
+
+/* V169 only. Update the visual credit when the release or workshop changes.
+   The original single text node stays in the DOM. The tag line and controls are untouched. */
+#ui .screen.main:has(.sh-menu-board) .brand > .sh-menu-credit {
+  font-size: 0;
+  letter-spacing: 0;
+  line-height: 0;
+  height: 15px;
+}
+#ui .screen.main:has(.sh-menu-board) .brand > .sh-menu-credit::before {
+  content: "WINGS OF PEACE";
+  font: italic 700 10px/15px Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: .05em;
+}
+#ui .screen.main:has(.sh-menu-board) .brand > .sh-menu-credit::after {
+  content: " · CGTA WORKSHOP / V175";
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: clamp(.03em, calc(1vw - 3px), .18em);
+}

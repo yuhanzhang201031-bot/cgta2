@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和平之翼 · 苏联活塞机 1940–1955</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e40;--faint:#607783;--edge:#bdcdd2;--accent:#be4a2d;--paper:#f9f8f4}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Noto Sans CJK SC",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:4px;transition:background .12s}
+button:focus-visible{outline:3px solid #ed923a}button:hover{background:#18374a10}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+header,.brand,.bar,.group,.count,footer{display:flex;align-items:center}
+header{justify-content:space-between;background:#112c3f;color:#f7f7ec;height:68px;padding:0 2.7vw;letter-spacing:1.8px}
+.brand{gap:15px;font-weight:700;font-size:19px}.brand svg{width:44px}.brand span{font:12px monospace;color:#b9d0d9;border-left:1px solid #658091;padding-left:15px}
+header b{font:13px monospace;letter-spacing:2px}header i{background:#e56540;width:9px;height:9px;margin-right:12px;display:inline-block;transform:rotate(45deg)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(234px,20.5vw,340px);min-height:calc(100dvh - 68px)}
+aside{border-left:1px solid var(--edge);display:flex;flex-direction:column;padding:20px 13px 14px;gap:4px}
+nav{display:grid;grid-template-rows:repeat(8,minmax(60px,1fr));flex:1;gap:3px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:5px 15px;border-bottom:1px solid #203d4a15}
+nav b,.num{font:14px monospace;letter-spacing:1px}nav span{display:block;font-size:12px;opacity:.78}
+nav strong{font-size:17px}nav em{height:33px;width:5px;border-radius:1px;flex-shrink:0}
+aside h2{font-size:13px;letter-spacing:2px;margin:3px 12px 12px;color:var(--faint)}
+article{display:flex;flex-direction:column;min-width:0}
+#stage{position:relative;isolation:isolate;flex:1;min-height:440px;background:radial-gradient(ellipse at 49% 47%,#f9faf5 0%,#dfe8ea 62%,#c6d6db 100%);overflow:hidden}
+#stage:before{content:"";inset:0;position:absolute;z-index:-1;background-image:linear-gradient(#315c6c08 1px,transparent 1px),linear-gradient(90deg,#315c6c08 1px,transparent 1px);background-size:62px 62px}
+#stage.dark{background:radial-gradient(ellipse,#405567,#132536);color:#f9f6ef}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#caption{position:absolute;left:3.6%;top:5%;pointer-events:none;display:flex;gap:16px;align-items:center}
+#caption:before{content:"";width:6px;height:68px;background:var(--paint)}
+#en{font:600 14px/1.6 monospace;letter-spacing:1px}h1{font-size:clamp(28px,3vw,47px);margin:0;line-height:1.25}
+.count{position:absolute;right:4%;top:6%;gap:8px;font:16px monospace;letter-spacing:2px}
+.count strong{font-size:26px}
+.bar{justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toolbar{position:absolute;left:3.6%;right:3.6%;bottom:4%}
+.group{gap:3px;padding:4px;color:var(--ink);background:#ffffffce;border:1px solid #ffffffc9;box-shadow:0 2px 10px #0b25330c;border-radius:7px}
+.group button{padding:7px 13px;font-weight:600;font-size:14px}
+footer{padding:21px 3.6% 24px;gap:20px;justify-content:space-between;border-top:1px solid var(--edge)}
+footer section{flex:1}footer strong{letter-spacing:1px;font-size:17px}
+footer p{max-width:680px;margin:5px 0;font-size:14px}
+#credit{font:12px monospace;color:var(--faint)}
+#metrics{text-align:right;color:var(--faint);font:13px/1.8 monospace}
+#metrics b{color:var(--ink);font:600 15px monospace}
+#loading{position:absolute;left:10%;top:44%;width:80%;text-align:center;pointer-events:none}
+@media(max-width:990px){
+ .group button{padding:7px 9px}main{grid-template-columns:minmax(0,1fr) 207px}
+ nav button{padding:4px;gap:9px}nav span{font-size:11px}footer{flex-wrap:wrap;gap:8px}#metrics{font-size:11px}
+}
+@media(max-width:780px){
+ header{height:52px;padding:0 14px}header b{letter-spacing:0;font-size:11px}.brand{font-size:16px;gap:8px}.brand span{display:none}.brand svg{width:28px}
+ main{display:flex;flex-direction:column;min-height:unset}#stage{height:59dvh;min-height:407px;flex:none}
+ #en{font-size:11px}#caption:before{height:50px}#caption{gap:10px}.count{font-size:12px}.count strong{font-size:20px}
+ #toolbar{justify-content:center;gap:5px;bottom:10px}.group{padding:3px}.group button{padding:6px 8px;font-size:13px}
+ aside{padding:4px 10px 16px;border-left:0}aside h2{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+ nav button{min-height:60px;gap:6px}nav strong{font-size:14px}nav span{font-size:10px}nav b{font-size:11px}
+ footer{display:block;padding:13px}footer p{font-size:13px}#metrics{text-align:left;margin-top:3px}#metrics br{display:none}#metrics b{font-size:12px}
+}
+</style>
+<header><div class="brand"><svg viewBox="0 0 58 32" aria-hidden="true"><path fill="#e76b46" d="M0 5h47L32 12H7z"/><path fill="#fbf6e8" d="M9 15h23l-8 7H15zm8 9h7l-2 5zM30 16l28-14-24 25-7-5z"/></svg>和平之翼<span>航空图录 &nbsp; / &nbsp; F17</span></div><b><i></i>苏联活塞机 &nbsp; 1940 – 1955</b></header>
+<main>
+<article>
+<div id="stage">
+<canvas aria-label="飞机模型，可拖动旋转、滚轮缩放"></canvas>
+<div id="caption"><div><h1 id="zh"></h1><div id="en"></div></div></div>
+<div class="count"><strong id="num"></strong> / 08</div>
+<div id="loading">请通过 preview.py 提供的本地地址打开，需支持 WebGL 2。</div>
+<div class="bar" id="toolbar">
+<div class="group" id="views"><button data-view="hero">斜前</button><button data-view="side">侧面</button><button data-view="top">俯视</button><button data-view="front">正面</button><button data-view="back">斜后</button></div>
+<div class="group"><button id="near">近景</button><button id="far">远景</button><button id="light">夜色</button><button id="reset">复位</button></div>
+</div>
+</div>
+<footer>
+<section aria-live="polite"><strong id="kind"></strong><p id="note"></p><div id="credit"></div></section>
+<div id="metrics"><b id="faces"></b><br> 拖动旋转 · 滚轮缩放</div>
+</footer>
+</article>
+<aside><h2>展品目录 &nbsp; / &nbsp; 08</h2><nav aria-label="机型"></nav></aside>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</html>

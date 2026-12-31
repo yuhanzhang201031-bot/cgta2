@@ -1,0 +1,8 @@
+{
+  "name": "wings-of-peace-strikemissiles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "peerDependencies": { "three": ">=0.160.0" }
+}

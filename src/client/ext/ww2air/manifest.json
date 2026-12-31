@@ -1,0 +1,237 @@
+[
+  {
+    "id": "spitfire",
+    "name": "Spitfire Mk Ia",
+    "nameZh": "喷火",
+    "role": "单座战斗机",
+    "side": "RAF",
+    "span": 11.23,
+    "length": 9.12,
+    "center": 3.05,
+    "props": [
+      "Prop_C"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/spitfire.glb",
+      "triangles": 13096,
+      "vertices": 9290,
+      "drawCalls": 4,
+      "bytes": 900388
+    },
+    "far": {
+      "file": "models/spitfire-low.glb",
+      "triangles": 1956,
+      "vertices": 1435,
+      "drawCalls": 4,
+      "bytes": 108484
+    }
+  },
+  {
+    "id": "hurricane",
+    "name": "Hurricane Mk I",
+    "nameZh": "飓风",
+    "role": "单座战斗机",
+    "side": "RAF",
+    "span": 12.19,
+    "length": 9.83,
+    "center": 3.44,
+    "props": [
+      "Prop_C"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/hurricane.glb",
+      "triangles": 13676,
+      "vertices": 9453,
+      "drawCalls": 4,
+      "bytes": 917996
+    },
+    "far": {
+      "file": "models/hurricane-low.glb",
+      "triangles": 2164,
+      "vertices": 1510,
+      "drawCalls": 4,
+      "bytes": 113512
+    }
+  },
+  {
+    "id": "defiant",
+    "name": "Defiant Mk I",
+    "nameZh": "无畏",
+    "role": "炮塔战斗机",
+    "side": "RAF",
+    "span": 11.99,
+    "length": 10.77,
+    "center": 3.52,
+    "props": [
+      "Prop_C"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/defiant.glb",
+      "triangles": 15204,
+      "vertices": 11025,
+      "drawCalls": 4,
+      "bytes": 955372
+    },
+    "far": {
+      "file": "models/defiant-low.glb",
+      "triangles": 2284,
+      "vertices": 1618,
+      "drawCalls": 4,
+      "bytes": 115548
+    }
+  },
+  {
+    "id": "blenheim",
+    "name": "Blenheim Mk IF",
+    "nameZh": "布伦海姆",
+    "role": "双发夜间战斗机",
+    "side": "RAF",
+    "span": 17.17,
+    "length": 12.12,
+    "center": 4.6,
+    "props": [
+      "Prop_L",
+      "Prop_R"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/blenheim.glb",
+      "triangles": 19074,
+      "vertices": 14523,
+      "drawCalls": 5,
+      "bytes": 1053036
+    },
+    "far": {
+      "file": "models/blenheim-low.glb",
+      "triangles": 3246,
+      "vertices": 2398,
+      "drawCalls": 5,
+      "bytes": 143472
+    }
+  },
+  {
+    "id": "bf109",
+    "name": "Bf 109 E-4",
+    "nameZh": "梅塞施密特 109",
+    "role": "单座战斗机",
+    "side": "Luftwaffe",
+    "span": 9.87,
+    "length": 8.64,
+    "center": 2.97,
+    "props": [
+      "Prop_C"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/bf109.glb",
+      "triangles": 12896,
+      "vertices": 9048,
+      "drawCalls": 4,
+      "bytes": 886120
+    },
+    "far": {
+      "file": "models/bf109-low.glb",
+      "triangles": 2004,
+      "vertices": 1479,
+      "drawCalls": 4,
+      "bytes": 103812
+    }
+  },
+  {
+    "id": "bf110",
+    "name": "Bf 110 C",
+    "nameZh": "梅塞施密特 110",
+    "role": "双发重型战斗机",
+    "side": "Luftwaffe",
+    "span": 16.25,
+    "length": 12.3,
+    "center": 4.65,
+    "props": [
+      "Prop_L",
+      "Prop_R"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/bf110.glb",
+      "triangles": 16508,
+      "vertices": 11712,
+      "drawCalls": 5,
+      "bytes": 981556
+    },
+    "far": {
+      "file": "models/bf110-low.glb",
+      "triangles": 2924,
+      "vertices": 2069,
+      "drawCalls": 5,
+      "bytes": 127380
+    }
+  },
+  {
+    "id": "ju87",
+    "name": "Ju 87 B",
+    "nameZh": "斯图卡",
+    "role": "俯冲轰炸机",
+    "side": "Luftwaffe",
+    "span": 13.8,
+    "length": 11.1,
+    "center": 3.84,
+    "props": [
+      "Prop_C"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1 • Ju-87.png by Tom Nardi (MS3FGX), adapted under CC BY-SA 4.0",
+    "license": "CC-BY-SA-4.0",
+    "near": {
+      "file": "models/ju87.glb",
+      "triangles": 14248,
+      "vertices": 10200,
+      "drawCalls": 4,
+      "bytes": 897024
+    },
+    "far": {
+      "file": "models/ju87-low.glb",
+      "triangles": 2344,
+      "vertices": 1691,
+      "drawCalls": 4,
+      "bytes": 111020
+    }
+  },
+  {
+    "id": "he111",
+    "name": "He 111 H",
+    "nameZh": "亨克尔 111",
+    "role": "中型轰炸机",
+    "side": "Luftwaffe",
+    "span": 22.6,
+    "length": 16.4,
+    "center": 6.05,
+    "props": [
+      "Prop_L",
+      "Prop_R"
+    ],
+    "credit": "Muster © 2026 Kenton Wang (MIT) • adapted for A1",
+    "license": "MIT",
+    "near": {
+      "file": "models/he111.glb",
+      "triangles": 21872,
+      "vertices": 17012,
+      "drawCalls": 5,
+      "bytes": 1122920
+    },
+    "far": {
+      "file": "models/he111-low.glb",
+      "triangles": 3192,
+      "vertices": 2243,
+      "drawCalls": 5,
+      "bytes": 131028
+    }
+  }
+]

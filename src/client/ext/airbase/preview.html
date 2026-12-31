@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和平之翼 · 机场建筑图册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--sea:#194946;--muted:#5e7370;--accent:#d55d32;color:var(--sea);background:#f4f3ea;font:14px "Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif}
+main{height:100dvh;min-height:510px;display:grid;grid-template-rows:auto 1fr auto}
+button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;transition:background .15s ease;color:inherit}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button:hover{background:#d6dfd5}button[aria-pressed=true]{background:var(--sea);color:#fff}
+header,.top,.controls,footer,.tabs,.row{display:flex;align-items:center}
+header{justify-content:space-between;padding:19px 3.2vw;border-bottom:1px solid #c7cfc4;gap:12px}
+.top{gap:13px}.top svg{width:43px;fill:var(--sea)}
+.top b{font-size:19px;letter-spacing:.12em}.top span{font-size:13px;color:var(--muted);border-left:1px solid #a3b0a6;padding-left:18px;letter-spacing:.14em}
+.controls{gap:5px}.controls button,.tabs button{padding:8px 15px;border-radius:3px;font-size:13px}
+.controls{padding:3px;border:1px solid #b8c7bd;border-radius:5px}
+.controls[hidden],#fold[hidden]{display:none}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 51% 49%,#f9f8ee 0,#eaf0e8 54%,#cbdad4 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.caption{position:absolute;top:6%;left:3.3vw;pointer-events:none}
+.cap,.meter,.number,.key{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.cap{color:var(--accent)}h1{font-size:clamp(26px,2.4vw,40px);letter-spacing:.07em;margin:.25em 0 .24em;font-weight:700}
+#description{color:#456460;font-size:13px;max-width:18em;line-height:1.88;letter-spacing:.04em}
+.right{position:absolute;right:3.2vw;top:6%;text-align:right}
+.tabs{gap:2px;padding:3px;border-radius:6px;border:1px solid #bdc9be;background:#fafbf4af}
+.tabs button{padding:7px 11px;font-size:12px}
+.meter{margin-top:10px;color:#46645f;font-weight:500}
+.row{gap:6px}
+#quick{position:absolute;bottom:5%;right:3.2vw}
+#quick button,#fold button{border:1px solid #a1b9ac;background:#f7f7edb8;border-radius:4px;font-size:13px;padding:8px 12px}
+#quick button:hover,#fold button:hover{background:#fff}
+#quick button[aria-pressed=true],#fold button[aria-pressed=true]{background:var(--sea);color:white}
+.key{position:absolute;bottom:6.7%;left:3.3vw;color:#58716d;pointer-events:none;font:12px system-ui;letter-spacing:.04em}
+#fold{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);border:1px solid #b6c6bc;border-radius:6px;background:#fafbf4e0;padding:6px;gap:10px}
+#pose{accent-color:var(--accent);width:clamp(94px,18vw,250px)}
+footer{justify-content:center;border-top:1px solid #bdc8be;padding:0 3vw}
+#kinds{display:grid;grid-template-columns:repeat(9,1fr);max-width:1320px;width:100%;gap:1px}
+#kinds button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:24px 4px;font-size:14px}
+#kinds button[aria-pressed=true]{background:#e3e9de;color:#183e3b;font-weight:600}
+#kinds button[aria-pressed=true]:before{content:'';position:absolute;top:-1px;left:0;right:0;height:3px;background:var(--accent)}
+.number{font-size:11px;opacity:.7}
+#kinds button[aria-pressed=true] .number{color:var(--accent);opacity:1}
+#fail{position:absolute;top:50%;width:100%;text-align:center;pointer-events:none}
+@media(max-width:970px){
+.top span,.key{display:none}.caption{top:4%}.right{top:4%}#kinds button{gap:4px;font-size:13px}.controls button{padding:7px 12px}
+}
+@media(max-width:740px){
+header{padding:9px 12px;gap:5px}.top{gap:7px}.top b{font-size:15px}.top svg{width:28px}
+.controls{gap:0}.controls button{font-size:12px;padding:5px 8px}
+#description{font-size:12px;max-width:13em}h1{font-size:22px}.cap,.meter{font-size:10px;letter-spacing:.06em}
+.tabs button{padding:5px 8px}.tabs{gap:0}
+footer{padding:0}#kinds{grid-template-columns:repeat(3,1fr)}
+#kinds button{padding:10px 2px;gap:8px}
+#quick{bottom:3%;right:50%;transform:translateX(50%)}#quick button,#fold button{font-size:12px;padding:6px 10px}
+#fold{bottom:calc(3% + 42px);gap:4px}.right{top:3%;right:12px}.caption{top:3%;left:12px}
+}
+@media(max-width:490px){.tabs button{padding:5px 6px;font-size:11px}.controls button{padding:5px 6px}#description{max-width:14em}.meter{font-size:9px}#kinds button{padding:9px 0}.top b{font-size:13px}.top svg{width:24px}}
+@media(max-height:630px){header{padding-block:6px}#kinds button{padding-block:6px}#description,.key{display:none}.caption,.right{top:3%}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top">
+<svg viewBox="0 0 58 42" aria-hidden="true"><path d="M0 2h54L31 12H7zm9 14h29l-13 9H16zm9 13h15l-9 10z"/><circle cx="46" cy="28" r="9" fill="#da6336"/></svg>
+<b>和平之翼</b><span>机场建筑图册</span>
+</div>
+<nav id="styles" class="controls" aria-label="建筑风格"></nav>
+</header>
+<section id="stage" aria-label="独立美术展台">
+<canvas aria-label="拖动旋转，滚轮缩放，方向键调节视角" tabindex="0"></canvas>
+<div class="caption">
+<div class="cap" id="edition"></div>
+<h1 id="title"></h1>
+<div id="description"></div>
+</div>
+<div class="right">
+<div id="levels" class="tabs" role="group" aria-label="细节档位"></div>
+<div class="meter" id="faces" aria-live="polite"></div>
+</div>
+<div class="key">拖动旋转　 /　滚轮缩放　 /　双击复位</div>
+<div id="quick" class="row">
+<button id="orbit" aria-pressed="false">环视</button>
+<button id="light" aria-pressed="false">斜阳</button>
+<button id="reset">复位</button>
+</div>
+<div id="fold" class="row" hidden>
+<button id="shut">收拢</button><input aria-label="伞面展示形态" type="range" min="0" max="100" value="100" id="pose"><button id="open">展开</button><button id="loop" aria-pressed="false">循环</button>
+</div>
+<div id="fail">正在准备展台…</div>
+</section>
+<footer><nav id="kinds" aria-label="藏品分类"></nav></footer>
+</main>
+<script>
+if (location.protocol==='file:' && !document.querySelector('meta[name="offline"]')) {
+  document.querySelector('#fail').textContent='请在此目录运行 node preview.mjs，打开生成的离线文件。'
+}
+window.addEventListener('error',e=>{
+ document.querySelector('#fail').textContent='无法启动展台。请检查 WebGL 2 和 Three.js。 '+(e.message||'')
+})
+</script>
+<script type="importmap">{"imports":{"three":"../../../../node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="./gallery.js"></script>
+</body>
+</html>

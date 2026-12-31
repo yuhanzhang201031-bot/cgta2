@@ -1,0 +1,10 @@
+.roadcut-open #rotate,.roadcut-open #touch{display:none!important}
+.roadcut{position:fixed;inset:0;z-index:36;pointer-events:none;color:#fff2d6;font:600 14px/1.38 system-ui}
+.roadcut header,.roadcut-controls{position:absolute;left:max(12px,env(safe-area-inset-left));background:#1d2926ef;border:1px solid #778771;border-radius:7px;padding:10px 12px;box-sizing:border-box}
+.roadcut header{top:max(10px,env(safe-area-inset-top));width:min(320px,calc(100% - 24px))}
+.roadcut small{letter-spacing:.12em;color:#b7c4a6}.roadcut h2{font-size:18px;margin:3px 0}.roadcut strong{color:#ffd586}.roadcut p{font-size:12px;margin:5px 0 0}
+.roadcut-controls{bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(400px,calc(100% - 24px));padding:6px;pointer-events:auto}
+.roadcut button{font:inherit;color:#fff5df;background:#394941;border:1px solid #829581;border-radius:4px;min-height:44px;line-height:1.15;touch-action:none;user-select:none;-webkit-user-select:none}
+.roadcut button[data-roadcut=record]:not(:disabled){background:#ba9155;color:#181e18}.roadcut button:disabled{opacity:.55}.roadcut button:focus-visible{outline:2px solid #ffe79a;outline-offset:1px}
+@media(max-height:450px){.roadcut header{width:min(270px,39vw);padding:6px 8px}.roadcut header p:last-child{display:none}.roadcut-controls{left:auto;right:max(8px,env(safe-area-inset-right));width:min(382px,52vw);bottom:6px}.roadcut h2{font-size:15px}}
+.roadcut header .roadcut-mode{pointer-events:auto;margin-top:6px;padding:4px 12px;background:#273932;color:#efdfab;min-height:44px;touch-action:manipulation}

@@ -1,0 +1,493 @@
+{
+  "browser": "138.0.7204.0",
+  "entry": "preview.html · file://",
+  "frames": [
+    {
+      "name": "q5-00-v0",
+      "state": "q5/studio/near/v0",
+      "display": "v0 / 974 files",
+      "w": 1560,
+      "h": 812,
+      "count": 0,
+      "bounds": [
+        1560,
+        812,
+        -1,
+        -1
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "a0f0db1d14610b1da9df67808dcf388c47b5e35da9c399856992976a6096b7be"
+    },
+    {
+      "name": "q5-01-studio",
+      "state": "q5/studio/near/f2",
+      "display": "近景 · 17,432 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 238161,
+      "bounds": [
+        214,
+        105,
+        1345,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "5d529d229af584553678b9e55f3786df32d16ecb008ceff851213749c1281b09"
+    },
+    {
+      "name": "q5-02-side",
+      "state": "q5/side/near/f2",
+      "display": "近景 · 17,432 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 185230,
+      "bounds": [
+        159,
+        247,
+        1400,
+        564
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "b96b2eed32dabf410ae2a70e9c745057028b5c1bc4e37400afec87bba8e49ff6"
+    },
+    {
+      "name": "q5-03-top",
+      "state": "q5/top/near/f2",
+      "display": "近景 · 17,432 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 264379,
+      "bounds": [
+        262,
+        81,
+        1297,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "79a3bf578f1006ce8d96956b4aab6e1a6e1dfd93d9d6759bc66b28f0e3acf0e2"
+    },
+    {
+      "name": "q5-04-front",
+      "state": "q5/front/near/f2",
+      "display": "近景 · 17,432 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 95699,
+      "bounds": [
+        159,
+        153,
+        1400,
+        658
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "984481685500a0316d723eff57487b8ca6e4f9ecac57b61b8179490275e07688"
+    },
+    {
+      "name": "q5-05-rear",
+      "state": "q5/rear/near/f2",
+      "display": "近景 · 17,432 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 237276,
+      "bounds": [
+        199,
+        155,
+        1360,
+        595
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "fdc5acb9893b41b6bfaf89518e1597c92f99b353d971a357e553d8a8a97eb78e"
+    },
+    {
+      "name": "q5-06-far",
+      "state": "q5/studio/far/f2",
+      "display": "远景 · 1,524 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 235876,
+      "bounds": [
+        214,
+        105,
+        1345,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "0ecc731c2ade31cad343012211ad5ab75c467ae779eb8320526cad6ed5ded8e5"
+    },
+    {
+      "name": "q5-07-far-top",
+      "state": "q5/top/far/f2",
+      "display": "远景 · 1,524 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 265025,
+      "bounds": [
+        259,
+        81,
+        1300,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "a4c847493fe0627bf08437ed6cb7840592809aaa71a855cc260ca81b33104dbe"
+    },
+    {
+      "name": "jh7-00-v0",
+      "state": "jh7/studio/far/v0",
+      "display": "v0 / 974 files",
+      "w": 1560,
+      "h": 812,
+      "count": 0,
+      "bounds": [
+        1560,
+        812,
+        -1,
+        -1
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "b8c16f43fd10fa17a7f073d5888c1d8afe5179a67e1efd089c0a47cc34124585"
+    },
+    {
+      "name": "jh7-01-studio",
+      "state": "jh7/studio/near/f2",
+      "display": "近景 · 17,416 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 246263,
+      "bounds": [
+        212,
+        105,
+        1347,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "01766e626ab82f3f8d5af0a358e67cad710a28ef8624fae50263e76c9bbba155"
+    },
+    {
+      "name": "jh7-02-side",
+      "state": "jh7/side/near/f2",
+      "display": "近景 · 17,416 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 191734,
+      "bounds": [
+        159,
+        235,
+        1400,
+        576
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "2bdf4306985f4ac2ff1abb44bad9b3a92dd53e6f8a7af8a2c887bebb0bca477b"
+    },
+    {
+      "name": "jh7-03-top",
+      "state": "jh7/top/near/f2",
+      "display": "近景 · 17,416 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 228443,
+      "bounds": [
+        318,
+        81,
+        1241,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "f8c38e017a1a7df894dd86afa46f42918afab44674f80894564439a1ab0848d1"
+    },
+    {
+      "name": "jh7-04-front",
+      "state": "jh7/front/near/f2",
+      "display": "近景 · 17,416 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 93521,
+      "bounds": [
+        159,
+        163,
+        1400,
+        648
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "279c97aa0ac4da15acc31f960e33185d75a8bccf8dc13c31a108f5925659a07c"
+    },
+    {
+      "name": "jh7-05-rear",
+      "state": "jh7/rear/near/f2",
+      "display": "近景 · 17,416 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 241698,
+      "bounds": [
+        199,
+        163,
+        1360,
+        586
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "8cfc9d372a66fd371ad5008a431b84a03ab47816f7cd49bac9734e8a0ac448bd"
+    },
+    {
+      "name": "jh7-06-far",
+      "state": "jh7/studio/far/f2",
+      "display": "远景 · 1,484 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 243852,
+      "bounds": [
+        212,
+        105,
+        1347,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "024e1a9d12ac84221beb660683d7bf9b03116e20de9fdd06f244ce5ec07b42bf"
+    },
+    {
+      "name": "jh7-07-far-top",
+      "state": "jh7/top/far/f2",
+      "display": "远景 · 1,484 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 228982,
+      "bounds": [
+        316,
+        81,
+        1243,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "71f46f0550450eb5673182327b147b36c78f097df45286b491988db1c2c91515"
+    },
+    {
+      "name": "jf17-00-v0",
+      "state": "jf17/studio/far/v0",
+      "display": "v0 / 974 files",
+      "w": 1560,
+      "h": 812,
+      "count": 0,
+      "bounds": [
+        1560,
+        812,
+        -1,
+        -1
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "4b01e62d152b955e8e4ec13a91dc3ea9d667ce66adad2ffb84d526a41c04c3a1"
+    },
+    {
+      "name": "jf17-01-studio",
+      "state": "jf17/studio/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 271415,
+      "bounds": [
+        214,
+        105,
+        1345,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "a488ea8d3166a7fea5613b156de39f7d03c422a43849a87f8a47260fdfd897a9"
+    },
+    {
+      "name": "jf17-02-side",
+      "state": "jf17/side/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 216424,
+      "bounds": [
+        159,
+        230,
+        1400,
+        581
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "da91612232b75085896c718be350122945b14f4f204637f9d67b1c2f5b00d016"
+    },
+    {
+      "name": "jf17-03-top",
+      "state": "jf17/top/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 245461,
+      "bounds": [
+        313,
+        81,
+        1247,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "97448c6ba93d39793f966088ed38ee965177e1a6aa933934e01ec8876a952dde"
+    },
+    {
+      "name": "jf17-04-front",
+      "state": "jf17/front/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 102595,
+      "bounds": [
+        159,
+        153,
+        1400,
+        658
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "66e5d4c1eb73a1807c58495b4021ffd01250e720b4bcb66af5200383233b1f03"
+    },
+    {
+      "name": "jf17-05-rear",
+      "state": "jf17/rear/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 262488,
+      "bounds": [
+        199,
+        149,
+        1360,
+        600
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "b8121531a0d5e2f49ce204082cf655edc182bd8d505d0caae7deaeed3fec821e"
+    },
+    {
+      "name": "jf17-06-far",
+      "state": "jf17/studio/far/f2",
+      "display": "远景 · 1,464 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 268525,
+      "bounds": [
+        214,
+        105,
+        1345,
+        706
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "cfd8cfb9921986ccd53903b1dbb46b6aae90af025fd7cac9961df680f31a3405"
+    },
+    {
+      "name": "jf17-07-far-top",
+      "state": "jf17/top/far/f2",
+      "display": "远景 · 1,464 三角面",
+      "w": 1560,
+      "h": 812,
+      "count": 246460,
+      "bounds": [
+        310,
+        81,
+        1249,
+        730
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 1560,
+      "height": 970,
+      "sha256": "906d9c78f4875f78922520b8ab807744b878e506f8a1fdc2710993ffb9261c9d"
+    },
+    {
+      "name": "jf17-08-mobile",
+      "state": "jf17/studio/near/f2",
+      "display": "近景 · 15,928 三角面",
+      "w": 390,
+      "h": 683,
+      "count": 27534,
+      "bounds": [
+        15,
+        231,
+        374,
+        421
+      ],
+      "glError": 0,
+      "overflow": false,
+      "width": 390,
+      "height": 844,
+      "sha256": "7868768111aa99c3ea354053ef9593f41f0b57824a15682541290dff39281b34"
+    }
+  ],
+  "errors": [],
+  "testedActions": [
+    "navigation",
+    "v0 toggle",
+    "camera presets",
+    "manual LOD",
+    "portrait",
+    "pointer rotation",
+    "wheel event",
+    "ArrowRight",
+    "Home"
+  ]
+}

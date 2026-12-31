@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>和平之翼 · F12 历史机型陈列</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#e7eeef}
+body{--paper:#e5ecee;--ink:#172e38;--quiet:#506774;--rule:#b8c8cd;--accent:#a73a20;--focus:#f9fcfb;--wash:#f6f8f3;color:var(--ink);background:radial-gradient(ellipse at 52% 42%,var(--wash),var(--paper) 74%);margin:0;height:100vh;height:100dvh;min-height:440px;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(18px,4vw,76px)}
+body.night{--paper:#14202c;--ink:#f1f0e7;--quiet:#a4b8c3;--rule:#425767;--accent:#f2976e;--focus:#243744;--wash:#32495b}
+header,footer,nav,.tools,.id,.pick,.zoom{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:14px;padding:20px 0}
+header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule)}
+.id{font-weight:700;gap:13px;font-size:17px;letter-spacing:.10em}
+.id small{border-left:1px solid var(--rule);padding-left:16px;font-size:13px;font-weight:500;color:var(--quiet)}
+.id svg{width:40px;height:30px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:5px;cursor:pointer;font-weight:500;padding:9px 15px;letter-spacing:.02em;white-space:nowrap}
+button:hover{background:var(--focus)}button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[aria-pressed=true]{background:var(--ink);color:var(--paper)}[aria-pressed=true]:hover{background:var(--ink)}
+nav,.pick,.zoom{gap:4px}.pick{padding:3px;border:1px solid var(--rule);border-radius:8px}
+.pick button{min-width:82px}
+main{position:relative;min-height:0}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;outline:none}
+#scene{cursor:grab;z-index:1}#scene:active{cursor:grabbing}
+#contact{pointer-events:none;transform:translate(1.4%,6%) scale(.94,.88);filter:blur(17px)}
+.title,.caption,.zoom,.tools{position:absolute;z-index:2}
+.title,.caption{pointer-events:none}
+.title{top:6%;left:0}
+.kicker,#english,.num{font:600 12px/1.4 "Consolas","Liberation Mono",monospace;letter-spacing:.13em}
+.kicker{color:var(--accent);display:flex;align-items:center;gap:11px}
+.kicker:before{content:"";display:block;width:26px;border-top:3px solid}
+h1{font-size:clamp(36px,4.25vw,86px);line-height:1.15;margin:12px 0 7px;letter-spacing:-.04em}
+#english{font-size:14px;color:var(--quiet);letter-spacing:.045em;text-transform:uppercase}
+.tools{top:6%;right:0;gap:6px}
+.tools button{font-size:13px;padding:8px 12px}
+.caption{bottom:6%;left:0;color:var(--quiet);font-size:13px;letter-spacing:.04em;line-height:1.9}
+#info{font-size:12px;font-variant-numeric:tabular-nums}
+.zoom{bottom:6%;right:0;border:1px solid var(--rule);border-radius:7px}
+.zoom button{padding:5px 11px;font-size:17px}#zoom{width:52px;font-size:12px;padding:8px 0;font-variant-numeric:tabular-nums}
+footer .hint{font-size:12px;letter-spacing:.045em;color:var(--quiet)}
+footer button{font-size:14px}
+#failure{position:absolute;z-index:5;top:45%;left:5%;background:var(--paper);border:1px solid var(--rule);padding:1em}
+@media(max-width:760px){
+ body{min-height:520px}header,footer{padding:12px 0}.id{font-size:15px;gap:7px}.id svg{width:30px}.id small{display:none}
+ .pick button{padding:8px 10px;font-size:13px;min-width:61px}
+ footer{justify-content:center}nav{justify-content:space-between;width:100%}footer button{padding:9px 10px;font-size:13px}.hint{display:none}
+ .tools{top:4%;flex-direction:column;align-items:flex-end;gap:3px}.tools button{padding:6px 9px;font-size:12px}
+ .title{top:4%}h1{margin:7px 0 4px}#english,.kicker{font-size:11px}
+ .caption,.zoom{bottom:4%}.caption{font-size:11px}.zoom button{padding:5px 9px}
+}
+@media(max-height:630px) and (min-width:761px){
+ header,footer{padding:8px 0}h1{font-size:33px;margin:6px 0}.tools,.title{top:4%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="id"><svg viewBox="0 0 48 30" aria-hidden="true"><path fill="currentColor" d="M1 4 18 7 24 16 30 7 47 4 35 15 24 26 13 15Z"/><path fill="var(--paper)" d="M6 8 17 11 24 21 31 11 42 8 32 14 24 23 16 14Z"/><circle cx="24" cy="6" r="3.5" fill="var(--accent)"/></svg>和平之翼<small>F12　历史机型陈列</small></div>
+ <div class="pick" role="group" aria-label="选择机型"><button data-air="0">图-95</button><button data-air="1">火神</button></div>
+</header>
+<main>
+ <canvas id="contact" aria-hidden="true"></canvas><canvas tabindex="0" id="scene"></canvas>
+ <section class="title" aria-live="polite"><div class="kicker">F12　<span id="number"></span></div><h1 id="name"></h1><div id="english"></div></section>
+ <div class="tools" role="group" aria-label="外观设置"><button data-lod="near">近景</button><button data-lod="far">远景</button><button data-tone="dark" aria-pressed="false">暗背景</button></div>
+ <div class="caption"><div id="finish"></div><div id="info"></div></div>
+ <div class="zoom"><button data-zoom="-.15" aria-label="缩小">−</button><button data-zoom="reset" id="zoom" aria-label="重置缩放"></button><button data-zoom=".15" aria-label="放大">+</button></div>
+ <p hidden id="failure">此预览需要 WebGL 2。请在支持硬件加速的浏览器中打开。</p>
+</main>
+<footer><nav aria-label="固定视角"><button data-view="portrait">斜前</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="rear">后视</button><button data-view="underside">仰视</button></nav>
+ <div class="hint">拖动旋转　·　滚轮缩放　·　Home 复位</div>
+</footer>
+<script src="./shells.js"></script><script src="./viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "views": [
+    [
+      0,
+      1
+    ],
+    [
+      31,
+      17
+    ],
+    [
+      -36,
+      15
+    ],
+    [
+      90,
+      8
+    ],
+    [
+      180,
+      1
+    ],
+    [
+      0,
+      89
+    ],
+    [
+      -90,
+      9
+    ],
+    [
+      142,
+      35
+    ]
+  ],
+  "results": [
+    {
+      "id": "f30-tin-egret",
+      "near": {
+        "triangles": 45384,
+        "positionSHA256": "2c4842dbfa646ceceaa0d0252aba5c739582d19bb5bc1df7874e0e90d24b7903"
+      },
+      "far": {
+        "triangles": 2668,
+        "positionSHA256": "061ecdaf2ee46e99e2a1cbdb9f8d91a0bf83675774dd64d6e2dbd8b9b34c0807"
+      },
+      "reductionPct": 94.12,
+      "silhouetteIoU": [
+        0.9268,
+        0.9825,
+        0.9792,
+        0.936,
+        0.9282,
+        0.9828,
+        0.9627,
+        0.9738
+      ]
+    },
+    {
+      "id": "f30-ochre-badger",
+      "near": {
+        "triangles": 43442,
+        "positionSHA256": "c203441e883cc2114ea82b19d9849e9a2f5c15753644e797be7a386593fe1ac6"
+      },
+      "far": {
+        "triangles": 3080,
+        "positionSHA256": "14bc82d743d8dd502a67e38e8f558df4e5a0e01de6689e248d5af934f91a845e"
+      },
+      "reductionPct": 92.91,
+      "silhouetteIoU": [
+        0.9523,
+        0.9765,
+        0.9733,
+        0.9486,
+        0.9528,
+        0.9792,
+        0.9528,
+        0.9808
+      ]
+    },
+    {
+      "id": "f30-jade-sturgeon",
+      "near": {
+        "triangles": 21044,
+        "positionSHA256": "b2198f6969263de8685fcf6232e0879b72d478e1bcb17e287808992a9e71aa09"
+      },
+      "far": {
+        "triangles": 2068,
+        "positionSHA256": "2cbf0c8a4c4f9346ecd73d7fbbe577f232c7779b11e9aed2e54370e87f00ea82"
+      },
+      "reductionPct": 90.17,
+      "silhouetteIoU": [
+        0.9026,
+        0.9893,
+        0.9874,
+        0.899,
+        0.9026,
+        0.9927,
+        0.9914,
+        0.9867
+      ]
+    },
+    {
+      "id": "f30-maple-gale",
+      "near": {
+        "triangles": 28328,
+        "positionSHA256": "f818d080e9a7422bc77fa9c742f2d1efec37aff6d8a7ba1ba22f1e64c69efe62"
+      },
+      "far": {
+        "triangles": 2352,
+        "positionSHA256": "de834eeac2a41d55fa3d25c803932cceb1748a0e13457d757e6a3b68a2aa03a1"
+      },
+      "reductionPct": 91.7,
+      "silhouetteIoU": [
+        0.9544,
+        0.9856,
+        0.982,
+        0.9753,
+        0.955,
+        0.9717,
+        0.9536,
+        0.9804
+      ]
+    },
+    {
+      "id": "f30-dune-swift",
+      "near": {
+        "triangles": 37888,
+        "positionSHA256": "5b2e8f1040a35180c8c5cd3b886078c80100994497518728556a8e3036a46833"
+      },
+      "far": {
+        "triangles": 2192,
+        "positionSHA256": "93346da796e6a6e9045a53dbc2f4f0c61b8a67b5a3e546f13bf14a9040ddc754"
+      },
+      "reductionPct": 94.21,
+      "silhouetteIoU": [
+        0.9723,
+        0.985,
+        0.9834,
+        0.9648,
+        0.9723,
+        0.9779,
+        0.9618,
+        0.9785
+      ]
+    },
+    {
+      "id": "f30-dusk-whale",
+      "near": {
+        "triangles": 35036,
+        "positionSHA256": "e4d23f3fdbe1ccf84e55a9de43ee42287024dd0d3bccaf45623016c66a721545"
+      },
+      "far": {
+        "triangles": 2260,
+        "positionSHA256": "37eddf4e65a8e9be341aa0a6fca5186b4c44c64c0094d4afeaa54e4b776cfcfb"
+      },
+      "reductionPct": 93.55,
+      "silhouetteIoU": [
+        0.9807,
+        0.9861,
+        0.9881,
+        0.9699,
+        0.9804,
+        0.9812,
+        0.9545,
+        0.9833
+      ]
+    }
+  ],
+  "sideComparison": [
+    [
+      0.654,
+      0.7254,
+      0.5909,
+      0.61,
+      0.652
+    ],
+    [
+      0.6234,
+      0.6413,
+      0.635,
+      0.6098
+    ],
+    [
+      0.6075,
+      0.6097,
+      0.7023
+    ],
+    [
+      0.6689,
+      0.7211
+    ],
+    [
+      0.5687
+    ],
+    []
+  ],
+  "connectivity": {
+    "images": 864,
+    "minimumSecondaryPixels": 9,
+    "failures": 0
+  }
+}

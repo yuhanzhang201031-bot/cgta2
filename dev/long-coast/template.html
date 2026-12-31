@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none';">
+<title>双岛海线｜离线观景与穿门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f2ed;background:#101d23;font:14px system-ui,sans-serif}main{height:100dvh;display:flex;flex-direction:column;min-height:380px}header{padding:12px 18px;background:#17282e;border-bottom:1px solid #3b5358}h1{font-size:21px;margin:0 0 2px;font-weight:650;letter-spacing:.055em}p{margin:4px 0;color:#bdc7c2}#stage{flex:1;position:relative;min-height:110px;overflow:hidden;background:#6e9aa8}#stage>canvas:first-child{width:100%;height:100%;position:absolute;inset:0}#panel{position:absolute;top:14px;left:14px;padding:10px 12px;background:#12272ddc;border:1px solid #76999a80;border-radius:8px;backdrop-filter:blur(4px);min-width:205px}#state{font-size:14px;color:#fff4ce}#hint{margin-top:5px;color:#c1eee5}#readout{margin-top:5px;font-size:12px;color:#c4d0ce}.minimap{position:absolute;top:14px;right:14px;background:#111d20;border-radius:8px;padding:6px 8px;color:#d4d0b2;font-size:12px;text-align:center}.minimap canvas{display:block;width:200px;height:83px}footer{padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#17282e;border-top:1px solid #29434a}button{color:#ecf8f1;background:#243d40;border:1px solid #547478;border-radius:7px;min-height:38px;padding:5px 12px;touch-action:none;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#386760;outline:2px solid #b7edd1}#guide{background:#446659}#speed{width:86px;vertical-align:middle}#touch{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#touch button{background:#102e35df;font-size:20px;min-width:44px;min-height:42px}label{font-size:13px;color:#cad6cd}
+@media(max-width:620px){header{padding:9px 12px}header h1{font-size:17px}header p,#size{font-size:11px}.minimap{top:auto;bottom:14px;left:11px;right:auto;font-size:0}.minimap canvas{width:112px;height:54px}#panel{top:8px;left:8px;min-width:0;padding:5px 8px}#hint{font-size:11px}#readout{font-size:11px}footer{padding:7px}button{font-size:12px;min-height:38px;padding:3px 8px}}
+#pace-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7px;margin-top:7px;text-align:left}
+#pace-hud>div{background:#12252b;border:1px solid #536d71;border-radius:7px;padding:5px 7px;min-width:0}
+#pace-hud span{display:block;font-size:11px;line-height:1.25;color:#bbd0cb}
+#pace-hud strong{display:block;color:#effbdc;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+#pace-hud small{font-size:10px;color:#c3d5ce;font-weight:400}
+#pace-hud #clock-cue{display:block;font-size:11px;line-height:1.25;color:#e6efe7;padding:2px 0;white-space:normal}
+#panel{max-width:315px}#selected-speed{display:inline-block;min-width:62px;font-variant-numeric:tabular-nums;color:#ecf8ee}
+select{border:1px solid #547478;border-radius:5px;background:#223a3f;color:#eef9f2;padding:4px}
+@media(max-width:620px){#panel{width:min(268px,calc(100% - 16px))}#pace-hud strong{font-size:15px}#pace-hud #clock-cue{font-size:11px}.minimap{font-size:0}}
+@media(max-height:420px){header{padding:5px 10px}header p{display:none}h1{font-size:16px}footer{padding:4px 8px}main{min-height:100dvh}.minimap{bottom:5px;top:auto;right:auto;left:12px}}
+@media(max-width:360px){.minimap canvas{width:90px;height:44px}#touch{gap:4px;right:8px}#touch button{min-width:38px;padding:5px 8px}}
+#trip-open{background:#233a40;white-space:nowrap}
+#trip-dialog{margin:auto;inset:0;width:min(390px,calc(100% - 18px));max-height:calc(100% - 18px);overflow:auto;
+ padding:14px;color:#edf8f2;background:#14292e;border:1px solid #5d9b93;border-radius:12px}
+#trip-dialog::backdrop{background:#081517cc}
+.trip-title-row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.trip-title-row h2{font-size:19px;margin:0;color:#f1f4dd}
+.trip-eyebrow{font-size:10px;letter-spacing:.12em;color:#abe0d0}
+.trip-title-row button,.trip-actions button{min-height:44px}
+.trip-note{font-size:11px;color:#bfdbd5;line-height:1.4;margin:7px 0 9px}
+.trip-route,.trip-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+.trip-route>div,.trip-metrics>div{background:#1a363c;border:1px solid #416266;border-radius:7px;padding:7px 8px}
+.trip-route dt,.trip-metrics dt{font-size:11px;color:#abd0c6}
+.trip-route dd,.trip-metrics dd{font-size:13px;line-height:1.3;margin:3px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.trip-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+@media(max-width:360px){#trip-dialog{padding:10px}.trip-route>div,.trip-metrics>div{padding:6px}.trip-route dd{font-size:12px}}
+/* Compact seven-airframe bay; preserve stage height on phones. */
+#aircraft-picker{display:grid;grid-template-columns:auto repeat(9,minmax(0,1fr));align-items:stretch;gap:6px;width:100%;margin:0;padding:0 0 5px;border:0;border-bottom:1px solid #6e939454}
+#aircraft-picker .fleet-label{align-self:center;color:#b5cdc6;font:600 9px/1.35 ui-monospace,monospace;letter-spacing:.09em;padding-right:6px}
+#aircraft-picker .fleet-label span{display:block;color:#e5eccc;font:650 12px/1.32 system-ui,sans-serif;letter-spacing:0}
+#aircraft-picker .fleet-card{display:flex;align-items:center;gap:7px;position:relative;min-width:0;min-height:46px;padding:4px 17px 4px 7px;text-align:left;border-radius:8px;border-color:#789d9a6c;background:linear-gradient(145deg,#27464c,#1b343d);color:#edfae9;cursor:pointer;touch-action:manipulation}
+#aircraft-picker .fleet-card[aria-pressed=true]{border-color:#b6e2bd;background:linear-gradient(145deg,#335951,#264448);box-shadow:inset 0 0 0 1px #a8d7b645}
+#aircraft-picker .fleet-card svg{flex:none;width:clamp(29px,5.7vw,49px);height:33px;overflow:visible}
+#aircraft-picker .fleet-card .fleet-copy{display:block;min-width:0}
+#aircraft-picker .fleet-card strong{display:block;color:#f0f5db;font-size:13px;line-height:1.22;white-space:nowrap}
+#aircraft-picker .fleet-card small{display:block;color:#bfdbd4;font-size:10px;line-height:1.18}
+#aircraft-picker .fleet-card::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#698b88}
+#aircraft-picker .fleet-card[aria-pressed=true]::after{background:#e8ecc2;box-shadow:0 0 8px #d6e6bc}
+#aircraft-picker .fleet-card:focus-visible,.race-mode:focus-visible,.race-actions button:focus-visible{outline:2px solid #f5d390;outline-offset:1px}
+.flight-actions,.race-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}
+.flight-actions button,.race-actions button,#touch button{min-height:44px}
+.flight-actions button,.race-actions button{touch-action:manipulation}
+.race-mode{display:inline-flex;align-items:center;gap:8px;color:#fff2c4;background:linear-gradient(140deg,#4a482d,#303c31);border-color:#c5ad65;font-weight:650;white-space:nowrap}
+.race-mode svg{width:16px;height:16px;flex:none;overflow:visible}
+#race-hud{color:#e4f4ed}#race-hud[hidden],#race-hud [hidden]{display:none!important}
+.race-kicker{font:700 9px/1.25 ui-monospace,monospace;letter-spacing:.11em;color:#eddca6}
+#race-summary,#race-next,#race-result{margin:4px 0;line-height:1.3;overflow-wrap:anywhere}
+#race-summary{color:#fff1bc;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#race-next,#race-result{font-size:12px;color:#d7eee4}
+#race-result:empty{margin:0}
+.race-actions button{padding-inline:9px;white-space:nowrap;font-size:12px}
+#panel:has(#race-hud:not([hidden]))>#pace-hud,#panel:has(#race-hud:not([hidden]))>#readout{display:none}
+body[data-race-active] .flight-actions,body[data-race-active] #aircraft-picker button:is([data-aircraft=tern],[data-aircraft=arclight],[data-aircraft=j5],[data-aircraft=f4c]){display:none}
+body[data-race-active] #aircraft-picker{grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-race-active] #aircraft-picker .fleet-label{display:none}
+@media (max-width:800px){#aircraft-picker{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}#aircraft-picker .fleet-label{display:none}}
+@media (max-width:665px){#aircraft-picker{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:4px}body[data-race-active] #aircraft-picker{grid-template-columns:repeat(3,minmax(0,1fr))}#aircraft-picker .fleet-card{gap:4px;padding-inline:5px 13px}#aircraft-picker .fleet-card strong{font-size:12px}#aircraft-picker .fleet-card small{font-size:9px}.flight-actions{gap:4px}.race-mode{gap:5px}#stage{min-height:136px}.race-actions button{padding-inline:6px}}
+@media (max-height:520px){main{min-height:100dvh}header{padding-block:5px}header p{display:none}.race-kicker{font-size:8px}}
+@media (max-height:430px){#aircraft-picker .fleet-card{min-height:44px}#aircraft-picker .fleet-card svg{height:27px}}
+@media (min-width:666px) and (max-width:1080px){#aircraft-picker{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}#aircraft-picker .fleet-label,#aircraft-picker .fleet-card svg{display:none}#aircraft-picker .fleet-card{padding-inline:10px}#aircraft-picker .fleet-card strong{font-size:12px}}
+@media (max-width:550px){#aircraft-picker .fleet-card svg{display:none}#aircraft-picker .fleet-card{padding-inline:8px 11px}}
+@media (max-width:360px){#touch button{min-width:44px;margin:0}#touch{gap:3px}.flight-actions button{padding-inline:6px}}
+
+/* 9 human-selectable tour aircraft. On phones the entire museum fleet stays
+   discoverable by native scrolling; do not steal vertical space from flight. */
+@media (max-width:665px){
+ body:not([data-race-active]) #aircraft-picker{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin}
+ body:not([data-race-active]) #aircraft-picker .fleet-card{flex:0 0 max(84px,24%);min-height:44px;scroll-snap-align:start}
+}
+@media (min-width:666px) and (max-width:1000px){
+ body:not([data-race-active]) #aircraft-picker{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+</style>
+<main><header><h1>双岛海线 / TWO ISLANDS</h1><div id=size>离线观景 · 街机争点</div><p>W/S 升降，A/D 转向，也可用箭头。空格暂停；G 切换自动观景。</p></header>
+<div id=stage><section id=panel><b id=state>加载景观</b><div id=hint></div><div id=pace-hud aria-label="游戏地速和观景时钟"><div><span>当前游戏地速</span><strong><b id=ground-speed>0</b> <small>km/h</small></strong></div><div><span>观景时钟</span><b id=clock-cue>暂停 · 1×</b></div></div><div id=readout></div><div id="race-hud" hidden role="region" aria-label="街机争点">
+ <div class="race-kicker" aria-hidden="true">GATE RALLY / 街机争点</div>
+ <div id="race-summary" aria-live="off"></div><div id="race-next"></div><div id="race-result" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="race-actions"><button type="button" id="race-pause">暂停竞速</button><button type="button" id="race-retry" hidden>再飞一次</button><button type="button" id="race-exit">返回观景</button></div>
+</div>
+</section><div class=minimap>景观航线 · 相对位置<canvas id=map width=250 height=104></canvas></div>
+<div id=touch><button type=button data-move=ArrowLeft aria-label="左转">←</button><button type=button data-move=ArrowUp aria-label="抬升">↑</button><button type=button data-move=ArrowDown aria-label="下降">↓</button><button type=button data-move=ArrowRight aria-label="右转">→</button></div></div>
+<footer><div id="aircraft-picker" data-aircraft-picker role="group" aria-label="可驾驶机型，均无武装"><span class="fleet-label" aria-hidden="true">AIRFRAME<span>选机型</span></span><button type="button" class="fleet-card" data-aircraft="tern" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m25 17 1-11 2-4 2 4 1 11 21 7v3l-21-2-1 7 7 3v2l-9-1-9 1v-2l7-3-1-7-21 2v-3z" fill="#b6e6d5"/><path d="M8 25h17m6 0h17M28 5v28" stroke="#488c86" stroke-width="1.3"/><path d="M12 21h11m10 0h11" stroke="#e9dcab" stroke-width="1.9" stroke-linecap="round"/><path d="M18 17v7m20-7v7" stroke="#91b2aa" stroke-width=".85"/></svg><span class="fleet-copy"><strong>盐湾云燕</strong><small>Salt Bay Tern</small></span></button><button type="button" class="fleet-card" data-aircraft="arclight" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m24 18 2-12 2-3 2 3 2 12 21 5v4l-21-2-1 7 7 3v2l-10-2-10 2v-2l7-3-1-7-21 2v-4z" fill="#cadce3"/><path d="m24 18 2-12 2-3 2 3 2 12-4 5z" fill="#7fadc4"/><path d="M18 20v6m20-6v6" stroke="#507080" stroke-width="4.8" stroke-linecap="round"/><path d="M15 20h6m14 0h6M6 24l5-.8m34 0 5 .8" stroke="#eac284" stroke-width="1.7" stroke-linecap="round"/></svg><span class="fleet-copy"><strong>远洋弧光</strong><small>Ocean Arclight</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="j5" aria-pressed="false" title="歼-5：手动转场或观景，无武装"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m28 2 3 5 1 9 17 12-1 3-16-7-1 8 6 4-1 2-8-3-8 3-1-2 6-4-1-8-16 7-1-3 17-12 1-9Z" fill="#dbe2db"/><path d="M28 7v23m-6-9-6 4m18-4 6 4" stroke="#566963" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><span class="fleet-copy"><strong>歼-5</strong><small>银翼转场</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="f4c" aria-pressed="false" title="F-4C 鬼怪：手动转场或观景，无武装"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m28 1 2 5 1 6 4 6 15 8 1 5-16-6 2 8 7 3v2l-11-2-5 2-5-2-11 2v-2l7-3 2-8-16 6 1-5 15-8 4-6 1-6Z" fill="#bdba8c"/><path d="M28 7v23m-6-9-6 4m18-4 6 4" stroke="#566963" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><span class="fleet-copy"><strong>F-4C 鬼怪</strong><small>迷彩转场</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="su30" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="M25 11 26 5 28 1 30 5 31 11 35 15 52 24 52 28 47 29 40 25 36 24 39 32 44 35 44 37 37 37 32 34 32 37 29 38 28 33 27 38 24 37 24 34 19 37 12 37 12 35 17 32 20 24 16 25 9 29 4 28 4 24 21 15Z" fill="#bdd4de"/><path d="M28 7V19m-7-1 1 14m12-14-1 14m-17-8-5 1m29-1 5 1" fill="none" stroke="#5c7e92" stroke-width="1.5" stroke-linecap="round"/><path d="M23 21v8m10-8v8" stroke="#eef3df" stroke-width="1.35" stroke-linecap="round"/></svg><span class="fleet-copy"><strong>苏-30</strong><small>Su-30 · 无武装</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="j20" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m28 1 3 6 4 6 8 1-3 4 12 12-2 3-14-4-3 5 3 3-2 1-5-3h-2l-5 3-2-1 3-3-3-5-14 4-2-3 12-12-3-4 8-1 4-6Z" fill="#cad3dc"/><path d="m28 6 3 7-3 5-3-5Zm-8 14-5 6 9-3m12-3 5 6-9-3m-8 8 3 3m5-3-3 3" fill="none" stroke="#687b8c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m19 15 4 1m14-1-4 1" stroke="#f2d39f" stroke-width="1.2" stroke-linecap="round"/></svg><span class="fleet-copy"><strong>歼-20</strong><small>J-20 · 无武装</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="mig31" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m27 1 3 0 3 12 15 7 2 7-15-3 3 9h4v4H14v-4h4l3-9-15 3 2-7 15-7Z" fill="#a9c8ce"/><path d="m25 11 3-6 3 6-3 3Zm-5 9h4v13h-4Zm12 0h4v13h-4Z" fill="#557685"/><path d="M14 25h5m18 0h5" stroke="#e1b87c" stroke-width="1.6"/></svg><span class="fleet-copy"><strong>米格‑31BM</strong><small>MiG‑31BM</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="f15ex" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m28 1 3 6 2 9 15 6 3 5-14-3 4 9 4 2v2l-9-1-4 2-4-2-4 2-4-2-9 1v-2l4-2 4-9-14 3 3-5 15-6 2-9Z" fill="#c1d5de"/><path d="m25 11 3-5 3 5-3 4Zm-5 12 3 1v9h-3Zm13 1 3-1v10h-3Z" fill="#59778a"/><path d="M23 36h10" stroke="#ebb67b" stroke-width="1.3"/></svg><span class="fleet-copy"><strong>F‑15EX</strong><small>Eagle II</small></span></button>
+<button type="button" class="fleet-card" data-aircraft="caliper" aria-pressed="false" title="天尺 S-7：原创高空测绘机，可手飞、观景、穿门比赛"><svg aria-hidden="true" focusable="false" viewBox="0 0 56 39"><path d="m28 2 2 4 .6 9 23 6v3l-23-2-.9 9 6.3 3v2l-8-1.3-8 1.3v-2l6.3-3-.9-9-23 2v-3l23-6 .6-9Z" fill="#e8dfbd"/><path d="m4 21 6-1.6v3.8L4 24Zm48 0-6-1.6v3.8l6 .8Z" fill="#ef6738"/><path d="M26.8 7q1.2-4 2.4 0v5h-2.4Zm-4.2 16h2.8l-1 5.4H22Zm8 0h2.8l.6 5.4h-2.4Z" fill="#258395"/></svg><span class="fleet-copy"><strong>天尺 S-7</strong><small>测绘喷气机</small></span></button>
+</div><div class="flight-actions">
+<button type="button" class="race-mode" id="race-enter" aria-controls="race-hud"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 16V2m0 1c5-3 6 3 12 0v8c-6 3-7-3-12 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4h3v3H4zm3 3 4 1v3l-4-1zm4-2 3-1v3l-3 1z" fill="currentColor"/></svg>街机争点</button><button type=button id=go>开始飞行</button><button type=button id=guide>沿航线自动观景</button><button type=button id=west>从盐湾岛起飞</button><button type=button id=east>从石门岛起飞</button><label>游戏速度设定 <input type=range id=speed min=95 max=480 value=290> <span id=selected-speed>1,044 km/h</span></label><label>观景倍速 <select id=tempo><option value=1>1×</option><option value=2>2×</option><option value=4>4×</option></select></label><label>海天光线 <select id=sky-light><option value=day>晴昼</option><option value=gold>斜阳</option></select></label><button type=button id=trip-open aria-haspopup=dialog aria-controls=trip-dialog>航程日志</button></div></footer></main>
+<dialog id=trip-dialog aria-labelledby=trip-title aria-describedby=trip-note>
+<div class=trip-title-row><div><div class=trip-eyebrow>TWO ISLANDS / FLIGHT LOG</div><h2 id=trip-title>航程日志</h2></div><button type=button id=trip-close autofocus>关闭</button></div>
+<p id=trip-note class=trip-note>仅记录本次，不排名。查看会暂停飞行。计时不含暂停或后台。</p>
+<dl class=trip-route><div><dt>出发</dt><dd id=trip-depart></dd></div><div><dt>抵达</dt><dd id=trip-arrival></dd></div></dl>
+<dl class=trip-metrics><div><dt>已飞里程</dt><dd id=trip-distance>0.00 km</dd></div><div><dt>平均游戏地速</dt><dd id=trip-avg>—</dd></div>
+<div><dt>游戏用时</dt><dd id=trip-game>0分 00秒</dd></div><div><dt>现实观景用时</dt><dd id=trip-wall>0分 00秒</dd></div></dl>
+<div class=trip-actions><button type=button id=trip-reset>从出发岛重飞</button><button type=button id=trip-reverse>反向飞行</button></div>
+</dialog>
+<!--THREE_LICENSE-->
+<script>/*BUNDLE*/</script></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>和平之翼 · 地貌图鉴</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./preview.css">
+<!-- local-three -->
+<script type="module" src="./preview.js"></script>
+</head>
+<body>
+<main>
+  <canvas aria-label="虚构历史地貌三维场景，拖动可环视，滚轮或双指缩放"></canvas>
+  <header>
+    <div class="brand"><svg viewBox="0 0 48 28" aria-hidden="true"><path d="M2 9 18 11 24 2 30 11 46 9 28 17 24 25 20 17Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19 13 24 18 29 13 24 6Z" fill="currentColor"/></svg>和平之翼 <i></i> 地貌图鉴</div>
+    <div class="tools">
+      <button id="quality" title="切换画质"></button>
+      <button id="stats" aria-pressed="false">统计</button>
+      <button id="motion" hidden>海浪</button>
+      <button id="clean" aria-label="隐藏界面，按 H 或轻触恢复" title="隐藏界面 (H)">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+      </button>
+    </div>
+  </header>
+  <output hidden id="counts"></output>
+  <footer>
+    <section>
+      <small id="subtitle"></small>
+      <h1></h1>
+      <div class="views" aria-label="取景"><button>全景</button><button>近景</button><button>高空</button></div>
+    </section>
+    <nav aria-label="场景">
+      <button data-id="ash"><small>01</small>火山</button>
+      <button data-id="steppe"><small>02</small>草原</button>
+      <button data-id="chalk"><small>03</small>白崖</button>
+    </nav>
+  </footer>
+  <div id="status" role="status">正在准备地貌…</div>
+</main>
+</body>
+</html>

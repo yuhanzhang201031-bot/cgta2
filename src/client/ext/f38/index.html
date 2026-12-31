@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>云母流光 · F38 · 和平之翼</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./preview.css">
+<script defer src="./f38.js"></script>
+<script defer src="./preview.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 49 35" aria-hidden="true"><path fill="#efae70" d="M0 5 17 8 23 30 12 18Z"/><path fill="#ffda9e" d="M20 7 28 12 25 30Z"/><path fill="#f5c08e" d="M31 10 49 1 39 18 27 30Z"/><path fill="#a2becc" d="M17 3 26 1 28 9Z"/></svg>
+      <span>和平之翼</span><span class="subtitle">美术预览</span>
+    </div>
+    <span class="edition">F38 <i></i> VFX STUDY</span>
+  </header>
+  <section id="stage" aria-label="效果画面">
+    <canvas id="scene" width="1440" height="720" aria-label="暮色山影前，薄雾、光斑和云母碎片逐渐展开"></canvas>
+    <div class="caption"><h1>云母流光</h1><span>MICA BLOOM</span></div>
+    <div class="compare switch" role="group" aria-label="效果对照">
+      <button id="before" aria-pressed="false">原景</button>
+      <button id="after" aria-pressed="true">叠加</button>
+    </div>
+    <span id="label">正在载入贴图…</span>
+    <div id="failure" role="alert" hidden></div>
+  </section>
+  <section id="controls" aria-label="预览控制">
+    <div class="timeline">
+      <button id="play" aria-label="播放一次" disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/><path d="M4 3H8V17H4ZM12 3H16V17H12Z"/></svg>
+      </button>
+      <input id="scrub" type="range" aria-label="片段进度" min="0" max="1000" step="1" value="332">
+      <output id="pct" for="scrub">33.2%</output>
+      <div class="presets" role="group" aria-label="取样帧">
+        <button data-frame="175">初闪</button><button data-frame="332">展开</button><button data-frame="674">余烟</button>
+      </div>
+    </div>
+    <div class="options">
+      <div class="layers" role="group" aria-label="分层显示">
+        <label><input type="checkbox" id="light" checked>光闪</label>
+        <label><input type="checkbox" id="mist" checked>烟雾</label>
+        <label><input type="checkbox" id="dust" checked>光粒</label>
+        <label><input type="checkbox" id="mica" checked>碎片</label>
+      </div>
+      <div class="quality">
+        <label><input type="checkbox" id="soft">柔光</label>
+        <div class="switch" role="group" aria-label="细节级别">
+          <button id="near" aria-pressed="true">近景</button><button id="far" aria-pressed="false">远景</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><span>点击播放单次光闪，可拖动进度条逐帧查看。</span><span>同机位对照 · 原景仅含预览布景</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+V177 | was V175M20; V175M19 + B4 alpine slopes, village, railway and cable car, B8 light for dawn, day, dusk and night
+Date: 2026-12-27 (UTC+09:00)
+Base: V165 (5af0f91)

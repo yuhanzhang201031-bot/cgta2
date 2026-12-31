@@ -1,0 +1,21 @@
+--- a/public/exhibits/archive.html
++++ b/public/exhibits/archive.html
+@@ -1,2 +1,8 @@
+-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>历史装备图鉴 | Wings of Peace</title><style>
++<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>历史装备图鉴 | Wings of Peace</title><script type="module">
++  const e7Link = document.createElement('a');
++  e7Link.href = '../src/client/ext/e7-soviet-history/index.html';
++  e7Link.textContent = '苏联早期航空 · 5 架外观习作 ↗';
++  e7Link.style.cssText = 'display:inline-block;color:#f0ca8d;margin-top:1em';
++  document.querySelector('.intro div')?.append(e7Link);
++</script><style>
+ :root{color-scheme:dark;--bg:#111b20;--paper:#f2eddd;--soft:#b0b8b0;--accent:#f0ca8d;--line:#475759}*{box-sizing:border-box}body{margin:0;color:var(--paper);background:var(--bg);font:16px/1.55 system-ui,sans-serif}main{width:min(1280px,100%);margin:auto;padding:clamp(16px,4vw,60px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}a{color:inherit}.tag,small,.count,.body span{font:600 12px/1.45 system-ui,sans-serif;letter-spacing:.08em}.tag,b{color:var(--accent)}.back{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;text-decoration:none;border:1px solid var(--line);border-radius:4px}.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:clamp(26px,5vw,58px) 0 20px}h1{font:500 clamp(34px,5.8vw,74px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:5px 0}.intro p,.foot{color:var(--soft);margin:8px 0 0}.count{white-space:nowrap;border-bottom:2px solid var(--accent);padding:6px 1px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}article{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#1b262b;display:flex;flex-direction:column}.open{display:flex;flex:1;flex-direction:column;text-decoration:none}.open:hover h2,.back:hover,.ref:hover{color:var(--accent)}article img{width:100%;height:auto;aspect-ratio:420/215;display:block;border-bottom:1px solid var(--line)}.body{padding:14px 16px;flex:1;display:flex;flex-flow:column;align-items:start}.body small{color:var(--accent)}h2{font:500 clamp(22px,2vw,31px)/1.2 Georgia,serif;letter-spacing:-.03em;margin:6px 0}.body p{line-height:1.5;color:#c8d0c9;margin:4px 0 12px}.body b{margin-top:auto}.body span{margin-top:2px;color:var(--soft)}.ref{display:flex;align-items:center;color:var(--soft);font-size:12px;padding:8px 16px;min-height:44px;border-top:1px solid var(--line);text-underline-offset:3px}a:focus-visible{outline:3px solid #ffdb9d;outline-offset:-3px}.foot{font-size:13px;margin:20px 0}@media(max-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.count{padding-top:0}.tag{font-size:10px}}
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -16,3 +16,5 @@
+     chunkSizeWarningLimit: 2000,
+-    rollupOptions: { output: { manualChunks: { three: ['three'] } } },
++    rollupOptions: {
++      input: { main: 'index.html', e7: 'src/client/ext/e7-soviet-history/index.html' },
++      output: { manualChunks: { three: ['three'] } } },
+   },

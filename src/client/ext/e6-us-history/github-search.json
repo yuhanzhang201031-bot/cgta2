@@ -1,0 +1,638 @@
+{
+  "date_utc": "2026-12-26",
+  "via": "GitHub repository search (public results visible in session). First page only. Each row holds all visible repository matches for that query. A result is not an approval to reuse.",
+  "queriesPerId": 3,
+  "assetsImported": 0,
+  "groups": [
+    {
+      "id": "p59a",
+      "queries": [
+        {
+          "query": "P-59A Airacomet 3D",
+          "url": "https://github.com/search?type=repositories&q=P-59A%20Airacomet%203D",
+          "hits": []
+        },
+        {
+          "query": "P-59A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=P-59A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "P-59 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=P-59%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f80c",
+      "queries": [
+        {
+          "query": "F-80C Shooting Star 3D",
+          "url": "https://github.com/search?type=repositories&q=F-80C%20Shooting%20Star%203D",
+          "hits": []
+        },
+        {
+          "query": "F-80C aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-80C%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-80 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-80%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "fj1",
+      "queries": [
+        {
+          "query": "FJ-1 Fury 3D",
+          "url": "https://github.com/search?type=repositories&q=FJ-1%20Fury%203D",
+          "hits": []
+        },
+        {
+          "query": "FJ-1 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=FJ-1%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "FJ-1 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=FJ-1%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f84g",
+      "queries": [
+        {
+          "query": "F-84G Thunderjet 3D",
+          "url": "https://github.com/search?type=repositories&q=F-84G%20Thunderjet%203D",
+          "hits": []
+        },
+        {
+          "query": "F-84G aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-84G%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-84 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-84%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "t33a",
+      "queries": [
+        {
+          "query": "T-33A Shooting Star 3D",
+          "url": "https://github.com/search?type=repositories&q=T-33A%20Shooting%20Star%203D",
+          "hits": []
+        },
+        {
+          "query": "T-33A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=T-33A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "T-33 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=T-33%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f9f2",
+      "queries": [
+        {
+          "query": "F9F-2 Panther 3D",
+          "url": "https://github.com/search?type=repositories&q=F9F-2%20Panther%203D",
+          "hits": []
+        },
+        {
+          "query": "F9F-2 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F9F-2%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F9 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F9%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f2h2",
+      "queries": [
+        {
+          "query": "F2H-2 Banshee 3D",
+          "url": "https://github.com/search?type=repositories&q=F2H-2%20Banshee%203D",
+          "hits": []
+        },
+        {
+          "query": "F2H-2 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F2H-2%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F2 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F2%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f86f30",
+      "queries": [
+        {
+          "query": "F-86F-30 Sabre 3D",
+          "url": "https://github.com/search?type=repositories&q=F-86F-30%20Sabre%203D",
+          "hits": []
+        },
+        {
+          "query": "F-86F-30 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-86F-30%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-86 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-86%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f86d",
+      "queries": [
+        {
+          "query": "F-86D Sabre Dog 3D",
+          "url": "https://github.com/search?type=repositories&q=F-86D%20Sabre%20Dog%203D",
+          "hits": []
+        },
+        {
+          "query": "F-86D aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-86D%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-86 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-86%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f94c",
+      "queries": [
+        {
+          "query": "F-94C Starfire 3D",
+          "url": "https://github.com/search?type=repositories&q=F-94C%20Starfire%203D",
+          "hits": []
+        },
+        {
+          "query": "F-94C aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-94C%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-94 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-94%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f89d",
+      "queries": [
+        {
+          "query": "F-89D Scorpion 3D",
+          "url": "https://github.com/search?type=repositories&q=F-89D%20Scorpion%203D",
+          "hits": []
+        },
+        {
+          "query": "F-89D aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-89D%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-89 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-89%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f3d2",
+      "queries": [
+        {
+          "query": "F3D-2 Skyknight 3D",
+          "url": "https://github.com/search?type=repositories&q=F3D-2%20Skyknight%203D",
+          "hits": []
+        },
+        {
+          "query": "F3D-2 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F3D-2%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F3 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F3%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "bellx5",
+      "queries": [
+        {
+          "query": "Bell X-5 3D",
+          "url": "https://github.com/search?type=repositories&q=Bell%20X-5%203D",
+          "hits": []
+        },
+        {
+          "query": "Bell X-5 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=Bell%20X-5%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "X-5 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=X-5%20Flightgear",
+          "hits": [
+            "https://github.com/performantp/x52MFD",
+            "https://github.com/yzyGavin/x52MFD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f84f",
+      "queries": [
+        {
+          "query": "F-84F Thunderstreak 3D",
+          "url": "https://github.com/search?type=repositories&q=F-84F%20Thunderstreak%203D",
+          "hits": []
+        },
+        {
+          "query": "F-84F aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-84F%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-84 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-84%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f9f8",
+      "queries": [
+        {
+          "query": "F9F-8 Cougar 3D",
+          "url": "https://github.com/search?type=repositories&q=F9F-8%20Cougar%203D",
+          "hits": []
+        },
+        {
+          "query": "F9F-8 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F9F-8%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F9 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F9%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f3h2",
+      "queries": [
+        {
+          "query": "F3H-2 Demon 3D",
+          "url": "https://github.com/search?type=repositories&q=F3H-2%20Demon%203D",
+          "hits": []
+        },
+        {
+          "query": "F3H-2 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F3H-2%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F3 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F3%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f4d1",
+      "queries": [
+        {
+          "query": "F4D-1 Skyray 3D",
+          "url": "https://github.com/search?type=repositories&q=F4D-1%20Skyray%203D",
+          "hits": []
+        },
+        {
+          "query": "F4D-1 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F4D-1%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F4 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F4%20Flightgear",
+          "hits": [
+            "https://github.com/mastermwf/flightgear-F4U"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f100d",
+      "queries": [
+        {
+          "query": "F-100D Super Sabre 3D",
+          "url": "https://github.com/search?type=repositories&q=F-100D%20Super%20Sabre%203D",
+          "hits": []
+        },
+        {
+          "query": "F-100D aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-100D%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-100 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-100%20Flightgear",
+          "hits": [
+            "https://github.com/FlightGearRepublic/FG-1000",
+            "https://github.com/alexeijd/F-100",
+            "https://github.com/sdk2035/FG-1000",
+            "https://github.com/ZorkaA/FG-1000",
+            "https://github.com/Megaf/FG-1000",
+            "https://github.com/WingAirVA/FG-1000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f104c",
+      "queries": [
+        {
+          "query": "F-104C Starfighter 3D",
+          "url": "https://github.com/search?type=repositories&q=F-104C%20Starfighter%203D",
+          "hits": []
+        },
+        {
+          "query": "F-104C aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-104C%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-104 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-104%20Flightgear",
+          "hits": [
+            "https://github.com/Megaf/F-104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f107a",
+      "queries": [
+        {
+          "query": "F-107A 3D",
+          "url": "https://github.com/search?type=repositories&q=F-107A%203D",
+          "hits": []
+        },
+        {
+          "query": "F-107A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-107A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-107 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-107%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f11f1",
+      "queries": [
+        {
+          "query": "F11F-1 Tiger 3D",
+          "url": "https://github.com/search?type=repositories&q=F11F-1%20Tiger%203D",
+          "hits": []
+        },
+        {
+          "query": "F11F-1 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F11F-1%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F11 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F11%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f8e",
+      "queries": [
+        {
+          "query": "F-8E Crusader 3D",
+          "url": "https://github.com/search?type=repositories&q=F-8E%20Crusader%203D",
+          "hits": []
+        },
+        {
+          "query": "F-8E aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-8E%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-8 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-8%20Flightgear",
+          "hits": [
+            "https://github.com/HykiEpRwzEue02513/flightgear-cockpit-fdm-83519"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4e",
+      "queries": [
+        {
+          "query": "A-4E Skyhawk 3D",
+          "url": "https://github.com/search?type=repositories&q=A-4E%20Skyhawk%203D",
+          "hits": [
+            "https://github.com/OpenSkyHawk/OpenSkyhawk"
+          ]
+        },
+        {
+          "query": "A-4E aircraft model",
+          "url": "https://github.com/search?type=repositories&q=A-4E%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "A-4 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=A-4%20Flightgear",
+          "hits": [
+            "https://github.com/MV-DP/A-4K",
+            "https://github.com/FGMEMBERS/A-4K",
+            "https://github.com/davidbend/Ass4-AP2",
+            "https://github.com/SplitDecision/A-4K"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a7e",
+      "queries": [
+        {
+          "query": "A-7E Corsair 3D",
+          "url": "https://github.com/search?type=repositories&q=A-7E%20Corsair%203D",
+          "hits": []
+        },
+        {
+          "query": "A-7E aircraft model",
+          "url": "https://github.com/search?type=repositories&q=A-7E%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "A-7 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=A-7%20Flightgear",
+          "hits": [
+            "https://github.com/SP-LWD/parrott-airlines-738YV-flightgear",
+            "https://github.com/D-FGFS/AXB-738",
+            "https://github.com/FGMEMBERS/ATR-72-500",
+            "https://github.com/dogsaysmoo/ATR-72-500",
+            "https://github.com/YoRyan/FlightGear-ATR-72-500",
+            "https://github.com/Merlion-Aircraft/ATR-72-500"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t38a",
+      "queries": [
+        {
+          "query": "T-38A Talon 3D",
+          "url": "https://github.com/search?type=repositories&q=T-38A%20Talon%203D",
+          "hits": []
+        },
+        {
+          "query": "T-38A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=T-38A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "T-38 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=T-38%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f102a",
+      "queries": [
+        {
+          "query": "F-102A Delta Dagger 3D",
+          "url": "https://github.com/search?type=repositories&q=F-102A%20Delta%20Dagger%203D",
+          "hits": []
+        },
+        {
+          "query": "F-102A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-102A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-102 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-102%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f105d",
+      "queries": [
+        {
+          "query": "F-105D Thunderchief 3D",
+          "url": "https://github.com/search?type=repositories&q=F-105D%20Thunderchief%203D",
+          "hits": []
+        },
+        {
+          "query": "F-105D aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-105D%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-105 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-105%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f106a",
+      "queries": [
+        {
+          "query": "F-106A Delta Dart 3D",
+          "url": "https://github.com/search?type=repositories&q=F-106A%20Delta%20Dart%203D",
+          "hits": []
+        },
+        {
+          "query": "F-106A aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-106A%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-106 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-106%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "f86f40",
+      "queries": [
+        {
+          "query": "F-86F-40 Sabre 3D",
+          "url": "https://github.com/search?type=repositories&q=F-86F-40%20Sabre%203D",
+          "hits": []
+        },
+        {
+          "query": "F-86F-40 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=F-86F-40%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "F-86 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=F-86%20Flightgear",
+          "hits": []
+        }
+      ]
+    },
+    {
+      "id": "rf86f40",
+      "queries": [
+        {
+          "query": "RF-86F-40 Sabre 3D",
+          "url": "https://github.com/search?type=repositories&q=RF-86F-40%20Sabre%203D",
+          "hits": []
+        },
+        {
+          "query": "RF-86F-40 aircraft model",
+          "url": "https://github.com/search?type=repositories&q=RF-86F-40%20aircraft%20model",
+          "hits": []
+        },
+        {
+          "query": "RF-86 Flightgear",
+          "url": "https://github.com/search?type=repositories&q=RF-86%20Flightgear",
+          "hits": []
+        }
+      ]
+    }
+  ]
+}

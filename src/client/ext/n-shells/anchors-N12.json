@@ -1,0 +1,247 @@
+{
+  "f86d": {
+    "label": "North American F-86D Sabre Dog",
+    "style": "Dog",
+    "anchors": [
+      [
+        0,
+        0.205,
+        5.96928,
+        0.408
+      ]
+    ],
+    "depth": 0.558,
+    "inset": 0.1632,
+    "overhang": 0.015
+  },
+  "meteorf8": {
+    "label": "Gloster Meteor F.8",
+    "style": "Meteor",
+    "anchors": [
+      [
+        -2.645,
+        -0.13,
+        2.39254,
+        0.321
+      ],
+      [
+        2.645,
+        -0.13,
+        2.39254,
+        0.321
+      ]
+    ],
+    "depth": 0.224,
+    "inset": 0.0801,
+    "overhang": 0.024
+  },
+  "f86": {
+    "label": "F-86F Sabre",
+    "style": "Sabre",
+    "anchors": [
+      [
+        0,
+        0,
+        5.59789565,
+        0.38
+      ]
+    ],
+    "depth": 0.153,
+    "inset": 0.105,
+    "overhang": 0.109,
+    "mount": 1.116,
+    "shoulder": 1.035,
+    "lip": 0.938
+  },
+  "f86f30": {
+    "label": "North American F-86F-30 Sabre",
+    "style": "Sabre",
+    "anchors": [
+      [
+        0,
+        0.243,
+        5.57268,
+        0.352
+      ]
+    ],
+    "depth": 0.602,
+    "inset": 0.1692,
+    "overhang": 0.015,
+    "mount": 1.024
+  },
+  "f86f40": {
+    "label": "North American F-86F-40 Sabre",
+    "style": "Sabre",
+    "anchors": [
+      [
+        0,
+        0.243,
+        5.57268,
+        0.352
+      ]
+    ],
+    "depth": 0.602,
+    "inset": 0.1692,
+    "overhang": 0.015,
+    "mount": 1.024
+  },
+  "mig15": {
+    "label": "MiG-15bis Fagot",
+    "style": "Fagot",
+    "anchors": [
+      [
+        0,
+        0,
+        3.18885517,
+        0.35
+      ]
+    ],
+    "depth": 0.381,
+    "inset": 0.09,
+    "overhang": 0.098,
+    "mount": 1.084,
+    "shoulder": 1.012
+  },
+  "mig15bis": {
+    "label": "Mikoyan-Gurevich MiG-15bis",
+    "style": "Fagot",
+    "anchors": [
+      [
+        0,
+        0.161,
+        3.07018,
+        0.446
+      ]
+    ],
+    "depth": 0.374,
+    "inset": 0.0867,
+    "overhang": 0.015
+  },
+  "mig17": {
+    "label": "MiG-17F Fresco",
+    "style": "Fresco",
+    "anchors": [
+      [
+        0,
+        0,
+        3.606,
+        0.37
+      ]
+    ],
+    "depth": 0.329,
+    "inset": 0.09,
+    "overhang": 0.189,
+    "mount": 1.102,
+    "shoulder": 1.055,
+    "lip": 0.958
+  },
+  "mig17f": {
+    "label": "Mikoyan-Gurevich MiG-17F",
+    "style": "Fresco",
+    "anchors": [
+      [
+        0,
+        0.186,
+        3.6051,
+        0.524
+      ]
+    ],
+    "depth": 0.394,
+    "inset": 0.1215,
+    "overhang": 0.015
+  },
+  "mig19": {
+    "label": "MiG-19S Farmer",
+    "style": "Farmer",
+    "anchors": [
+      [
+        -0.37,
+        -0.03,
+        6.2698387,
+        0.32
+      ],
+      [
+        0.37,
+        -0.03,
+        6.2698387,
+        0.32
+      ]
+    ],
+    "depth": 0.238,
+    "inset": 0.12,
+    "overhang": 0.164,
+    "mount": 1.06,
+    "shoulder": 1.028,
+    "lip": 0.871,
+    "saddle": true
+  },
+  "mig19s": {
+    "label": "MiG-19S Farmer-C",
+    "style": "Farmer",
+    "anchors": [
+      [
+        -0.413,
+        -0.077,
+        5.49666,
+        0.406
+      ],
+      [
+        0.413,
+        -0.077,
+        5.49666,
+        0.406
+      ]
+    ],
+    "depth": 0.807,
+    "inset": 0.2379,
+    "overhang": 0.015,
+    "mount": 1.005,
+    "shoulder": 0.957
+  },
+  "hunterf6": {
+    "label": "Hawker Hunter F.6",
+    "style": "Hunter",
+    "anchors": [
+      [
+        0,
+        0,
+        7.085,
+        0.386
+      ]
+    ],
+    "depth": 0.46,
+    "inset": 0.1149,
+    "overhang": 0.036
+  },
+  "rf86f40": {
+    "label": "North American RF-86F-40 Sabre",
+    "style": "Sabre",
+    "anchors": [
+      [
+        0,
+        0.243,
+        5.57268,
+        0.352
+      ]
+    ],
+    "depth": 0.602,
+    "inset": 0.1692,
+    "overhang": 0.015,
+    "mount": 1.024
+  },
+  "mig15uti": {
+    "label": "Mikoyan-Gurevich UTI MiG-15",
+    "style": "Fagot",
+    "anchors": [
+      [
+        0,
+        0.161,
+        3.07018,
+        0.446
+      ]
+    ],
+    "depth": 0.374,
+    "inset": 0.0867,
+    "overhang": 0.015
+  }
+}

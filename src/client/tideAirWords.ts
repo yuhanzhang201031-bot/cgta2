@@ -1,0 +1,7 @@
+import {getLang} from './i18n';
+const dict={
+ en:{title:'Tide Run · Air Rally',brief:'Fly six coastal gates, chase your own split times.',choice:'Choose your aircraft',kestrel:'Kestrel T-1 · quick pickup',ternjet:'Tern T-2 · smooth steering',start:'Fly the course',again:'Fly again',pick:'Switch aircraft',back:'Back to missions',left:'Left',right:'Right',boost:'Push',pause:'Pause',resume:'Continue',done:'Finish line',info:'Steer through the glowing gate. Hold ↑ for pace. Miss one and loop back to it.',hint:'← → or A/D steer · ↑ or W to accelerate',gate:'Gate',time:'Time',record:'Best',paused:'Clock paused',retry:'Missed gate · short run-up',splits:'Gate splits',pace:'Pace'},
+ 'zh-CN':{title:'潮线空中拉力',brief:'沿海穿过六道光环，挑战自己的分段成绩。',choice:'选择参赛飞机',kestrel:'红隼 T-1 · 提速灵敏',ternjet:'燕鸥 T-2 · 转向平缓',start:'起跑',again:'再飞一次',pick:'换一架',back:'返回离线任务',left:'左',right:'右',boost:'加速',pause:'暂停',resume:'继续',done:'冲线！',info:'对准亮起的光环，按住加速键提速。错过光环会回到它前方再试，计时不停。',hint:'← → 或 A/D 转向 · ↑ 或 W 加速',gate:'光环',time:'用时',record:'最佳',paused:'计时已暂停',retry:'错过光环 · 再试一次',splits:'各段用时',pace:'速度'},
+ ja:{title:'潮風エアラリー',brief:'海岸の六つのゲートを抜けて自己記録に挑戦。',choice:'機体を選ぶ',kestrel:'ケストレル T-1 · 鋭い加速',ternjet:'アジサシ T-2 · 穏やかな旋回',start:'スタート',again:'もう一度',pick:'機体変更',back:'任務に戻る',left:'左',right:'右',boost:'加速',pause:'一時停止',resume:'再開',done:'ゴール！',info:'光るゲートを通過。加速キーは長押し。外れたら少し手前から再挑戦。',hint:'← → または A/D で旋回 · ↑ または W で加速',gate:'ゲート',time:'タイム',record:'自己ベスト',paused:'一時停止中',retry:'ゲート通過失敗 · 再挑戦',splits:'区間タイム',pace:'速度'}
+};
+export const tideWords=()=>dict[getLang()];

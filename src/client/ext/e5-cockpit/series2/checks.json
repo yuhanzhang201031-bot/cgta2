@@ -1,0 +1,1014 @@
+{
+  "source": "Wings-of-Peace-Merged-Source.zip v0",
+  "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+  "method": "Isolated FlightPanel.show / galleryCabin, fixed UTC 08:42:00",
+  "host": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "three": "186"
+  },
+  "caseCount": 73,
+  "samples": [
+    {
+      "id": "f22",
+      "name": "F-22",
+      "language": "en",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "f22",
+          "kind": "before",
+          "maxExtent": 0.9151752726236978,
+          "triangles": 106,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "f22",
+          "kind": "off",
+          "maxExtent": 0.9151752726236978,
+          "triangles": 106,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "f22",
+          "kind": "after",
+          "maxExtent": 0.9151752726236978,
+          "triangles": 4519,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 34,
+          "lang": "en"
+        },
+        "oblique": {
+          "id": "f22",
+          "kind": "oblique",
+          "maxExtent": 0.7360993320233008,
+          "triangles": 4519,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 34,
+          "lang": "en"
+        },
+        "low": {
+          "id": "f22",
+          "kind": "low",
+          "maxExtent": 0.9151752726236978,
+          "triangles": 864,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 34,
+          "lang": "en"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "4eeac6e1a826c9bf62fcc8ac0167ba532172baf876d8e4fa9c7e23d02a2fec7d",
+        "off": "4eeac6e1a826c9bf62fcc8ac0167ba532172baf876d8e4fa9c7e23d02a2fec7d",
+        "after": "bdd70affe030425d5529a37c620be19656843fe83dc943d3b48e2e2377502091",
+        "oblique": "9d9b62970842ed322c7b8abee2d17ec25e7db8764a97308968bd3969896a58c5",
+        "low": "324613d7e8aebc217412ec58233296570a22a38d16cf1335ccc9148d91b4c5b7"
+      }
+    },
+    {
+      "id": "f35a",
+      "name": "F-35A",
+      "language": "en",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "f35a",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 80,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "f35a",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 80,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "f35a",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 3322,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "en"
+        },
+        "oblique": {
+          "id": "f35a",
+          "kind": "oblique",
+          "maxExtent": 0.645213866838834,
+          "triangles": 3322,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "en"
+        },
+        "low": {
+          "id": "f35a",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 594,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 39,
+          "lang": "en"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "abe4143d293840c3ba19ac31238d2cc98ce7ba26869dfd7758b265e7717bebc4",
+        "off": "abe4143d293840c3ba19ac31238d2cc98ce7ba26869dfd7758b265e7717bebc4",
+        "after": "49c80751aec6fd4633aa13506c1e37afe7dc8a3fc1ca6e4af8995a600530cce4",
+        "oblique": "36f499119e53d0e1182cbfda2e075116e59fd82bb8662d730d8fec8060ea72fb",
+        "low": "e56d1874f46e1cc7cc393fa72bccfeb69ebfc2383026425d23d6fa797194233b"
+      }
+    },
+    {
+      "id": "fa18e",
+      "name": "F/A-18E",
+      "language": "en",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "fa18e",
+          "kind": "before",
+          "maxExtent": 0.9154130045572916,
+          "triangles": 126,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "fa18e",
+          "kind": "off",
+          "maxExtent": 0.9154130045572916,
+          "triangles": 126,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "fa18e",
+          "kind": "after",
+          "maxExtent": 0.9154130045572916,
+          "triangles": 5468,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 43,
+          "lang": "en"
+        },
+        "oblique": {
+          "id": "fa18e",
+          "kind": "oblique",
+          "maxExtent": 0.7347876627480683,
+          "triangles": 5468,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 43,
+          "lang": "en"
+        },
+        "low": {
+          "id": "fa18e",
+          "kind": "low",
+          "maxExtent": 0.9154130045572916,
+          "triangles": 1118,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 43,
+          "lang": "en"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "189b8c218e2427ae1db467a8894183c6c88df958d69273f27c28c6adcdc903ba",
+        "off": "189b8c218e2427ae1db467a8894183c6c88df958d69273f27c28c6adcdc903ba",
+        "after": "441c1d0720bdaca6a6a4494ebc2bb2c5e4c6d513bc31c7a473c0515c7e5d7dd5",
+        "oblique": "a91c7644c1cc362a3f8226b1572fe0392fc11c763e276650cb7a58310ffecf66",
+        "low": "9fb20fd787b906fd9162b380d5d7d9be164ba4b25eb21fb046c467f7d3b9199b"
+      }
+    },
+    {
+      "id": "f4e",
+      "name": "F-4E",
+      "language": "en",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "f4e",
+          "kind": "before",
+          "maxExtent": 0.9425204467773437,
+          "triangles": 3842,
+          "draws": 8,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "f4e",
+          "kind": "off",
+          "maxExtent": 0.9425204467773437,
+          "triangles": 3842,
+          "draws": 8,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "f4e",
+          "kind": "after",
+          "maxExtent": 0.9425204467773437,
+          "triangles": 8783,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 37,
+          "lang": "en"
+        },
+        "oblique": {
+          "id": "f4e",
+          "kind": "oblique",
+          "maxExtent": 0.6611663549715605,
+          "triangles": 8783,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 37,
+          "lang": "en"
+        },
+        "low": {
+          "id": "f4e",
+          "kind": "low",
+          "maxExtent": 0.9425204467773437,
+          "triangles": 2062,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 37,
+          "lang": "en"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "801368ea1c885a569508aff2ea4cc27bef623f133501ea55d1cd3ca70848661a",
+        "off": "801368ea1c885a569508aff2ea4cc27bef623f133501ea55d1cd3ca70848661a",
+        "after": "7bfc483dd0ed180d837728b86dbf564b02d7fe53f9586264e92985dc18ca0b38",
+        "oblique": "38e9769dc21ece3d36bad681f3ecf79be9968079e1c39edd5a019a4fa771db0c",
+        "low": "3f50960be46262e68d4f4f5eead019e64f2f77e42520993f9165e3c2aee9f99c"
+      }
+    },
+    {
+      "id": "su27",
+      "name": "Су-27С",
+      "language": "ru",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "su27",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 2321,
+          "draws": 7,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "su27",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 2321,
+          "draws": 7,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "su27",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 8077,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 38,
+          "lang": "ru"
+        },
+        "oblique": {
+          "id": "su27",
+          "kind": "oblique",
+          "maxExtent": 0.6347951419579482,
+          "triangles": 8077,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 38,
+          "lang": "ru"
+        },
+        "low": {
+          "id": "su27",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 1912,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 38,
+          "lang": "ru"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "e5c371a162476ec041be55126c2319f40a775062c0fa9c16683538bfaa068773",
+        "off": "e5c371a162476ec041be55126c2319f40a775062c0fa9c16683538bfaa068773",
+        "after": "8d366f36954e217d709a97e13a290de42dc6d77b04c29673dc031af09c346e60",
+        "oblique": "72946f47175801a7c7030bc1b66fe82cdadaedf51271cc96953493b2dcff0044",
+        "low": "3bb85324b77c72693b2db1af511a58cbd374cd58e1e053467deb3338fc43c954"
+      }
+    },
+    {
+      "id": "su57",
+      "name": "Су-57",
+      "language": "ru",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "su57",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 100,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "su57",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 100,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "su57",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 4428,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 26,
+          "lang": "ru"
+        },
+        "oblique": {
+          "id": "su57",
+          "kind": "oblique",
+          "maxExtent": 0.6347951419579482,
+          "triangles": 4428,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 26,
+          "lang": "ru"
+        },
+        "low": {
+          "id": "su57",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 824,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 26,
+          "lang": "ru"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "0ad78eefaa13cceffd8f98c98cd3a4f561d56676199301aedce4fbc41c368768",
+        "off": "0ad78eefaa13cceffd8f98c98cd3a4f561d56676199301aedce4fbc41c368768",
+        "after": "afc97ab9bf890fa2cbd2ba5c17b15283db4ed9c23d700ada308830d7513f2419",
+        "oblique": "538f51138ecfc649d0d34219c5b56e39e8770b76c733354f72666d80809598da",
+        "low": "4adda5444941065bb93a2db07dde0100a4e5c561d006b73627a9d6e18ee69e35"
+      }
+    },
+    {
+      "id": "rafale",
+      "name": "RAFALE M",
+      "language": "fr",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "rafale",
+          "kind": "before",
+          "maxExtent": 0.9237354532877604,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "rafale",
+          "kind": "off",
+          "maxExtent": 0.9237354532877604,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "rafale",
+          "kind": "after",
+          "maxExtent": 0.9237354532877604,
+          "triangles": 5012,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 33,
+          "lang": "fr"
+        },
+        "oblique": {
+          "id": "rafale",
+          "kind": "oblique",
+          "maxExtent": 0.697068206217134,
+          "triangles": 5012,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 33,
+          "lang": "fr"
+        },
+        "low": {
+          "id": "rafale",
+          "kind": "low",
+          "maxExtent": 0.9237354532877604,
+          "triangles": 958,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 33,
+          "lang": "fr"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "aaee2bd32ed29ed50f99f99c355b7ce9f05a8ff409bc9bf2410a819748061d0c",
+        "off": "aaee2bd32ed29ed50f99f99c355b7ce9f05a8ff409bc9bf2410a819748061d0c",
+        "after": "99f384ba07fec3047c9cfff315ccafa95f50b68b05fb7488094fb311daa3ee1b",
+        "oblique": "8e010303123c17ff698781572ef0e5db6d5fec76af48edbeb038af81267ba9b1",
+        "low": "83f9446f7c8486452ad01b7a6899dcda405ef4e137234b82e5629ac95f4f564d"
+      }
+    },
+    {
+      "id": "gripen",
+      "name": "GRIPEN",
+      "language": "sv",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "gripen",
+          "kind": "before",
+          "maxExtent": 0.9135107421875,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "gripen",
+          "kind": "off",
+          "maxExtent": 0.9135107421875,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "gripen",
+          "kind": "after",
+          "maxExtent": 0.9135107421875,
+          "triangles": 5113,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "sv"
+        },
+        "oblique": {
+          "id": "gripen",
+          "kind": "oblique",
+          "maxExtent": 0.745376041017081,
+          "triangles": 5113,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "sv"
+        },
+        "low": {
+          "id": "gripen",
+          "kind": "low",
+          "maxExtent": 0.9135107421875,
+          "triangles": 980,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 39,
+          "lang": "sv"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "89e3cdabacdbecc19dee739d87cff165528b6bce6793e6245db252c975e5a980",
+        "off": "89e3cdabacdbecc19dee739d87cff165528b6bce6793e6245db252c975e5a980",
+        "after": "b8223a58ecef72972329683cb5374f542a6ca77f65ae7174cd49e1f7202d8d6f",
+        "oblique": "e87b83352960e58e6c36e0d2a77ecd18b32915a83eb33f6a4574541580d943c3",
+        "low": "acc8ba2d0396ee85bb4afb45704a991b386498880731a90b7b2030a22ece70fd"
+      }
+    },
+    {
+      "id": "j20",
+      "name": "歼-20",
+      "language": "zh",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "j20",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 78,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "j20",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 78,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "j20",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 3436,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 28,
+          "lang": "zh"
+        },
+        "oblique": {
+          "id": "j20",
+          "kind": "oblique",
+          "maxExtent": 0.6347951419579482,
+          "triangles": 3436,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 28,
+          "lang": "zh"
+        },
+        "low": {
+          "id": "j20",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 638,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 28,
+          "lang": "zh"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "17ec724cf69e6f855f00b48c2293ff4e518a65e80178983ed83f781944ba5ca1",
+        "off": "17ec724cf69e6f855f00b48c2293ff4e518a65e80178983ed83f781944ba5ca1",
+        "after": "333d2120f142ef257f28f64e8a9e97e5809c553cf684a5dc966ff9c4a1bf4465",
+        "oblique": "5b512ce1a4e0794a037005ca0a51e0efdcae4b0bc64360cd85cd0df6f033ddca",
+        "low": "27e975452aa4e6fe0c74de2938b6758cd97c13727cb50467b4ef49e1d74f7eb5"
+      }
+    },
+    {
+      "id": "j16",
+      "name": "歼-16",
+      "language": "zh",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "j16",
+          "kind": "before",
+          "maxExtent": 0.9170775349934895,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "j16",
+          "kind": "off",
+          "maxExtent": 0.9170775349934895,
+          "triangles": 86,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "j16",
+          "kind": "after",
+          "maxExtent": 0.9170775349934895,
+          "triangles": 4718,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 33,
+          "lang": "zh"
+        },
+        "oblique": {
+          "id": "j16",
+          "kind": "oblique",
+          "maxExtent": 0.7256995152228892,
+          "triangles": 4718,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 33,
+          "lang": "zh"
+        },
+        "low": {
+          "id": "j16",
+          "kind": "low",
+          "maxExtent": 0.9170775349934895,
+          "triangles": 914,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 33,
+          "lang": "zh"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "0c30e1f7d95276c9e8807bc334a840c6c0ae816ce003204d285c81e18d5b21e8",
+        "off": "0c30e1f7d95276c9e8807bc334a840c6c0ae816ce003204d285c81e18d5b21e8",
+        "after": "ed1d091792b6a40ff460d3ed94d18e8acdff17cb6cc905630cb98b8e6f805003",
+        "oblique": "00e963fd782c15646b438d7d6650e15e3ee10272e1ab1bf48e2b508a42a84289",
+        "low": "9783103cae8faf0ffc41d0340224b176c6f7e236f2204a9eb23a92887e13450b"
+      }
+    },
+    {
+      "id": "j35",
+      "name": "歼-35",
+      "language": "zh",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "j35",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 80,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "j35",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 80,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "j35",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 4158,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "zh"
+        },
+        "oblique": {
+          "id": "j35",
+          "kind": "oblique",
+          "maxExtent": 0.6347951419579482,
+          "triangles": 4158,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 39,
+          "lang": "zh"
+        },
+        "low": {
+          "id": "j35",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 820,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 39,
+          "lang": "zh"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "ed4604a5ba30cee5c07f754f2c0edbe9d27dea1a9921a8df8ac89f81895e16a0",
+        "off": "ed4604a5ba30cee5c07f754f2c0edbe9d27dea1a9921a8df8ac89f81895e16a0",
+        "after": "44bae44863eeb32f7ec4754fef65776b278ab5a894b9c5cd07f031f1b65f7c7a",
+        "oblique": "296a5b5bdea682025816a8570d7f28f3c36845b3ca07a9588f6833f2981dc144",
+        "low": "d75da8b0626eb7e6b77018978317208bdc95d507f6747126f58e2b251dafb592"
+      }
+    },
+    {
+      "id": "j10c",
+      "name": "歼-10C",
+      "language": "zh",
+      "frontRGBEqualWhenDisabled": true,
+      "runs": {
+        "before": {
+          "id": "j10c",
+          "kind": "before",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 84,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "off": {
+          "id": "j10c",
+          "kind": "off",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 84,
+          "draws": 5,
+          "size": null,
+          "tracked": 0,
+          "labels": 0
+        },
+        "after": {
+          "id": "j10c",
+          "kind": "after",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 4147,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 38,
+          "lang": "zh"
+        },
+        "oblique": {
+          "id": "j10c",
+          "kind": "oblique",
+          "maxExtent": 0.6653904743567446,
+          "triangles": 4147,
+          "draws": 3,
+          "size": [
+            2592,
+            864
+          ],
+          "tracked": 7,
+          "labels": 38,
+          "lang": "zh"
+        },
+        "low": {
+          "id": "j10c",
+          "kind": "low",
+          "maxExtent": 0.9657589721679687,
+          "triangles": 830,
+          "draws": 2,
+          "size": [
+            1296,
+            432
+          ],
+          "tracked": 5,
+          "labels": 38,
+          "lang": "zh"
+        }
+      },
+      "RGB_SHA256": {
+        "before": "bb19a2529727d905f9170c2ab7c279645016ffdc22d7cab542f6d9e9ed485b0a",
+        "off": "bb19a2529727d905f9170c2ab7c279645016ffdc22d7cab542f6d9e9ed485b0a",
+        "after": "6a97cfd274a5959d44b265f60a43108d8f58d1790b0db56458496015d03faf52",
+        "oblique": "0c056cdf2cfc02fb49308d016bb0f45b7cfc0efb8024fc6e1ac4f3010ca9a054",
+        "low": "318d90dc3c6306eb9b7d6b4347c8df01df06774d9225e019e4dfece4c4b6d15a"
+      }
+    }
+  ],
+  "outside": {
+    "id": "f15c",
+    "kind": "outside",
+    "maxExtent": 0.9657589721679687,
+    "triangles": 3017,
+    "draws": 7,
+    "size": null,
+    "tracked": 0,
+    "labels": 0
+  },
+  "jointAdapter": [
+    {
+      "id": "f22",
+      "PNGEqual": true,
+      "sha256": "7e910cb76949c60e838b0a5aabce7542e271d154813577701c34799ed57efc49"
+    },
+    {
+      "id": "f35a",
+      "PNGEqual": true,
+      "sha256": "0be732e2c6e7638c16dc2b3ec75f3ef567682c063b0cddc546ae7614b27b97e4"
+    },
+    {
+      "id": "fa18e",
+      "PNGEqual": true,
+      "sha256": "3ad2c13725c0681013825eaec6c4cd10cf44b16bfcfd930543bb489ccc4ba374"
+    },
+    {
+      "id": "f4e",
+      "PNGEqual": true,
+      "sha256": "e274cafd1aaf7439b09ddbff72efb3271ad681ddbc9c89c6208335efba9455b4"
+    },
+    {
+      "id": "su27",
+      "PNGEqual": true,
+      "sha256": "c802d8b8e7986df75042c14242b6fbbca6e9021c141c8f4382dfa89dc8097c7c"
+    },
+    {
+      "id": "su57",
+      "PNGEqual": true,
+      "sha256": "0c37a7ec14c3360f5651d061a844de93da533e95499e8692d71d65c04c02c95b"
+    },
+    {
+      "id": "rafale",
+      "PNGEqual": true,
+      "sha256": "78f9d6c068b8830387211ffd02bd06824359fe6b2ff867a990783c097bbc6677"
+    },
+    {
+      "id": "gripen",
+      "PNGEqual": true,
+      "sha256": "2f16856cbc79d3d70de8b601410d0c6d344e149b5aed5ea40ce3f290cd1f6264"
+    },
+    {
+      "id": "j20",
+      "PNGEqual": true,
+      "sha256": "c9c0e24a6b16daf907c6ec48b93b01faa2b99b339dae9b87f7441a31ca9d7929"
+    },
+    {
+      "id": "j16",
+      "PNGEqual": true,
+      "sha256": "776fe7af942f083925afd847c5821afa09db67f259efe53fe0acab8291951d2f"
+    },
+    {
+      "id": "j35",
+      "PNGEqual": true,
+      "sha256": "280c9b4928d619fbd7ed4fab06f5b9df2436bef7ded1e6d700c190bb8b6a2bd7"
+    },
+    {
+      "id": "j10c",
+      "PNGEqual": true,
+      "sha256": "3f4ffc0bfffa4c5dcfecd135897f263ed0badf7ab7ed1d212531ce9552adc1b0"
+    }
+  ],
+  "evidence": {
+    "file": "Wings-of-Peace-E5-Series2-Comparisons.zip",
+    "bytes": 10640654,
+    "sha256": "ffc78f6865d5bd15b441f8b8e67e0537923074cf57611a460d5005bc80e1871c",
+    "losslessFrames": 48
+  }
+}

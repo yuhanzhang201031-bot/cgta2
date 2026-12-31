@@ -1,0 +1,200 @@
+{
+  "browser": "138.0.7204.0",
+  "renders": [
+    {
+      "image": "01-Tidefold",
+      "view": "hero-near-studio-0-lit",
+      "occupied": 0.2279,
+      "apertures": [
+        13752,
+        21044
+      ]
+    },
+    {
+      "image": "02-v0-F11",
+      "view": "hero-near-audit-0-lit",
+      "occupied": 0.16786,
+      "apertures": [
+        6250,
+        9562
+      ]
+    },
+    {
+      "image": "03-near-top",
+      "view": "top-near-studio-0-lit",
+      "occupied": 0.12463,
+      "apertures": [
+        14293,
+        14295
+      ]
+    },
+    {
+      "image": "04-near-front",
+      "view": "front-near-studio-0-lit",
+      "occupied": 0.0457,
+      "apertures": []
+    },
+    {
+      "image": "05-near-side",
+      "view": "side-near-studio-0-lit",
+      "occupied": 0.11147,
+      "apertures": []
+    },
+    {
+      "image": "06-near-rear",
+      "view": "rear-near-studio-0-lit",
+      "occupied": 0.20629,
+      "apertures": [
+        17541
+      ]
+    },
+    {
+      "image": "07-near-bottom",
+      "view": "bottom-near-studio-2-lit",
+      "occupied": 0.12463,
+      "apertures": [
+        14293,
+        14294
+      ]
+    },
+    {
+      "image": "08-mid-hero",
+      "view": "hero-mid-studio-0-lit",
+      "occupied": 0.22731,
+      "apertures": [
+        13887,
+        21042
+      ]
+    },
+    {
+      "image": "09-mid-top",
+      "view": "top-mid-studio-0-lit",
+      "occupied": 0.12452,
+      "apertures": [
+        14358,
+        14353
+      ]
+    },
+    {
+      "image": "10-mid-front",
+      "view": "front-mid-studio-0-lit",
+      "occupied": 0.04526,
+      "apertures": []
+    },
+    {
+      "image": "11-mid-side",
+      "view": "side-mid-studio-0-lit",
+      "occupied": 0.11133,
+      "apertures": []
+    },
+    {
+      "image": "12-mid-rear",
+      "view": "rear-mid-studio-0-lit",
+      "occupied": 0.20585,
+      "apertures": [
+        17581
+      ]
+    },
+    {
+      "image": "13-mid-bottom",
+      "view": "bottom-mid-studio-2-lit",
+      "occupied": 0.1245,
+      "apertures": [
+        14358,
+        14353
+      ]
+    },
+    {
+      "image": "14-far-hero",
+      "view": "hero-far-studio-0-lit",
+      "occupied": 0.22613,
+      "apertures": [
+        14376,
+        21336
+      ]
+    },
+    {
+      "image": "15-far-top",
+      "view": "top-far-studio-0-lit",
+      "occupied": 0.12409,
+      "apertures": [
+        14574,
+        14568
+      ]
+    },
+    {
+      "image": "16-far-front",
+      "view": "front-far-studio-0-lit",
+      "occupied": 0.04358,
+      "apertures": []
+    },
+    {
+      "image": "17-far-side",
+      "view": "side-far-studio-0-lit",
+      "occupied": 0.10964,
+      "apertures": []
+    },
+    {
+      "image": "18-far-rear",
+      "view": "rear-far-studio-0-lit",
+      "occupied": 0.20362,
+      "apertures": [
+        17851
+      ]
+    },
+    {
+      "image": "19-far-bottom",
+      "view": "bottom-far-studio-2-lit",
+      "occupied": 0.12409,
+      "apertures": [
+        14574,
+        14568
+      ]
+    },
+    {
+      "image": "20-Sundown",
+      "view": "hero-near-studio-1-lit",
+      "occupied": 0.2279,
+      "apertures": [
+        13752,
+        21044
+      ]
+    },
+    {
+      "image": "21-Silhouette",
+      "view": "top-near-studio-0-mask",
+      "occupied": 0.12463,
+      "apertures": [
+        14293,
+        14295
+      ]
+    },
+    {
+      "image": "22-Mobile",
+      "view": "hero-near-studio-0-lit",
+      "occupied": 0.08952,
+      "apertures": [
+        1463
+      ]
+    },
+    {
+      "image": "23-Mobile-Compare",
+      "view": "hero-near-audit-0-lit",
+      "occupied": 0.15783,
+      "apertures": [
+        1463
+      ]
+    }
+  ],
+  "top_IoU": {
+    "near": 1.0,
+    "mid": 0.998546,
+    "far": 0.994003
+  },
+  "errors": [],
+  "loaded": [
+    "preview.html",
+    "tidefold.js",
+    "viewer.js"
+  ]
+}

@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;background:#16232a;color:#fffcf0;font:14px "Noto Sans SC","Microsoft Yahei",sans-serif}
+main,canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+canvas{touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;text-shadow:0 1px 10px #14171bc9}
+header{padding:25px 4vw 60px;top:0;background:linear-gradient(#07151d72,transparent)}
+footer{padding:96px 4vw 5vh;align-items:flex-end;bottom:0;background:linear-gradient(transparent,#08141dbc)}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:8px 14px;letter-spacing:.08em;text-shadow:inherit;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+button:hover,button:focus-visible{background:#ffffff24}
+.brand,.tools,nav,.views{display:flex;align-items:center}
+.brand{font-weight:600;letter-spacing:.18em;gap:16px}
+.brand svg{width:39px}
+i{height:13px;border-left:1px solid #fff9}
+.tools,nav,output{background:#0e202b5c;border:1px solid #fff4;backdrop-filter:blur(13px);border-radius:7px}
+.tools button{min-height:38px;font-size:12px}
+button[aria-pressed="true"]{color:#ffe2a0}
+output{position:absolute;right:4vw;top:76px;padding:12px;white-space:pre-line;line-height:1.75;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
+section small{letter-spacing:.16em;font-weight:500;font-size:13px}
+h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:clamp(38px,4.5vw,76px);margin:10px 0 18px;letter-spacing:.16em;line-height:1.22;font-weight:600}
+.views{gap:16px}
+.views button{padding:7px 2px;opacity:.76;border-bottom:2px solid transparent}
+.views button[aria-current=true]{border-color:#ffe2a0;color:#ffe2a0;opacity:1}
+nav{padding:4px;gap:4px}
+nav button{font-size:15px;padding:13px 21px;gap:12px;border-radius:4px}
+nav small{font-size:11px;font-weight:500;font-family:Georgia,serif;opacity:.72}
+nav [aria-current=true]{background:#fff8e6;color:#252829;text-shadow:none}
+#status{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 28px;background:#0d1924d4;border-radius:8px;pointer-events:none}
+.clean header,.clean footer,.clean output,[hidden]{display:none}
+@media(max-width:690px){
+  .brand{font-size:12px;gap:7px;letter-spacing:.05em}
+  .brand svg{width:28px}
+  footer{flex-direction:column;align-items:flex-start;gap:20px}
+  .tools button{padding:6px 8px}
+  nav{width:100%}
+  nav button{flex:1;padding:9px 5px;font-size:14px;gap:6px}
+  header{padding-top:14px}
+  output{top:60px}
+}
+@media(max-height:485px){
+  header{padding-top:9px}
+  footer{flex-direction:row;align-items:end;padding-bottom:13px}
+  nav{width:auto}
+  h1{font-size:31px;margin:5px 0}
+  section small{font-size:11px}
+  output{top:57px}
+}
+@media(max-width:365px){.brand svg{display:none}.tools button{padding:5px}.brand{gap:4px}}

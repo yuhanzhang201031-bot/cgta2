@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>月翎 · F32 外壳饰板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8e4dc;background:#0c151d;font-family:"Noto Sans CJK SC",system-ui,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,3.3vw,54px) clamp(18px,5vw,88px) 26px;background:radial-gradient(ellipse at 50% 31%,#23394880,transparent 75%),linear-gradient(135deg,#162430,#0b151e 83%)}main[data-scene=night]{background:radial-gradient(ellipse at 50% 55%,#0d2533,#060d17 78%)}
+header,footer,section,.brand,fieldset,.meta{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:22px;border-bottom:1px solid #a5c7d122}h1{font:500 clamp(30px,3vw,48px)/1.15 "Noto Serif CJK SC",serif;letter-spacing:.16em;margin:0}small,.en,.meta{font:11px/1.4 system-ui,sans-serif;letter-spacing:.19em;color:#a0b9c7}.en{color:#edd2a3;margin-top:7px;font-size:10px;letter-spacing:.24em}
+.brand{gap:19px}svg{width:52px;height:54px}
+fieldset{border:0;padding:3px;gap:2px;border-radius:44px;background:#07121966;box-shadow:0 0 0 1px #8fb0c520;margin:0}
+button{cursor:pointer;color:#abc0ca;border:0;background:none;padding:9px 21px;font:inherit;font-size:14px;font-weight:500;line-height:1.5;letter-spacing:.1em;border-radius:40px;white-space:nowrap}
+button:hover{color:white}button[aria-pressed=true]{background:#ecdbbb;color:#162537}button:focus-visible,canvas:focus-visible{outline:2px solid #8aecca;outline-offset:2px}
+aside{display:flex;gap:14px;align-items:center}
+.meta{padding:20px 0;font-size:11px;color:#9eb8c4}#status{font-variant-numeric:tabular-nums;letter-spacing:.075em}
+#stage{position:relative;flex:1;min-height:310px;margin:0 -2vw;isolation:isolate}
+canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab;width:100%;height:100%}canvas:active{cursor:grabbing}
+#stage:before{position:absolute;content:"";inset:21% 9% 9%;background:radial-gradient(ellipse,#02070cf5 10%,transparent 68%);z-index:-1;filter:blur(16px)}
+#captions{position:absolute;bottom:4%;display:flex;width:100%;pointer-events:none}#captions span{flex:1;text-align:center;font-size:14px;color:#c4d1d8;letter-spacing:.18em}
+section{padding:15px 0 25px}#legend{font-size:14px;letter-spacing:.14em;line-height:2}#legend b{color:#e6cb9f;font-weight:500}
+footer{border-top:1px solid #a5c7d122;padding-top:17px;color:#87a6b6;font-size:12px;letter-spacing:.12em}
+footer button{padding:5px 0;color:#e6cb9f}
+#error{color:#fca;position:absolute;top:25%;text-align:center;width:100%}
+@media(max-width:760px){header,section{flex-direction:column;align-items:flex-start}header{gap:22px}aside{gap:8px;flex-wrap:wrap}button{padding:8px 15px}#stage{min-height:200px}.meta{font-size:10px;letter-spacing:.05em}small{font-size:9px}.brand{gap:10px}svg{width:39px}section{gap:12px}#legend{font-size:13px}footer{font-size:11px}#captions{flex-direction:column;bottom:0;top:0}#captions span{display:flex;align-items:flex-end;justify-content:center;font-size:12px}#stage:has(#captions span){min-height:360px}}
+</style>
+</head>
+<body>
+<main data-scene="day">
+<header>
+<div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="#e7cca1" stroke-width="1.6" aria-hidden="true"><path d="M30 3 57 30 30 57 3 30Z"/><path d="M32 13a17 17 0 1 0 13 26Q19 47 32 13Z"/><path fill="#91e3dc" stroke="none" d="m39 16 2 9 7 2-7 2-2 9-2-9-7-2 7-2z"/></svg><div><h1>月翎</h1><div class="en">MOONPLUME</div></div></div>
+<fieldset aria-label="饰板展示" id="view"><button value="before">素面</button><button value="after" aria-pressed="true">月翎</button><button value="pair">前后对照</button></fieldset>
+</header>
+<div class="meta"><span>F32 &nbsp; / &nbsp; 外壳饰板</span><span id="status" aria-live="polite">准备画面</span></div>
+<div id="stage"><canvas id="model" tabindex="0" aria-label="拖动或用方向键转动饰板"></canvas><div id="captions"></div><div id="error" role="alert"></div></div>
+<section><div id="legend"><b>鎏金月弧</b>　渐色珐琅　微光珠</div>
+<aside><fieldset id="lighting" aria-label="光照"><button value="day" aria-pressed="true">日光</button><button value="night">暮色</button></fieldset>
+<fieldset id="lod" aria-label="细节"><button value="near" aria-pressed="true">近景</button><button value="far">远景</button></fieldset></aside></section>
+<footer><span>拖动旋转 · 方向键微调</span><button id="reset">重置视角 ↺</button></footer>
+</main>
+<script type="module" src="./preview.mjs"></script>
+</body></html>

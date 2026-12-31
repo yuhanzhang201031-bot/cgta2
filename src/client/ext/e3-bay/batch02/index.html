@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>和平之翼 · 前腹盖面 / E3 02</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#e4ebee;--dim:#9aaebb;--line:#3c4a54;--accent:#e5c282}
+body{background:#101921;color:var(--paper);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;margin:0}
+[hidden]{display:none!important} h1,h2,p{margin:0}
+button,a,select{color:inherit;background:#17252f;border:1px solid var(--line);border-radius:5px;padding:9px 13px;cursor:pointer;font:inherit;text-decoration:none}
+button:hover,a:hover,button[aria-pressed=true]{border-color:#93acba;background:#283b49}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+b{color:var(--accent)} small{font:12px/1.55 monospace;color:var(--dim);letter-spacing:.07em}
+header,footer,.line{display:flex;align-items:center;gap:12px}
+header,footer{padding:16px 3vw;justify-content:space-between}
+#live{height:100dvh;min-height:510px;display:flex;flex-direction:column}
+header h1{font-size:18px;letter-spacing:.05em}
+#viewport,.tile,#map{background:radial-gradient(ellipse at 50% 46%,#3b5163,#223341 66%,#17242f);position:relative;overflow:hidden}
+#viewport{flex:1;min-height:272px;border-block:1px solid var(--line)}
+#viewport canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#cap,#status,#views,#guide{position:absolute;text-shadow:0 1px 7px #141b20,0 1px 9px #141b20}
+#cap,#status,#guide{pointer-events:none}
+#cap{top:22px;left:3vw}#cap p{color:#d2dfe9}#cap h2{font-size:28px}
+#status{top:22px;right:3vw;background:#101c27d9;color:var(--accent);padding:6px 10px;border-radius:5px}
+#views{right:3vw;bottom:20px;display:flex;gap:5px}
+#guide{left:3vw;bottom:25px}
+footer{flex-wrap:wrap}
+#toggle{background:var(--accent);color:#15202b;border:0;font-weight:600}
+input{cursor:pointer;accent-color:var(--accent);width:min(29vw,395px)}
+output{font:15px monospace;width:49px}
+#sheet{width:2120px;height:1260px;padding:48px 56px}
+#sheet #heading{display:grid;grid-template-columns:1fr 560px;height:318px}
+#map{height:287px;border-radius:9px}
+#map span{position:absolute;bottom:12px;left:15px;color:#bdd0dc;font-size:18px}
+#sheet h1{font-size:65px;margin:12px 0 11px;font-weight:650;line-height:1.25;letter-spacing:-.03em}
+#sheet small{font-size:19px;color:#b0c1ce}
+#sheet h1 small{margin-left:26px;color:var(--accent);font-size:27px}
+#sheet p{font-size:25px}#sheet #caption{font-size:19px;color:var(--dim);margin-top:30px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{height:758px;border-radius:9px}
+.tile canvas,#map canvas{width:100%;height:100%;display:block}
+.tile div{position:absolute;left:18px;top:18px;background:#10212eef;border:1px solid #657780;padding:7px 13px;border-radius:5px;font-size:21px}
+.tile b{font:19px monospace;margin-right:13px}
+#credit{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#a9bdca;font-size:19px}
+#err{color:var(--accent);padding:10px}
+@media(max-width:910px){
+ header,footer{padding:10px 13px;flex-wrap:wrap;gap:8px}button,a,select{padding:8px 10px;font-size:13px}
+ #guide,#live small{display:none}.line{gap:6px}footer{justify-content:center}
+ #views{bottom:9px}#cap{top:12px}#cap h2{font-size:19px}#cap p{font-size:12px}
+ #status{font-size:12px;top:12px}#slider{width:47vw}
+}
+@media(max-width:530px){header h1{font-size:15px}header .line:first-child{width:100%}#selector{max-width:51vw}}
+</style></head><body>
+<div id="err" hidden role="alert"></div>
+<main id="live">
+<header><div class="line"><b>E3 / 02</b><h1>和平之翼 · 前腹盖面</h1><small>12 STUDIES</small></div>
+<div class="line"><button id="prev" aria-label="上一架">‹</button><select id="selector" aria-label="机型"></select><button id="next" aria-label="下一架">›</button></div>
+<a id="link">查看对照图</a></header>
+<section id="viewport">
+<div id="cap"><h2 id="model"></h2><p id="pattern"></p></div>
+<div id="status" aria-live="polite"></div><div id="guide">拖动旋转　滚轮缩放　双击复位</div>
+<div id="views"><button id="front">正视</button><button id="oblique">斜视</button><button id="overall">全机定位</button></div>
+</section>
+<footer><div class="line"><button id="before">v0 原盖</button><button id="toggle">展开盖板</button></div>
+<div class="line"><label for="slider">开度</label><input type="range" id="slider" value="0" min="0" max="100"><output id="value" for="slider"></output></div>
+<small>独立美术展示 · 全机为简化轮廓</small></footer>
+</main>
+<main id="sheet" hidden><div id="heading"><div><small><b>和平之翼　/　E3</b>　　 第二批盖面样片　　 <span id="number"></span>　/　12</small>
+<h1 id="title"></h1><p id="concept"></p><div id="caption">前腹装饰单盖　·　同一局部网格与光照　·　机头朝上</div></div>
+<div id="map"><span>盖面位置　/　简化外形</span></div></div>
+<div id="cards"></div>
+<div id="credit"><span>01 为 v0 原盖外表面摘样，附细描边。01 与 04 同角度，02 与 03 同角度。暗面与内侧均为绘制效果。</span><span>WINGS OF PEACE　 /　 E3　02</span></div></main>
+<script type="module" src="./studio.js"></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>和平之翼 · F21 舰艇外观</title>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}body{background:#123b49;color:#f4f7f4;margin:0;overflow:hidden;font:14px/1.4 system-ui,'Noto Sans CJK SC',sans-serif}
+canvas{width:100vw;height:100dvh;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer,aside{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;padding:clamp(18px,3.5vw,58px);text-shadow:0 1px 8px #0a253690}
+header{background:linear-gradient(#0a223c80,transparent)}nav{display:flex;gap:5px;pointer-events:auto;background:#0823339e;padding:5px;border:1px solid #dae7e944;border-radius:9px}
+button{font:600 14px system-ui,sans-serif;letter-spacing:.02em;padding:.66em 1.23em;border-radius:5px;border:0;cursor:pointer;color:#e8f5f6;background:transparent}
+button:hover{background:#ffffff28}button[aria-pressed=true]{color:#092d3a;background:#e9f4f3}button:focus-visible{outline:2px solid #ffbe70}
+small{font:bold 12px system-ui;letter-spacing:.2em;color:#d5e8ee}
+small:before{content:"";display:inline-block;width:27px;height:4px;vertical-align:middle;margin-right:10px;background:var(--accent,#efb650)}
+h1{font-size:clamp(23px,3vw,56px);line-height:1.24;margin:.18em 0 .24em;letter-spacing:.015em}p{margin:0;color:#d8e9ee;letter-spacing:.12em;font-size:14px}
+footer{inset:auto 0 0;background:linear-gradient(transparent,#021d2fd9);align-items:flex-end}
+aside{inset:auto 0 0;justify-content:center;padding-bottom:calc(clamp(18px,3.5vw,58px) + 15px);font-size:13px;color:#e0eff3;letter-spacing:.06em}
+output{display:block;letter-spacing:.06em;margin-bottom:9px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+#error{position:absolute;top:46%;width:100%;text-align:center}
+@media(max-width:1050px){aside{display:none}}@media(max-width:720px){
+header,footer{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:18px 8px}footer{flex-direction:column-reverse;gap:8px}
+button{font-size:13px;padding:.6em 1em}output{text-align:center}p{font-size:11px}}
+@media(max-height:565px){header,footer{flex-direction:row;align-items:center;padding:10px 14px}aside,small,output,p{display:none}button{font-size:11px;padding:.5em .79em}h1{font-size:18px}}
+</style>
+</head>
+<body>
+<canvas aria-label="F21 舰艇三维外观。拖动旋转，滚轮缩放。"></canvas>
+<header>
+<div><small>和平之翼　/　F21</small><h1></h1><p id="motif"></p></div>
+<nav id="ships" aria-label="选择外观"></nav>
+</header>
+<footer>
+<nav id="views" aria-label="观察角度"></nav>
+<div><output aria-live="polite"></output><nav id="details" aria-label="几何细节"></nav></div>
+</footer>
+<aside>拖动旋转　·　滚轮缩放　·　双击复位</aside>
+<div id="error" role="alert"></div>
+<script type="module" src="./preview.mjs"></script>
+</body>
+</html>

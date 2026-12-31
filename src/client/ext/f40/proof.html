@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F40 · 同机位对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e1e6e7;color:#18343b;font:clamp(12px,3vw,16px) "Noto Sans CJK SC",sans-serif}nav{width:min(96%,1240px);display:flex;justify-content:space-between;align-items:center;margin:10px auto}a,button{background:white;color:inherit;font:inherit;text-decoration:none;padding:8px clamp(4px,1.1vw,15px);border:0;cursor:pointer;border-radius:4px}#plate{width:min(100%,1440px);height:auto;display:block;margin:auto}button:hover,a:hover{background:#19343b;color:white}
+</style>
+</head>
+<body>
+<nav><a href="index.html" id="back">交互预览</a><button id="detail">远景</button><button id="prev">上一套</button><button id="next">下一套</button></nav>
+<canvas id="plate" width="1800" height="1560" aria-label="同机位对比三种原色与新涂装"></canvas>
+<script src="art.js"></script><script src="fixtures.js"></script><script src="renderer.js"></script>
+<script>
+'use strict';
+const plate=document.querySelector('#plate'), ctx=plate.getContext('2d',{alpha:false});
+const film=document.createElement('canvas'),view=F40Renderer.create(film);
+const params=new URLSearchParams(location.search);
+let scale=params.get('lod')==='far'?'far':'near';
+let index=Math.max(0,F40.list.findIndex(d=>d.id===params.get('id')));
+function write(s,x,y,size=22,color='#1b3740',weight=600,font='"Noto Sans CJK SC",sans-serif'){
+  ctx.fillStyle=color;ctx.font=weight+' '+size+'px '+font;ctx.fillText(s,x,y)
+}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function proof(i,lod=scale){
+  scale=lod;
+  document.querySelector('#detail').textContent=lod==='near'?'切换远景':'切换近景';
+  index=(i+16)%16;
+  const d=F40.list[index],near=lod==='near',ink='#18313b',dim='#465d67';
+  document.querySelector('#back').href='index.html?id='+d.id+'&lod='+lod;
+  box(0,0,1800,1560,'#f8f8f4');
+  box(0,0,1800,12,d.colors[1]);
+  write('和平之翼     /     F40     /     世界涂装图录     +     '+(near?'近景':'远景'),62,67,24,dim);
+  write(d.country+'   '+d.title,58,156,68,ink,700,'"Noto Serif CJK SC",serif');
+  write((d.era==='now'?'现役主题 · 当代展演':'历史风格 · 艺术配色')+'     /     '+d.en.toUpperCase(),62,207,24,ink);
+  write(d.description,62,254,22,dim,400);
+  ctx.drawImage(F40.artwork(d.id,'air',lod),959,46,777,193);
+  d.colors.forEach((c,k)=>box(959+157*k,249,149,13,c));
+  box(60,286,1680,2,'#aabbbc');
+  write('01     /     v0 样件原色',63,333,27,ink);
+  write('02     /     F40 涂装',927,333,27,ink);
+  write(String(1+index).padStart(2,'0')+'   /   16',1615,330,20,dim);
+  let y=355;
+  for(const [family,h] of [['air',435],['ship',298],['ground',361]]){
+    const {name,zh}=F40Samples.surfaces[family],f=F40.finishes[family];
+    film.width=1250;film.height=Math.round(h*1.50);
+    for(const [k,x] of [[0,60],[1,920]]){
+      const g=ctx.createLinearGradient(0,y,0,y+h);
+      g.addColorStop(0,'#ebf1f0');g.addColorStop(.5,'#f3f6f3');g.addColorStop(1,'#d8e2e3');
+      box(x,y,820,h,g);
+      ctx.save();ctx.translate(x+410,y+h*.821);ctx.scale(1,.16);
+      const sh=ctx.createRadialGradient(0,0,1,0,0,246);sh.addColorStop(0,'#12344340');sh.addColorStop(1,'#23435500');box(-246,-246,492,492,sh);ctx.restore();
+      view.render({id:d.id,family,lod,before:k===0,zoom:near?.93:.66});
+      ctx.drawImage(film,x,y,820,h);
+      write(k===0?zh+'   /   '+name:f.label+'   /   '+family.toUpperCase(),x+19,y+33,18,dim);
+    }
+    y+=h+14
+  }
+  write('相同视角、样件和光照。仅展示涂装变化，未运行游戏。',62,1533,21,dim,400);
+  write(d.id.toUpperCase()+'    /    '+lod.toUpperCase(),1390,1533,22,ink,600,'monospace');
+  return d.id
+}
+document.querySelector('#detail').onclick=()=>proof(index,scale==='near'?'far':'near');
+document.querySelector('#prev').onclick=()=>proof(index-1);
+document.querySelector('#next').onclick=()=>proof(index+1);
+document.fonts.ready.then(()=>proof(index,params.get('lod')==='far'?'far':'near'));
+</script>
+</body></html>

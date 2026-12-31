@@ -1,0 +1,18 @@
+{
+  "src/client/ext/newjets/buildJet.js": "2655b0c1978664b77e4a83e79f2f8c73c29f1807e7d29089d8e42fd70bac2245",
+  "src/client/ext/newjets/specs.js": "cf2ced45f6c60d04c2165c2fb40452b50f0febd6d603d12cc7bfa89f274ca891",
+  "src/client/ext/newjets/finish.js": "c20778e8e46a1434da195bb10b6b52ffea598f6ae726afd11be6fe778181ffc4",
+  "src/client/ext/newjets/contours.js": "56633c49143732eac7635fd91430614336dd7bfea56714edb5ee236934810cc0",
+  "src/client/ext/newjets/bay12.js": "9d431d67cf2ab135e20d326b204e6aa914d1ed258dcddcf7233e9e3248e8a145",
+  "src/client/ext/newjets/gear11.js": "d4a4b7cc05e03f3563302e881e924dc60222992482f814af39185f8b4057728d",
+  "src/client/ext/newjets/panel10.js": "159ce54fd802a97fac75f9d8542be0a141f284aba77e9914569da84c415a6a9b",
+  "src/client/render/models_air.ts": "ea53e27f42c6427f5f2fde09f89aae7f226280d7a6452e8b7f1b49b129eccf4f",
+  "src/client/render/airkit.ts": "c75cd1985fe3667a97903fc63f6b2b6e239e777013a48a6995208732ad3dc5e9",
+  "src/client/render/kit.ts": "44391765ddeb28c887580f91293c3d972fa34074b3d27d65781efdf5250a1e9d",
+  "src/client/render/standins.ts": "fdf6d13cf11e57a9247d4753360aac9e0049c0d2f08a24b3381b81b8a30d86b2",
+  "src/client/render/marinePack.ts": "4c5750aca45d2691215a7e3a5b123e33b1f07c34972905dbb7c24543e1a26556",
+  "src/client/render/studioBrush.ts": "608897ac70ed266e5668edfa4002b5b873338ce08fbfbe53c35ae2bb76cbb481",
+  "src/client/render/airMouthArt.ts": "1bcfb76a5ca1d7a25c1c19d52597a1ff842b9fafaefce1b1275631ea805c66be",
+  "src/client/render/airFinish.ts": "958297a6d3f3e6393749974905901b2727701f6bb404a5951bd000db15d10e95",
+  "src/client/render/su35CanopyArt.ts": "57307ce1e5ad8ddedc518a21192531ce52eb8adaa0323fb870eda8ba11d085aa"
+}

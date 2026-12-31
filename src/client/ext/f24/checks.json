@@ -1,0 +1,168 @@
+{
+  "report": {
+    "f24_izumo": {
+      "levels": [
+        {
+          "name": "f24_izumo/near",
+          "tris": 8568,
+          "meshes": 3,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -2.11,
+            -0.32,
+            -12.194,
+            2.11,
+            5.156,
+            11.943
+          ]
+        },
+        {
+          "name": "f24_izumo/far",
+          "tris": 1674,
+          "meshes": 1,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -2.1,
+            -0.32,
+            -12.07,
+            2.1,
+            4.79,
+            11.94
+          ]
+        }
+      ],
+      "switched": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "releases": 8,
+      "empty": true
+    },
+    "f24_queen_elizabeth": {
+      "levels": [
+        {
+          "name": "f24_queen_elizabeth/near",
+          "tris": 9690,
+          "meshes": 3,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -3.13,
+            -0.32,
+            -12.194,
+            3.205,
+            5.209,
+            12.007
+          ]
+        },
+        {
+          "name": "f24_queen_elizabeth/far",
+          "tris": 1846,
+          "meshes": 1,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -3.12,
+            -0.32,
+            -12.07,
+            3.195,
+            4.81,
+            12
+          ]
+        }
+      ],
+      "switched": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "releases": 8,
+      "empty": true
+    },
+    "f24_horizon": {
+      "levels": [
+        {
+          "name": "f24_horizon/near",
+          "tris": 4530,
+          "meshes": 3,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -1.405,
+            -0.32,
+            -12.021,
+            1.405,
+            5.563,
+            12
+          ]
+        },
+        {
+          "name": "f24_horizon/far",
+          "tris": 840,
+          "meshes": 1,
+          "invalid": 0,
+          "zero": 0,
+          "bounds": [
+            -1.405,
+            -0.32,
+            -12,
+            1.405,
+            5.258,
+            12
+          ]
+        }
+      ],
+      "switched": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "releases": 8,
+      "empty": true
+    }
+  },
+  "rejectedInvalidInputs": 2,
+  "rev": "186",
+  "webgl2": true,
+  "browser": "138.0.7204.0",
+  "errorsUI": [],
+  "routes": [
+    "/engine/three.core.js",
+    "/engine/three.module.js",
+    "/geometry.js",
+    "/hulls.js",
+    "/index.js",
+    "/preview.html",
+    "/preview.js"
+  ]
+}

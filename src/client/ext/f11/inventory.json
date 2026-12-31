@@ -1,0 +1,400 @@
+{
+  "archive": "Wings-of-Peace-Merged-Source.zip",
+  "sha256": "106040110a1c3c3191ff5e7fb24bd0d847d3328e7973884f70773a0949b2c990",
+  "bytes": 21972211,
+  "files": 974,
+  "dirs": 44,
+  "appearance_text_files": [
+    "licenses/OPEN-SOURCE-MODELS.json",
+    "src/client/airViewArt.ts",
+    "src/client/airframeInspection.ts",
+    "src/client/ext/airframe/airframeDetail.js",
+    "src/client/ext/airframe/detailChunk.js",
+    "src/client/ext/coldwar/shape.js",
+    "src/client/ext/coldwar/specs.js",
+    "src/client/ext/newjets/buildJet.js",
+    "src/client/ext/newjets/contours.js",
+    "src/client/ext/newjets/profiles24.js",
+    "src/client/ext/newjets/profiles25.js",
+    "src/client/ext/newjets/specs.js",
+    "src/client/ext/newjets/studies.js",
+    "src/client/ext/newjets/us.js",
+    "src/client/ext/newjets/us21.js",
+    "src/client/ext/newjets/us22.js",
+    "src/client/ext/newjets/ussr.js",
+    "src/client/ext/newjets/ussr21.js",
+    "src/client/ext/newjets/ussr22.js",
+    "src/client/ext/newjets/world.js",
+    "src/client/ext/newjets/world21.js",
+    "src/client/ext/newjets/world22.js",
+    "src/client/flightRoster.ts",
+    "src/client/formalAirLooks.ts",
+    "src/client/heavyCatalog.ts",
+    "src/client/heritageCatalog.ts",
+    "src/client/lang/data_ja.ts",
+    "src/client/lang/data_zh.ts",
+    "src/client/lang/en.ts",
+    "src/client/lang/ja.ts",
+    "src/client/lang/zh.ts",
+    "src/client/lobbyExhibit.ts",
+    "src/client/render/airStudyMesh.ts",
+    "src/client/render/airframeSkin.ts",
+    "src/client/render/galleryCabinColdWar.ts",
+    "src/client/render/galleryCabinNewJets.ts",
+    "src/client/render/galleryCabinSpecs.ts",
+    "src/client/render/heavyEast.ts",
+    "src/client/render/heavyWest.ts",
+    "src/client/render/heritageArt.ts",
+    "src/client/render/kestrelLiveries.ts",
+    "src/client/render/models.ts",
+    "src/client/render/models_air.ts",
+    "src/client/render/practiceCarrierArt.ts",
+    "src/client/render/practiceExterior.ts",
+    "src/client/render/standins.ts",
+    "src/client/render/wingArtFixture.ts",
+    "src/client/restoredJets.ts",
+    "src/client/rotorCraft.ts",
+    "src/shared/liveries.ts",
+    "src/shared/skins.ts"
+  ],
+  "terms": "折潮|Tide[ _-]?fold|f11_tidefold|六代|第六代|6th[ _-]*gen|sixth[ _-]*gen|next[ _-]*gen|ngad|gcap|fcas|tempest|(?:\\b|_)(?:f[-_ /]?47|j[-_ /]?36|j[-_ /]?50|f/?a[ -]?xx|ngf)\\b|概念|concept|futuristic|双弦|双弧|双环|ring.wing|annular wing",
+  "match_in_appearance_texts": {},
+  "match_in_archive_paths": [],
+  "public_exhibits": [
+    "public/exhibits/f4c.html",
+    "public/exhibits/models/britannia.html",
+    "public/exhibits/models/j5.html",
+    "public/exhibits/models/f117.html",
+    "public/exhibits/models/mig15bis.html",
+    "public/exhibits/models/f104c.html",
+    "public/exhibits/archive.html",
+    "public/exhibits/me262.html"
+  ],
+  "standalone_model_files": [],
+  "explicit_extra_look_ids": [
+    "j35",
+    "f16a",
+    "f16b",
+    "f16d",
+    "f15a",
+    "f15c",
+    "f15e",
+    "su27",
+    "su27ub",
+    "su30sm",
+    "su33",
+    "j11b",
+    "j15",
+    "meteorf8",
+    "mirage3c",
+    "t4",
+    "h6k",
+    "tu22m",
+    "b1b",
+    "b2",
+    "b21",
+    "h6n",
+    "mig29",
+    "mig21",
+    "su25",
+    "a10",
+    "av8b",
+    "tornado",
+    "f117",
+    "f5e",
+    "viggen",
+    "kf21",
+    "mig15",
+    "mig17",
+    "mig19",
+    "mig23",
+    "mig25",
+    "mig27",
+    "su7",
+    "su9",
+    "su15",
+    "su17",
+    "su24",
+    "yak38",
+    "tu128",
+    "mig144",
+    "su47",
+    "f86",
+    "f100",
+    "f101",
+    "f102",
+    "f104",
+    "f105",
+    "f106",
+    "f111",
+    "f8",
+    "a4",
+    "a6",
+    "a7",
+    "yf12",
+    "yf23",
+    "f20"
+  ],
+  "literal_roster_id_name_shape": {
+    "manta": [
+      "Manta R-2 · Flying-wing research",
+      "manta"
+    ],
+    "horizon": [
+      "Horizon H-3 · Radome airframe",
+      "horizon"
+    ],
+    "heron": [
+      "Heron T-4 · Four-prop transport",
+      "heron"
+    ],
+    "swan": [
+      "Swan H-1 · Heavy airframe study",
+      "swan"
+    ],
+    "j35": [
+      "J-35",
+      "carrier35"
+    ],
+    "kestrel": [
+      "Kestrel T-1",
+      "kestrel"
+    ],
+    "ternjet": [
+      "Tern T-2",
+      "ternjet"
+    ],
+    "f16a": [
+      "F-16A Fighting Falcon",
+      "f16a"
+    ],
+    "f16b": [
+      "F-16B Fighting Falcon",
+      "f16b"
+    ],
+    "f16d": [
+      "F-16D Fighting Falcon",
+      "f16d"
+    ],
+    "f15a": [
+      "F-15A Eagle",
+      "f15a"
+    ],
+    "f15c": [
+      "F-15C Eagle",
+      "f15c"
+    ],
+    "f15e": [
+      "F-15E Strike Eagle",
+      "f15e"
+    ],
+    "su27": [
+      "Su-27S",
+      "su27"
+    ],
+    "su27ub": [
+      "Su-27UB",
+      "su27ub"
+    ],
+    "su30sm": [
+      "Su-30SM",
+      "su30sm"
+    ],
+    "su33": [
+      "Su-33",
+      "su33"
+    ],
+    "j11b": [
+      "J-11B",
+      "j11b"
+    ],
+    "j15": [
+      "J-15",
+      "j15"
+    ],
+    "mig29": [
+      "MiG-29 Fulcrum",
+      "mig29"
+    ],
+    "mig21": [
+      "MiG-21bis Fishbed",
+      "mig21"
+    ],
+    "su25": [
+      "Su-25 Frogfoot",
+      "su25"
+    ],
+    "a10": [
+      "A-10C Thunderbolt II",
+      "a10"
+    ],
+    "av8b": [
+      "AV-8B Harrier II",
+      "av8b"
+    ],
+    "tornado": [
+      "Tornado IDS",
+      "tornado"
+    ],
+    "f117": [
+      "F-117A Nighthawk",
+      "f117"
+    ],
+    "f5e": [
+      "F-5E Tiger II",
+      "f5e"
+    ],
+    "viggen": [
+      "Saab AJ 37 Viggen",
+      "viggen"
+    ],
+    "kf21": [
+      "KF-21 Boramae",
+      "kf21"
+    ]
+  },
+  "render_base_keys": [
+    "f16",
+    "f22",
+    "f35",
+    "f15",
+    "f18",
+    "f14",
+    "typhoon",
+    "rafale",
+    "gripen",
+    "m2000",
+    "su57",
+    "su35",
+    "mig31",
+    "j20",
+    "j16",
+    "j10c",
+    "su34",
+    "f4e"
+  ],
+  "extension_id_name_examples": {
+    "src/client/ext/coldwar/specs.js": {
+      "a4": "A-4E Skyhawk",
+      "a6": "A-6E Intruder",
+      "a7": "A-7E Corsair II",
+      "f100": "F-100D Super Sabre",
+      "f101": "F-101B Voodoo",
+      "f102": "F-102A Delta Dagger",
+      "f104": "F-104G Starfighter",
+      "f105": "F-105D Thunderchief",
+      "f106": "F-106A Delta Dart",
+      "f111": "F-111F Aardvark",
+      "f20": "F-20 Tigershark",
+      "f8": "F-8E Crusader",
+      "f86": "F-86F Sabre",
+      "mig144": "MiG 1.44 (prototype)",
+      "mig15": "MiG-15bis Fagot",
+      "mig17": "MiG-17F Fresco",
+      "mig19": "MiG-19S Farmer",
+      "mig23": "MiG-23ML Flogger-G",
+      "mig25": "MiG-25PD Foxbat-E",
+      "mig27": "MiG-27K Flogger-J",
+      "su15": "Su-15TM Flagon-F",
+      "su17": "Su-17M4 Fitter-K",
+      "su24": "Su-24M Fencer-D",
+      "su47": "Su-47 Berkut",
+      "su7": "Su-7BKL Fitter-A",
+      "su9": "Su-9 Fishpot",
+      "tu128": "Tu-128 Fiddler",
+      "yak38": "Yak-38 Forger-A",
+      "yf12": "YF-12A",
+      "yf23": "YF-23 Black Widow II"
+    },
+    "src/client/ext/newjets/ussr22.js": {
+      "la15": "La-15 Fantail",
+      "su17m4": "Su-17M4 Fitter-K",
+      "tu16": "Tu-16 Badger-A",
+      "yak17": "Yak-17 Feather",
+      "yak38": "Yak-38M Forger"
+    },
+    "src/client/ext/newjets/world.js": {
+      "canberrab2": "English Electric Canberra B.2",
+      "g91r3": "Fiat G.91 R/3",
+      "hunterf6": "Hawker Hunter F.6",
+      "j35f": "Saab J 35F Draken",
+      "md450": "Dassault MD.450B Ouragan"
+    },
+    "src/client/ext/newjets/studies.js": {
+      "e2839": null,
+      "e2839late": null,
+      "f104c": "Lockheed F-104C Starfighter",
+      "f86d": "North American F-86D Sabre Dog",
+      "f86f30": "North American F-86F-30 Sabre",
+      "f86f40": "North American F-86F-40 Sabre",
+      "he162a2": "Heinkel He 162 A-2",
+      "me262a": "Messerschmitt Me 262 A-1a",
+      "mig15bis": "Mikoyan-Gurevich MiG-15bis",
+      "mig15uti": "Mikoyan-Gurevich UTI MiG-15",
+      "mig17f": "Mikoyan-Gurevich MiG-17F",
+      "rf86f40": "North American RF-86F-40 Sabre"
+    },
+    "src/client/ext/newjets/ussr.js": {
+      "mig19s": "MiG-19S Farmer-C",
+      "mig9": "MiG-9 Fargo",
+      "su7b": "Su-7B Fitter-A",
+      "su9fishpot": "Su-9 Fishpot-B",
+      "yak15": "Yak-15 Feather"
+    },
+    "src/client/ext/newjets/ussr21.js": {
+      "il28": "Il-28 Beagle",
+      "mig23ml": "MiG-23ML Flogger-G",
+      "mig25p": "MiG-25P Foxbat-A",
+      "su15tm": "Su-15TM Flagon-F",
+      "yak23": "Yak-23 Flora"
+    },
+    "src/client/ext/newjets/us22.js": {
+      "a7e": "LTV A-7E Corsair II",
+      "f11f1": "Grumman F11F-1 Tiger",
+      "f2h2": "McDonnell F2H-2 Banshee",
+      "f8e": "Vought F-8E Crusader",
+      "f9f2": "Grumman F9F-2 Panther"
+    },
+    "src/client/ext/newjets/us.js": {
+      "f100d": "North American F-100D Super Sabre",
+      "f105d": "Republic F-105D Thunderchief",
+      "f106a": "Convair F-106A Delta Dart",
+      "f80c": "Lockheed F-80C Shooting Star",
+      "f84g": "Republic F-84G Thunderjet"
+    },
+    "src/client/ext/newjets/world22.js": {
+      "a32a": "Saab A 32A Lansen",
+      "hawkt1": "BAe Hawk T.1",
+      "lightningf6": "English Electric Lightning F.6",
+      "mb326": "Aermacchi MB-326",
+      "miragef1c": "Dassault Mirage F1C"
+    },
+    "src/client/ext/newjets/specs.js": {
+      "a10": "A-10C Thunderbolt II",
+      "av8b": "AV-8B Harrier II",
+      "f117": "F-117A Nighthawk",
+      "f5e": "F-5E Tiger II",
+      "kf21": "KF-21 Boramae",
+      "mig21": "MiG-21bis Fishbed",
+      "mig29": "MiG-29 Fulcrum",
+      "su25": "Su-25 Frogfoot",
+      "tornado": "Tornado IDS",
+      "viggen": "Saab AJ 37 Viggen"
+    },
+    "src/client/ext/newjets/world21.js": {
+      "alphajeta": "Dassault/Dornier Alpha Jet A",
+      "amxa1a": "AMX International A-1A",
+      "j29f": "Saab J 29F Tunnan",
+      "l39c": "Aero L-39C Albatros",
+      "superetendard": "Dassault-Breguet Super Étendard"
+    },
+    "src/client/ext/newjets/us21.js": {
+      "a4e": "Douglas A-4E Skyhawk",
+      "f102a": "Convair F-102A Delta Dagger",
+      "f89d": "Northrop F-89D Scorpion",
+      "f94c": "Lockheed F-94C Starfire",
+      "t38a": "Northrop T-38A Talon"
+    }
+  },
+  "note": "Literal fields only. Null denotes a computed or unpaired name. Dynamic lists are not counted as concrete IDs. The visual review is in ORIGIN.md."
+}

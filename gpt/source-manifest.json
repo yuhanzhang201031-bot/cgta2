@@ -1,0 +1,3075 @@
+{
+  "scope": "Original static civilian artwork scripts, display-only UI, and corresponding tests/configurations; excludes proprietary game, weapons and external binary dependencies.",
+  "files": [
+    {
+      "path": "gpt/PA-100-ridge-form/work/finish.py",
+      "bytes": 6079,
+      "sha256": "15d590d36256981e89db895d9311a2754cd262ad0e67222c1d3629dcce9df8a1"
+    },
+    {
+      "path": "gpt/PA-100-ridge-form/work/preview_profile.py",
+      "bytes": 1718,
+      "sha256": "dc16fe6be4539607c9bb80a071781b185418caa73b3409fd4c1242ba836f3bd7"
+    },
+    {
+      "path": "gpt/PA-100-ridge-form/work/reopen.py",
+      "bytes": 1172,
+      "sha256": "4e7f1c58ee4302a4ac2e5e5f31c0eeb017c7b345c0b64a46e65e2f55be3950f7"
+    },
+    {
+      "path": "gpt/PA-100-ridge-form/work/reshape.py",
+      "bytes": 13148,
+      "sha256": "4f5f58c4c866ce575f2a3ca992968f66ce6e889558a1368d54bfe3d98d76b7fc"
+    },
+    {
+      "path": "gpt/PA-100-ridge-form/work/retouch.py",
+      "bytes": 4633,
+      "sha256": "721b47c7085f125ad4e16cdfa52ada0c686465b0cd655626a6858de00898c3f7"
+    },
+    {
+      "path": "gpt/PA-105-arid-slope/work/build.py",
+      "bytes": 19330,
+      "sha256": "f8dd5e3e1f41b7c8b08904e1b36a82694b134875da140292ed9189097c4018c5"
+    },
+    {
+      "path": "gpt/PA-105-arid-slope/work/package.py",
+      "bytes": 9578,
+      "sha256": "1b02c70281cb883d3b686a67b5c59bf6c400c23a86be642dcbe1f937f73e1136"
+    },
+    {
+      "path": "gpt/PA-105-arid-slope/work/precheck.py",
+      "bytes": 1074,
+      "sha256": "3e48c393201bc5c95ee2182faa55785ff84e629b56d7ade792224005280a30ec"
+    },
+    {
+      "path": "gpt/PA-105-arid-slope/work/prepare.py",
+      "bytes": 2607,
+      "sha256": "3e9b10e2c8fd092b54140a8015d341a1e453586d1f3982bef38672c267b145b1"
+    },
+    {
+      "path": "gpt/PA-105-arid-slope/work/reopen.py",
+      "bytes": 2783,
+      "sha256": "6e7c2f43d2acc882d73a0bb561e601288d0ca989b4ad7f34c0107955088b1da4"
+    },
+    {
+      "path": "gpt/PA-107-Rill-detail/apply_patch.py",
+      "bytes": 8371,
+      "sha256": "1aa01064c4c60f9b315e2b7efd8b098626db3b80154a3eb3fa9958608916f707"
+    },
+    {
+      "path": "gpt/PA-107-Rill-detail/build_patch.py",
+      "bytes": 12687,
+      "sha256": "defbdc70e3b09531bf93f782a2a2abbf1699396755c9232302284467b0fe7837"
+    },
+    {
+      "path": "gpt/PA-107-Rill-detail/inspect_assets.py",
+      "bytes": 1361,
+      "sha256": "1530c81609c6567f51d0f86729dc3622311f05047ea196ba095f219f5e062e89"
+    },
+    {
+      "path": "gpt/PA-107-Rill-detail/verify_and_compare.py",
+      "bytes": 5080,
+      "sha256": "bcdc03f3bed1e4db867f1384250b0341ac5211af8c33cc38040c399940fc3a1b"
+    },
+    {
+      "path": "gpt/PA-107-Rill-detail/verify_editable.py",
+      "bytes": 1393,
+      "sha256": "24fe3bc5d9683c99123e7d01e65d1e4e031c57c135e027c85d662330ddbd9b91"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/apply_visual_patch.py",
+      "bytes": 6300,
+      "sha256": "a73f036a3fffab7b1b391120c40f6345921f742ad94fe3aa182afc3b26ebf735"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/finish_package.py",
+      "bytes": 10912,
+      "sha256": "89f48f38b41b42e7d09dc59bb3c8e6a3901939368363fee8e9db0aeed3e0eed8"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/fix_contacts.py",
+      "bytes": 9522,
+      "sha256": "e43b318146a382e24187809c6ad6c23fb3775b8e4c342caaa0dadb7e6cee1521"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/fixed_tolerance.py",
+      "bytes": 2545,
+      "sha256": "ebdab4bae2a9d0f81ce2bad144f25ca8db1e3f88b2fd075e886b87504a06cd2e"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/inspect_all.py",
+      "bytes": 3299,
+      "sha256": "3c4f030f00d21af94a9cc2699199faff161786038e4f94a161adb19eb30ccf2e"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/inspect_contacts.py",
+      "bytes": 3295,
+      "sha256": "e7845343989203e015a6a301166c5cc6a8f8b8eaed0231df9b8ac80ad19f35db"
+    },
+    {
+      "path": "gpt/PA-113-contact/work/reopen.py",
+      "bytes": 3767,
+      "sha256": "0ba37d00c7cba359c59a9b064af7ffdaf61371ebb28fdc89a35d71337f79f739"
+    },
+    {
+      "path": "gpt/PA-115-SableSwitch/build.py",
+      "bytes": 14332,
+      "sha256": "051890738e85decf67cdd5a5b49b17531f396299c0be72a165198a5cd1c7e891"
+    },
+    {
+      "path": "gpt/PA-115-SableSwitch/check_editable.py",
+      "bytes": 957,
+      "sha256": "0b65b8a826212a465add8bc31a97fe07f78c2556fb290b5d8df81c5ce8b577c9"
+    },
+    {
+      "path": "gpt/PA-115-SableSwitch/compare.py",
+      "bytes": 3959,
+      "sha256": "e3b3a1facf57821cc5286b0ef6af739e2c286eb60fd82908a997a4bfec17f01c"
+    },
+    {
+      "path": "gpt/PA-115-SableSwitch/evaluation.py",
+      "bytes": 3304,
+      "sha256": "206bab3867ae550680deb9a8ecf034d0c1cff28ae31437553535af860e420586"
+    },
+    {
+      "path": "gpt/PA-119-dry-plant-selection/work/check_models.py",
+      "bytes": 909,
+      "sha256": "9580b468c9f703a41475116057a1fc0d5efb9f59057927465297e80438ec0dbe"
+    },
+    {
+      "path": "gpt/PA-119-dry-plant-selection/work/package.py",
+      "bytes": 12290,
+      "sha256": "03e033a8b498492d6ea0a0cfff5f62f95376663e88070d5c06e8d1c57761554b"
+    },
+    {
+      "path": "gpt/PA-119-dry-plant-selection/work/reopen.py",
+      "bytes": 3509,
+      "sha256": "b590b50145edc9e77cbd405ece7403c82adb9053ed35f8e28deaafce0ff540d4"
+    },
+    {
+      "path": "gpt/PA-119-dry-plant-selection/work/select_specimens.py",
+      "bytes": 12517,
+      "sha256": "35923764412f432b60bc9b9e1150aebda9ee2cef3e2b3ee679171d999e03f154"
+    },
+    {
+      "path": "gpt/PA-122-VerdeCorner/anchors.py",
+      "bytes": 1258,
+      "sha256": "10b3a6edcde3072ece750e1a3232abec31e32afb58e36cb399e3b0db5f33d69b"
+    },
+    {
+      "path": "gpt/PA-122-VerdeCorner/build.py",
+      "bytes": 16507,
+      "sha256": "390f03bfd607d554b20b7aa0d425b73daca1c7dfe3845ff0b60dded67aa96172"
+    },
+    {
+      "path": "gpt/PA-122-VerdeCorner/check_editable.py",
+      "bytes": 957,
+      "sha256": "9800709ff02f2473d2e1847c6c69a641744206c035fd3f2f45377c6abb1534c5"
+    },
+    {
+      "path": "gpt/PA-122-VerdeCorner/compare.py",
+      "bytes": 4082,
+      "sha256": "1d176e39b9812b820a50a7efad80692e83dc8c43d3f1d2ee78e5eff0fa1040b1"
+    },
+    {
+      "path": "gpt/PA-122-VerdeCorner/evaluation.py",
+      "bytes": 3393,
+      "sha256": "3616f8bdda67c2a0f7c179ce97f4a1b895ea64f9d4c605d5c7ca7186003e338d"
+    },
+    {
+      "path": "gpt/PA-1231-Foldlight-v2/check_editable.py",
+      "bytes": 1068,
+      "sha256": "681d6207f7daea32c7adc1846b1d89137392477ca6516fd63bb8a983555fe065"
+    },
+    {
+      "path": "gpt/PA-1231-Foldlight-v2/day/review.py",
+      "bytes": 3060,
+      "sha256": "638789f8b5774b38701f51c9b0ae6f418f11ebc036ccccbfb1f9b4d58d0e090b"
+    },
+    {
+      "path": "gpt/PA-1231-Foldlight-v2/dusk/review.py",
+      "bytes": 3631,
+      "sha256": "5fe10bd4333734225e1a84b73c803216a45dfe0bf198c5251ce616ba10396e05"
+    },
+    {
+      "path": "gpt/PA-1231-Foldlight-v2/evaluation.py",
+      "bytes": 3921,
+      "sha256": "28b1c9a4c9aa3b5fe7c9e08ef9ef2a0a233ca2d10cf6a50b15198519ca2ffaf2"
+    },
+    {
+      "path": "gpt/PA-1231-Foldlight-v2/source/build_far.py",
+      "bytes": 10475,
+      "sha256": "a62603f22c3532913b9539f39ac436b23f80ea39e3d75b6561ac157817ffa292"
+    },
+    {
+      "path": "gpt/PA-1231-PrismTower/build.py",
+      "bytes": 10329,
+      "sha256": "aa8055140ef51a68424ac85b76a301e6bb4014790a2933d0067621d738e9a58f"
+    },
+    {
+      "path": "gpt/PA-1231-PrismTower/check_editable.py",
+      "bytes": 879,
+      "sha256": "5e1383b061a13262c70273722bd4790f6ebbaeceed3b23865ad096a13a976159"
+    },
+    {
+      "path": "gpt/PA-1231-PrismTower/compare.py",
+      "bytes": 3942,
+      "sha256": "31c795585877812b52aba4b7760b0e71f0ee7d3c69babe1e61c0098af05adf84"
+    },
+    {
+      "path": "gpt/PA-1231-PrismTower/evaluation.py",
+      "bytes": 3285,
+      "sha256": "1f2bd3e65c36444fce54ba067b6ea7058303f32e18002454600874c5d20ed746"
+    },
+    {
+      "path": "gpt/PA-1231-PrismTower/proof_angle.py",
+      "bytes": 4331,
+      "sha256": "7c9419e51accae3770cdb960febc9aa3550c9e71e45451ac771c2af540b2a4fd"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops-v2/build_far.py",
+      "bytes": 19028,
+      "sha256": "e11461fa7a5d6d95b8c6dedb87eb7306eca0011e76e36bae3a7b6c8878b1953e"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops-v2/evaluate.py",
+      "bytes": 3597,
+      "sha256": "f7726bc9e2e2f72a491c0533ba68d3e267c2ce33bccf4a4740e8fcb66f869173"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops-v2/inspect_render.py",
+      "bytes": 3983,
+      "sha256": "3658e8f275a65025551f333b39646d70f313b5f54e47d5d061d5ac75ff1c8913"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops-v2/verify_editable.py",
+      "bytes": 1258,
+      "sha256": "823cbaca76c9433cbf7dcf14fe62d16f416205f585146308f0ad25069f49a729"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops/build.py",
+      "bytes": 17986,
+      "sha256": "96d778b14eabc84358c7ac246a203edb7849c601714df9bb110540906a277d98"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops/render.py",
+      "bytes": 3295,
+      "sha256": "144a05361a4a0a28ce505e033bf4200c097728b13717f7918331fedf21979042"
+    },
+    {
+      "path": "gpt/PA-1231-RowShops/verify.py",
+      "bytes": 2008,
+      "sha256": "25fe3b1679fb55554455d1e8e8432b4e3811aef4aa3dc717b9d40de46ad1e96f"
+    },
+    {
+      "path": "gpt/PA-1231-alpine-houses/build.py",
+      "bytes": 27768,
+      "sha256": "2e4a3a5dd9717b06141580226757c490dadf7de9a86464ebc66b0ff89503efc8"
+    },
+    {
+      "path": "gpt/PA-1231-alpine-houses/far_check.py",
+      "bytes": 510,
+      "sha256": "4a9a9eb77a96f1a7fbb8de642c3b4f941fa018246b85bbad83668be842c03bb6"
+    },
+    {
+      "path": "gpt/PA-1231-alpine-houses/validate.py",
+      "bytes": 4143,
+      "sha256": "3027fbbdc97d34656ad5b3f9cfbc6e54e13c67b671a7b52680215f2aa58e0dcd"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/build.py",
+      "bytes": 23982,
+      "sha256": "d0b0a708e32c36b34669f67c18753f7012598a447c0defcfb52fb8a98a8febcc"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/compare.py",
+      "bytes": 1934,
+      "sha256": "2d816365d77620bcb8471fbaee4713f02d9567cf1c098aec0dc73ee142069268"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/final_views.py",
+      "bytes": 1323,
+      "sha256": "4bf5261f6226b490086114acf48e1be224f282626b1fbea42f432b173746e653"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/repair_compare.py",
+      "bytes": 1806,
+      "sha256": "d58cd7b0d05418da802799383f426ff0888b8cdf6cda75ba4adb52d0cdb6f248"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/texture.py",
+      "bytes": 1770,
+      "sha256": "d64bebe7f9f11c771dc3b978789571c4fb35e859795f29d2f5bf1b3d020b66c4"
+    },
+    {
+      "path": "gpt/PA-1231-auburnhouse/verify.py",
+      "bytes": 3240,
+      "sha256": "7cc13eab47204f551410c5189da10880deebdd8ea08295661a75a084ea887cf1"
+    },
+    {
+      "path": "gpt/PA-1231-badlands/build.py",
+      "bytes": 15347,
+      "sha256": "e074e665134a7dd22758cd7a7292d87d22b29657c8de8bc8a2afb9e234b8efec"
+    },
+    {
+      "path": "gpt/PA-1231-badlands/texture.py",
+      "bytes": 4464,
+      "sha256": "112d2c973fda4a831949133153e8c7ecd4ae436accd5b41a7f07dcaeec2018a5"
+    },
+    {
+      "path": "gpt/PA-1231-badlands/verify.py",
+      "bytes": 1786,
+      "sha256": "93e5414d952791817dc1a4feaad2000d567fcdd4ece73e4f9cbb678598ec07ad"
+    },
+    {
+      "path": "gpt/PA-1231-bike-refine/build.py",
+      "bytes": 12044,
+      "sha256": "20ecb6586a808877b58352080e91901ee87da1da5964d87c83e90389bf5d2fda"
+    },
+    {
+      "path": "gpt/PA-1231-bike-refine/compare.py",
+      "bytes": 1020,
+      "sha256": "3b6d3bc72e0148ab0d447e08aa7833dc9e5bc23ec9243f230f24842ba913f9d2"
+    },
+    {
+      "path": "gpt/PA-1231-bike-refine/verify.py",
+      "bytes": 5664,
+      "sha256": "d3955515470404e0685eb3750e8a1f84b8cab485005753937a3fead94737b4ca"
+    },
+    {
+      "path": "gpt/PA-1231-block-opt/optimize.py",
+      "bytes": 9955,
+      "sha256": "05d2d0a3bb10d4e4995289ca28f8b2e647baaa23ac3a231f14a9a20c038099fa"
+    },
+    {
+      "path": "gpt/PA-1231-block-opt/render_pair.py",
+      "bytes": 939,
+      "sha256": "4b6a96f08b001f696e2b7b173b01e2626f757f7006b002ef79e70703a7b09007"
+    },
+    {
+      "path": "gpt/PA-1231-block-opt/validate.py",
+      "bytes": 4355,
+      "sha256": "4591a5cf9b0455738c21e9c56a3100e584f54159fb299d4698d9fe95c5fb3457"
+    },
+    {
+      "path": "gpt/PA-1231-block-v2/audit_visual.py",
+      "bytes": 1757,
+      "sha256": "3976a4acfd5f3b696c9b78cd3ed4011955b2998085b286116d0c18893bf8788c"
+    },
+    {
+      "path": "gpt/PA-1231-block-v2/refine.py",
+      "bytes": 15501,
+      "sha256": "a00156d527ed8705c459219c71a534a2b87efed94611217a7633f5cc6c071bc1"
+    },
+    {
+      "path": "gpt/PA-1231-block-v2/render_matched.py",
+      "bytes": 649,
+      "sha256": "87721a68bfce267ef764be6b0a87663cffdb496f82a9cf81bb49770db125cff9"
+    },
+    {
+      "path": "gpt/PA-1231-block-v2/validate.py",
+      "bytes": 4566,
+      "sha256": "476c2caa98bf9e0021c21e7e3613b0998c25b95087c54ed3b5fb8b69a1720a9c"
+    },
+    {
+      "path": "gpt/PA-1231-block/assemble.py",
+      "bytes": 12342,
+      "sha256": "7ff0816fa1c5813c7b451041aa2777865199a68a444a3464780943477782b39e"
+    },
+    {
+      "path": "gpt/PA-1231-block/audit.py",
+      "bytes": 2264,
+      "sha256": "2765f0c61eb45f6f6b22e5c0debe78a3f371d4028a0f9c5c7e5bfc7430cd4060"
+    },
+    {
+      "path": "gpt/PA-1231-block/render_final.py",
+      "bytes": 728,
+      "sha256": "4f93bac159aadce3b1ee57b2367e1b1a368e4764a0f4ff0622a502f6244e4dda"
+    },
+    {
+      "path": "gpt/PA-1231-block/validate.py",
+      "bytes": 2596,
+      "sha256": "62809892e2c73c2ffdb2f1896fd534f28f49b1b51ac29824888c7c2ac3fc2cd2"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/correct.py",
+      "bytes": 6873,
+      "sha256": "635b62ca2759f4bb3ea80e83bfeba58b973b71162023d90f7f153498a62f2ac8"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/detail_masks.py",
+      "bytes": 2106,
+      "sha256": "5fbcdcefc1292e41d745ec48e6a9d77e8d2776618c36686c0bf6d61d471c54b9"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/inspect_mesh.py",
+      "bytes": 2927,
+      "sha256": "d58db9b185c027049591a3eae5e0fc7fc5225f80347a41167b42f69867e1e726"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/render.py",
+      "bytes": 3470,
+      "sha256": "0c35bb365d7bf3abe2bfd08a4022b6e7916b3f6741941cbab6f64408da46629d"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/sheets.py",
+      "bytes": 2668,
+      "sha256": "59fc1f94b51a79e19ce9b6f5895958bea969ed340bb0314279ede5366ba08c52"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/splice.py",
+      "bytes": 11496,
+      "sha256": "2a9e9ec0f68a4fd9e3daedea68ece564bb0116139a1578ad9b98ac635d24a886"
+    },
+    {
+      "path": "gpt/PA-1231-bus-far-repair/verify.py",
+      "bytes": 5383,
+      "sha256": "abfd8a91d6bacd8a0d8955a4ab78761fc4cf27db6e08854d390326df37fe1d01"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-atlas/patch.py",
+      "bytes": 7206,
+      "sha256": "d81741f799060ac7483bfe75e6edca4301e640173a2f47b24b889e363970dbe5"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-atlas/render_patch.py",
+      "bytes": 2977,
+      "sha256": "ab69daa09b4736041ea10a9260070651f838df2f24ff801ca12da05b86e03b67"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/components.py",
+      "bytes": 1879,
+      "sha256": "d47743d763572390533b350d289782b5015a1285ec7707c324ab1620bb5b76a1"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/correct.py",
+      "bytes": 6790,
+      "sha256": "300df96605e3c636c2622af116f77be61df5640a70777cdd38dba241b8971c76"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/diagnose.py",
+      "bytes": 1775,
+      "sha256": "0c63787596a8a4cb2d0955469a3c27aa3cbdd2a67bc6ef63b0e4f354a6daaa8d"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/render_result.py",
+      "bytes": 3463,
+      "sha256": "6239cf65003cae6df821e8fabceadd35d2dc4fd44c581cc7e0a291c3c169e39d"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/splice.py",
+      "bytes": 6954,
+      "sha256": "b831cc6b89fb0f274e49a4400e37a0789a76651395d17fa266faee16c777d9e2"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/verify.py",
+      "bytes": 5329,
+      "sha256": "c07c32a85cb11c49fb99f31ea6c41b684bbf305497dc5e9aeffd60b8da337b62"
+    },
+    {
+      "path": "gpt/PA-1231-bus-wheel-occlusion/verify_face_mapping.py",
+      "bytes": 1919,
+      "sha256": "a7d7821f2ca634d09bb7e68df4e8286e3f9272fb9d23b68417f4e5849bc54240"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-scene/compose.py",
+      "bytes": 7586,
+      "sha256": "033eaf41978336b1c3d87a0e28653c475a740d67d29cdaba94f026afba487579"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-scene/reopen.py",
+      "bytes": 1970,
+      "sha256": "b51c7fd0cb2bd19406e8251f286ceae736edcaedd122f4855f8ae7a1cc4024d4"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-shade/build_cafe.py",
+      "bytes": 16641,
+      "sha256": "4cb1baf31c58a9f5f17c30558e76cd0d5229c861de8854a2171034a3c1f47b2d"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-shade/check_existing.py",
+      "bytes": 730,
+      "sha256": "dc6d24bb520cf5933772a18e853b16d7569ef093a07d41bbe96371f36078923c"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-shade/verify_import.py",
+      "bytes": 2916,
+      "sha256": "b1bc068c614238de21264a7c6a029804b024cfafeb32f72028a6e1a58990f183"
+    },
+    {
+      "path": "gpt/PA-1231-cafe-shade/verify_source_copy.py",
+      "bytes": 1509,
+      "sha256": "fe8d36af2ebf5e29bb5f5a9a83829018ac01da70115d2d472c751f75c8847ea7"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/build.py",
+      "bytes": 3657,
+      "sha256": "6ce485e0b824c53ccb5e3fe1b347a642502f1c3985e749b213566662bfeccf2c"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/compare.py",
+      "bytes": 2113,
+      "sha256": "00989bb71071754db6821c420c5f9db28328cc3c77f904dd6ad35e9795b5c411"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/decode.mjs",
+      "bytes": 3077,
+      "sha256": "33a5d080b0c744df546115c0af35a3ef08875a80d83182bab0564f5f783fcb0c"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/make_roughness.py",
+      "bytes": 581,
+      "sha256": "4a94782349246f479a79360d0c0c1929ad8ff52323dadf17cf533321b83787c7"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/masks.py",
+      "bytes": 1404,
+      "sha256": "dbd3b7d8d7d082dd1bf1b8d58f604e62f0579fd9e9bf56a6638213484f422a1b"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/render.py",
+      "bytes": 3782,
+      "sha256": "519a65155cc75627285a94349dd93a24ad363119c66d4214211a35e9883fb448"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/validate.py",
+      "bytes": 4255,
+      "sha256": "0d664df19e4a87d982ae106c8615d32d276cfb4541c5afd0deb5e8da4805c95c"
+    },
+    {
+      "path": "gpt/PA-1231-cargo-van/verify_vertices.py",
+      "bytes": 2102,
+      "sha256": "d81a1b000d3fafc483e44ac748c661ea9e0e566e2e12fcc12dc2f7244cf5ea86"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-qa/source/audit.py",
+      "bytes": 4929,
+      "sha256": "a9c8430f713f64824bc131e9bbeaae81aa4e23cf87a86fbf065fab02d77e195f"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-qa/source/metrics.py",
+      "bytes": 6868,
+      "sha256": "bbcd71af08e9366748b91576ea1a541a8756255367c99c174da1d6e1a20a1162"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-v2/source/audit.py",
+      "bytes": 4900,
+      "sha256": "5139e3be47b55c23d96539465401ffe199cf64b714ad9b55dad6ddcd25892319"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-v2/source/batch.py",
+      "bytes": 1463,
+      "sha256": "39f5fd35a8960d65dfd7bde69f6b6e97c68f122a8dbad6e7ef9fc9fede950bfb"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-v2/source/metrics.py",
+      "bytes": 6868,
+      "sha256": "bbcd71af08e9366748b91576ea1a541a8756255367c99c174da1d6e1a20a1162"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-v2/source/repair.py",
+      "bytes": 6073,
+      "sha256": "616a16b202be2f99a8e5cb5f08a3333dce0ad531933195695b1f535a127c4fe3"
+    },
+    {
+      "path": "gpt/PA-1231-cascade-v2/source/verify.py",
+      "bytes": 1851,
+      "sha256": "44d6fced5a1a9bee0df35f3d2cfdd252bc1b8599c62ea69f0780214dbb13b9e0"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/analyze_edge.py",
+      "bytes": 1450,
+      "sha256": "96b053226c35c6b472b1af3ebcd6fc1c1a8ab249e1c61864cbebd3b7419cc553"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/apply_patch.py",
+      "bytes": 7630,
+      "sha256": "feab7a6b48bc07f8b177cd2a4e7bb701f3ab4ed22062122ef4250df7fb130f01"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/build_patch.py",
+      "bytes": 3817,
+      "sha256": "26c55572dfafce40f81b2f322b3800db9f25128e12243b017d9f8574ceb07f70"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/intersect_source.py",
+      "bytes": 1297,
+      "sha256": "c637805c73344bf44160cc90629ab6f98155685d24289ca843e48b967251ebe2"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/make_texture.py",
+      "bytes": 782,
+      "sha256": "a44849af46f233819a4ada099da073a17b3ecb48f01a4e9f9c2e2df73b16b5a0"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/probe.py",
+      "bytes": 592,
+      "sha256": "c20a7bd1d4f17671911bcac74580cdd976606cff5b46ba882217a2b93a0904e5"
+    },
+    {
+      "path": "gpt/PA-1231-civic-curb/verify_patch.py",
+      "bytes": 2158,
+      "sha256": "a4d72ab2f3617f0563a32433c75bab32f7ed1e487b2d2c6ff3bcbdda320eaf23"
+    },
+    {
+      "path": "gpt/PA-1231-civic/build.py",
+      "bytes": 16995,
+      "sha256": "7f829780b43fa04f0fdf5e8095d592c15dceecbb018ed5b4f0a16d0fdf97c1c8"
+    },
+    {
+      "path": "gpt/PA-1231-civic/lod.py",
+      "bytes": 2449,
+      "sha256": "e67027fde57e0b6baa9205c6d4727ea733251403e51ccfe3c14452ea2a3ef5a9"
+    },
+    {
+      "path": "gpt/PA-1231-civic/validate.py",
+      "bytes": 2692,
+      "sha256": "264f494a44dcee45be244361594f936e38083e2e880373b05ed30c7e9b025021"
+    },
+    {
+      "path": "gpt/PA-1231-civic/view_lod.py",
+      "bytes": 698,
+      "sha256": "5b043336b837280d085f6d777e94ff3ade8891302691d1a5cd6ee4d9c2140fe3"
+    },
+    {
+      "path": "gpt/PA-1231-civicrail/build_civicrail.py",
+      "bytes": 19354,
+      "sha256": "894aef462270f4d737d4fdcf6b42952c25131dfd499df8148d1277edf326a4a0"
+    },
+    {
+      "path": "gpt/PA-1231-civicrail/verify_import.py",
+      "bytes": 2434,
+      "sha256": "1e79c2111501d39c08a199f3323a6421e6522f4640cec9ed3168f958eea31f8b"
+    },
+    {
+      "path": "gpt/PA-1231-coast/work/bake.py",
+      "bytes": 3062,
+      "sha256": "860f855c5788396cfd4b88650aa537f9c452d7b4dc770876e02fa7e4a3a71103"
+    },
+    {
+      "path": "gpt/PA-1231-coast/work/build.py",
+      "bytes": 8120,
+      "sha256": "ee16a64f0207655e52353cea066e2a21893b65acb9575dcc02fc6ed35705b371"
+    },
+    {
+      "path": "gpt/PA-1231-coast/work/verify.py",
+      "bytes": 2246,
+      "sha256": "323d13476b29c31ebc302865c8fcfa7e83203822563d37e475a8d11441f73650"
+    },
+    {
+      "path": "gpt/PA-1231-cobble-transition/build.py",
+      "bytes": 13833,
+      "sha256": "f9c70e9a100722685a6781aec57b2a283bbd215e5f50925142c51f53073c8685"
+    },
+    {
+      "path": "gpt/PA-1231-cobble-transition/contact.py",
+      "bytes": 992,
+      "sha256": "d37a2a08fb5228649087436dba4f790b7f26735938b3376a6100ee741ab5bff3"
+    },
+    {
+      "path": "gpt/PA-1231-cobble-transition/refine.py",
+      "bytes": 5071,
+      "sha256": "039ae71e5bc6fbc94abb63808db5fa2c519b97af4fcac93410035118804127a8"
+    },
+    {
+      "path": "gpt/PA-1231-cobble-transition/verify.py",
+      "bytes": 5488,
+      "sha256": "86f8429b17dbb63ec7c3466ce867ef8580aabefeb9fcec6054ed76ca50211544"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/audit_scene.py",
+      "bytes": 8954,
+      "sha256": "9200eb6476a8529d1a825764abf3cbb93e2b54b341528dd9c182ec63a34c0aff"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/compare.py",
+      "bytes": 2936,
+      "sha256": "389f5dc8073ed9d17825de07de2bd116858d3393110710b3a8634c10ae980fe4"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/night_preview.py",
+      "bytes": 2877,
+      "sha256": "2e8e2cd45c66a0442bbc30924c2fb5f151edc5ba072d6d59246ed6797baebcc6"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/reopen.py",
+      "bytes": 1438,
+      "sha256": "fc4b75a1d5d13258a3e841f4ab87611d9807af71f44a98efd654c1cbf82141be"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/ultra.py",
+      "bytes": 6561,
+      "sha256": "59ce766950c4506abe49ba787c13736b419b1168fee816ccd1a82d6c25a6643a"
+    },
+    {
+      "path": "gpt/PA-1231-crossheight/ultra_mask.py",
+      "bytes": 1359,
+      "sha256": "e8b94f5943e2cb255233c55f1d17852c1a56146d8ab65c2f2df054b8684ae1d5"
+    },
+    {
+      "path": "gpt/PA-1231-department/build.py",
+      "bytes": 12635,
+      "sha256": "f40297007cb010e0e16453f61f97706e18c30263a8c09466b675833c262850db"
+    },
+    {
+      "path": "gpt/PA-1231-department/check_editable.py",
+      "bytes": 885,
+      "sha256": "ac7ad244d351bbac2282b45c981cba35958726f66a5895c1551716b7ede3a42a"
+    },
+    {
+      "path": "gpt/PA-1231-department/compare.py",
+      "bytes": 3947,
+      "sha256": "375a65e84adf032ca93c1f87e82d1f538b54fa70f4f4e1d6aff36af6a40244a7"
+    },
+    {
+      "path": "gpt/PA-1231-department/evaluation.py",
+      "bytes": 3294,
+      "sha256": "dd915968f41f6144265f3dc4ea4447940718e8f3dec2e99cc282787d3f748d82"
+    },
+    {
+      "path": "gpt/PA-1231-ferry-scene/build_linked_scene.py",
+      "bytes": 6576,
+      "sha256": "c597d6faa39ba3b4f2603cf5f5b677c913f1e16b085ae293451679b72c6919f7"
+    },
+    {
+      "path": "gpt/PA-1231-ferry-scene/check_framing.py",
+      "bytes": 969,
+      "sha256": "cc73619df60f8813270f083a3d3df0db4c1403c749b5525ca9db9055534b91c9"
+    },
+    {
+      "path": "gpt/PA-1231-ferry-scene/refine_close.py",
+      "bytes": 1146,
+      "sha256": "07b966a2ff67a522597e29602ca1343e0c199590458b8d5b5b8ae847a97b75aa"
+    },
+    {
+      "path": "gpt/PA-1231-ferry-scene/verify_template.py",
+      "bytes": 1706,
+      "sha256": "c297b36acf246aa45337b43ba0c7c44e4f76b7ce871fb9b7352ea98f818075f3"
+    },
+    {
+      "path": "gpt/PA-1231-ferry/build_ferry.py",
+      "bytes": 21397,
+      "sha256": "53f643c409582f1acff51bd20e4728c5d5cb35eafebeead73fdb74f2b67a46ed"
+    },
+    {
+      "path": "gpt/PA-1231-ferry/verify_import.py",
+      "bytes": 2733,
+      "sha256": "fe2bb53f541992b28372362b65d2cf443d762e8fc41fddd802336055a0494a88"
+    },
+    {
+      "path": "gpt/PA-1231-flagstone-mineral/compare.py",
+      "bytes": 2750,
+      "sha256": "f22b2515dc1aacc1e8a098302358158ce2238179667d754ddbef436b998cf39d"
+    },
+    {
+      "path": "gpt/PA-1231-flagstone-mineral/derive.py",
+      "bytes": 3257,
+      "sha256": "8b287870b585ecf7f6e569688210e9b100d601b49671507285868f8a18bf1467"
+    },
+    {
+      "path": "gpt/PA-1231-flagstone-mineral/revise.py",
+      "bytes": 9329,
+      "sha256": "eb564a24b2440d8c477dc20bcb9b69f810c2ebefcf9ec5ae4083b8e3af809a61"
+    },
+    {
+      "path": "gpt/PA-1231-flagstone-mineral/verify.py",
+      "bytes": 4397,
+      "sha256": "1414b0ac0f050e04017d9fe7fc8316e88a4cc1541f7c3d6909461b3da7611c61"
+    },
+    {
+      "path": "gpt/PA-1231-forestfloor-v2/moss_layers.py",
+      "bytes": 3891,
+      "sha256": "d1083d49bb0e32df041a932be8d36486ba27fd0a22001fcf2cec0381283fb7b0"
+    },
+    {
+      "path": "gpt/PA-1231-forestfloor/build.py",
+      "bytes": 10268,
+      "sha256": "e1d85c04f573a9c0245be8754e47774f8405b98816766d805b9013450edc7182"
+    },
+    {
+      "path": "gpt/PA-1231-forestfloor/optimize_far.py",
+      "bytes": 988,
+      "sha256": "33e670dc1d98e614aa6b0d3714373146a2a90626c4a991e4f58066ee10b40d1a"
+    },
+    {
+      "path": "gpt/PA-1231-forestfloor/paint.py",
+      "bytes": 1676,
+      "sha256": "4e711883728ec57b174b17f0b88eb1f5c1fa30b5875fe0e9d54f95c6a9a1bc26"
+    },
+    {
+      "path": "gpt/PA-1231-forestfloor/verify.py",
+      "bytes": 1335,
+      "sha256": "3e0dda15fc90ab6a7c73a1e4afe3cc881317b75fcc724f3a1e3bf99bd506293a"
+    },
+    {
+      "path": "gpt/PA-1231-gardentower/source/batch.py",
+      "bytes": 1457,
+      "sha256": "1259fb7c8400e92ddfaafd5948cfaa07184fd87897289c411542e43cd902bcf5"
+    },
+    {
+      "path": "gpt/PA-1231-gardentower/source/build.py",
+      "bytes": 14744,
+      "sha256": "6530587c645e92a2d7e15ded577e8ea3f6b8d0f3528929255de71d05f4788637"
+    },
+    {
+      "path": "gpt/PA-1231-gardentower/source/detail.py",
+      "bytes": 573,
+      "sha256": "a06f95ad45e151bb6aa205f285e504e87534063a870a3efe8ff43c3e73b94a72"
+    },
+    {
+      "path": "gpt/PA-1231-gardentower/source/lod2.py",
+      "bytes": 1188,
+      "sha256": "c246405e44ee6da4807f1d1e6cc2d0e772312af2887dcc6d25043fe0ff03e90d"
+    },
+    {
+      "path": "gpt/PA-1231-gardentower/source/verify.py",
+      "bytes": 2045,
+      "sha256": "23699ae748817fdb94fe49a50616891cb065bb1de3266368a4f55c7de0409b24"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/attach_portable.py",
+      "bytes": 2989,
+      "sha256": "ff555a020dedfd16bcce319766485f277a01da66ab3a8de82f6c119d8a1ba286"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/bindings.json",
+      "bytes": 855,
+      "sha256": "a517905bdc4c847f36ccf1d0236eb4e87ba3d7795cf46170b2338efe3c92fb09"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/check_inputs.py",
+      "bytes": 4239,
+      "sha256": "c8e7bec6bfd12450cdb340bf1e07e09f8d807606e925002da59c3e48877ed5c5"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/dependencies.json",
+      "bytes": 21315,
+      "sha256": "aa3fd77aff5d71475dacde7a2c1795186c7b5107b5f79318bde00468378ff5da"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/reopen_city.py",
+      "bytes": 2059,
+      "sha256": "8772dcb1899ab9e093a15b6814b0beef47acdbf487648bd8fa9d5532770551e3"
+    },
+    {
+      "path": "gpt/PA-1231-handoff-review/reopen_paving.py",
+      "bytes": 5626,
+      "sha256": "3f576b75fe486861be8b7f66fd36dee593b04d5c269aa4bab788b40ef937ad1d"
+    },
+    {
+      "path": "gpt/PA-1231-harbor-rain/build.py",
+      "bytes": 11949,
+      "sha256": "b1c29d9b1f2832d4fc8a3011b038187e9d44d7a5179126e7d3a3f83435ea2d50"
+    },
+    {
+      "path": "gpt/PA-1231-harbor-rain/compare.py",
+      "bytes": 1657,
+      "sha256": "7a93297395870fcc8663b0c682755744bc8912a21f88550dd3f9dfe366e7e9fa"
+    },
+    {
+      "path": "gpt/PA-1231-harbor-rain/reopen.py",
+      "bytes": 1749,
+      "sha256": "332e95aecdf4fb274032ae9af06ff4fb7ffd0a2786a8e365aa10458c0f5b8bed"
+    },
+    {
+      "path": "gpt/PA-1231-harbor-view/build.py",
+      "bytes": 12827,
+      "sha256": "0949adc62455b209db5bb2f4f5c67678e5081a1d395dbd6617616fe2d6e2f1c8"
+    },
+    {
+      "path": "gpt/PA-1231-harbor-view/verify.py",
+      "bytes": 1512,
+      "sha256": "6ba4c62b9bb340da088c6321ee62c4eca28fb2eb503870b642ef404520cefc8a"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/build.py",
+      "bytes": 19813,
+      "sha256": "e2b784ff1df5c09c8a5e5b549adc34daafd9f5402433d1c2cf479f47e855dbfe"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/compare.py",
+      "bytes": 1934,
+      "sha256": "b53d352570593a50ceca64fdd17291aedda005e43fe32f3d0266922dafea74ad"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/reframe.py",
+      "bytes": 1973,
+      "sha256": "d393e21fb99779ef62ab8412b2d7bb9139005b291b9e6e159d287dd69c31e2e9"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/repair_roof.py",
+      "bytes": 3713,
+      "sha256": "b541ae6af0cf928ed46999faaeb794776e7c1a019ac095ad72fc5b738874e240"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/texture.py",
+      "bytes": 710,
+      "sha256": "f59cccb85e363aaf3e746d1887bcff21a681651173be086d887ff9a05ce049cd"
+    },
+    {
+      "path": "gpt/PA-1231-helioarc/verify.py",
+      "bytes": 3234,
+      "sha256": "cb9eda04966b9d7df10ba8b72bc33c324c35620eda0f365a7b1c098328c06889"
+    },
+    {
+      "path": "gpt/PA-1231-interface-selection/collect.py",
+      "bytes": 4013,
+      "sha256": "df26491744f02bafd08ca68c25e8f981783f0f641c661abb0a7d66bc37ba7b1f"
+    },
+    {
+      "path": "gpt/PA-1231-interface-selection/index.html",
+      "bytes": 13324,
+      "sha256": "907cfb64620a51320f547c833bfa1264c11b533b314efdc5ce044b0b8794bc19"
+    },
+    {
+      "path": "gpt/PA-1231-interface-selection/verify.py",
+      "bytes": 4351,
+      "sha256": "63bf7c8f6df2f5ba918023d19e4f08186eb058e1548809a529790c91b202c42b"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/build.py",
+      "bytes": 23044,
+      "sha256": "0fcb112248443f3ce79081327c6dda689d93fa0e3b36d0cea95f30ea439e26f3"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/compare.py",
+      "bytes": 1934,
+      "sha256": "c3bedcef36f911476b852596be186797d53d1e468c8f3fb97d5e8d501bb1a48e"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/final_views.py",
+      "bytes": 1295,
+      "sha256": "228386a96af7ca25743e7a7757c2ca17fd2da39225f8a24ad1662dc58f034d15"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/parapet_review.py",
+      "bytes": 1088,
+      "sha256": "ea617cf379774e2f7711563cfa3c0e066e3802780717b501722a4470de712c5f"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/texture.py",
+      "bytes": 1724,
+      "sha256": "caf7edb4c8e2141453bdf3650a978e5d074bd3db00323710fd28fcb6bd1ea4a4"
+    },
+    {
+      "path": "gpt/PA-1231-junipermews/verify.py",
+      "bytes": 3247,
+      "sha256": "1777fdc6a0b2ae8b61a987ef6744d6e103fe6f84b6f73793d677f59ba3650ecf"
+    },
+    {
+      "path": "gpt/PA-1231-library/source/batch.py",
+      "bytes": 1460,
+      "sha256": "6f98dd3807b248a5f29bc2b066929d083d0055645b8b283ccb937b5354e47b59"
+    },
+    {
+      "path": "gpt/PA-1231-library/source/build.py",
+      "bytes": 11487,
+      "sha256": "cd9ca46f117b66fe7f01c0baa3eb2ca1fe9ef81103ab7d1eeec84dc9eda97e42"
+    },
+    {
+      "path": "gpt/PA-1231-library/source/street.py",
+      "bytes": 557,
+      "sha256": "e15fc8ad4abdf104169f63e4e4489abf997cddd4f1143b57e0383676a7008cc2"
+    },
+    {
+      "path": "gpt/PA-1231-library/source/verify.py",
+      "bytes": 1837,
+      "sha256": "5d511cfe8577ccf7bdb8c6339968612404b8db29bf0a6378498c35ef4e50602d"
+    },
+    {
+      "path": "gpt/PA-1231-light-aircraft/build_static.py",
+      "bytes": 12053,
+      "sha256": "924f1e36f512fd8bd647974d223a0ed84d639f2cb0243262282e48686265edcb"
+    },
+    {
+      "path": "gpt/PA-1231-light-aircraft/verify_import.py",
+      "bytes": 2950,
+      "sha256": "92ce0169ba72b278023e29e61a4863de4f4edb9a0fbbc01cf40cc958652f7ec6"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-courtyard/build.py",
+      "bytes": 15705,
+      "sha256": "e6acaefb9173711e5f4ecc7eb76b7887379b1bf515076f15068e952c2fe53249"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-courtyard/contact.py",
+      "bytes": 765,
+      "sha256": "0239c59cf9d2420e0127595abb681ef919d1c4725c79488a82ef134dbca3cb6b"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-courtyard/reframe.py",
+      "bytes": 2650,
+      "sha256": "8cf8d5eac7dc690f1a4e90f8b6920a9d19efba91a2e13509955212cc203efa4d"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-courtyard/stonefield.py",
+      "bytes": 2842,
+      "sha256": "158d1a3107076e45d14b14ec64cc379554a890c9182c3302463b5a1117413cae"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-courtyard/verify.py",
+      "bytes": 4855,
+      "sha256": "413f7f1dd4e609c386e0e13f8ef2ed7ea65efe157ae43bc208402c1c166eac07"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-paving-proxy/compare.py",
+      "bytes": 2637,
+      "sha256": "5335e21305ca25f8c5c8d0874b00f8ed9c205f0cb4b764a3cd43bafdd1785c9d"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-paving-proxy/proxy.py",
+      "bytes": 9173,
+      "sha256": "fac3fa2df732437a75df460dcc3626addfdf326ef2dd3e84365ab1dcc6e59f88"
+    },
+    {
+      "path": "gpt/PA-1231-marigold-paving-proxy/verify.py",
+      "bytes": 4001,
+      "sha256": "79caf6ceecb74337547b70ef121dc0fb18c46e5509522e1ab22f986e76b6e837"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose-v2/compare.py",
+      "bytes": 2179,
+      "sha256": "ba9f936a2e8cb35c3931b145a9c4ffc98ec747f1f4a96728f0c8a24f0bd1a9c0"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose-v2/inspect.py",
+      "bytes": 695,
+      "sha256": "92b4fa60b4a80481c5ed5101a54b27c4ae338f877972741368f40c76ffe0e5d8"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose-v2/revise.py",
+      "bytes": 8760,
+      "sha256": "760f329f5341337024d09082e1d26690446a873033551dcfbeea41ec5ddfa1d9"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose-v2/verify.py",
+      "bytes": 4409,
+      "sha256": "d6b75a0674a0564bfcfd8ceb8e39f19a6827ec4428387ad21a0e7885f2181417"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose/build.py",
+      "bytes": 20634,
+      "sha256": "8cc581428ec2d874ed2495fb04216d3a3edb68af04b4130951ec5a536a810536"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose/compare.py",
+      "bytes": 1932,
+      "sha256": "133bde12fff7d266774363c549a6c233269cb61ff633d43aeed512caf057af0c"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose/intermediate.py",
+      "bytes": 711,
+      "sha256": "83efcfe7eb13092fc1a8df4e8afcb7af6d8faf4bed6b547888dbc0f54b3e7132"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose/texture.py",
+      "bytes": 2102,
+      "sha256": "1e558bfe14853858a2479ec33a332afa33782cb75bd7ae81deb485cf56386e3e"
+    },
+    {
+      "path": "gpt/PA-1231-marigoldclose/verify.py",
+      "bytes": 3216,
+      "sha256": "6ea875d4915a56128bcfefbc968a112f756540c7a89a2728549c68ca16f91253"
+    },
+    {
+      "path": "gpt/PA-1231-market-side/build_patch.py",
+      "bytes": 7265,
+      "sha256": "4e24a5143aa4a142a5dae84bdede04b321d0729c706e39c2ec3d0290bff369c5"
+    },
+    {
+      "path": "gpt/PA-1231-market-side/compose.py",
+      "bytes": 6377,
+      "sha256": "a9af42400b22413bda01f07ce6a95b585d8099c685942579a536003d8e0719f3"
+    },
+    {
+      "path": "gpt/PA-1231-market-side/make_textures.py",
+      "bytes": 1378,
+      "sha256": "f3610265e731e2f03f5e71d5a15d8b859c2028e3631a8bdafde8c3dce6cc195c"
+    },
+    {
+      "path": "gpt/PA-1231-market-side/probe.py",
+      "bytes": 1005,
+      "sha256": "53e06b71468c7845ca8cd2103448a4ea409d7a159a2f8ea5e441b7dcb3d1aa19"
+    },
+    {
+      "path": "gpt/PA-1231-market-side/verify.py",
+      "bytes": 4306,
+      "sha256": "9c91175fc314e8026e131f3bb9bb57d1532a10335e7f7b9fc2f5c62062a8c447"
+    },
+    {
+      "path": "gpt/PA-1231-market/lod.py",
+      "bytes": 1972,
+      "sha256": "058e49d78b206591f1b2b30c2c163c786ab0cafda393e257ecc0b7d10c7be2d7"
+    },
+    {
+      "path": "gpt/PA-1231-market/make.py",
+      "bytes": 15923,
+      "sha256": "1f1ea7a15a43f53e5194aa47b391e8171977bdd708c4385b4e17e0c66a05cf1a"
+    },
+    {
+      "path": "gpt/PA-1231-market/texture.py",
+      "bytes": 583,
+      "sha256": "0c3afbc9cb1132508a97f99559dbb8a7a73725cf7131bb5fdac953d48b1f46b9"
+    },
+    {
+      "path": "gpt/PA-1231-market/verify.py",
+      "bytes": 1656,
+      "sha256": "6822c3ff83e7b949112d495dba8b20a0bfbdca213e9a59c7ea5b4067c3e0281e"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/candidate-window-mask.py",
+      "bytes": 4537,
+      "sha256": "8e73267c9836a98b2c1b444f24c8413a7767fa218bdbb69b7ca602ec0d2b1b84"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/compare-cabin-only.py",
+      "bytes": 4076,
+      "sha256": "7084ed92950a0c09a970153140af7200950bdbd03398a465dc72059ca1ddd174"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/diagnosis.py",
+      "bytes": 6605,
+      "sha256": "9749a36c41299263f9851374a794e93a0258d1ea04094a6bd1442027e8988001"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/repack-cabin-only.py",
+      "bytes": 5227,
+      "sha256": "91eae20a0f25a44d1626b1330c22350cd7a6130fd5b6e630903790072f7bf3ca"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/sheets.py",
+      "bytes": 2996,
+      "sha256": "6f1c636e929c3b85146ea1ef22dbcd0ad2d53344e6517231e7fb0df41bf3d964"
+    },
+    {
+      "path": "gpt/PA-1231-microvan-review/silhouette-cabin-only.py",
+      "bytes": 2049,
+      "sha256": "b8cb621068c00bb578ad68b30cc7e7eb0426b619d87910f6345edfb30772dc98"
+    },
+    {
+      "path": "gpt/PA-1231-office-v2/build_far.py",
+      "bytes": 7432,
+      "sha256": "9be78a108ee5546c79b11df9b080123dd225454d3b25b498c5a5c9b6c6b1d435"
+    },
+    {
+      "path": "gpt/PA-1231-office-v2/check_blend.py",
+      "bytes": 681,
+      "sha256": "ba8ab3f426284ecc57ea8a3c0ed77ad35d740c14e835a6d4bb7361b32e67b96e"
+    },
+    {
+      "path": "gpt/PA-1231-office-v2/compare.py",
+      "bytes": 3047,
+      "sha256": "1095e854df1b00e1bb8ed0b54ce681f3147359f762e0eaca6eab603295a87084"
+    },
+    {
+      "path": "gpt/PA-1231-office-v2/evaluation.py",
+      "bytes": 2534,
+      "sha256": "dda6874de1c4ca1721f45fb6761890767011560eedba371df8f914ec14bcb00e"
+    },
+    {
+      "path": "gpt/PA-1231-office/build.py",
+      "bytes": 8786,
+      "sha256": "b1e574d5677a030d328348c638ab7b12a6e9d585b7507b58bee50f41c86fd7a6"
+    },
+    {
+      "path": "gpt/PA-1231-office/check.py",
+      "bytes": 1483,
+      "sha256": "4b973fef7a6e33af2575a234abfe87b6549bee862ac5e0a35a79e7623c248015"
+    },
+    {
+      "path": "gpt/PA-1231-office/detail.py",
+      "bytes": 441,
+      "sha256": "14ea7084878c077b910fc65d7b93a6bb7b256fe18c1e34bb85a6382c161f3d52"
+    },
+    {
+      "path": "gpt/PA-1231-orielcourt/build.py",
+      "bytes": 20472,
+      "sha256": "1791168a9426253aa44470a0b79949efd24611d37fc56d950677ccbc5a67f679"
+    },
+    {
+      "path": "gpt/PA-1231-orielcourt/compare.py",
+      "bytes": 1934,
+      "sha256": "dc42373d29c9d166780f5a4b06235257afbfc040ec46d8583c137e35b7bd0274"
+    },
+    {
+      "path": "gpt/PA-1231-orielcourt/texture.py",
+      "bytes": 1519,
+      "sha256": "ee7a3a3e5471bf444993352ee7f7307d5711682f0c1e9502e01989e118397883"
+    },
+    {
+      "path": "gpt/PA-1231-orielcourt/verify.py",
+      "bytes": 3270,
+      "sha256": "1369d02bbda921e291353c8ce64cb0d3715e25d6e9a94827fbef17ec8465a492"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-composition/source/build.py",
+      "bytes": 16243,
+      "sha256": "d1f9cf92acef76fe5ea2043451c16d825a578f2fab03784320c8da7a7888f247"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-composition/source/night-refine.py",
+      "bytes": 2665,
+      "sha256": "7967fd534c69973345d409eee7c233ee8e2d4c319971e115128dc6317c3c750e"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-composition/source/presets.py",
+      "bytes": 2417,
+      "sha256": "7e7a68a988ea52988e3beceac70cf3a500cd178e7cd814911a74149e7a519688"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-composition/source/quick-night.py",
+      "bytes": 744,
+      "sha256": "5a6bc609fd92088878978fc3677b367010e7d92d2d593844843ee4fed98ba158"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-composition/source/verify.py",
+      "bytes": 2726,
+      "sha256": "bd35694472c7004239964e10276ad52347d35f8e17e52661e8b344f2073b3a99"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-opt/source/compare.py",
+      "bytes": 2613,
+      "sha256": "28ad5d34a68f3db7a907c6fe17877382081c3b074db78b835ad866606d0080ec"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-opt/source/material-groups.py",
+      "bytes": 734,
+      "sha256": "2038e35929f9827efe5f2061a74d59fbf9b348de9c51630e623d88afca27dd22"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-opt/source/optimize.py",
+      "bytes": 3734,
+      "sha256": "cf59f37c32d204f3c1f1b18ea42e05435f6513e948e410b7cb2bc2b704b2b335"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-opt/source/render.py",
+      "bytes": 869,
+      "sha256": "d228cf78b24f8ea9c5fa1fa105f6036c14abefa1704591dc6dbd0669670bb61c"
+    },
+    {
+      "path": "gpt/PA-1231-plaza-opt/source/verify.py",
+      "bytes": 9135,
+      "sha256": "321f782de6cdb74253cc03e0a8ca8b22a2ab92e4f4c23f792982cc1b2bb184dd"
+    },
+    {
+      "path": "gpt/PA-1231-portability-qa/attach_PA134_equivalent.py",
+      "bytes": 6629,
+      "sha256": "c7106ac42b5511edd59914b8e8712d30bcb50ba03a004ac2b60beccf73dfb1b3"
+    },
+    {
+      "path": "gpt/PA-1231-portability-qa/dependencies.json",
+      "bytes": 3901,
+      "sha256": "8a3d72207478f87f2e31e5eb16b547c7eee525f9af02f71ca1d68bb14dcf837b"
+    },
+    {
+      "path": "gpt/PA-1231-portability-qa/reopen_PA131.py",
+      "bytes": 3521,
+      "sha256": "ded690fb8493926684359d522b4048ef91727a4b62c928c493797c868a69d42b"
+    },
+    {
+      "path": "gpt/PA-1231-portability-qa/reopen_harbor.py",
+      "bytes": 1959,
+      "sha256": "9061a1633dce3fed8f002b313ff164f113aea08176e5b5f8919963b0fc422b2a"
+    },
+    {
+      "path": "gpt/PA-1231-portability-qa/stage.py",
+      "bytes": 1492,
+      "sha256": "f04380a3cb31b6cc786492910f34652b9e0c24344c47bf1b55aa978234c7cf5b"
+    },
+    {
+      "path": "gpt/PA-1231-postbox-scene/compose.py",
+      "bytes": 8127,
+      "sha256": "fb9a854b22d86d1fbcc8ed0c2d89cf8d5d3d4c4cfe4f7164e400bf3dfcd77915"
+    },
+    {
+      "path": "gpt/PA-1231-postbox-scene/reopen.py",
+      "bytes": 2171,
+      "sha256": "83e2ceeead2da317b4f1b312b5933eb8ef6d651818f34b999ebf800bfddf5237"
+    },
+    {
+      "path": "gpt/PA-1231-postbox/build.py",
+      "bytes": 12040,
+      "sha256": "cfd808c5e079ecbddf5ee92f3e73f89e79c8743ca9ff4d03dd482b436903c1e0"
+    },
+    {
+      "path": "gpt/PA-1231-postbox/check.py",
+      "bytes": 2764,
+      "sha256": "7cbd79c011884ff5feb44d86fa561464bb67525109b9015b3af8cbb53eac7da9"
+    },
+    {
+      "path": "gpt/PA-1231-postbox/make_textures.py",
+      "bytes": 1302,
+      "sha256": "b952d89f9ff123661ad2df7129b7775a440e6a88193b287590aa7be1280f16b3"
+    },
+    {
+      "path": "gpt/PA-1231-quaytower/build.py",
+      "bytes": 19804,
+      "sha256": "270169a3f00d183e669e2a9468d72cda5299100205e5d53559cc84db7591c8b3"
+    },
+    {
+      "path": "gpt/PA-1231-quaytower/compare.py",
+      "bytes": 1934,
+      "sha256": "695fcc1c75138924d4a85f2a3289a8a56adb82020d07f2b2138866a2656a77c8"
+    },
+    {
+      "path": "gpt/PA-1231-quaytower/texture.py",
+      "bytes": 1294,
+      "sha256": "91e2a84351d3d4003a0fa6775afd84e177511d4c8e205b74c97a11bb8da4114a"
+    },
+    {
+      "path": "gpt/PA-1231-quaytower/verify.py",
+      "bytes": 3231,
+      "sha256": "fe2f5f7c1adf354a13d8a5c4850c0ab5cfa304d8f8e7eee74be44a9cea8fa5aa"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-lod/source/compare.py",
+      "bytes": 3735,
+      "sha256": "c22e019f558c3ab822d4865ed5dfb49a9ffecf11c712d99a7d6031ddb316920f"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-lod/source/pack.py",
+      "bytes": 1138,
+      "sha256": "a962bd10382a0513f8e30c8fe0e9f6642604fb3cb542012a1dcfc1a06f8ab8fd"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-lod/source/reduce.py",
+      "bytes": 6361,
+      "sha256": "00fa5b05f5ad31b7b5c419bf9d8c44b0783cfed3a232fd1727b7f3105864424e"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-lod/source/retain-unused.py",
+      "bytes": 1600,
+      "sha256": "6fb7a4a0a84c27bac5b5c436c70f5382ab0d1f2386c641958a05622fd721b223"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-lod/source/verify.py",
+      "bytes": 7833,
+      "sha256": "caa82eabff9db8e02db66bc4e78680a584676c4017a44c73b56c8de41294bef9"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-v2/source/compare.py",
+      "bytes": 2757,
+      "sha256": "0de137a48c0be79deb22fab7cfd828dc62aa298058b2a39c09e62b51a71cffc5"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-v2/source/pack.py",
+      "bytes": 1125,
+      "sha256": "d70303e1cc7d65255f12a8a99bf10146da4a0c382f74eedc335e1b628b7bd155"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-v2/source/refine.py",
+      "bytes": 12198,
+      "sha256": "78f2a9da7ea8efa491b4823a479d1c91a8d57999f6a5b0e9626821f2132c872e"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks-v2/source/verify.py",
+      "bytes": 9546,
+      "sha256": "d669e8501f99bcfdb50c10c6d5ae911ae09c433b7a1a56687ee627c42ee2c3df"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks/source/build.py",
+      "bytes": 21480,
+      "sha256": "331bec98831f270679b78636ac1d18b7b0a9b4a459685fd1d87d66f8b8a33996"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks/source/check_retention.py",
+      "bytes": 1645,
+      "sha256": "be8231b70709dbbc57ac4e219510cbbdc2cee83be3f26952e3769b95bd206c2d"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks/source/pack.py",
+      "bytes": 1585,
+      "sha256": "60041664b23b4cd799c680fd2e206e9f5d02aef88257ef2f0e6a2d9ff3f54ef7"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks/source/proof.py",
+      "bytes": 1228,
+      "sha256": "8bc401f83de52361c15e927ded572795c819757158d32ed651ad555c358af369"
+    },
+    {
+      "path": "gpt/PA-1231-quayworks/source/verify.py",
+      "bytes": 2956,
+      "sha256": "f4ed06e1097baef9bae171b54f0cb7d19f7439aadb21d495d66feccad6bc6dd5"
+    },
+    {
+      "path": "gpt/PA-1231-railway/source/build.py",
+      "bytes": 20818,
+      "sha256": "25a3a3f8b8ab6b6230a67b3a166a54a4d6eafb916945df92d383ace93093b367"
+    },
+    {
+      "path": "gpt/PA-1231-railway/source/far.py",
+      "bytes": 1113,
+      "sha256": "89d88ffd4e75a16daec95bb5b40ce562902ca8d95f991da2fb8b7bf5dbe82650"
+    },
+    {
+      "path": "gpt/PA-1231-railway/source/pack.py",
+      "bytes": 1549,
+      "sha256": "092dcbdfac5888b81526b499ef90339e8f3fcbf09e9ec13bcda756c8e447497c"
+    },
+    {
+      "path": "gpt/PA-1231-railway/source/verify.py",
+      "bytes": 4143,
+      "sha256": "94e1e375db5678e3e9a20cc9f360060e85b19f66d2c1da7b589a9e3bfb6edf91"
+    },
+    {
+      "path": "gpt/PA-1231-rain-denoise/denoise_compare.py",
+      "bytes": 5750,
+      "sha256": "4f4fce5225453eea2919e66620344ce03348a85ee9c53c222e40ec7402038ab0"
+    },
+    {
+      "path": "gpt/PA-1231-rain-denoise/fix_camera_record.py",
+      "bytes": 938,
+      "sha256": "0b0944b756e26ccdde6ceb59437d7bd57a3c28875205977a776ff6394a589bb3"
+    },
+    {
+      "path": "gpt/PA-1231-rain-denoise/render_test.py",
+      "bytes": 3190,
+      "sha256": "7336e440b0e63cc60fdfddc98063a19809b56946984e761a1a3cbe483c2e6261"
+    },
+    {
+      "path": "gpt/PA-1231-rainline-curb/compare.py",
+      "bytes": 1473,
+      "sha256": "1b38af987b1f42f7dc1ae485016521f1855b08a1553e743006c7cbdc97a92b4b"
+    },
+    {
+      "path": "gpt/PA-1231-rainline-curb/finish.py",
+      "bytes": 1694,
+      "sha256": "856bbd089d2c0d6f5236b026ff4c115c62517a2cee7d8bcc5f8d167c689c0cc8"
+    },
+    {
+      "path": "gpt/PA-1231-rainline-curb/patch.py",
+      "bytes": 17882,
+      "sha256": "91e7c764b5ff9f3d920f84a97be37d5e82e0cc4861016cc25e349d834ec744d9"
+    },
+    {
+      "path": "gpt/PA-1231-rainline-curb/verify.py",
+      "bytes": 5481,
+      "sha256": "d6415b6c23b22e1fbd4d651d87cc9f6f47f50a33e802b5bba9bf0c87c34fa929"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/check.py",
+      "bytes": 2181,
+      "sha256": "17387772e6efe10d8075655ba8cbf4b14398baaae17bad550af15633f53265a3"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/generate.cjs",
+      "bytes": 2173,
+      "sha256": "18f6dd77924fff4be95f8bff08cebe62100a384c69c394e5be624d3db54a34e9"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/index.html",
+      "bytes": 1219,
+      "sha256": "3f6b3fe35321e5fd0fd2349eb6b6c9af7769bda67d29ca1db96eb24c4d0d87f0"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/prepare.py",
+      "bytes": 1768,
+      "sha256": "8624fda456f8212330752661d23fe3256943c34e6e1133785761ce8ae5d1ec84"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/render.py",
+      "bytes": 808,
+      "sha256": "07fcd685252803926e7e563ba4062ba8edcd44775c87ce38940727447f949525"
+    },
+    {
+      "path": "gpt/PA-1231-responsive-title/responsive.js",
+      "bytes": 7205,
+      "sha256": "7034d4b7acc7ef0a84a1be8b4420d12969ee9e019d89cc968080a7370742effd"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/build.py",
+      "bytes": 6255,
+      "sha256": "ec41b6f8e999a7ab1c35eb71ab1de32520c23fdd9df7e96e627d8105c88e699e"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/compare.py",
+      "bytes": 2284,
+      "sha256": "8e2de4b66838a711f33c0e73d440c9895c4009ddec088d07a011651a6daee280"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/derive.py",
+      "bytes": 2659,
+      "sha256": "fa4b2dab811c59c2201a1a2ddcc7093e74961877eb02aa841cac6423e62093d0"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/heightmesh.py",
+      "bytes": 1490,
+      "sha256": "1850abb52ff19353e6158ee202d9b302ea8ea6301db3fd797495cecb6a36d5f6"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/reframe.py",
+      "bytes": 2091,
+      "sha256": "4ae3529f9d2b147d22e98db6008c9c2cecb1bc796f0e54136672aee6a7397d34"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/verify.py",
+      "bytes": 4307,
+      "sha256": "54eb333d5a2a3c4c75603f119ee35b6ff6cee1e5426e0bb524a2cf455d7f36da"
+    },
+    {
+      "path": "gpt/PA-1231-small-cobble/verify_pixels.py",
+      "bytes": 894,
+      "sha256": "46be292485b7ead59f62cf6bceb39401124fcf1a8bb2d1eb1f73fd3362ca82ff"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt-v2/build_v2.py",
+      "bytes": 21656,
+      "sha256": "c08b96b604dc048e9a06f37590d4b2c9e2f6e01e9587bdcecacf2e89a3e65a3b"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt-v2/compare_v2.py",
+      "bytes": 3624,
+      "sha256": "d5c93ab31c95280abdc2f4ca3d7faa5060e0efbf8db3e981c5ce8c22b81e5c36"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt-v2/render_v2.py",
+      "bytes": 2108,
+      "sha256": "4bb9fe2305bcdf0c4b2cad17a4021b3f2fa6cbfe9e222e9db93fb0afb5631738"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt-v2/scene_check.py",
+      "bytes": 1820,
+      "sha256": "ed991b08048704bb86c82085f18798b4e57a30796f5c2f8f93f7d8ea59f673c5"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt-v2/verify_v2.py",
+      "bytes": 5808,
+      "sha256": "790cd48f0d8cb34e8966b6512a9d320f01e7938b2e16eda4e3b7fc21fb9d96dc"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/build.py",
+      "bytes": 21749,
+      "sha256": "cd80fbc55c6efa3806734efd76243dd181fafaa98c88d91afbb23f658e9cfa12"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/compare.py",
+      "bytes": 1934,
+      "sha256": "5a3c21ed0ac3d672170fddf60a4fb8807b9d7554902a72b42452fa1dc9e4ad9c"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/rear.py",
+      "bytes": 871,
+      "sha256": "75e5022bc2dccb5846714048829f972c86e20c97cc4c57d777083825feef28c0"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/texture.py",
+      "bytes": 1675,
+      "sha256": "eb34e7cc5b79ec523c2527c9c772d487a1d23827e1d1ebd8004874b15c41aa65"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/verify.py",
+      "bytes": 3255,
+      "sha256": "a42f3842f2aced872e81a70c9e240cf1bef49ce19d00a3bf2e29e91cdcaad086"
+    },
+    {
+      "path": "gpt/PA-1231-soracourt/visual_review.py",
+      "bytes": 1988,
+      "sha256": "167977e95256b606e400cf3893d137b54edd5f277d09878ad371e71ffa5f683a"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/attrib.py",
+      "bytes": 1539,
+      "sha256": "d84a83629a580eab6ce17b32334540f954f56b8e60306e21409ca80045a99a87"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/camera-check.py",
+      "bytes": 1401,
+      "sha256": "2de5b2402d38835a33a0b5336012da88c6b44698629ebb4df1795463231c1bfd"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/inputs.py",
+      "bytes": 2103,
+      "sha256": "456faaec22f830788b60a3e409d5ff6a30ea0a7fd2b5c127683c7d23c646edbb"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/pixel-wide.py",
+      "bytes": 805,
+      "sha256": "48d92a17f9924ec18b16e4c753bef3e6d14d06f57d48113b5a6c82f0b7989e3a"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/pixel.py",
+      "bytes": 805,
+      "sha256": "aaa50cf881908f1688a8cff13a1849008a602114eb1bea024b5fbc0d8c0c4dce"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/render.py",
+      "bytes": 938,
+      "sha256": "e961722937943ddb37b3078a14e420704a4f34da9ac305fdccf3181fe9214b3c"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/rework.py",
+      "bytes": 15817,
+      "sha256": "bac09b762d62c90b60c9937b4d1d08b9a622db84451f7603ddc5f4d09b94db30"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/textures.py",
+      "bytes": 3899,
+      "sha256": "27646449bc0be525cfaedc8fe64ea5712465ff64bb0e132879f1bf4e295a9c5b"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek-v2/validate.py",
+      "bytes": 7891,
+      "sha256": "fe50a57f8a37fe8e25f7e8b6780e00d9eb9c9b910bd35ec9c3b81c42d9e35706"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek/build.py",
+      "bytes": 25534,
+      "sha256": "40ed90876b4ff4f8fe5ef3c67695bf7a94be305e899d82552286238b85f7e338"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek/far.py",
+      "bytes": 554,
+      "sha256": "ab895626278c381b658225cf7372f98bc6676db35dc86a04e5e7ef8e3496cab2"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek/render.py",
+      "bytes": 670,
+      "sha256": "5a25419ec9acf1a7a9e946918b7efd27416df0296f95e5d0d0474a408b6d4299"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek/textures.py",
+      "bytes": 826,
+      "sha256": "69d90f0234bffa480a009f66a47962ecf04066d8e38ffda3c09d6fe5201b1421"
+    },
+    {
+      "path": "gpt/PA-1231-stone-creek/validate.py",
+      "bytes": 5251,
+      "sha256": "143a7df7fb8ec13984babaeff9fb26dbbfbee9dc6feaf43532f264f2b4761bf3"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/attrib.py",
+      "bytes": 1734,
+      "sha256": "140a36f1b92a091b258469de21d12328ca60c7226bd00a11f988b3a433efe1f5"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/build_assets.py",
+      "bytes": 8762,
+      "sha256": "b2802ef9816fdf5fe51b476597225ab5dd166a2221e35523bb816af3e154807d"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/editable.py",
+      "bytes": 1031,
+      "sha256": "48fa7d69516c164dd1dd0371a7f1a98a6ee4bf572ac26d874d4d27448b31b4d6"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/far_check.py",
+      "bytes": 1135,
+      "sha256": "fc541133326d6860e6e1361dcc3ee4b08f9b082d0bd7bae96fd652aa9fcc214a"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/inspect_assets.py",
+      "bytes": 728,
+      "sha256": "5b6a7ec594f294ee23c8d6e93a9909cd08ccc78352dea21ac56b853591f1f435"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/rack_inspect.py",
+      "bytes": 792,
+      "sha256": "517c94b06440f41c222bc9fb1a9ec453a290dfd8f980ec54293d25a96b7bd046"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/render.py",
+      "bytes": 639,
+      "sha256": "8b3f2e221e0c862ca36f50694880fc629d58397cfc67b82d733b5b6b4c7b7e45"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/stage.py",
+      "bytes": 4556,
+      "sha256": "c44074ad594b804deb59cec9a4a9bd3b8126d782a298df9714373d5991d5f27d"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/textures.py",
+      "bytes": 879,
+      "sha256": "b7b4f3c7b80ffab8c2b6122bb95ff2d47cfe64bc450d9189f38b71a41666eb6d"
+    },
+    {
+      "path": "gpt/PA-1231-street-vehicles/validate.py",
+      "bytes": 6295,
+      "sha256": "390454ee552b64b9c54f0d382184010b0627beca4f9318f1bca49ea251854170"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/build.py",
+      "bytes": 15317,
+      "sha256": "f530e9ef8fca9663edbf2b75c12c01026ac8be721c55549d08d73989279a4bb9"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/compare.py",
+      "bytes": 1423,
+      "sha256": "945eb025aef85d1ee3beb85cbc0f150587faeea0fae08817fd1e27653724ffc3"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/inspect_regions.py",
+      "bytes": 1256,
+      "sha256": "93e58d3736e0cd0d996a7ac2f538fee0b465f422b791afccbbd484306814ed4e"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/inspect_source.py",
+      "bytes": 667,
+      "sha256": "b61e21f84d3cbc09f347c6b21a2b31c05231a272c188abdaa6cfe399ef1d8677"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/texture.py",
+      "bytes": 785,
+      "sha256": "be9a9c2ed6f03bf5106eec7523c9ab2ebe2999efca8bb9f5bdc42850925c332b"
+    },
+    {
+      "path": "gpt/PA-1231-streetdetails/verify.py",
+      "bytes": 2910,
+      "sha256": "15da6278f64f980e0762aacb240bae73121fa8af2d3669e786951ce07a7f610d"
+    },
+    {
+      "path": "gpt/PA-1231-transit-selection/audit.py",
+      "bytes": 7466,
+      "sha256": "c1a3683b6fa3c38ad0a49e05956c421195b6d5a73cce3f877d00bc615c97f203"
+    },
+    {
+      "path": "gpt/PA-1231-transit-selection/cards.py",
+      "bytes": 5436,
+      "sha256": "9a96139eda2afc3aa88f6d3f4bbafe6102c42b09d4894f7f18ae0671fd2d1552"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/attrib.py",
+      "bytes": 1369,
+      "sha256": "a3daa6f436b165d29af9d6bc47a59cd096cdf7d3df9b668dd2e76e71ad90b1c9"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/deglass.py",
+      "bytes": 1285,
+      "sha256": "fccd92a9d50312152a0549137e261024830ac6555171612e1e0c83a9246b7957"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/editable.py",
+      "bytes": 922,
+      "sha256": "357a55ec7cf28a5531619ee9405fc2c254452bdb75267c156b11c1e7162bc93a"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/livery.py",
+      "bytes": 4379,
+      "sha256": "0a0d7e76c9021bab46ce0c465501e4fd1b075814f82e714d0f13d9a5cb189a06"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/render_finals.py",
+      "bytes": 1567,
+      "sha256": "8aff70a5f50ebd4dc28e06311edb30cbaa8d5f3d8e3361da421cc151e1743645"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/stage.py",
+      "bytes": 3529,
+      "sha256": "cccea6c0972367f7c6149ede77f92ae9e81da14e04fe66fec36d1f459c88250d"
+    },
+    {
+      "path": "gpt/PA-1231-transit-vehicles/validate.py",
+      "bytes": 5341,
+      "sha256": "3302e5fbde3b5fffba6727fa21c43340281bdeb442da3627c84bcd1432b68423"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/final.py",
+      "bytes": 5730,
+      "sha256": "218264cab78ae8682d0e0f001ddd472dca48791f6192ba45b04bf24aabb083d0"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/frame_review.py",
+      "bytes": 1623,
+      "sha256": "22cd9208968ed382fbffabd2be86e7d3ba679916312584d4676f314cb3a2fa73"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/measure.py",
+      "bytes": 1943,
+      "sha256": "33cb61c1adf268ee4d392365c27d94809a494a73b5a25933c51e5780e57afa3a"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/patch_glb_tint.py",
+      "bytes": 574,
+      "sha256": "6c71ce382a24cae4ba6b0da30e6504b55d5853e0e87f04b96ec73d2017d62e54"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/tune.py",
+      "bytes": 4263,
+      "sha256": "b5956456fd7307ca5f84658bf7743a3a987b9d8d02981f7690aa209c6d8639b6"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/verify.py",
+      "bytes": 3763,
+      "sha256": "badb536a7e9e7b029f9bd991707d77cc116171ebe4bbea73c62c421a2c066153"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy-v2/verify_glb_visual.py",
+      "bytes": 2402,
+      "sha256": "fd6361cd7a49c577c6125dbfe027b65d2545a43dbd2f94dc8cda4fdc1522b6e4"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/canopy_screen_check.py",
+      "bytes": 2080,
+      "sha256": "623da7efce28819115d43e687e0e1dab962a9b783a164a8cc619c52f6edab282"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/compact.py",
+      "bytes": 2389,
+      "sha256": "f72f78e056e4ee415674189e12812a481cc9d8322f6b691d3e2b2441fa974811"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/fix_pivot.py",
+      "bytes": 2716,
+      "sha256": "e3a9a37bc29b2868ac724e5d152ff28dea9636c9dd94ca9855694b2015941783"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/optimize_inputs.py",
+      "bytes": 1332,
+      "sha256": "9bd731205108bb7e6f88a13499b3716eadff3d0283b09ca2989f9dd1f62baab8"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/revise_roots.py",
+      "bytes": 6583,
+      "sha256": "29618ecaafa01f925d45996cad530ac28726b1c5f2267c30fbd03887de3c87ad"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/root_contact_check.py",
+      "bytes": 1762,
+      "sha256": "8718a4c05d4c1dd3f9eef7ac0a1613681f14755a2b7f0a6988efcfda17f61411"
+    },
+    {
+      "path": "gpt/PA-1231-treecanopy/verify.py",
+      "bytes": 1980,
+      "sha256": "4190d12da49f2df66c42d0e93867a24208d4619a7d67463639cced282c179409"
+    },
+    {
+      "path": "gpt/PA-1231-ui/index.html",
+      "bytes": 4160,
+      "sha256": "4779b6782a17b883ffadec2b4ddf656e05302246f9db37ce2c52ec02f5c163f1"
+    },
+    {
+      "path": "gpt/PA-1231-ui/layout.js",
+      "bytes": 1475,
+      "sha256": "e79401e4d709791068266a83b3e8522619c3c41f5cfcfe201e71770cf4f2d817"
+    },
+    {
+      "path": "gpt/PA-1231-ui/style.css",
+      "bytes": 3113,
+      "sha256": "9fc8eb7689130301f002a29af7e5f09c2090fd99ec155856f37b15b3446c1dab"
+    },
+    {
+      "path": "gpt/PA-1231-ui/verify.cjs",
+      "bytes": 3777,
+      "sha256": "e5b01ef482e9ffb61b0e48e9cdbbcfbf2f3ae2eeaadeedbc45fdb6a3dd7ce9ac"
+    },
+    {
+      "path": "gpt/PA-1231-ui/viewer.js",
+      "bytes": 4070,
+      "sha256": "d4a1744746f074d070e441a3f5ed010886cf2c1235e3eff57878d66026d42d5d"
+    },
+    {
+      "path": "gpt/PA-1231-understory/anchor_far.py",
+      "bytes": 2744,
+      "sha256": "99e765a24a7b0a01da572d3ce132932d6f6366c5cc4359b60204a7b7f220c0b1"
+    },
+    {
+      "path": "gpt/PA-1231-understory/backdrop.py",
+      "bytes": 3864,
+      "sha256": "545b8cfd2dd6336e6ff3df35daff692874e857bf34a3181ec6c22e3c2e7b2ddd"
+    },
+    {
+      "path": "gpt/PA-1231-understory/build.py",
+      "bytes": 15952,
+      "sha256": "549c2c37d5fce173b76d8a6c95cf0bcb9a684d202a21a9ebcee591333fd40df4"
+    },
+    {
+      "path": "gpt/PA-1231-understory/close_grass.py",
+      "bytes": 550,
+      "sha256": "411e08044b9eb2fe78d91bcb0740a1af9089d170ac5ef727c5c5ed6ecc7d8fd4"
+    },
+    {
+      "path": "gpt/PA-1231-understory/compact.py",
+      "bytes": 2467,
+      "sha256": "5b30c2e04bfdbd2f3434b229ec70120ff3f3728cef4907f0bc9b57b02463a492"
+    },
+    {
+      "path": "gpt/PA-1231-understory/contact.py",
+      "bytes": 1457,
+      "sha256": "efe1bc0acbe3d0d28de22d8cc2b742a3e17ee9d9605124552934140cd8b64e2f"
+    },
+    {
+      "path": "gpt/PA-1231-understory/ground_texture.py",
+      "bytes": 2129,
+      "sha256": "6fa9d2e2d91df958f5d909a5efff2036ecefdf03670304d78edfbdad07dc8409"
+    },
+    {
+      "path": "gpt/PA-1231-understory/prepare.py",
+      "bytes": 1384,
+      "sha256": "f126bfe483aa63bf9bef9c1cbd0a3bd34186bcc9e25a300f600e346c6c33e5d2"
+    },
+    {
+      "path": "gpt/PA-1231-understory/verify.py",
+      "bytes": 2371,
+      "sha256": "e4ca5199827082c6a3792e8e93ae405c91f9ebd95fab5b63a9dacec8546fd7ea"
+    },
+    {
+      "path": "gpt/PA-1231-vehicle-crossreview/audit.py",
+      "bytes": 5146,
+      "sha256": "d25e3b6a617d242590488f0fe1123415924c0efcc9e1cbe67f59a4415d9234fc"
+    },
+    {
+      "path": "gpt/PA-1231-vehicle-crossreview/bus-visible-audit.py",
+      "bytes": 2015,
+      "sha256": "11f99a18ee12460fbfd7a6e1b4c89835c888020910476bb05116b9115527bb64"
+    },
+    {
+      "path": "gpt/PA-1231-vehicle-crossreview/micro-visible-audit.py",
+      "bytes": 2740,
+      "sha256": "b82939a7ba22711291431b94f210eaaf9eee85240f0d5acc0f7c3402d41eec24"
+    },
+    {
+      "path": "gpt/PA-1231-vehicle-crossreview/render.py",
+      "bytes": 4016,
+      "sha256": "882f8b92dfeeabad59014519d9f0e2164a6638b1364f66037002a36def463bf0"
+    },
+    {
+      "path": "gpt/PA-1231-vehicle-crossreview/sheets.py",
+      "bytes": 1839,
+      "sha256": "e87b04c9d6824d8c3155a5b419a49c4b242bd6f11bc8aadbe262926b932769bf"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/attrib.py",
+      "bytes": 1429,
+      "sha256": "e46127a75d67c4b41b9e800a66cc3dd2b74a001281ca6748e18fd0632f6678ad"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/build.py",
+      "bytes": 13469,
+      "sha256": "d838bbb9bbc64991bd36ff3ceb06dd9e975d74a8bc6f807e02ee9eca250c24e9"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/render.py",
+      "bytes": 3752,
+      "sha256": "c6b4ea2571b89a18ac361bd256b2da28589f80caf77e86cc2acfb86460a773af"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/render_far.py",
+      "bytes": 3256,
+      "sha256": "929a85cb4e7c7deefafd6e47575e0c9ca25cabce9952d4f9dcec01a0d57a4554"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/textures.py",
+      "bytes": 2024,
+      "sha256": "02b2eba2e5b2354d7b01fc16ed6b511d96973ff7b3997d712b0b5eb0ae68b71a"
+    },
+    {
+      "path": "gpt/PA-1231-waiting-shelter/validate.py",
+      "bytes": 4166,
+      "sha256": "632acb5c8de134d3003baa27b3fdf2810e4f6ae85b6ce5c9c3b142f2e33afc57"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet-v2/source/compare.py",
+      "bytes": 2731,
+      "sha256": "ce6bb159bb82ea71e7a7c946b6354a5bc92fa44d8226d25459e0d279a92b2854"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet-v2/source/extend.py",
+      "bytes": 8677,
+      "sha256": "2cca51b1dd347c5a92aac795e5a17b4b5970670dbca9d76d45dc8f93b6074d8e"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet-v2/source/verify.py",
+      "bytes": 6538,
+      "sha256": "767c43c7c9267c27f1f83d2b424532702e54a94855574329c2654e897914599c"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet/source/build.py",
+      "bytes": 18073,
+      "sha256": "3bf0ebd0f728514a2d4345c2f2e0742e0f4874640ae88fa3957ead8641bfa1db"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet/source/compare.py",
+      "bytes": 2450,
+      "sha256": "c95daef02c6ab3f228539d98fc4e3938c093047fbbdf6632ac1c6c03420c8e56"
+    },
+    {
+      "path": "gpt/PA-1231-wetstreet/source/verify.py",
+      "bytes": 2741,
+      "sha256": "320b7b61c289a5df532160e788d31ba4b448f1c5cac9b147fae70eb7466e746b"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath-v2/check.py",
+      "bytes": 1692,
+      "sha256": "f83cce011c23d063d2cf55a43481d3b676fc29c408587f014052befbec0c5dfd"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath-v2/coverage.py",
+      "bytes": 597,
+      "sha256": "7167ab9036074b31a10d35e9fdbae9eae5be20c3a24b46ea21a788a0c4b40bbf"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath-v2/improve.py",
+      "bytes": 5781,
+      "sha256": "366cf728f0c05ef48c45115fcf9c8f2caae0c43c93059f2c9bee502614bbbd25"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath/build.py",
+      "bytes": 10177,
+      "sha256": "40d34c981bf2a00f5dc4dd16c34f96ea46e370b16c96f34e472526565d490e52"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath/compact_final.py",
+      "bytes": 1902,
+      "sha256": "5696ee0029146a31460b61e4fe7d4ebb91b7a62d357306114b2402441f0dcfd7"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath/revise.py",
+      "bytes": 6352,
+      "sha256": "4308d0af728b95d49093d4b790260bf5dd68a72dc73049cdac9d368d07390560"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath/texture.py",
+      "bytes": 1956,
+      "sha256": "facbb33477c56aa55ee43c56391365d717cb0458e402c14dd4597a86dc4fca34"
+    },
+    {
+      "path": "gpt/PA-1231-woodpath/verify_final.py",
+      "bytes": 1416,
+      "sha256": "ea2f1c77f488dfd5b24b312bbad10c08fa641052526f250c970e405ee779c473"
+    },
+    {
+      "path": "gpt/PA-127-dry-margin/work/package.py",
+      "bytes": 10656,
+      "sha256": "ccb25b08f2befeb48575b71170b7d23929afce684494407098070d1270ce9c07"
+    },
+    {
+      "path": "gpt/PA-127-dry-margin/work/place_specimens.py",
+      "bytes": 11766,
+      "sha256": "c14fd5c9cbbec0ceefd7d9fbf2c1f21b36e97813b2cbf2fc50521cb4c12d984d"
+    },
+    {
+      "path": "gpt/PA-127-dry-margin/work/reopen.py",
+      "bytes": 6014,
+      "sha256": "2947d0e45c80cde641cd358fd085246530f5e454dcdd739d18be10c7e867fe95"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/compare.py",
+      "bytes": 4093,
+      "sha256": "5533bafbe077c310e0b9f503d1ab216d5c009ccba44037d0ebedd42d0d7e5619"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/derive.py",
+      "bytes": 6147,
+      "sha256": "ecaaeae3191306c9902f2179fb0fdf09bd065fbfc5c4e7a682a88627c6f1f8e9"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/evaluation.py",
+      "bytes": 3463,
+      "sha256": "6cf4aa2410c464809c1795dca7eac68125f6eac3cfd99252765dca991bcdf133"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/extra_evaluation.py",
+      "bytes": 2504,
+      "sha256": "10174acbbaf2ea516f968c4234de104845fc528db3bb8a5daf6b9f34bcb65b23"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/prepare.py",
+      "bytes": 798,
+      "sha256": "6be5049c50f187ffa2673fef55880dce2f4ad174453f6bfab54913f21999b4e2"
+    },
+    {
+      "path": "gpt/PA-132-VerdeDistant/verify_subset.py",
+      "bytes": 4038,
+      "sha256": "3d2932b9aa93c5e20f12296152d420ef17dd3d8a9521ef11513e24feab961352"
+    },
+    {
+      "path": "gpt/PA-133-sea-preview-qc/work/analyze_review.py",
+      "bytes": 7535,
+      "sha256": "c35e94a66b51b2a14de1ee9864b30eeb377cb8763faedf351017de7353478aa7"
+    },
+    {
+      "path": "gpt/PA-133-sea-preview-qc/work/render_review.py",
+      "bytes": 2191,
+      "sha256": "1844d4a8d4f8a7e52e3f6ffc0f55fcdc6375686b2145b93bcf2558692b3592db"
+    },
+    {
+      "path": "gpt/PA-139-dusk-review/work/render_dusk.py",
+      "bytes": 2655,
+      "sha256": "f69331586ad74d7b0077773c4462856aba7e07d8823f5bf4c54f4371df6189dd"
+    },
+    {
+      "path": "gpt/PA-139-dusk-review/work/review_evidence.py",
+      "bytes": 6743,
+      "sha256": "1005c093d1c670aefb95b38f937238510f534be009e0de8c6bf249567c1a9718"
+    },
+    {
+      "path": "gpt/PA-139-dusk-review/work/source_inventory.py",
+      "bytes": 1535,
+      "sha256": "62fc08999b5044488c614f43d65f4e25ca8f8770ec551778ca387911ce1ac649"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/compare.py",
+      "bytes": 3922,
+      "sha256": "6e06d1ae8ad5b403305265772a14ee8eaeb43790d6ec9fef4036d78d3635ff7d"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/derive.py",
+      "bytes": 3709,
+      "sha256": "badae4c0a1fab77bb3e6f56bdfe8164c0f6cf9a1cb466f66ba5f8f6f45f65ede"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/evaluate.py",
+      "bytes": 3552,
+      "sha256": "052bcda0a6e3788317534d2db6fe32f4c30e7e69b03be1418f7a23283444bc38"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/merge_glb.py",
+      "bytes": 3434,
+      "sha256": "0eb2cfdeefabf7dfe6ff7cc3eced04fd0c736d2be38911c99176f0ad4223e6b9"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/prepare.py",
+      "bytes": 675,
+      "sha256": "1c20114eba63dbf6de7bfd81fed91102b4f8e8a1f1365252ab458b15c93ab3d4"
+    },
+    {
+      "path": "gpt/PA-141-Vesper-window/verify.py",
+      "bytes": 2722,
+      "sha256": "2035412ce7a2b800484ec2b628ec1375f5249a128772082579c4ffe8d7adcc20"
+    },
+    {
+      "path": "gpt/PA-143-loop-review/work/check_loop.py",
+      "bytes": 8231,
+      "sha256": "33fabda90643d6b822068a66b89bb226823ff3650c8636040886ca260decb3eb"
+    },
+    {
+      "path": "gpt/PA-145-scenic-selection/work/make_index.py",
+      "bytes": 15551,
+      "sha256": "7e52bd68e4729003a638e96ca8742f10c3b2eca129589e812794f0324d4389ac"
+    },
+    {
+      "path": "gpt/PA-22-coastlight/work/assemble.py",
+      "bytes": 3810,
+      "sha256": "557d83fdb307086e919eac5c2092784d672efe5e90128024ccbaf97333c2eebc"
+    },
+    {
+      "path": "gpt/PA-22-coastlight/work/package.py",
+      "bytes": 2569,
+      "sha256": "b94d246273906299f7291d8fd343f46c201a32cf7879e4b527a4e892b8e27f81"
+    },
+    {
+      "path": "gpt/PA-22-coastlight/work/refine_foam.py",
+      "bytes": 3529,
+      "sha256": "b58a2c6e509e2eb5655b57fdb07bb44e5ec5a29dc7c2fd75fb9ea024174c3e0b"
+    },
+    {
+      "path": "gpt/PA-22-coastlight/work/verify.py",
+      "bytes": 2253,
+      "sha256": "19dd351cc8c83f83d9240fcdcc36473f5f74066f27fc5e1da5205571c6997a91"
+    },
+    {
+      "path": "gpt/PA-25-CoveLoop/work/animate.py",
+      "bytes": 6772,
+      "sha256": "51162757d3e3f6a3c06d1a325563d6fd527a0d2d64e4f53815d0e4bbe9654403"
+    },
+    {
+      "path": "gpt/PA-25-CoveLoop/work/finalize_blend.py",
+      "bytes": 367,
+      "sha256": "9ba4da46378386895d2dbb386cbdbd94e8fe52252116b0edc125fc3191f968e3"
+    },
+    {
+      "path": "gpt/PA-25-CoveLoop/work/package.py",
+      "bytes": 4102,
+      "sha256": "f13864978597d61a3429b0018af076a647c337daf217906498b12bbcc1bb9b05"
+    },
+    {
+      "path": "gpt/PA-25-CoveLoop/work/palette.py",
+      "bytes": 3594,
+      "sha256": "4d43a7233a488d24a474aa6617f45d67d5cc424f62d618215806af93fba6b69a"
+    },
+    {
+      "path": "gpt/PA-25-CoveLoop/work/verify.py",
+      "bytes": 2023,
+      "sha256": "438433abf69b5880012f560119b446177467523fb2731f3143d8a50463b0c9e9"
+    },
+    {
+      "path": "gpt/PA-25-v2/work/package.py",
+      "bytes": 6029,
+      "sha256": "beea60e1770925d6ed81f5440bc851aa3fafd4d04d64e48a356b1d94be3e3025"
+    },
+    {
+      "path": "gpt/PA-25-v2/work/render.py",
+      "bytes": 1869,
+      "sha256": "2bf7c0896ad2dc9fef2b83c3ce9f61d9a1445409f11591ba3a4dc54e6762dc4f"
+    },
+    {
+      "path": "gpt/PA-25-v2/work/verify.py",
+      "bytes": 2498,
+      "sha256": "3d1a7e59df00bf9e67c63ac28b95827bf7007812bc1c64bfaa7d90cb97d307ba"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/build.py",
+      "bytes": 8890,
+      "sha256": "88724b6814cab7fb24f792e76e780828eabffa587920412c8b9b236134ef1945"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/finalize.py",
+      "bytes": 3527,
+      "sha256": "e578ba5831a59bf7e164ad19f6eeef1c8fe8070e5ee6f2dd6bba16f17023ecca"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/fix_edges.py",
+      "bytes": 3025,
+      "sha256": "2a8097f9646f7ebc3b1e543dd7b6c61003002a2e3c69bad34f77a2d9e2c83a6e"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/package.py",
+      "bytes": 2284,
+      "sha256": "17bb0f762b06593c8e3ed343f71e6319090f6cb52c6dde9f152fdeec3ade3a27"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/refine.py",
+      "bytes": 3253,
+      "sha256": "aa6f4b6f82a49ec26ae8d66cde8fcad21adf27e675a85016ea7e70129800f3b0"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/render_final.py",
+      "bytes": 1641,
+      "sha256": "117b1c24f7c633a8b25f89bd87413165eebf57ea90fe022f069e4838f9122f98"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/ripples_strong.py",
+      "bytes": 564,
+      "sha256": "be66d3d847fe08d5239c0b4ba067f8037f2e2c06bd7bc9d2a6847e79514914ed"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/sea_ripple.py",
+      "bytes": 806,
+      "sha256": "8de9f5a2f57289cdb0c8caa2ea6062029ae403f90646cf9bb44cfc5d5005525a"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/upgrade_finalize.py",
+      "bytes": 1858,
+      "sha256": "4a0c18840dcf8c7cfc6edb332e677625a5dec29f34ae1a5125ce4f7bd42e7cb5"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/verify.py",
+      "bytes": 3066,
+      "sha256": "266f8c4b5a7e19868f6db48c3d3ed3851e469078c79c2b6ff1728f86dd17fdd2"
+    },
+    {
+      "path": "gpt/PA-37-headland/work/waves_art.py",
+      "bytes": 557,
+      "sha256": "6d2e62c631105ef9484d6968af53414503a693f689d6f28f400c7e8386eed47e"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/make-art-texture.py",
+      "bytes": 2707,
+      "sha256": "788a19942f4eaeab85b0d2e78bb4e5ad36fdefc4c2d836cca949d00088df36c2"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/work/final.py",
+      "bytes": 729,
+      "sha256": "20878c6a7523f61fc0479e5f9baabe2df7d14e8d57f979ddd2df7d6d60a8513d"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/work/package.py",
+      "bytes": 3027,
+      "sha256": "be18ff8d32aa8447c6df6728ff3616f7b1a51c52a69a62d9c8dbad6e228e529b"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/work/refine.py",
+      "bytes": 2746,
+      "sha256": "b888b8d834356653d760fbb1d98273e9dfde6392ba3835eb6ab83562c0efe53b"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/work/refine_detail.py",
+      "bytes": 1122,
+      "sha256": "d9646d2010e4aeb648240d25de6a3ed3ffca64639e12b750956bcfab9df7f6f2"
+    },
+    {
+      "path": "gpt/PA-37-v2-water/work/verify.py",
+      "bytes": 4794,
+      "sha256": "8c4f35fa21f0878a07119c0494ffc36bf271c5e50e708fa3ffa12f2bdd888ae0"
+    },
+    {
+      "path": "gpt/PA-48-weather/work/build.py",
+      "bytes": 9757,
+      "sha256": "1ff0eb3a30f4110e8d0bfc35ea9d4c4553c6bcf5a9dc8b7824116251d044ef48"
+    },
+    {
+      "path": "gpt/PA-48-weather/work/final.py",
+      "bytes": 847,
+      "sha256": "59ab6c9df1aa3103e338324bb4f44ae602b1b5d298acae954644ae67a0dcebaf"
+    },
+    {
+      "path": "gpt/PA-48-weather/work/package.py",
+      "bytes": 2547,
+      "sha256": "5bab2430b5ac77a6459c9114e6c043069f8416ce9dbe3b422ad3496b6631d78c"
+    },
+    {
+      "path": "gpt/PA-48-weather/work/refine.py",
+      "bytes": 2773,
+      "sha256": "75e3985330849719a74de0b23ecbce261761a3c86d989bd5184ce457e9698ee9"
+    },
+    {
+      "path": "gpt/PA-48-weather/work/verify.py",
+      "bytes": 3703,
+      "sha256": "4e7262f339d220e2f51119e0e898082665c203294574721d3502ec99e50c35e5"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/build.py",
+      "bytes": 13591,
+      "sha256": "157fa3b8e1cfcde42f7be5dc62b5fa36a941c49eb49802d91db85ece0811caad"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/finish_patch.py",
+      "bytes": 4342,
+      "sha256": "b47530cf68abf82aec96dca47535a03d1f91cec789a3d4a065c5f25a55bb55e1"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/package.py",
+      "bytes": 3117,
+      "sha256": "24b4ac9ecee4388efda8b9e283dae10bc300cdbbc1b5252caf866448ccc0e955"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/refine.py",
+      "bytes": 4886,
+      "sha256": "19b4e5b8b86d219d0ff4e9990d24b644d767dc994cbf675f90c1e1367b9819bd"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/refine_turf.py",
+      "bytes": 5512,
+      "sha256": "fd9473f6a7524f6c512ca9dbef912b693955d046346eb35a477828796dadf249"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/render_final.py",
+      "bytes": 828,
+      "sha256": "75029f10b6528141e2b99937cfba19b76b06768d832eef97e7f6d317918d5c55"
+    },
+    {
+      "path": "gpt/PA-51-autumn-slope/work/verify.py",
+      "bytes": 4979,
+      "sha256": "4c1e3ae5e04703475fc51f32f3d68dc76f8d2476ca8aac0cb2cac941f2a3d19e"
+    },
+    {
+      "path": "gpt/PA-51-v2-lod/work/inspect.py",
+      "bytes": 1170,
+      "sha256": "a67ae8a077f120e54825595a70a0ddca13838d812b979d44aeb6fe385e15c63d"
+    },
+    {
+      "path": "gpt/PA-51-v2-lod/work/lod.py",
+      "bytes": 3689,
+      "sha256": "11123ce4d8d08546018e9b33bf50027a4330570d64184721aaa9c3d351f9ccd4"
+    },
+    {
+      "path": "gpt/PA-51-v2-lod/work/package.py",
+      "bytes": 3811,
+      "sha256": "d6299f859abf218525a6d2bfc7bbae5dc7ae152c91eca11f2561b45190cd52a0"
+    },
+    {
+      "path": "gpt/PA-51-v2-lod/work/render.py",
+      "bytes": 390,
+      "sha256": "46c5cd1a4962a03a671654c4adc00ac305a730c378abff1d1be53bc0540d2815"
+    },
+    {
+      "path": "gpt/PA-51-v2-lod/work/verify.py",
+      "bytes": 5417,
+      "sha256": "bab00d1dfd6bc8bcf0ce412e8f5586db543ed22f79186d3f90bf62aebc8c31b6"
+    },
+    {
+      "path": "gpt/PA-52-import-audit/audit_glb.py",
+      "bytes": 33112,
+      "sha256": "c9398a26519ab275f2c251ccc6e976dbfcce5c1fc0e76cf15daf6b559577322e"
+    },
+    {
+      "path": "gpt/PA-52-import-audit/test_fixtures.py",
+      "bytes": 8051,
+      "sha256": "4bc620e6c0c18fe61cab54ce8000d2f28b739cdeca590f566d4bada314b09423"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/bake.py",
+      "bytes": 3430,
+      "sha256": "7c896e6ba9a2417c1368589122006cb7ea28ab4ea8e841afe47cdee524d1fd89"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/finish.py",
+      "bytes": 7083,
+      "sha256": "65409f3d72d94df99db1b8632c8d19505f0d1994f9cd0049789eb6a89cff0f72"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/package.py",
+      "bytes": 2209,
+      "sha256": "1065bfa37b877d889d18bd8ce41e08b10ca0f9c6f15589da74031a80168787da"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/patch.py",
+      "bytes": 7000,
+      "sha256": "43c5cb0e1b774406145167031da68dfafc035cde0468b9b2eac88198f869131c"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/prepare_editable.py",
+      "bytes": 2472,
+      "sha256": "5706eef0797a8129b6dfb9cd79ab35e28c4249c0145b81da2fd6a07199497c5a"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/render_proxy.py",
+      "bytes": 4526,
+      "sha256": "4c53ff88a55466ef130753050e6764388d4aba668afb465475ac1ea2c2fc789d"
+    },
+    {
+      "path": "gpt/PA-61-v2-pbr/work/verify_extracted.py",
+      "bytes": 895,
+      "sha256": "c83e13bcf34c86c44d192cc45a14c2906dbe719cbee47fba8f65919411b41306"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/bake_glb.py",
+      "bytes": 3608,
+      "sha256": "cf330a8dea93433ff5759ab2863efd4c8261649ecf36f9de97206dd375901a1e"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/build.py",
+      "bytes": 10683,
+      "sha256": "401aab2577eb13720e5cfcfc92c2e2a2095a28cdf137bc84c514d25910fae20e"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/package.py",
+      "bytes": 3421,
+      "sha256": "ba3fe5270f8e19384c8bce2048198014f0a4db9b5447544af77f59482683ebaa"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/preview_glb.py",
+      "bytes": 554,
+      "sha256": "045e92dfa14f620712666f4d6b5870731d6e15f254c9c9939d360db109c1c1c7"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/render.py",
+      "bytes": 2172,
+      "sha256": "c89df8e62fdeeec2440b53cffcee5a0ee558d2eed3094f7265f17c7d4766c8cf"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/sculpt.py",
+      "bytes": 5370,
+      "sha256": "5ac0185b8639375f44b4c4d05db6b056c8e49d79959a887ee57609f555fbf8ef"
+    },
+    {
+      "path": "gpt/PA-61-winter-ridge/work/verify.py",
+      "bytes": 6181,
+      "sha256": "0f225b4b0fb20648b288ce4a672ea1d297cd106b6e0ec8026d024af3f55ec039"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/bake.py",
+      "bytes": 4691,
+      "sha256": "cdf3e223c4d0ef1d29879c1a4dd9d16eef779bbb03e19d099fade742c51ca11a"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/compare.py",
+      "bytes": 5129,
+      "sha256": "6d11c0b15b1862f7a24ab7371d69e7358ca82149080e66888519155ff6c1b954"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/export.py",
+      "bytes": 2600,
+      "sha256": "b52985e933f7baf203e475b64d737c29f748978bfb1e26f7e34b22d8585e4de1"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/finish.py",
+      "bytes": 6334,
+      "sha256": "8844f80b4678fded6919d0662c66bdbfafc77f0ca93ae0dbfdfc6003abf1a836"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/inspect_source.py",
+      "bytes": 1173,
+      "sha256": "580af001a9e71b1d13ea576f80fdb0db840808da8b7128c3aa95fd962a23ce65"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/process_maps.py",
+      "bytes": 1999,
+      "sha256": "e7d715018c9125c31ce784714ba849c7032db0dd0e117c4768f2f77b1025beb8"
+    },
+    {
+      "path": "gpt/PA-71-rock-close/work/verify.py",
+      "bytes": 5414,
+      "sha256": "aa931984e7aaf5554eb93bba28ef98dafc5823a52462a463f6e59d115f2c7010"
+    },
+    {
+      "path": "gpt/PA-74-CivicStreet/assemble_preview.py",
+      "bytes": 11294,
+      "sha256": "a994b5bd0b1a8946db8f542bd014d8d72c7df3d43e746e90ba3b61f46a05e29d"
+    },
+    {
+      "path": "gpt/PA-74-CivicStreet/inspect.py",
+      "bytes": 931,
+      "sha256": "789c5d9d6cd4862e3bce29f4968a7ec8cab57e743a37b247546d03652d138fd5"
+    },
+    {
+      "path": "gpt/PA-74-CivicStreet/optional_dusk.py",
+      "bytes": 1675,
+      "sha256": "ae7cf7ce5ca964fded81cafba720bc771df0f4aad0323826f4c3edfeda036947"
+    },
+    {
+      "path": "gpt/PA-74-CivicStreet/reopen.py",
+      "bytes": 1730,
+      "sha256": "06686169e28f3f0ba0d43e62ed6dcf9b362b5c69b9b19fe78430e148255c8116"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/finish.py",
+      "bytes": 4909,
+      "sha256": "8d97f1ceebaa0356ef61daf3a14e1dcfb424b95ee379a3bc48c4d8dd4f28a156"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/gate.py",
+      "bytes": 856,
+      "sha256": "6f33b20c598a981e25ccefa3bafa098179376e71a25fe9461839301b72b7555f"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/inspect_sea.py",
+      "bytes": 1780,
+      "sha256": "6ce51a905daa2a9bc29386ed025c848dc0718c0a7607e43adaf2da472262deb0"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/package.py",
+      "bytes": 1035,
+      "sha256": "1c28c796ff0abbf4bca9d032ff609a1db39e3a8aab38626148eb9bfa3f33c01f"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/refine_art_maps.py",
+      "bytes": 3600,
+      "sha256": "8a232d7eaec8c0d82ae21b40b90f17c688d7803df55d42b005127e83cf0bfa7a"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/render.py",
+      "bytes": 763,
+      "sha256": "c2fa3ec5581aaf11bfbbf7ef2656abaf9f30918d8731ef6efab25797152985aa"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/render_gated.py",
+      "bytes": 772,
+      "sha256": "6ec1b39ee6eb56212f88fb06aa6fa50d86a3eedf77ebc24b9641b4e1b7ffc8b7"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/revise.py",
+      "bytes": 5921,
+      "sha256": "369d0849e19ed4415788baf221cafa2f47e3218859d0a75b5b1bbf795b609572"
+    },
+    {
+      "path": "gpt/PA-79-sea-polish/work/verify.py",
+      "bytes": 4942,
+      "sha256": "4195ed1fc4788bba244e90a0bd764094af3226c7c1ee1ada65347b1cddb001da"
+    },
+    {
+      "path": "gpt/PA-81-title-art/build_art.py",
+      "bytes": 10169,
+      "sha256": "9a2bbe6cf2e00733c4e79f2fc4dbaf70437b4f10ca8a3605521fff0d1ee0f6b6"
+    },
+    {
+      "path": "gpt/PA-81-title-art/check_layout.py",
+      "bytes": 2977,
+      "sha256": "cd93fc355059c92348e67c1fec030fce0dc7653cf7891f41b6a805abde04aea6"
+    },
+    {
+      "path": "gpt/PA-81-title-art/city.html",
+      "bytes": 692,
+      "sha256": "c8a4d212c06230d3d42638fc4570c067bae58fddca76ae05cf319f477c2ce669"
+    },
+    {
+      "path": "gpt/PA-81-title-art/coast.html",
+      "bytes": 703,
+      "sha256": "25c762bba6d748cc30115edfba3380a58070aedb3928a2c0e9d358d02673f99f"
+    },
+    {
+      "path": "gpt/PA-81-title-art/prepare.py",
+      "bytes": 2477,
+      "sha256": "f069dec20e131302acc575f20c1388c55e0d70b9ab197f1aa09c4106ac62d4d9"
+    },
+    {
+      "path": "gpt/PA-81-title-art/screen.css",
+      "bytes": 436,
+      "sha256": "73106fbecaaa60a141102f15702303ab10f26b97a8f34226580238197eaf4967"
+    },
+    {
+      "path": "gpt/PA-81-title-art/verify_sources.py",
+      "bytes": 3527,
+      "sha256": "a06dc808ee81d03469c4a0b9680dfcf64429f13904bdd9e2ae9f9609ecfa7d08"
+    },
+    {
+      "path": "gpt/PA-86-summer-sky/work/build.py",
+      "bytes": 5871,
+      "sha256": "6a6a9785823e3bb06e9db5b93ae1002958d32fb594e986c3c61989f731c369db"
+    },
+    {
+      "path": "gpt/PA-86-summer-sky/work/finish.py",
+      "bytes": 4220,
+      "sha256": "fb5488c937ea14a97c2976a40a29627cd4d993675f5ce20ececcccf6739dfe09"
+    },
+    {
+      "path": "gpt/PA-86-summer-sky/work/render.py",
+      "bytes": 496,
+      "sha256": "f96f4e9201feeeeb6270d85c94fe2a924bb6c765670dad845e401802bb308f7a"
+    },
+    {
+      "path": "gpt/PA-86-summer-sky/work/verify.py",
+      "bytes": 4929,
+      "sha256": "5b3624ed5d6a242eff013aa9f967a86cfef97806a0515d075d588e55936a97f2"
+    },
+    {
+      "path": "gpt/PA-88-silent-opener/check_video.py",
+      "bytes": 4305,
+      "sha256": "df807cff9d3faf4eee663dfcaaba2b93eb0d90c6541414da7b081e3baf080170"
+    },
+    {
+      "path": "gpt/PA-88-silent-opener/motion_review.py",
+      "bytes": 1196,
+      "sha256": "11531e1988475fe2853b31146773f951235fcee780fd1edd96d8cdef3557ae84"
+    },
+    {
+      "path": "gpt/PA-88-silent-opener/prepare.py",
+      "bytes": 1528,
+      "sha256": "311295032dc90fb395b165a23fe943de136bdbf3ebd522ff8c0eb2db740f5384"
+    },
+    {
+      "path": "gpt/PA-88-silent-opener/render.py",
+      "bytes": 7786,
+      "sha256": "2ff41cb6c415bd29c6863191f316c9fdc867fc1c21ba12ba93732e0251755b6a"
+    },
+    {
+      "path": "gpt/PA-90-portable-sky/work/finish.py",
+      "bytes": 8364,
+      "sha256": "930bf1a2649b1222122dd626d2885688c9df4efee5f77acd037ee70c85ee78bb"
+    },
+    {
+      "path": "gpt/PA-90-portable-sky/work/render_board.py",
+      "bytes": 3556,
+      "sha256": "ac84c448820168db5d5cfff9207e78625d33c5fbf0a28ac390df13e1d50d2c7b"
+    },
+    {
+      "path": "gpt/PA-90-portable-sky/work/verify_source.py",
+      "bytes": 2867,
+      "sha256": "e7358e6dffb866189c16201a5fb78d68c8212ee34d7259881438c71c65651b88"
+    },
+    {
+      "path": "gpt/PA-91-CivicQuarter/build_quarter.py",
+      "bytes": 17259,
+      "sha256": "945a6d046fb0b6e689ff97ff5cb86b1920265e6c0558062a9ce0c5af6e6d0164"
+    },
+    {
+      "path": "gpt/PA-91-CivicQuarter/inspect.py",
+      "bytes": 1199,
+      "sha256": "636489d465e4e71172dfab25ae48365a84d36939459d43df0430f96ec20a8ee2"
+    },
+    {
+      "path": "gpt/PA-91-CivicQuarter/render_final.py",
+      "bytes": 4110,
+      "sha256": "4934d4c6fc1db0df7bf9926fa1a6c030715a973a8e594e364abf12e7bcf0e4d1"
+    },
+    {
+      "path": "gpt/PA-91-CivicQuarter/verify_package.py",
+      "bytes": 2354,
+      "sha256": "9928306024ce5a2cde6836ba1c08ac2cb448a3de9d29c841db5062682ddd3c49"
+    },
+    {
+      "path": "gpt/PA-94-ridge-far/work/check_editor.py",
+      "bytes": 1324,
+      "sha256": "6ef2e4ca4cfbd70177f702497d054261367f3b668849f88a97c759b2dc4b0149"
+    },
+    {
+      "path": "gpt/PA-94-ridge-far/work/clean_editor.py",
+      "bytes": 942,
+      "sha256": "dbb86ac0155c5a3aebdd184312a525547d1378ea90cc861dca482eb2dad1e7d2"
+    },
+    {
+      "path": "gpt/PA-94-ridge-far/work/finish.py",
+      "bytes": 7523,
+      "sha256": "22ae48cc89574502bceaa208c8b1e88215358c7113223b99847be6640ea5aa18"
+    },
+    {
+      "path": "gpt/PA-94-ridge-far/work/inspect_source.py",
+      "bytes": 707,
+      "sha256": "c4fc23818e4b786226b01e8437be0ba41488145c4918a21ae2cd3b6d86fbf6a9"
+    },
+    {
+      "path": "gpt/PA-94-ridge-far/work/reduce.py",
+      "bytes": 9914,
+      "sha256": "24ba4753e08b437a0b2c4972ea9803e26c0a5285fb383b257041e14d64675dc4"
+    },
+    {
+      "path": "gpt/PA-99-street-backdrop/inspect_assets.py",
+      "bytes": 1108,
+      "sha256": "6a7c3ad7e2430c780ed56274bb03b6723ba7990d73667fb03d322e1b928f1e75"
+    },
+    {
+      "path": "gpt/PA-99-street-backdrop/layout.json",
+      "bytes": 2342,
+      "sha256": "9a392b68952b4116a4a1755f1b4c25bfcfd93732137b7d90bf856f635f5fcd52"
+    },
+    {
+      "path": "gpt/PA-99-street-backdrop/revise_backdrop.py",
+      "bytes": 12203,
+      "sha256": "435f0a8fc080c0a695027c92bbcb8b8d0440859444e3a8af31efa71f67d97b65"
+    },
+    {
+      "path": "gpt/PA-99-street-backdrop/verify_and_compare.py",
+      "bytes": 4178,
+      "sha256": "e6be456563b29de6f0d673a8ca82005683667f95b3ba3dc36626c79c0a4f7c18"
+    },
+    {
+      "path": "gpt/PA-99-street-backdrop/visibility_check.py",
+      "bytes": 2890,
+      "sha256": "eb0c9c1a96eddd5097b1df27f1bff1f5f6b0248f6a95e8e696740876be75a579"
+    },
+    {
+      "path": "gpt/PA103-ground-cap-detail/apply_pa103.py",
+      "bytes": 9019,
+      "sha256": "e68491f74a0cb3dd6d6c11943f197199fd5a95ff38d9483f9d151f192c13a05c"
+    },
+    {
+      "path": "gpt/PA103-ground-cap-detail/evidence.py",
+      "bytes": 3355,
+      "sha256": "94ae5f144109a1c6c8597bc225f771f92d6bc5f17037b232e06a7953c6aace6a"
+    },
+    {
+      "path": "gpt/PA103-ground-cap-detail/verify_pa103.py",
+      "bytes": 6801,
+      "sha256": "84bc618e956de561c32547403694de626cd642c5eb0baf8fc5b89317d8ff4313"
+    },
+    {
+      "path": "gpt/PA108-sorrel-far/build_sorrel.py",
+      "bytes": 12418,
+      "sha256": "72c0edab0b0a5b7130125c40fb4e0b7bed70c516c1b23810c402563e2fffbf21"
+    },
+    {
+      "path": "gpt/PA108-sorrel-far/evidence.py",
+      "bytes": 4750,
+      "sha256": "3097dd8558a849f992900bbbcc775b86b815d6a21b7e292e6cb22bff8607f57b"
+    },
+    {
+      "path": "gpt/PA108-sorrel-far/masks.py",
+      "bytes": 2650,
+      "sha256": "204d24d8401956e699b96dacc4046bfbb0960cfd928330205cfca9f525f2835b"
+    },
+    {
+      "path": "gpt/PA108-sorrel-far/render_candidate.py",
+      "bytes": 769,
+      "sha256": "7733b69c5194eef53a31f8ef4a8f5560486106d02bbc47e6599049f5ea76fdf6"
+    },
+    {
+      "path": "gpt/PA108-sorrel-far/verify_sorrel.py",
+      "bytes": 6036,
+      "sha256": "ccb4cdc3ec8948f573677701355761634455bfc4107eae9ba835d9cd43b2a109"
+    },
+    {
+      "path": "gpt/PA114-forest-boundary/build_boundary.py",
+      "bytes": 10474,
+      "sha256": "49203c3009f889244c6a7c17b3bb8f81049f2a4c80273e98bf36dc1279a75f9a"
+    },
+    {
+      "path": "gpt/PA114-forest-boundary/evidence.py",
+      "bytes": 3683,
+      "sha256": "c095c7bc34a1e4f6ddde6938a5085f473a59df5ef6e063bee929e2f873de52c8"
+    },
+    {
+      "path": "gpt/PA114-forest-boundary/render_final.py",
+      "bytes": 483,
+      "sha256": "c336d14080f31238be3313b8f6926b92303e5dabdf66997c08a0610977e774c8"
+    },
+    {
+      "path": "gpt/PA114-forest-boundary/verify_boundary.py",
+      "bytes": 5994,
+      "sha256": "0948609d7ce55a6063f089de8f2f360c984193e455918e01ce5a9330ac4ab7d5"
+    },
+    {
+      "path": "gpt/PA121-resource-audit/audit_glb.py",
+      "bytes": 8491,
+      "sha256": "be85f9cee777723087521808f42be0bba425ba767b6348d5929513b6ab53f288"
+    },
+    {
+      "path": "gpt/PA123-fir-tree/pack/restore_source.py",
+      "bytes": 1348,
+      "sha256": "2ec309d8e070ff569deb8c7af7aa2c264f967e3b1f6d91b1d345ff7f009f8a30"
+    },
+    {
+      "path": "gpt/PA123-fir-tree/render_fir.py",
+      "bytes": 6456,
+      "sha256": "f666b519d3e5d5bf515578a578f812aefce8690d27b1622170601412e3870207"
+    },
+    {
+      "path": "gpt/PA123-fir-tree/verify_and_detail.py",
+      "bytes": 5296,
+      "sha256": "d08e11c67acfa917754e8d81d7f4f07536e8931099bec4bf0327f4c34fa31340"
+    },
+    {
+      "path": "gpt/PA131-fir-mixed-wood/compose.py",
+      "bytes": 8013,
+      "sha256": "48527f435bbc04572e045a0d5259e909b0a09be95cfb96a8b7c75c0dbb37c3da"
+    },
+    {
+      "path": "gpt/PA131-fir-mixed-wood/image_evidence.py",
+      "bytes": 2369,
+      "sha256": "1477f84a56708792a8f6146bbdf1484a9eda9c6ebcbcedf4c87b102f24f1e577"
+    },
+    {
+      "path": "gpt/PA131-fir-mixed-wood/render_and_reopen.py",
+      "bytes": 2142,
+      "sha256": "59c5b123b50c03e90128dd6c8ae9ba8c7dc81b4ab539555ecd0bafadbc67a561"
+    },
+    {
+      "path": "gpt/PA138-wide-oak/pack_static_lod.py",
+      "bytes": 6157,
+      "sha256": "56b756fa2a28e75a52a8413b73c9adabd2bda20dd1f6fca58d952c01fb77a1c7"
+    },
+    {
+      "path": "gpt/PA138-wide-oak/review_render.py",
+      "bytes": 7202,
+      "sha256": "0167e43285e61d36013d52916eb0eb132c8e821996e24707e7839e062b95da70"
+    },
+    {
+      "path": "gpt/PA138-wide-oak/simplify_trunk.py",
+      "bytes": 2447,
+      "sha256": "e9a85c7b81f5955b53b88b119a497f1d1ec3093de914c6bcfd7cffa29ca5ccdf"
+    },
+    {
+      "path": "gpt/PA138-wide-oak/very_far_review.py",
+      "bytes": 3092,
+      "sha256": "f44db80a9f3c305e7541bf50cf78bd4bcf3246078c661c15ba8d3c270e9eef26"
+    },
+    {
+      "path": "gpt/PA146-forest-floor-material/analyze_render_evidence.py",
+      "bytes": 4381,
+      "sha256": "077fc12f9b22580b26bf0327d54c40fe9f01aff1ec9b9fadade7febef3ff1c11"
+    },
+    {
+      "path": "gpt/PA146-forest-floor-material/build_material.py",
+      "bytes": 12111,
+      "sha256": "d33c80ae033b916700d3b2ce8a250dd256ee4c9b6ad4d9a461bef392a1fab670"
+    },
+    {
+      "path": "gpt/PA146-forest-floor-material/reopen_and_render.py",
+      "bytes": 3594,
+      "sha256": "a2cac83a5468471470c3340ea3bf0a18c4c64b3e4aa940ae65b7e04cd2e7f2ef"
+    },
+    {
+      "path": "gpt/PA56-creekgarden-lod/before.py",
+      "bytes": 770,
+      "sha256": "1f838386e0101faf9a55682c15532fad69eaa4b3c2270bd325e5ee4a321dde59"
+    },
+    {
+      "path": "gpt/PA56-creekgarden-lod/mask.py",
+      "bytes": 1772,
+      "sha256": "e045754c888dc221bbebf017cf48d899ea40930f4f74ac36962f33f89abc0874"
+    },
+    {
+      "path": "gpt/PA56-creekgarden-lod/preserve_mask.py",
+      "bytes": 1086,
+      "sha256": "312cf0dcf5ddf921afa2a010c184d95c9848bf95b57a7bfa68a1769564b1bf49"
+    },
+    {
+      "path": "gpt/PA56-creekgarden-lod/revise.py",
+      "bytes": 5947,
+      "sha256": "b006c84b9eb53f32839a8102393d9508542e65f2c4431a0e43eb4ce76b1cd744"
+    },
+    {
+      "path": "gpt/PA56-creekgarden-lod/verify.py",
+      "bytes": 3211,
+      "sha256": "888f2e09fe4b5e9e28b5bbe78a9011edd6136445c5b23318820ba6dc8f5b6643"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/build.py",
+      "bytes": 14546,
+      "sha256": "7bf2cf47a7c06a0925dc89623b18c7c5889ac91ed3c4a9a0bf4587fe178eb45a"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/density_candidate.py",
+      "bytes": 5359,
+      "sha256": "df87f08ab4aa342352a8ecc22faa356cce10a230a41430ebdabf23a9abc2cb3e"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/finish_leafy.py",
+      "bytes": 2649,
+      "sha256": "c4a01c4dc33686430921e01b78d4eb33086e61e812ed25c32eac445f4f3b3229"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/make_surface.py",
+      "bytes": 4619,
+      "sha256": "04164f8ae40d806eec1e04252872da9d5ca8c14372c6a373d4b476ddc43b0a94"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/refine.py",
+      "bytes": 7073,
+      "sha256": "2cb41f39c01dc1eb5e60afa0f00d1f1f38560ce023fbd4e41746a0cffc1c940f"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/replace_surface.py",
+      "bytes": 1852,
+      "sha256": "a8ad12e2c5054828ad8d5e1b14afd9ab72a461cb7a8b8f52c2249f37f250f6ee"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/verify_dense.py",
+      "bytes": 2221,
+      "sha256": "8175ce96d5b48943b4e7995f424d56aa1485d2104bf73ae1d20bdd7592d20e87"
+    },
+    {
+      "path": "gpt/PA58-summer-verge/vertex_batch.py",
+      "bytes": 3142,
+      "sha256": "1f64abf3d211a20423559457d434945ff7198099f705638084192114951546ba"
+    },
+    {
+      "path": "gpt/PA64-earth-materials/build_material.py",
+      "bytes": 8257,
+      "sha256": "68a0231b9c0956c3dd93518cb439c21c584dea731236a305a069a2067eef38bd"
+    },
+    {
+      "path": "gpt/PA64-earth-materials/calibrate_lights.py",
+      "bytes": 2434,
+      "sha256": "7dd5569754e3929f71e02f06034b0817edc383d543bbd295d86b3680a8144cd4"
+    },
+    {
+      "path": "gpt/PA64-earth-materials/verify.py",
+      "bytes": 1976,
+      "sha256": "1a5072d508026f319271418e55915ccbcdebca532d8b1e3dd043933bddc5f726"
+    },
+    {
+      "path": "gpt/PA64-earth-materials/verify_corrected.py",
+      "bytes": 1839,
+      "sha256": "83aeb2a549b2ee7071a9426666bad1dfc4167670c709fd942144c6342b3a729d"
+    },
+    {
+      "path": "gpt/PA70-tile-visual/build_uv_scene.py",
+      "bytes": 5031,
+      "sha256": "0375f596eba7efed73fd8b3f9eb6537185d2543ac62454f9fb89a013359e656f"
+    },
+    {
+      "path": "gpt/PA70-tile-visual/derive_uv_material.py",
+      "bytes": 5568,
+      "sha256": "a7c4d42d7f694889fe5709dec940d28f890dc6b5be54d11dd33d0d82c3e998aa"
+    },
+    {
+      "path": "gpt/PA70-tile-visual/extract_embedded_derivatives.py",
+      "bytes": 692,
+      "sha256": "85a49f058d37c37fe606bbb1fd89d79a1d2ba31299a55165dd9ddbafdc4ac4e6"
+    },
+    {
+      "path": "gpt/PA70-tile-visual/verify.py",
+      "bytes": 2071,
+      "sha256": "339fcc64cec77d83d83effc6153936aa2349c30b73175926951a29297e1f49f0"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/build.py",
+      "bytes": 9951,
+      "sha256": "945ed4fb8c26356fba58aff53810ea0548b120741cd5428b73109fc4f79b2a45"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/make_atlas.py",
+      "bytes": 6158,
+      "sha256": "777a39ddbc0b549dab75fd7ae912df3383249ee9184cc50f27f08df3a770932c"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/render_medium.py",
+      "bytes": 846,
+      "sha256": "f98b1d91a03df058b96df675c69bdf72faa67cd4b82b520e19df1ec3d7395ffc"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/restore_inputs.py",
+      "bytes": 2890,
+      "sha256": "25473e508f00230fa7992f6572f0225b3cfd5ce91558e46520c41c136ac66cc8"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/soften_bank.py",
+      "bytes": 3903,
+      "sha256": "139a9a6fc98e44be78af9c9b7710c6b9b599435f89128b5ec5932979bc97ddb4"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/verify.py",
+      "bytes": 2099,
+      "sha256": "395265feb51c03c1e8a4181d2a76c2c1786fc4f1bbc6367162d79ca32a2acc2b"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/verify_revised.py",
+      "bytes": 1795,
+      "sha256": "09e47136ee9246d1eaa27133143b8ab54388106ace086ccf8ced5efe79d7ca73"
+    },
+    {
+      "path": "gpt/PA77-creekside-path/visual_grade_check.py",
+      "bytes": 1304,
+      "sha256": "713dd6e2a77cc0b35515dd74e874c4d394882ef78cdcdf74ea09dcd22d91772b"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/build.py",
+      "bytes": 8650,
+      "sha256": "d67f371afef53c18e64db087277fad5b90582a435af1fa691545b3fcf78a56db"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/check_sources.py",
+      "bytes": 1486,
+      "sha256": "c3b243f84ff572cfeea6c29ca8876cac20f27aa695d11fde0eec906e5b4c42f3"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/pack/restore_base.py",
+      "bytes": 1672,
+      "sha256": "ecd40c058aa7ef67cc7552b6500c567159b47d5d5a11a03af5bfafcf3efce23a"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/verify.py",
+      "bytes": 3201,
+      "sha256": "121fb33bc3c124c855d7ef296b4aa4a0c78187b3345eb1c673cb404a2afbb6d3"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/verify_base_materials.py",
+      "bytes": 2165,
+      "sha256": "409d443a954373bd45287a65a29bf6dc01b33dfeb7c90297e6dd3c09e2ebf550"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/visible_masks.py",
+      "bytes": 3359,
+      "sha256": "0f767b4e32b77c979d808a84d51781d6bcd5d46c770be7544ef2706384d8f41b"
+    },
+    {
+      "path": "gpt/PA83-path-vegetation/visual_metrics.py",
+      "bytes": 3042,
+      "sha256": "d969d009359ab828949e4eb8294a9a2bbad40a381dac611de4f7f705a273ea8e"
+    },
+    {
+      "path": "gpt/PA89-moss-near-detail/apply_detail.py",
+      "bytes": 8305,
+      "sha256": "54d7c9a02e38d66c3a0ff043b81e149fe0a8f47a574428911fc6fc13c2e57fb6"
+    },
+    {
+      "path": "gpt/PA89-moss-near-detail/make_local_detail.py",
+      "bytes": 6500,
+      "sha256": "7aaa9b5d7fd56c756c821f42b31d736d5480ba415f77a53dbbaff74d170f76d6"
+    },
+    {
+      "path": "gpt/PA89-moss-near-detail/verify_dependencies.py",
+      "bytes": 984,
+      "sha256": "aeb240f2f5e2d4d114691971e83bef4066a997ef2b9252f2d323edd439f01660"
+    },
+    {
+      "path": "gpt/PA89-moss-near-detail/verify_scene.py",
+      "bytes": 5187,
+      "sha256": "2e1d543e2b0ce61591a39cd6b2214189d30b46123f15bae6e4dfba5e01eb4446"
+    },
+    {
+      "path": "gpt/PA89-moss-near-detail/visual_metrics.py",
+      "bytes": 3113,
+      "sha256": "eba94aa915f549f72cf4fdaf4e017ba22c51701ff8cc97a955c222381acaa763"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/build_treepit.py",
+      "bytes": 12390,
+      "sha256": "9854dce06faa1327bcef8a687c0b2947ea5b301d6061f086169474f31e1ac123"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/comparison.py",
+      "bytes": 1870,
+      "sha256": "ce8a6a6b3ff7e9204b7a0a860a6c58ddb03d554f035a07d1f983bb023fb7247c"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/postcheck.py",
+      "bytes": 763,
+      "sha256": "f0d8c918347e972ae4727474fb3c6b95408c73a4c857dfd21f7057a80be60551"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/prepare.py",
+      "bytes": 3617,
+      "sha256": "9bc07a70c8a3aa235e0524840a05ff29412af1abab24d34f21ce692b6372d670"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/restore_dependencies.py",
+      "bytes": 1093,
+      "sha256": "81dfe996b40cba73b90cfaa2ad124a430d9fb159fe669eb41ab0c0c750406e55"
+    },
+    {
+      "path": "gpt/PA96-treepit-detail/verify.py",
+      "bytes": 6467,
+      "sha256": "8ae130c794be14c9bbb6e98a7f53d578b9798db00e873317f49300dd582633e2"
+    }
+  ]
+}

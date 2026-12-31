@@ -1,0 +1,49 @@
+import bpy,sys,math,hashlib,json
+from mathutils import Vector
+from pathlib import Path
+P=Path(__file__).resolve().parent
+FROM=Vector((.68,-1.0,.44));FROM.normalize()
+def imports(fn):
+ bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(fn))
+ ob=[x for x in bpy.context.scene.objects if x.type=='MESH']
+ coords=[o.matrix_world@Vector(v) for o in ob for v in o.bound_box]
+ lo=Vector(tuple(min(v[i] for v in coords) for i in range(3)))
+ hi=Vector(tuple(max(v[i] for v in coords) for i in range(3)))
+ blob=fn.read_bytes();j=json.loads(blob[20:20+int.from_bytes(blob[12:16],'little')])
+ m={'bytes':len(blob),'sha256':hashlib.sha256(blob).hexdigest(),'meshObjects':len(ob),'triangles':sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in ob),
+ 'bounds':[list(lo),list(hi)],'materials':len(j.get('materials',[])),'externalURI':[x['uri'] for x in j.get('images',[])+j.get('buffers',[]) if 'uri' in x]}
+ return lo,hi,coords,m
+def stage():
+ sc=bpy.context.scene
+ sc.render.engine='CYCLES';sc.cycles.samples=9;sc.cycles.use_denoising=False
+ sc.world=bpy.data.worlds.new('Neutral QA blue-gray world');sc.world.use_nodes=True
+ b=sc.world.node_tree.nodes.get('Background');b.inputs[0].default_value=(.52,.62,.72,1);b.inputs[1].default_value=.85
+ sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
+ sc.view_settings.view_transform='AgX';sc.view_settings.exposure=0
+ sun=bpy.data.lights.new('QA sun','SUN');s=bpy.data.objects.new(sun.name,sun);sc.collection.objects.link(s);sun.energy=2.2;sun.angle=math.radians(9);sun.color=(1,.91,.82);s.rotation_euler=Vector((-.6,.75,-1.6)).to_track_quat('-Z','Y').to_euler()
+ bpy.ops.object.camera_add();c=bpy.context.object;sc.camera=c;c.data.type='ORTHO';c.data.clip_end=1500
+ return sc,c
+def render(sc,c,name,loc,focus,scale,size):
+ c.location=loc;c.rotation_euler=(focus-loc).to_track_quat('-Z','Y').to_euler();c.data.ortho_scale=scale
+ sc.render.resolution_x,sc.render.resolution_y=size
+ sc.render.resolution_percentage=100
+ sc.render.filepath=str(P/'renders'/(name+'.png'));bpy.ops.render.render(write_still=True)
+def one(mdl):
+ meta={}
+ for lod in ('near','far'):
+  lo,hi,coords,row=imports(P/('Arcstep-Near.glb' if lod=='near' else 'Arcstep-Far-v2.glb'))
+  meta[lod]=row
+  if lod=='near':
+   target=(lo+hi)/2;Nlo,Nhi=lo,hi
+   q=(-FROM).to_track_quat('-Z','Y');right=q@Vector((1,0,0));up=q@Vector((0,1,0))
+   spanx=max(abs(right.dot(v-target)) for v in coords)*2
+   spany=max(abs(up.dot(v-target)) for v in coords)*2
+   scale=1.12*max(spany,spanx*760/640)
+  h=Nhi.z-Nlo.z;sc,c=stage()
+  render(sc,c,mdl+'-'+lod+'-full',target+FROM*180,target,scale,(640,760))
+  # Same orthographic front-detail framing in each pair, lower 6-10 m of building.
+  front=Vector((.42,-1,.16)).normalized()
+  target2=Vector((target.x,target.y,Nlo.z+h*.075))
+  render(sc,c,mdl+'-'+lod+'-entrance',target2+front*140,target2,max(Nhi.x-Nlo.x,18)*1.06,(840,340))
+  (P/(mdl+'.json')).write_text(json.dumps(meta,indent=2))
+one('Arcstep')

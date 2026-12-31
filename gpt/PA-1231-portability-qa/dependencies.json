@@ -1,0 +1,108 @@
+{
+  "archives": [
+    {
+      "scope": "harbor",
+      "archive_path": "PA-1231-quayworks-lod/PA-63-蓝窑岸线中远档试验.zip",
+      "archive_sha256": "7135376e9e459c6b48a60e33c67e31602ab026f47ba0a03065b3afc4f6955e53",
+      "bytes": 12253722,
+      "members": [
+        {
+          "member": "Blue-Kiln-Quayside-MidFar.blend",
+          "bytes": 10779282,
+          "sha256": "12d3a2deb458a6400cb8c7329d1ff6115b28e81cf47004b91228c82415423440",
+          "dest": "PA-1231-quayworks-lod/Blue-Kiln-Quayside-MidFar.blend"
+        }
+      ]
+    },
+    {
+      "scope": "harbor",
+      "archive_path": "PA-1231-ferry/PA-87-澄穹民用观光渡船.zip",
+      "archive_sha256": "03ae75c11c3f68cb9570210502694cec5dfc247e200e727afd21abaad662a87a",
+      "bytes": 6197073,
+      "members": [
+        {
+          "member": "Oriel-ferry.blend",
+          "bytes": 803433,
+          "sha256": "0260e415ea1434c5b50ea8d860f05c80150f3a4d80f2b30a0b13f97d12382a2a",
+          "dest": "PA-1231-ferry/Oriel-ferry.blend"
+        }
+      ]
+    },
+    {
+      "scope": "harbor",
+      "archive_path": "PA-1231-cafe-shade/PA-109-青檐街边休闲伞桌椅.zip",
+      "archive_sha256": "f677ff0046954e14df66be1b7434d73ef6241e422ae6bbd4efc771d6ca94e51c",
+      "bytes": 8863922,
+      "members": [
+        {
+          "member": "Sage-Cafe-Shade.blend",
+          "bytes": 1794054,
+          "sha256": "bf8887c3c615b69260e3d2f7e1dccfb81b31beab0cd192246ee28b5a42b8bf0d",
+          "dest": "PA-1231-cafe-shade/Sage-Cafe-Shade.blend"
+        }
+      ]
+    },
+    {
+      "scope": "harbor",
+      "archive_path": "PA-1231-postbox/PA-120-Stillpost静邮街面小物.zip",
+      "archive_sha256": "a737569a1cd60a8e44243543eed76afe18148a262e04d9a25f78c6e55eef98f3",
+      "bytes": 8099126,
+      "members": [
+        {
+          "member": "Stillpost.blend",
+          "bytes": 1475897,
+          "sha256": "3413837c56d082005001642851c8ed2322244fb806a6e3660e279ff669f207fc",
+          "dest": "PA-1231-postbox/Stillpost.blend"
+        }
+      ]
+    },
+    {
+      "scope": "harbor",
+      "archive_path": "PA-1231-market-side/PA-129-Tideline左侧木质外饰补件.zip",
+      "archive_sha256": "e18a549e00b858e07b2795311339820e89baa2af46c8a541591ea5e58d39fa4c",
+      "bytes": 8153257,
+      "members": [
+        {
+          "member": "Tideline-left-side-decor.blend",
+          "bytes": 1612066,
+          "sha256": "054b2c2e2ec98dbc3f8058ee4a90f6bee97b974dd50540a8563e944b1530e3ab",
+          "dest": "PA-1231-market-side/Tideline-left-side-decor.blend"
+        },
+        {
+          "member": "Tideline-left-side-composition.linked.blend",
+          "bytes": 106454,
+          "sha256": "a0cd2137ec4eb45aa6ac203435746e33c4be16d6f6894f403444b98da209b69f",
+          "dest": "PA-1231-market-side/Tideline-left-side-composition.linked.blend"
+        }
+      ]
+    },
+    {
+      "scope": "patches",
+      "archive_path": "PA-1231-civic-curb/PA-134-石木街角路缘黑带可撤销视觉补件.zip",
+      "archive_sha256": "6b4b82ef939adbb9a59627f4c20f7c7d5c0880619e19731cdb73f273f1da4d24",
+      "bytes": 1824504,
+      "members": [
+        {
+          "member": "Stone-edge-face-patch.blend",
+          "bytes": 227938,
+          "sha256": "83b786b7ec04e3a0cd66a71bc53d39c34e9adb0c2a440d358b2070e697559e74",
+          "dest": "PA-1231-civic-curb/Stone-edge-face-patch.blend"
+        }
+      ]
+    },
+    {
+      "scope": "patches",
+      "archive_path": "PA131-fir-mixed-wood/PA131-FirScenicAccent.zip",
+      "archive_sha256": "89fd063be4d00e36b041e9ca953436cd11a92daef0ef82d6c9be35441cb40dfb",
+      "bytes": 6551698,
+      "members": [
+        {
+          "member": "PA131-one-fir-placement.blend",
+          "bytes": 5808085,
+          "sha256": "3c7c902effc95b7b3a87a3fd0e6dd83b02322e8188cecf3e8a49e12a3a60bc3c",
+          "dest": "PA131-fir-mixed-wood/PA131-one-fir-placement.blend"
+        }
+      ]
+    }
+  ]
+}

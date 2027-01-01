@@ -8,6 +8,7 @@ import type { Building } from '../../../shared/world';
 import { RNG } from '../../../shared/noise';
 import type { Graphics } from '../../settings';
 import { saplings, sprigAtlas } from '../grove';
+import { crownSlot, detailLimit, distantCrowns, isBroadleaf, streetCrowns } from './streetCrowns';
 import { facadeTexture, roadTexture, roofTexture } from '../textures';
 
 import { G4Shelf, G4Slot, pickOffice } from './g4Slot';
@@ -155,6 +156,8 @@ export class BigScenery {
   private offices?: G4Shelf;
   private mats: { m: THREE.MeshStandardMaterial; depth: THREE.Material };
   private road: THREE.Material[]; private concrete: THREE.Material; private leaf: THREE.MeshStandardMaterial; private twig: THREE.MeshStandardMaterial;
+  private broadleaf: THREE.MeshStandardMaterial;
+  private broadleafFar: THREE.MeshStandardMaterial;
   private geo: { mid: THREE.BufferGeometry[]; far: THREE.BufferGeometry[] };
   private hero: THREE.InstancedMesh[]; private heroAt = new THREE.Vector3(NaN, 0, 0);
   private time = { value: 0 };
@@ -187,9 +190,25 @@ export class BigScenery {
     this.leaf.customProgramCacheKey = () => 'big-leaf';
     this.twig = this.leaf.clone(); this.twig.map = sprigAtlas(); this.twig.alphaTest = 0.31; this.twig.onBeforeCompile = this.leaf.onBeforeCompile; this.twig.customProgramCacheKey = () => 'big-leaf';
     const tone = w.def.palette.forest;
-    this.geo = { mid: saplings('mid', tone), far: saplings('far', tone) };
+    const crowns = streetCrowns(tone);
+    this.broadleaf = this.twig.clone();
+    this.broadleaf.map = crowns.map;
+    this.broadleaf.alphaTest = .34;
+    this.broadleaf.onBeforeCompile = this.leaf.onBeforeCompile;
+    this.broadleaf.customProgramCacheKey = this.leaf.customProgramCacheKey;
+    this.broadleafFar = distantCrowns(this.broadleaf);
+    this.geo = {
+      mid: crowns.bands('mid', saplings('mid', tone)),
+      far: crowns.bands('far', saplings('far', tone)),
+    };
     const lim = q === 'low' ? 10 : q === 'medium' ? 24 : 48;
-    this.hero = saplings('close', tone).slice(0, 4).map((g) => { const im = new THREE.InstancedMesh(g, this.twig, lim); im.count = 0; im.frustumCulled = false; im.castShadow = gfx.shadows >= 2048; im.receiveShadow = true; this.group.add(im); return im; });
+    this.hero = crowns.bands('close', saplings('close', tone)).map((g, type) => {
+      // Share the old broadleaf detail allowance between the two silhouettes.
+      const cap = detailLimit(type, lim);
+      const im = new THREE.InstancedMesh(g, isBroadleaf(type) ? this.broadleaf : this.twig, cap);
+      im.count = 0; im.frustumCulled = false; im.castShadow = gfx.shadows >= 2048;
+      im.receiveShadow = true; this.group.add(im); return im;
+    });
   }
 
   private around(cam: THREE.Vector3, size: number, r: number, f: (x: number, z: number, d: number) => void) {
@@ -287,7 +306,7 @@ export class BigScenery {
   private buildTrees(x: number, z: number, tile: LandTile): TreeCell {
     const ox = x * TREE, oz = z * TREE, group = new THREE.Group(); group.position.set(ox, 0, oz); group.updateMatrixWorld(true);
     const C = tile.data.canopy, k = CANOPY_N / LAND_SIZE, cx = Math.round((ox - tile.x0) * k), cz = Math.round((oz - tile.z0) * k), n = Math.round(TREE * k), step = LAND_SIZE / CANOPY_N;
-    const per: number[][] = [[], [], [], []], r = new RNG(((x * 73856093) ^ (z * 19349663)) >>> 0), keep = 0.3 + this.gfx.treeDensity * 0.6;
+    const per: number[][] = this.hero.map(() => []), r = new RNG(((x * 73856093) ^ (z * 19349663)) >>> 0), keep = 0.3 + this.gfx.treeDensity * 0.6;
     let y = 0;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const h = C[(cz + j) * CANOPY_N + cx + i] / 2, roll = r.next(), jx = r.next(), jz = r.next(), pick = r.next(), rot = r.next();
@@ -300,7 +319,7 @@ export class BigScenery {
       const type = h < 3.6 ? 3 : h > 16 ? (pick < 0.75 ? 2 : 1) : pick < 0.22 ? 2 : 1;
       const native = type === 3 ? 2.4 : type === 2 ? 11.4 : 9.1, sc = h * (0.86 + jx * 0.22) / native;
       // thinner stands get wider crowns, so a wood stays closed when fewer trees are drawn
-      per[type].push(px - ox, gy - 0.2, pz - oz, sc, Math.min(sc * 1.5, Math.max(sc, (type === 2 ? 0.95 : 1.05) / Math.sqrt(keep) * (type === 3 ? 1.4 : 1))), rot * Math.PI * 2);
+      per[crownSlot(type, rot)].push(px - ox, gy - 0.2, pz - oz, sc, Math.min(sc * 1.5, Math.max(sc, (type === 2 ? 0.95 : 1.05) / Math.sqrt(keep) * (type === 3 ? 1.4 : 1))), rot * Math.PI * 2);
     }
     const sets: TreeCell['sets'] = []; let total = 0;
     per.forEach((a, type) => {
@@ -311,8 +330,14 @@ export class BigScenery {
         this._m.compose(this._p.set(a[o], a[o + 1], a[o + 2]), this._q.setFromEuler(this._e), this._s.set(a[o + 4], a[o + 3], a[o + 4])).toArray(mats, i * 16);
       }
       const attr = new THREE.InstancedBufferAttribute(mats, 16);
-      const mk = (g: THREE.BufferGeometry, shadow: boolean) => { const im = new THREE.InstancedMesh(g, this.leaf, 0); im.instanceMatrix = attr; im.count = c; im.castShadow = shadow; im.receiveShadow = shadow; im.computeBoundingSphere(); group.add(im); return im; };
-      const mid = mk(this.geo.mid[type], this.gfx.shadows >= 2048), far = mk(this.geo.far[type], false); mid.visible = false; mid.userData.type = type;
+      const mk = (g: THREE.BufferGeometry, material: THREE.Material, shadow: boolean) => {
+        const im = new THREE.InstancedMesh(g, material, 0);
+        im.instanceMatrix = attr; im.count = c; im.castShadow = shadow; im.receiveShadow = shadow;
+        im.computeBoundingSphere(); group.add(im); return im;
+      };
+      const mid = mk(this.geo.mid[type], isBroadleaf(type) ? this.broadleaf : this.leaf, this.gfx.shadows >= 2048);
+      const far = mk(this.geo.far[type], isBroadleaf(type) ? this.broadleafFar : this.leaf, false);
+      mid.visible = false; mid.userData.type = type;
       sets.push({ mid, far });
     });
     this.group.add(group); this.stats.trees += total;
@@ -323,7 +348,7 @@ export class BigScenery {
   private heroes(cam: THREE.Vector3) {
     if (cam.distanceTo(this.heroAt) < 6) return;
     this.heroAt.copy(cam);
-    const best: { d: number; s: THREE.InstancedMesh; i: number; ox: number; oz: number }[][] = [[], [], [], []], R = 55;
+    const best: { d: number; s: THREE.InstancedMesh; i: number; ox: number; oz: number }[][] = this.hero.map(() => []), R = 55;
     for (const c of this.trees.values()) if (c.near) for (const s of c.sets) {
       const M = s.mid.instanceMatrix.array, ox = c.x * TREE, oz = c.z * TREE;
       for (let i = 0; i < s.mid.count; i++) { const d = Math.hypot(M[i * 16 + 12] + ox - cam.x, M[i * 16 + 14] + oz - cam.z, M[i * 16 + 13] - cam.y); if (d < R) best[s.mid.userData.type].push({ d, s: s.mid, i, ox, oz }); }
@@ -342,6 +367,9 @@ export class BigScenery {
     this.cells.clear(); this.trees.clear();
     this.offices?.dispose();
     for (const m of [this.mats.m, this.mats.depth, this.concrete, this.leaf, this.twig, ...this.road]) m.dispose();
+    this.broadleaf.map?.dispose();
+    this.broadleaf.dispose();
+    this.broadleafFar.dispose();
     for (const g of [...this.geo.mid, ...this.geo.far]) g.dispose();
     for (const im of this.hero) { im.geometry.dispose(); im.dispose(); }
   }

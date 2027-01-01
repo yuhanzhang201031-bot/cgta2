@@ -200,7 +200,7 @@ export const ORIGIN: Record<string, string> = {
   pl10: 'china', pl15: 'china', ls6: 'china', yj83k: 'china', kd88: 'china', yj12: 'china', yj18: 'china', hhq9: 'china',
   ssm1b: 'japan', spike: 'israel',
   hydra70: 'usa', s8: 'russia', mk82: 'usa', mk84: 'usa', fab500: 'russia', jassm: 'usa', kh101: 'russia', kd20: 'china', kh22: 'russia',
-  aim9b: 'usa', aim9d: 'usa', aim9j: 'usa', aim9l: 'usa', aim4d: 'usa', aim4f: 'usa', aim7e: 'usa', aim47: 'usa', ffar: 'usa', redtop: 'uk', rb27: 'sweden', rb28: 'sweden', r530: 'france', super530: 'france',
+  aim9b: 'usa', aim9d: 'usa', aim9j: 'usa', aim9l: 'usa', aim4d: 'usa', aim4f: 'usa', aim4g: 'usa', aim7e: 'usa', aim47: 'usa', ffar: 'usa', redtop: 'uk', rb27: 'sweden', rb28: 'sweden', r530: 'france', super530: 'france',
   r3s: 'russia', r60: 'russia', rs2us: 'russia', r8mr: 'russia', r98: 'russia', r4r: 'russia', k9: 'russia', r24r: 'russia', r40r: 'russia', r27r: 'russia',
   yj62: 'china', yj8: 'china', rgm109c: 'usa', stormshadow: 'europe',
 };
@@ -260,10 +260,11 @@ export const SDB = GBU('gbu39', 'GBU-39 SDB', 300, 14, { cost: 0.7, perStation: 
  */
 const PERIOD_AAM: MissileSpec[] = [
   IR('aim9b', 'AIM-9B', 0.2, 0.6, 2400), IR('aim9d', 'AIM-9D', 0.3, 0.7, 2900), IR('aim9j', 'AIM-9J', 0.35, 0.75, 2800), IR('aim9l', 'AIM-9L', 0.48, 0.85, 3400),
-  IR('aim4d', 'AIM-4D Falcon', 0.28, 0.65, 2600), IR('rb28', 'Rb 28 Falcon', 0.28, 0.65, 2600), IR('redtop', 'Red Top', 0.4, 0.7, 3300),
+  IR('aim4d', 'AIM-4D Falcon', 0.28, 0.65, 2600), IR('aim4g', 'AIM-4G Falcon', 0.3, 0.65, 2900), IR('rb28', 'Rb 28 Falcon', 0.28, 0.65, 2600), IR('redtop', 'Red Top', 0.4, 0.7, 3300),
   IR('r3s', 'R-3S', 0.2, 0.6, 2400), IR('r60', 'R-60M', 0.45, 0.92, 2500),
   RAD('aim4f', 'AIM-4F Falcon', 3800, 720, 0.45, 0.25), RAD('rb27', 'Rb 27 Falcon', 3800, 720, 0.45, 0.25), RAD('aim7e', 'AIM-7E', 5500, 700, 0.38, 0.22),
-  RAD('r530', 'R.530', 5200, 700, 0.36, 0.25), RAD('super530', 'Super 530F', 7000, 800, 0.42, 0.38),
+  // one on the centreline, as the Mirage III carried it
+  missile('mrAAM', 'r530', 'R.530', { range: 5200, speed: 700, turn: 0.36, cmResist: 0.25, mount: ['belly', 'fus'] }), RAD('super530', 'Super 530F', 7000, 800, 0.42, 0.38),
   RAD('rs2us', 'RS-2US', 3000, 640, 0.35, 0.3), RAD('r8mr', 'R-8MR', 4200, 680, 0.34, 0.22), RAD('r98', 'R-98MR', 5000, 700, 0.36, 0.25), RAD('k9', 'K-9-155', 4200, 720, 0.34, 0.22),
   RAD('r4r', 'R-4R', 6000, 660, 0.3, 0.25), RAD('r24r', 'R-24R', 7000, 760, 0.42, 0.35), RAD('r27r', 'R-27R', 8000, 780, 0.47, 0.42), RAD('r40r', 'R-40RD', 8500, 860, 0.3, 0.32),
   LR('aim47', 'AIM-47A Falcon', 11500, 880, 0.3, 0.3),

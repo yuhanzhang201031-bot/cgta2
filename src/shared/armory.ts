@@ -133,9 +133,9 @@ arm('russia', 'r98:2,r60:2', 'su15 su15tm'); arm('russia', 'r4r:4', 'tu128'); ar
 arm('russia', 'r60:2,s8:2,fab500:2', 'su25 mig27 su17 su17m4'); arm('russia', 'r60:2,kh29t:2,fab500:2', 'su24'); arm('russia', 'r60:2,s8:2', 'yak38'); arm('russia', 's8:2,fab500:2', 'su7 su7b');
 arm('russia', 'fab500:4', 'il28'); arm('russia', 'fab500:6', 'tu16 tu22b');
 arm('russia', '', 'mig15 mig15bis mig15uti mig17 mig17f mig19 mig19s yak15 yak17 yak19 yak23 yak25p47 yak30 mig9 la15 la168 la176 i350');
-// American
+// American (the F-101B's and F-106A's Genies are left out: only the T-4 and the H-6N carry a nuclear weapon in this game)
 arm('usa', 'aim9x:2,aim120:4', 'yf23'); arm('usa', 'aim9l:2,aim7:2', 'f20'); arm('usa', 'aim9j:2', 'f5e'); arm('usa', 'aim9b:2', 'f104 f104c f86f40'); arm('usa', 'aim9b:4', 'f11f1 f9f8');
-arm('usa', 'aim9d:4', 'f8 f8e'); arm('usa', 'aim9b:2,aim7e:2', 'f3h2'); arm('usa', 'aim9b:2,ffar:2', 'f4d1'); arm('usa', 'aim4d:2,aim4f:2', 'f101 f102 f102a f106 f106a'); arm('usa', 'aim47:3', 'yf12');
+arm('usa', 'aim9d:4', 'f8 f8e'); arm('usa', 'aim9b:2,aim7e:2', 'f3h2'); arm('usa', 'aim9b:2,ffar:2', 'f4d1'); arm('usa', 'aim4d:2,aim4f:2', 'f102 f102a'); arm('usa', 'aim4g:2,aim4f:2', 'f106 f106a'); arm('usa', 'aim4f:2', 'f101'); arm('usa', 'aim47:3', 'yf12');
 arm('usa', 'ffar:2', 'f86d f94c'); arm('usa', 'ffar:4', 'f89d');
 arm('usa', 'aim9l:2,agm65:4,mk82:4', 'a10'); arm('usa', 'aim9l:2,agm65:2,gbu12:2', 'av8b'); arm('usa', 'aim9b:2,mk82:6', 'f100 f100d f105 f105d'); arm('usa', 'aim9j:2,gbu12:4', 'f111');
 arm('usa', 'mk82:6', 'a4 a4e'); arm('usa', 'mk82:10', 'a6'); arm('usa', 'aim9l:2,mk82:8', 'a7 a7e'); arm('usa', 'gbu12:2', 'f117');
@@ -144,7 +144,7 @@ arm('usa', 'hydra70:2,mk82:4', 'f84g f84f f80c'); arm('usa', '', 'f86 f86f30 rf8
 arm('uk', 'aim9l:2,pavewayiv:2,mk82:2', 'tornado'); arm('uk', 'aim9l:2,mk82:6', 'jaguargr1'); arm('uk', 'redtop:2', 'lightningf6'); arm('uk', 'mk82:6', 'canberrab2'); arm('uk', 'hydra70:2', 'strike88 hunterf6');
 arm('uk', '', 'e2839 e2839late hawkt1 gnatt1 swiftfr5');
 arm('france', 'magic:2,super530:2', 'miragef1c'); arm('france', 'magic:2,exocet:1', 'superetendard'); arm('usa', 'aim9b:2', 'smb2'); arm('france', '', 'md450 mystere4a');
-arm('sweden', 'rb27:2,rb28:2', 'j35f'); arm('sweden', 'aim9l:2,agm65:2', 'viggen'); arm('sweden', 'aim9b:2', 'j29f'); arm('sweden', 'hydra70:2', 'a32a');
+arm('sweden', 'rb27:2,rb28:2', 'j35f'); arm('sweden', 'aim9j:2,agm65:2', 'viggen'); arm('sweden', 'aim9b:2', 'j29f'); arm('sweden', 'hydra70:2', 'a32a');
 arm('italy', 'aim9l:2,mk82:6', 'amxa1a'); arm('italy', 'hydra70:2', 'g91r3'); arm('italy', '', 'mb326'); arm('japan', 'aim9l:4', 'mitsuf1'); arm('korea', 'irist:2,meteor:4', 'kf21');
 arm('neutral', 'sc500:3', 'ar234b2'); arm('neutral', 't50b:1', 'kikka'); arm('germany', '', 'me262a he162a2 alphajeta'); arm('czech', '', 'l29 l39c');
 /** Nation and stores of an offline appearance, or null for an unknown id. */
@@ -343,7 +343,7 @@ export const ARMED_ART: Record<string, { kind: string; nation: string; air?: Ite
   su30sm: { kind: 'su30sm', nation: 'russia', air: [['r73', 4], ['r77', 6]], only: ['r73', 'r77', 'kh29t', 'kab500', 'kab500s', 'fab500', 'kh31a', 'kh35'] },
   su33: { kind: 'su33', nation: 'russia', air: [['r73', 4], ['r27r', 6]], only: ['r73', 'r27r', 's8', 'fab500'] },
   j11b: { kind: 'j11b', nation: 'china', air: [['pl8', 4], ['pl12', 6]], only: ['pl8', 'pl12', 'ls6'] }, j15: { kind: 'j15', nation: 'china', air: [['pl8', 4], ['pl12', 4]], only: ['pl8', 'pl12', 'ls6', 'kd88', 'yj83k'] },
-  meteorf8: { kind: 'meteorf8', nation: 'uk', only: ['hydra70', 'mk82'] }, mirage3c: { kind: 'mirage3c', nation: 'france', air: [['magic', 2], ['r530', 2]], only: ['magic', 'r530', 'as30l'] },
+  meteorf8: { kind: 'meteorf8', nation: 'uk', only: ['hydra70', 'mk82'] }, mirage3c: { kind: 'mirage3c', nation: 'france', air: [['magic', 2], ['r530', 1]], only: ['magic', 'r530', 'as30l'] },
   t4: { kind: 't4', nation: 'russia', prefer: ['kh31a', 'kh59'] }, h6k: { kind: 'h6k', nation: 'china', prefer: ['kd20', 'yj12'] }, h6n: { kind: 'h6n', nation: 'china', prefer: ['kd20', 'yj12'] },
   tu22m: { kind: 'tu22m', nation: 'russia', prefer: ['kh22', 'kh101'] }, b1b: { kind: 'b1b', nation: 'usa', prefer: ['lrasm', 'jassm', 'gbu31'] }, b2: { kind: 'b2', nation: 'usa', prefer: ['jassm', 'gbu31'] }, b21: { kind: 'b21', nation: 'usa', prefer: ['jassm', 'lrasm'] },
 };

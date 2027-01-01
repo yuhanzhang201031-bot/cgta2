@@ -33,7 +33,7 @@ const GUNS: [Gun, string][] = [
   [['4x M3 20mm', S.h20, 32, 760, 0.005], 'f9f2 f2h2 f9f8 f3d2'], [['6x M3 .50', S.cal50, 72, 1800, 0.005], 'f86 f86f30 f86f40 f80c f84g f84f fj1'],
   [['2x M3 .50', S.cal50, 24, 600, 0.005], 't33a'], [['37mm M4 + 3x .50', S.m37, 14, 300, 0.006], 'p59a'],
   // European and Japanese
-  [['2x BK-27 27mm', S.g27, 34, 360], 'tornado'], [['BK-27 27mm pod', S.g27, 17, 150], 'alphajeta'], [['4x ADEN 30mm', S.a30, 50, 600, 0.005], 'hunterf6 a32a'],
+  [['2x BK-27 27mm', S.g27, 34, 360], 'tornado'], [['BK-27 27mm pod', S.g27, 17, 150], 'alphajeta'], [['4x ADEN 30mm', S.a30, 50, 600, 0.005], 'hunterf6'], [['4x m/49 20mm', S.h20, 30, 720, 0.005], 'a32a'],
   [['2x ADEN 30mm', S.a30, 25, 300, 0.005], 'jaguargr1 lightningf6 swiftfr5'], [['ADEN 30mm', S.a30, 13, 90], 'j35f'], [['ADEN 30mm pod', S.a30, 13, 150], 'hawkt1 viggen'],
   [['2x DEFA 30mm', S.a30, 26, 250, 0.005], 'mirage3c miragef1c superetendard smb2 mystere4a g91r3 amxa1a'], [['4x Hispano 20mm', S.h20, 30, 720, 0.005], 'meteorf8 j29f md450'],
   [['2x 7.62mm FN', S.mg, 20, 1100, 0.005], 'strike88'], [['4x MK 108 30mm', S.mk108, 24, 360, 0.007], 'me262a'], [['2x MG 151/20 20mm', S.h20, 14, 240, 0.005], 'he162a2'],

@@ -7,6 +7,7 @@ import type {Face,Theme,Inst} from './galleryCabinFaces';
 import type {ControlSpec,Stick,Throttle} from './galleryControls';
 import {NEW_SPECS,NEW_STICK,NEW_THROTTLE,NEW_LASER} from './galleryCabinNewJets';
 import {LAYOUTS,type Fid,type Shape3d} from './instrumentLayouts';
+import {TYPE_LAYOUTS} from './typeLayouts';
 import {CW_SPECS,CW_STICK,CW_THROTTLE} from './galleryCabinColdWar';
 
 /** 3D dressing around the face. Colours are hex numbers for vertex colours. */
@@ -373,6 +374,8 @@ for(const s of SPECS){
 }
 // Cold War US/Soviet jets and prototypes not in the game yet: ready for when their models arrive.
 SPECS.push(...CW_SPECS);
+for(const s of SPECS){const l=TYPE_LAYOUTS[s.id];if(!l)continue;
+ s.inst=l.inst;s.plates=l.plates??[];s.theme={...s.theme,...l.theme,units:l.units};s.cab={...s.cab,...l.cab};s.basis=l.basis;s.fid=l.fid;s.src=l.src;s.shape=l.shape;}
 /** All types now use the layout painter; the draft artwork for Meteor F.8 and F-35A is retired. */
 export const LEGACY=new Set<string>();
 export const specOf=(id:string)=>SPECS.find(s=>s.id===id);

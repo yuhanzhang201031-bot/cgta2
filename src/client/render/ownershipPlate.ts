@@ -3,7 +3,7 @@ import * as T from 'three';
 // Use the displayed airframe ID, not the borrowed handling slot or the paint nationality.
 // Su-33 is the carrier Su-27K. Later Russian variants (e.g. MiG-31BM) stay separate.
 export const sovietCabins = new Set([
-  'mig15bis','mig15uti','mig17f','mig21','mig29','su25','su27','su27ub','su33','tu22m','t4',
+  'mig15','mig17','mig19','mig21','mig23','mig25','mig27','su7','su9','su15','su17','su24','tu128','yak38','mig15bis','mig15uti','mig17f','mig29','su25','su27','su27ub','su33','tu22m','t4',
 ]);
 export const inscription='ГОСУДАРСТВЕННАЯ СОБСТВЕННОСТЬ';
 let enamel:T.CanvasTexture|undefined;

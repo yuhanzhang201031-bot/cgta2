@@ -14,7 +14,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {W,H,box,type Inst} from './galleryCabinFaces';
 
-const ROUND=new Set(['asi','alt','adi','hsi','vsi','turn','mach','mini','clock','rwr','eng','aoa','gm','uap','kus','fuelq']);
+const ROUND=new Set(['asi','alt','adi','hsi','vsi','turn','mach','mini','clock','rwr','eng','aoa','gm','uap','kus','fuelq','gau','comp']);
 const SCREEN=new Set(['mfd','wide','edp','lcd','text','tape']);
 
 /** Fold lines (artwork px, group-local x = x-432), fold angle and lean (rad). */
@@ -279,9 +279,32 @@ export function coaming(width:number,overhang:number,thick:number,col:number){
   pos.set([P.getZ(j)-width/2,P.getY(j),P.getX(j)],i*3);
  }
  const out=new T.BufferGeometry();out.setAttribute('position',new T.BufferAttribute(pos,3));out.computeVertexNormals();
- const c=new Float32Array(n*3),r=(col>>16&255)/255,gg=(col>>8&255)/255,b=(col&255)/255;
+ const c=new Float32Array(n*3),{r,g:gg,b}=new T.Color().setHex(col); // linear, like every other vertex colour here
  for(let i=0;i<n;i++){const y=pos[i*3+1]!,k=y<0?.55:1;c.set([r*k,gg*k,b*k],i*3);}
  out.setAttribute('color',new T.BufferAttribute(c,3));
  e.dispose();if(g!==e)g.dispose();
  return out;
+}
+
+/** Top line of a glare shield across the panel, [x, y] in artwork px (y down, 0 = panel top). */
+export type Crest=[number,number][];
+/** Padded glare shield with its own top line, thickness and overhang, as a closed soft-edged body in group-local px.
+ * The crest may rise over a sight or a radar scope and drop towards the sills; `over` may differ along the span. */
+export function glareShield(crest:Crest,o:{over:number|((x:number)=>number);thick:number;col:number;back?:number;taper?:number;rise?:number;seam?:number}){
+ const x0=crest[0]![0],x1=crest[crest.length-1]![0],N=72,back=o.back??70,taper=o.taper??1;
+ const yAt=(x:number)=>{for(let i=1;i<crest.length;i++){const [a,b]=crest[i-1]!,[c,d]=crest[i]!;if(x<=c){const t=(x-a)/Math.max(1e-6,c-a),s=t*t*(3-2*t);return b+(d-b)*s;}}return crest[crest.length-1]![1];};
+ const over=(x:number)=>typeof o.over==='number'?o.over:o.over(x),t=o.thick,r=t*.5;
+ // section, from the underside at the panel round the padded nose to the top and away forward: [z, y] with y up from the crest
+ // (the far end climbs a little to the foot of the windscreen, which also hides the nose skin from the seat)
+ const rise=o.rise??0,section=(ov:number):[number,number][]=>[[-14,-t*.9],[ov-4,-t],[ov-1,-t*.94],[ov,-t*.8],[ov-t*.16,-t*.22],[ov-t*.3,-t*.06],[ov-t*.55,0],[10,t*.06],[-back*.5,t*.04+rise*.6],[-back,rise]];
+ const M=section(0).length,pos:number[]=[],ix:number[]=[],col:number[]=[];
+ const c=new T.Color().setHex(o.col),seam=new T.Color().setHex(o.seam??o.col);
+ for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=yAt(x);section(over(x)).forEach(([z,v],j)=>{pos.push((x-432)*(z<-20?1+(taper-1)*Math.min(1,-z/back):1),-y*(z<-20?1-.5*-z/back:1)+v,z);
+  // underside in its own shadow, a slightly worn lip, a stitched seam line behind the padded roll
+  const k=j<2?.45:j<5?1:1.1;const q=j===5&&o.seam!==undefined?seam:c;col.push(q.r*k,q.g*k,q.b*k);});}
+ for(let i=0;i<N;i++)for(let j=0;j<M-1;j++){const a=i*M+j,b=a+1,d=a+M,e=d+1;ix.push(a,d,b,b,d,e);}
+ // end caps
+ for(const i of [0,N]){const b=i*M;for(let j=1;j<M-1;j++)i?ix.push(b,b+j,b+j+1):ix.push(b,b+j+1,b+j);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);const f=g.toNonIndexed();f.computeVertexNormals();
+ return f;
 }

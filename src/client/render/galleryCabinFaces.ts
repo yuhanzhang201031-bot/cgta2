@@ -5,6 +5,7 @@
  * replicas; anything without a photo reference is original. */
 export type Pen=CanvasRenderingContext2D;
 import type {Avio} from './avionics';
+import {typePainter,typeBox,isType,type TypeInst} from './typeDials';
 export type Values={speed:number;y:number;pitch:number;roll:number;yaw?:number;thr?:number;gear?:boolean;hook?:boolean;laser?:boolean;av?:Avio};
 export type Lang='en'|'ru'|'zh'|'fr'|'sv';
 export type Grain='crinkle'|'smooth'|'enamel'|'carbon'|'matte';
@@ -49,7 +50,8 @@ export type Inst=
  |{k:'kus';x:number;y:number;r:number;max:number}
  |{k:'fuelq';x:number;y:number;r:number}
  |{k:'aoaIdx';x:number;y:number;on?:number}
- |{k:'edp';x:number;y:number;w:number;h:number;color?:string;title?:string};
+ |{k:'edp';x:number;y:number;w:number;h:number;color?:string;title?:string}
+ |TypeInst;
 export type Face={id:string;name:string;theme:Theme;plates:[number,number,number,number][];inst:Inst[]};
 
 export const W=864,H=288;
@@ -57,6 +59,7 @@ export const W=864,H=288;
 export const RES=2;
 const tau=Math.PI*2;
 const MONO='"DejaVu Sans Mono", ui-monospace, Consolas, "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Zen Hei Mono", monospace';
+export const SANS='"Bahnschrift SemiCondensed", "DIN Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", "DejaVu Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif';
 const WORDS:Record<Lang,Record<string,string>>={
  en:{spd:'KM/H',alt:'ALT · M',hdg:'HDG',vs:'V/S',mach:'MACH',turn:'TURN',pwr:'PWR',gear:'GEAR',hook:'HOOK',up:'UP',dn:'DN',att:'ATT',
   fuel:'FUEL',oil:'OIL',hyd:'HYD',rpm:'RPM',egt:'EGT',clock:'CLOCK'},
@@ -73,7 +76,7 @@ const IMPW:Record<Lang,Record<string,string>>={en:{spd:'KNOTS',alt:'FEET',vs:'FT
 export const word=(t:Theme,k:string)=>(t.units==='imp'?IMPW[t.lang][k]:undefined)??WORDS[t.lang][k]??k;
 
 // ---------- primitives ----------
-const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
+export const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 /** Indicated airspeed (m/s) when avionics are present, else the raw game speed. */
 const iasOf=(f:Values)=>f.av?f.av.ias:Math.max(0,f.speed);
 const kmh=(f:Values)=>Math.max(0,Math.round(iasOf(f)*3.6));
@@ -89,40 +92,72 @@ export const heading=(yaw:number)=>((180-yaw*180/Math.PI)%360+360)%360;
 const deg3=(n:number)=>String(Math.round(n+360)%360).padStart(3,'0');
 /** Vertical speed estimated from game speed and pitch, m/s. Display only. */
 const climb=(f:Values)=>f.av?f.av.vs:f.speed*Math.sin(f.pitch);
-function rect(c:Pen,x:number,y:number,w:number,h:number,col:string|CanvasGradient,r=0){
+export function rect(c:Pen,x:number,y:number,w:number,h:number,col:string|CanvasGradient,r=0){
  c.fillStyle=col;c.beginPath();if(r)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fill();
 }
-function disk(c:Pen,x:number,y:number,r:number,col:string|CanvasGradient){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill();}
-function seg(c:Pen,x:number,y:number,X:number,Y:number,col:string,w=2){
+export function disk(c:Pen,x:number,y:number,r:number,col:string|CanvasGradient){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill();}
+export function seg(c:Pen,x:number,y:number,X:number,Y:number,col:string,w=2){
  c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
 }
 export function say(c:Pen,s:string,x:number,y:number,px:number,col:string,align:CanvasTextAlign='center',bold=true){
  c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;
  c.font=(bold?'bold ':'')+px+'px '+MONO;c.fillText(s,x,y);
 }
-function grad(c:Pen,y:number,h:number,a:string,b:string){
+export function grad(c:Pen,y:number,h:number,a:string,b:string){
  const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g;
 }
 function screw(c:Pen,x:number,y:number,r:number,t:Theme){
  disk(c,x,y,r,grad(c,y-r,2*r,'#a9aca3','#3a3f3c'));seg(c,x-r*.6,y+r*.4,x+r*.6,y-r*.4,'#1c1f1e',Math.max(1,r*.3));
  void t;
 }
-/** Needle from the dial centre at angle a. */
-function needle(c:Pen,x:number,y:number,a:number,len:number,col:string,w=4,tail=.18){
- c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();
- c.moveTo(-len*tail,-w);c.lineTo(len,-w*.3);c.lineTo(len,w*.3);c.lineTo(-len*tail,w);c.closePath();c.fill();c.restore();
+/** Pointer from the dial centre at angle a: a tapered blade with its shadow on the card and a dark counterweight. */
+export function needle(c:Pen,x:number,y:number,a:number,len:number,col:string,w=4,tail=.18){
+ const blade=(ox:number,oy:number,fill:string,back:string)=>{
+  c.save();c.translate(x+ox,y+oy);c.rotate(a);c.fillStyle=back;c.beginPath();c.moveTo(-len*tail,-w*.8);c.lineTo(len*.12,-w*.62);c.lineTo(len*.12,w*.62);c.lineTo(-len*tail,w*.8);c.closePath();c.fill();
+  c.fillStyle=fill;c.beginPath();c.moveTo(len*.1,-w*.62);c.lineTo(len*.86,-w*.42);c.lineTo(len,0);c.lineTo(len*.86,w*.42);c.lineTo(len*.1,w*.62);c.closePath();c.fill();c.restore();
+ };
+ blade(1.1,1.7,'#00000080','#00000080');blade(0,0,col,'#1a1c1d');
 }
-function hub(c:Pen,x:number,y:number,r:number){disk(c,x,y,r,'#8e7d63');disk(c,x,y,r*.5,'#222');}
-function dialFace(c:Pen,x:number,y:number,r:number,t:Theme){
- disk(c,x,y,r+r*.1+3,'#07090a');
- const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#9da19a');g.addColorStop(.5,t.bezel);g.addColorStop(1,'#0e1112');
- disk(c,x,y,r+r*.1,g);disk(c,x,y,r,t.face);
+export function hub(c:Pen,x:number,y:number,r:number){disk(c,x,y,r*1.25,'#0a0b0b');disk(c,x,y,r,grad(c,y-r,2*r,'#4b4f50','#151717'));}
+/** Case of a round instrument: square flange (Western) or round flange (Soviet), black card, lit from above. */
+export function dialFace(c:Pen,x:number,y:number,r:number,t:Theme){
+ const R=r*1.1+2;
+ if(t.lang!=='ru'&&r>=20){
+  const q=R+1;rect(c,x-q,y-q,2*q,2*q,'#050606',q*.24);rect(c,x-q+1,y-q+1,2*q-2,2*q-2,grad(c,y-q,2*q,'#2c3032','#121415'),q*.22);
+ }
+ disk(c,x,y,R,'#050606');
+ const g=c.createLinearGradient(x-r*.6,y-r,x+r*.5,y+r);g.addColorStop(0,'#5d6263');g.addColorStop(.4,t.bezel);g.addColorStop(1,'#0c0d0e');
+ disk(c,x,y,r*1.07,g);
+ const f=c.createRadialGradient(x,y-r*.3,r*.1,x,y,r);f.addColorStop(0,'#17191a');f.addColorStop(1,'#08090a');disk(c,x,y,r,f);
 }
 function ticks(c:Pen,x:number,y:number,r:number,a0:number,sweep:number,n:number,major:number,t:Theme){
  for(let k=0;k<=n;k++){
-  const a=a0+sweep*k/n,big=k%major===0,d=r*(big?.8:.88);
-  seg(c,x+Math.cos(a)*d,y+Math.sin(a)*d,x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,big?t.mark:t.mark+'aa',big?Math.max(2,r*.045):Math.max(1,r*.018));
+  const a=a0+sweep*k/n,big=k%major===0;if(!big&&r<17)continue;
+  const d=r*(big?.8:.88);
+  seg(c,x+Math.cos(a)*d,y+Math.sin(a)*d,x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,big?t.mark:t.mark+'b0',big?Math.max(1.5,r*.045):Math.max(.8,r*.02));
  }
+}
+/** Numerals round a scale, upright, thinned out until neighbours clear each other. */
+export function numerals(c:Pen,x:number,y:number,r:number,list:[number,string][],t:Theme,at=.63,size=.2){
+ const px=Math.max(6.2,r*size);c.font='600 '+px+'px '+SANS;
+ const w=Math.max(...list.map(l=>c.measureText(l[1]).width),px);
+ const need=Math.max(w*1.18,px*1.15),step=list.length>1?Math.abs(list[1]![0]-list[0]![0])*r*at:99;
+ let every=1;while(step*every<need&&every<list.length)every*=2;
+ list.forEach(([a,s],k)=>{if(k%every)return;tag(c,s,x+Math.cos(a)*r*at,y+Math.sin(a)*r*at+px*.04,px,t.mark);});
+}
+/** Instrument lettering: condensed sans, like engraved or silk-screened dial markings. */
+export function tag(c:Pen,s:string,x:number,y:number,px:number,col:string,align:CanvasTextAlign='center'){
+ c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.font='600 '+px+'px '+SANS;c.fillText(s,x,y);
+}
+/** Name of the instrument, shrunk to the free width of the card. */
+export function legendOn(c:Pen,s:string,x:number,y:number,r:number,t:Theme,size=.13,max=.9){
+ let px=Math.max(5.4,r*size);c.font='600 '+px+'px '+SANS;const w=c.measureText(s).width;if(w>r*max)px*=r*max/w;if(px<3.7)return;tag(c,s,x,y,px,t.label);
+}
+/** Counter drums behind a window: white on black, the last drum rolls. */
+export function drums(c:Pen,s:string,x:number,y:number,h:number,light=0){
+ const w=h*.68,n=s.length,x0=x-n*w/2;rect(c,x0-1.6,y-h/2-1.6,n*w+3.2,h+3.2,'#000',1.5);
+ for(let k=0;k<n;k++){const inv=k<light;rect(c,x0+k*w+.3,y-h/2,w-.6,h,inv?'#d9d5c6':'#0d0f10');const g=c.createLinearGradient(0,y-h/2,0,y+h/2);g.addColorStop(0,'#000000a0');g.addColorStop(.35,'#00000000');g.addColorStop(.7,'#00000000');g.addColorStop(1,'#000000a0');
+  tag(c,s[k]!,x0+(k+.5)*w,y+h*.05,h*.86,inv?'#101112':'#f1eddf');rect(c,x0+k*w+.3,y-h/2,w-.6,h,g);}
 }
 /** Cover glass is real geometry on the solid panel (galleryPanel3d.ts), so nothing is painted here. */
 function glass(_c:Pen,_x:number,_y:number,_r:number){}
@@ -195,7 +230,7 @@ function platePanel(c:Pen,[x,y,w,h]:[number,number,number,number],t:Theme){
 
 /** Soft contact shadow and a lit top edge, baked once, so each unit sits in the panel. */
 function shadowUnder(c:Pen,i:Inst,t:Theme){
- if(i.k==='plate'||i.k==='annun'||i.k==='switches'||i.k==='knobs'||i.k==='lamps')return;
+ if(i.k==='plate'||i.k==='stripe'||i.k==='slab'||i.k==='annun'||i.k==='switches'||i.k==='knobs'||i.k==='lamps')return;
  const [x0,y0,x1,y1]=box(i);
  c.save();c.shadowColor='#000000b0';c.shadowBlur=12;c.shadowOffsetY=4;c.fillStyle=t.panel[1];c.beginPath();
  if('r' in i)c.arc(i.x,i.y,(x1-x0)/2-1,0,tau);else c.roundRect(x0+1,y0+1,x1-x0-2,y1-y0-2,6);
@@ -206,53 +241,50 @@ function shadowUnder(c:Pen,i:Inst,t:Theme){
 }
 
 // ---------- instruments ----------
-type Painter={bg(c:Pen):void;fg(c:Pen,f:Values):void};
+export type Painter={bg(c:Pen):void;fg(c:Pen,f:Values):void};
 function asi(i:Extract<Inst,{k:'asi'}>,t:Theme):Painter{
- const {x,y,r,max}=i,a0=.75*Math.PI,sw=1.5*Math.PI;
+ const {x,y,r,max}=i,a0=-.42*Math.PI,sw=1.78*Math.PI,ang=(v:number)=>a0+sw*Math.pow(clamp(v/max,0,1),.8);
  return{
   bg(c){
-   dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,40,5,t);
-   const step=r<36?4:r<52?2:1;
-   for(let k=0;k<=8;k+=step){const a=a0+sw*k/8;say(c,String(max*k/8),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(8,r*.15),t.mark);}
-   say(c,word(t,'spd'),x,y+r*.3,Math.max(7,r*.12),t.label);
-   rect(c,x-r*.34,y+r*.52,r*.68,r*.26,'#030506',3);
+   dialFace(c,x,y,r,t);const st=max>1500?200:100,sub=max>1500?50:20;
+   for(let v=0;v<=max;v+=sub){const big=v%st===0,a=ang(v);if(!big&&r<22)continue;seg(c,x+Math.cos(a)*r*(big?.8:.88),y+Math.sin(a)*r*(big?.8:.88),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,big?t.mark:t.mark+'a0',big?Math.max(1.5,r*.04):Math.max(.8,r*.018));}
+   numerals(c,x,y,r,Array.from({length:Math.floor(max/st)},(_,k)=>[ang((k+1)*st),imp(t)?String(k+1):String((k+1)*st/100)]),t,.64,.19);
+   // limit speed: red and white barber pole on the outer edge
+   for(let k=0;k<5;k++){const a=ang(max*(.9+k*.012));seg(c,x+Math.cos(a)*r*.82,y+Math.sin(a)*r*.82,x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,k%2?'#e9e5d6':'#d23a28',Math.max(1.2,r*.03));}
+   legendOn(c,word(t,'spd'),x,y-r*.27,r,t);
   },
   fg(c,f){
-   const v=spdU(f,t);needle(c,x,y,a0+sw*clamp(v/max,0,1),r*.86,t.needle,Math.max(2.5,r*.05));hub(c,x,y,r*.1);
-   say(c,i.machWin?machOf(f).toFixed(2):String(v),x,y+r*.65,Math.max(9,r*.2),t.mark);glass(c,x,y,r);
+   const v=spdU(f,t);if(r>=24){if(i.machWin)drums(c,machOf(f).toFixed(2),x,y+r*.33,r*.2);else drums(c,String(v).padStart(4,'0'),x,y+r*.33,r*.2);}
+   needle(c,x,y,ang(v),r*.84,t.needle,Math.max(2.2,r*.06));hub(c,x,y,r*.11);
   }};
 }
 function alt(i:Extract<Inst,{k:'alt'}>,t:Theme):Painter{
  const {x,y,r,style}=i;
- if(style==='1hand')return{
-  bg(c){
-   dialFace(c,x,y,r,t);ticks(c,x,y,r,.75*Math.PI,1.5*Math.PI,32,4,t);
-   for(let k=0;k<=8;k+=r<40?2:1){const a=(.75+1.5*k/8)*Math.PI;say(c,imp(t)?String(Math.round(k*6.25)):String(k*2),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(8,r*.15),t.mark);}
-   say(c,word(t,'alt'),x,y-r*.3,Math.max(8,r*.12),t.label);say(c,'×1000',x,y+r*.33,Math.max(7,r*.1),t.label);
-   rect(c,x-r*.38,y+r*.52,r*.76,r*.26,'#030506',3);
-  },
-  fg(c,f){
-   const h=altU(f,t);needle(c,x,y,(.75+1.5*clamp(h/(imp(t)?50000:16000),0,1))*Math.PI,r*.86,t.needle,Math.max(2.5,r*.05));hub(c,x,y,r*.1);
-   say(c,String(h),x,y+r*.65,Math.max(9,r*.19),t.mark);glass(c,x,y,r);
-  }};
+ if(style==='1hand'){
+  const top=imp(t)?50000:16000,ang=(h:number)=>(.75+1.5*clamp(h/top,0,1))*Math.PI;
+  return{
+   bg(c){
+    dialFace(c,x,y,r,t);ticks(c,x,y,r,.75*Math.PI,1.5*Math.PI,32,4,t);
+    numerals(c,x,y,r,Array.from({length:9},(_,k)=>[(.75+1.5*k/8)*Math.PI,imp(t)?String(Math.round(k*6.25)):String(k*2)]),t);
+    legendOn(c,word(t,'alt')+' ×1000',x,y-r*.28,r,t);
+   },
+   fg(c,f){const h=altU(f,t);if(r>=24)drums(c,String(h).padStart(5,'0'),x,y+r*.62,r*.2);needle(c,x,y,ang(h),r*.84,t.needle,Math.max(2.2,r*.06));hub(c,x,y,r*.11);}};
+ }
+ // metric two-pointer heights read 1000 m per turn of the long hand, feet altimeters 1000 ft
  return{
   bg(c){
    dialFace(c,x,y,r,t);ticks(c,x,y,r,-Math.PI/2,tau,50,5,t);
-   for(let k=0;k<10;k++){const a=-Math.PI/2+tau*k/10;say(c,String(k),x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7,Math.max(8,r*.18),t.mark);}
-   say(c,word(t,'alt'),x,y-r*.34,Math.max(6,r*.1),t.label);
-   if(style==='drum'){rect(c,x-r*.35,y+r*.09,r*.7,r*.25,'#020303',3);}
+   numerals(c,x,y,r,Array.from({length:10},(_,k)=>[-Math.PI/2+tau*k/10,String(k)]),t,.68,.22);
+   legendOn(c,word(t,'alt'),x,y-r*.36,r,t,.12,.7);
   },
   fg(c,f){
    const h=altU(f,t);
-   if(style==='drum'){
-    const s=String(h).padStart(5,'0');
-    for(let k=0;k<5;k++){rect(c,x-r*.33+k*r*.132,y+r*.11,r*.12,r*.21,k<2?'#d8d2bc':'#111',1);
-     say(c,s[k]!,x-r*.27+k*r*.132,y+r*.215,Math.max(7,r*.15),k<2?'#111':'#f2ecd4');}
-   }else{
-    needle(c,x,y,-Math.PI/2+tau*(h%100000)/100000,r*.92,'#d8d2bc',1.4,0);
-    needle(c,x,y,-Math.PI/2+tau*(h%10000)/10000,r*.55,t.needle,Math.max(3,r*.07));
+   if(style==='drum'){const s=String(Math.floor(h/100)).padStart(3,'0');drums(c,s,x-r*.1,y+r*.02,r*.25,1);tag(c,'00',x+r*.33,y+r*.03,r*.15,t.label);}
+   else{
+    needle(c,x,y,-Math.PI/2+tau*(h%100000)/100000,r*.9,'#d8d2bc',1.2,0);
+    needle(c,x,y,-Math.PI/2+tau*(h%10000)/10000,r*.52,t.needle,Math.max(3,r*.085));
    }
-   needle(c,x,y,-Math.PI/2+tau*(h%1000)/1000,r*.86,t.needle,Math.max(2,r*.04));hub(c,x,y,r*.09);glass(c,x,y,r);
+   needle(c,x,y,-Math.PI/2+tau*(h%1000)/1000,r*.84,t.needle,Math.max(2,r*.055));if(style!=='drum')hub(c,x,y,r*.1);
   }};
 }
 function adi(i:Extract<Inst,{k:'adi'}>,t:Theme):Painter{
@@ -260,80 +292,95 @@ function adi(i:Extract<Inst,{k:'adi'}>,t:Theme):Painter{
  return{
   bg(c){
    dialFace(c,x,y,r,t);
-   for(const d of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){
-    const a=-Math.PI/2+d*Math.PI/180,big=d%30===0;
-    seg(c,x+Math.cos(a)*r*(big?1.0:1.03),y+Math.sin(a)*r*(big?1:1.03),x+Math.cos(a)*r*1.1,y+Math.sin(a)*r*1.1,t.mark,big?3:1.5);
-   }
   },
   fg(c,f){
-   attitude(c,x,y,r*2-6,r*2-6,f,t,{k:r*1.6,round:true,outside:i.outside});
-   if(i.outside){say(c,'▲',x,y-r*.86,Math.max(8,r*.14),t.accent);}
-   else{c.save();c.translate(x,y);c.rotate(-f.roll);say(c,'▼',0,-r*.86,Math.max(8,r*.14),'#f4f2e4');c.restore();}
-   glass(c,x,y,r);
+   ball(c,x,y,r*.93,f,t,!!i.outside);
+   // fixed mask: bank scale, side shades and the aircraft symbol
+   c.save();c.beginPath();c.arc(x,y,r,0,tau);c.arc(x,y,r*.8,0,tau,true);c.fillStyle='#0b0c0dd8';c.fill();c.restore();
+   for(const d of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){const a=(i.outside?Math.PI/2:-Math.PI/2)+d*Math.PI/180,big=d%30===0;
+    seg(c,x+Math.cos(a)*r*.83,y+Math.sin(a)*r*.83,x+Math.cos(a)*r*(big?.96:.91),y+Math.sin(a)*r*(big?.96:.91),t.mark,big?Math.max(1.4,r*.04):Math.max(.8,r*.02));}
+   c.save();c.translate(x,y);if(i.outside)c.rotate(f.roll);
+   const s=r*.62,col=i.outside?'#f2eee0':'#ffb347',w=Math.max(2.4,r*.075);
+   for(const k of [-1,1]){seg(c,k*s,1.2,k*s*.36,1.2,'#00000090',w);seg(c,k*s,0,k*s*.36,0,col,w);seg(c,k*s*.36,-w*.4,k*s*.36,s*.2,col,w*.8);}
+   disk(c,0,0,w*.6,col);c.restore();
+   if(!i.outside){c.save();c.translate(x,y);c.rotate(-f.roll);c.fillStyle='#f6f2e4';c.beginPath();c.moveTo(0,-r*.8);c.lineTo(-r*.07,-r*.66);c.lineTo(r*.07,-r*.66);c.fill();c.restore();}
+   // slip ball in its curved tube
+   if(r>26){c.strokeStyle='#d9d5c5';c.lineWidth=r*.11;c.beginPath();c.arc(x,y-r*1.1,r*2.0,Math.PI*.455,Math.PI*.545);c.stroke();disk(c,x,y+r*.9,r*.05,'#111');}
   }};
 }
+/** Painted attitude sphere, seen as a ball: pitch lines close up towards the rim and the shading falls off. */
+function ball(c:Pen,x:number,y:number,r:number,f:Values,t:Theme,outside:boolean){
+ c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip();c.translate(x,y);if(!outside)c.rotate(-f.roll);
+ const lat=(d:number)=>{const a=clamp(f.pitch-d*Math.PI/180,-1.5,1.5)*1.15;return r*Math.sin(clamp(a,-1.57,1.57));},y0=lat(0);
+ c.fillStyle=grad(c,-r,r+y0,t.sky[0],t.sky[1]);c.fillRect(-r*1.5,-r*1.5,r*3,y0+r*1.5);
+ c.fillStyle=grad(c,y0,r,t.ground[0],t.ground[1]);c.fillRect(-r*1.5,y0,r*3,r*3);
+ seg(c,-r*1.5,y0,r*1.5,y0,'#f7f4e8',Math.max(1.6,r*.035));
+ for(const d of [-60,-40,-30,-20,-10,10,20,30,40,60]){const yy=lat(d);if(Math.abs(yy)>r*.96)continue;const h=d%20===0?.3:.18;
+  seg(c,-h*r,yy,h*r,yy,'#f4f1e4',Math.max(1,r*.02));if(d%20===0&&r>24&&Math.abs(yy)<r*.62){tag(c,String(Math.abs(d)/10*10),-h*r-r*.13,yy,Math.max(5.5,r*.13),'#f4f1e4');tag(c,String(Math.abs(d)),h*r+r*.13,yy,Math.max(5.5,r*.13),'#f4f1e4');}}
+ for(const d of [-5,5,-15,15]){const yy=lat(d);if(Math.abs(yy)<r*.9)seg(c,-r*.09,yy,r*.09,yy,'#f4f1e4b0',Math.max(.8,r*.015));}
+ c.restore();
+ const g=c.createRadialGradient(x-r*.25,y-r*.35,r*.15,x,y,r);g.addColorStop(0,'#ffffff24');g.addColorStop(.45,'#ffffff00');g.addColorStop(.8,'#00000030');g.addColorStop(1,'#000000b0');disk(c,x,y,r,g);
+}
 function hsi(i:Extract<Inst,{k:'hsi'}>,t:Theme):Painter{
- const {x,y,r}=i;
+ const {x,y,r}=i,ru=t.lang==='ru';
  return{
-  bg(c){dialFace(c,x,y,r,t);for(const a of [0,45,90,135,180,225,270,315]){const q=a*Math.PI/180-Math.PI/2;seg(c,x+Math.cos(q)*r*1.02,y+Math.sin(q)*r*1.02,x+Math.cos(q)*r*1.1,y+Math.sin(q)*r*1.1,t.mark,a%90?1.5:3);}},
+  bg(c){dialFace(c,x,y,r,t);},
   fg(c,f){
-   const h=f.yaw===undefined?0:heading(f.yaw);
-   rose(c,x,y,r*.94,h,t.mark,t.mark+'99');
-   c.save();c.translate(x,y);
-   c.strokeStyle=t.accent;c.lineWidth=3;c.beginPath();c.moveTo(0,-r*.55);c.lineTo(0,r*.55);c.stroke();
-   c.fillStyle=t.accent;c.beginPath();c.moveTo(0,-r*.62);c.lineTo(-r*.07,-r*.48);c.lineTo(r*.07,-r*.48);c.fill();
-   c.fillStyle=t.needle;c.beginPath();c.moveTo(0,-r*.2);c.lineTo(r*.18,r*.08);c.lineTo(r*.04,r*.06);c.lineTo(r*.04,r*.2);c.lineTo(-r*.04,r*.2);c.lineTo(-r*.04,r*.06);c.lineTo(-r*.18,r*.08);c.closePath();c.fill();
+   const h=f.yaw===undefined?0:heading(f.yaw),col=t.mark,px=Math.max(6.2,r*.19);
+   c.save();c.translate(x,y);c.save();c.rotate(-h*Math.PI/180);
+   for(let d=0;d<360;d+=r<26?10:5){const a=d*Math.PI/180-Math.PI/2,b=d%10===0;seg(c,Math.cos(a)*r*(b?.8:.86),Math.sin(a)*r*(b?.8:.86),Math.cos(a)*r*.94,Math.sin(a)*r*.94,b?col:col+'a0',b?Math.max(1.2,r*.03):.9);}
+   const card=ru?['С','В','Ю','З']:t.lang==='fr'?['N','E','S','O']:t.lang==='sv'?['N','O','S','V']:['N','E','S','W'];
+   for(let d=0;d<360;d+=r<24?90:30){c.save();c.rotate(d*Math.PI/180);tag(c,d%90===0?card[d/90]!:String(d/10),0,-r*.64,d%90===0?px*1.1:px*.9,d===0?t.accent:col);c.restore();}
    c.restore();
-   c.fillStyle=t.needle;c.beginPath();c.moveTo(x,y-r*.96);c.lineTo(x-6,y-r*1.08);c.lineTo(x+6,y-r*1.08);c.fill();
-   if(r>40){rect(c,x-r*.24,y+r*.32,r*.48,r*.24,'#000c',3);say(c,f.yaw===undefined?'---':deg3(h),x,y+r*.44,Math.max(8,r*.17),t.mark);}
-   glass(c,x,y,r);
+   // course bar with deviation dots, then the fixed aircraft
+   c.save();c.rotate(.42);seg(c,0,-r*.5,0,-r*.26,t.accent,Math.max(2,r*.05));seg(c,0,r*.26,0,r*.5,t.accent,Math.max(2,r*.05));c.fillStyle=t.accent;c.beginPath();c.moveTo(0,-r*.58);c.lineTo(-r*.08,-r*.44);c.lineTo(r*.08,-r*.44);c.fill();
+   seg(c,r*.06,-r*.22,r*.06,r*.22,t.accent,Math.max(1.6,r*.04));for(const k of [-2,-1,1,2])disk(c,k*r*.13,0,Math.max(.9,r*.022),col);c.restore();
+   c.fillStyle='#f4efe0';c.beginPath();c.moveTo(0,-r*.15);c.lineTo(r*.03,-r*.04);c.lineTo(r*.16,r*.05);c.lineTo(r*.03,r*.04);c.lineTo(r*.025,r*.13);c.lineTo(-r*.025,r*.13);c.lineTo(-r*.03,r*.04);c.lineTo(-r*.16,r*.05);c.lineTo(-r*.03,-r*.04);c.closePath();c.fill();
+   c.fillStyle='#f6f2e4';c.beginPath();c.moveTo(0,-r*.82);c.lineTo(-r*.07,-r*.99);c.lineTo(r*.07,-r*.99);c.fill();c.restore();
   }};
 }
 function vsi(i:Extract<Inst,{k:'vsi'}>,t:Theme):Painter{
- const {x,y,r}=i,full=imp(t)?6000:(i.max??150),ang=(v:number)=>Math.PI+Math.sign(v)*Math.min(1,Math.sqrt(Math.abs(v)/full))*Math.PI*.85;
+ const {x,y,r}=i,full=imp(t)?6000:(i.max??150),ang=(v:number)=>Math.PI+Math.sign(v)*Math.min(1,Math.sqrt(Math.abs(v)/full))*Math.PI*.88;
  return{
   bg(c){
    dialFace(c,x,y,r,t);
-   const marks=imp(t)?[0,500,1000,2000,4000,6000]:full>200?[0,10,30,60,100,200,300]:[0,5,10,20,50,100,150],named=imp(t)?[0,1000,2000,4000,6000]:full>200?[0,30,100,300]:[0,10,50,150];
-   for(const m of marks)for(const v of m?[-m,m]:[0]){const a=ang(v);seg(c,x+Math.cos(a)*r*.8,y+Math.sin(a)*r*.8,x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,t.mark,2);
-    if(named.includes(Math.abs(v)))say(c,imp(t)?String(Math.abs(v)/1000):String(Math.abs(v)),x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,Math.max(7,r*.14),t.mark);}
-   {const lv=word(t,'vs');say(c,lv,x+r*.32,y-r*.08,Math.max(6,Math.min(r*.12,r*.42/(lv.length*.62))),t.label);}if(!imp(t))say(c,'M/S',x+r*.32,y+r*.1,Math.max(6,r*.1),t.label);
+   const marks=imp(t)?[0,500,1000,1500,2000,3000,4000,5000,6000]:full>200?[0,10,30,60,100,150,200,300]:full<80?[0,5,10,20,30,40]:[0,5,10,20,35,50,75,100,150],named=(imp(t)?[1000,2000,4000,6000]:full>200?[30,100,200,300]:full<80?[10,20,40]:[10,50,100,150]).filter(v=>v<=full);
+   for(const m of marks)if(m<=full)for(const v of m?[-m,m]:[0]){const a=ang(v),b=named.includes(m)||!m;seg(c,x+Math.cos(a)*r*(b?.79:.87),y+Math.sin(a)*r*(b?.79:.87),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,t.mark,b?Math.max(1.5,r*.04):1);}
+   const px=Math.max(6,r*.18);tag(c,'0',x-r*.63,y,px,t.mark);
+   for(const m of named){const s=imp(t)?String(m/1000):String(m);for(const k of m===full?[1]:[-1,1]){const a=ang(k*m);tag(c,s,x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62+(m===full?-r*.0:0),px,t.mark);}}
+   legendOn(c,imp(t)?'1000 FT/MIN':t.lang==='ru'?'М/СЕК':t.lang==='zh'?'升降 m/s':'M/S',x+r*.08,y-r*.22,r,t,.115,.72);
   },
-  fg(c,f){needle(c,x,y,ang(vsU(f,t)),r*.86,t.needle,Math.max(2.5,r*.05));hub(c,x,y,r*.1);glass(c,x,y,r);}};
+  fg(c,f){needle(c,x,y,ang(vsU(f,t)),r*.84,t.needle,Math.max(2.2,r*.055));hub(c,x,y,r*.11);}};
 }
 function turn(i:Extract<Inst,{k:'turn'}>,t:Theme):Painter{
  const {x,y,r}=i;
  return{
   bg(c){
-   dialFace(c,x,y,r,t);for(const s of [-1,1]){const a=s*.35;seg(c,x+Math.cos(Math.PI+a)*r*.78*(s>0?1:1),y+Math.sin(a)*r*.78,x+Math.cos(Math.PI+a)*r*.95,y+Math.sin(a)*r*.95,t.mark,3);
-    seg(c,x-Math.cos(Math.PI+a)*r*.78,y+Math.sin(a)*r*.78,x-Math.cos(Math.PI+a)*r*.95,y+Math.sin(a)*r*.95,t.mark,3);}
-   c.strokeStyle=t.mark+'99';c.lineWidth=r*.16;c.beginPath();c.arc(x,y-r*1.25,r*1.75,Math.PI*.4,Math.PI*.6);c.stroke();
-   say(c,word(t,'turn'),x,y-r*.42,Math.max(7,r*.13),t.label);
+   dialFace(c,x,y,r,t);for(const d of [-.42,0,.42]){const a=-Math.PI/2+d;seg(c,x+Math.cos(a)*r*.76,y+Math.sin(a)*r*.76,x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,t.mark,Math.max(3,r*.1));}
+   legendOn(c,word(t,'turn'),x,y-r*.14,r,t,.13,.6);
+   c.strokeStyle='#e6e2d2';c.lineWidth=r*.2;c.beginPath();c.arc(x,y-r*1.1,r*1.66,Math.PI*.36,Math.PI*.64);c.stroke();
+   for(const k of [-1,1])seg(c,x+k*r*.13,y+r*.44,x+k*r*.13,y+r*.68,'#111',1.4);
   },
-  fg(c,f){
-   c.save();c.translate(x,y);c.rotate(clamp(f.roll,-.6,.6));const s=r*.7,col=t.mark;
-   seg(c,-s,0,s,0,col,4);disk(c,0,0,r*.12,col);seg(c,0,-r*.12,0,-r*.26,col,3);c.restore();
-   disk(c,x,y+r*.5,r*.08,'#111');glass(c,x,y,r);
-  }};
+  fg(c,f){needle(c,x,y+r*.1,-Math.PI/2+clamp(f.roll*.5,-.55,.55),r*.82,t.needle,Math.max(2.6,r*.07),.05);hub(c,x,y+r*.1,r*.1);disk(c,x,y+r*.56,r*.09,'#0c0d0d');}};
 }
 function mach(i:Extract<Inst,{k:'mach'}>,t:Theme):Painter{
- const {x,y,r}=i,a0=.75*Math.PI,sw=1.5*Math.PI;
+ const {x,y,r}=i,a0=.75*Math.PI,sw=1.5*Math.PI,ang=(m:number)=>a0+sw*clamp((m-.4)/2.1,0,1);
  return{
-  bg(c){dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,25,5,t);
-   for(let k=0;k<=5;k+=r<36?(k===0||k===4?1:2):1){const a=a0+sw*k/5;say(c,(k*.5).toFixed(1),x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,Math.max(7,r*.14),t.mark);}
-   say(c,word(t,'mach'),x,y+r*.3,Math.max(6,r*.12),t.label);},
-  fg(c,f){const m=machOf(f);needle(c,x,y,a0+sw*clamp(m/2.5,0,1),r*.86,t.needle,Math.max(2.5,r*.05));hub(c,x,y,r*.1);
-   say(c,m.toFixed(2),x,y+r*.6,Math.max(8,r*.18),t.mark);glass(c,x,y,r);}};
+  bg(c){dialFace(c,x,y,r,t);
+   for(let k=4;k<=25;k++){const a=ang(k/10),b=k%5===0;seg(c,x+Math.cos(a)*r*(b?.8:.88),y+Math.sin(a)*r*(b?.8:.88),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,b?t.mark:t.mark+'a0',b?Math.max(1.4,r*.04):1);}
+   numerals(c,x,y,r,[.5,1,1.5,2,2.5].map(v=>[ang(v),v.toFixed(1)] as [number,string]),t,.62,.19);
+   legendOn(c,t.lang==='ru'?'ЧИСЛО М':'MACH',x,y-r*.24,r,t);},
+  fg(c,f){needle(c,x,y,ang(machOf(f)),r*.84,t.needle,Math.max(2.2,r*.055));hub(c,x,y,r*.11);}};
 }
 function mini(i:Extract<Inst,{k:'mini'}>,t:Theme):Painter{
  const {x,y,r}=i,a0=.8*Math.PI,sw=1.4*Math.PI;
  return{
-  bg(c){dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,10,5,t);
-   c.strokeStyle=t.accent+'cc';c.lineWidth=r*.1;c.beginPath();c.arc(x,y,r*.86,a0+sw*.85,a0+sw);c.stroke();
-   say(c,i.label,x,y+r*.42,Math.max(7,r*.2),t.label);},
+  bg(c){dialFace(c,x,y,r,t);
+   c.lineCap='butt';for(const [a,b,col] of [[.0,.12,'#c8412e'],[.3,.86,'#3f9a4c'],[.9,1,'#c8412e']] as const){c.strokeStyle=col;c.lineWidth=r*.1;c.beginPath();c.arc(x,y,r*.89,a0+sw*a,a0+sw*b);c.stroke();}
+   ticks(c,x,y,r,a0,sw,10,5,t);legendOn(c,i.label,x,y+r*.46,r,t,.27,1.1);},
   fg(c,f){
    const v=i.src==='thr'?clamp(engVal(f,'rpm',0)/110,0,1):i.src==='fuel'?clamp((f.av?.fuel??3600)/(f.av?.fuelCap??5000),0,1):i.src==='oil'?clamp(engVal(f,'oil',0)/100,0,1):i.src==='fix'?clamp(i.v??.5,0,1):clamp(engVal(f,'hyd',0)/4000,0,1);
-   needle(c,x,y,a0+sw*v,r*.82,t.needle,Math.max(2,r*.07));hub(c,x,y,r*.14);
+   needle(c,x,y,a0+sw*v,r*.8,t.needle,Math.max(1.7,r*.08));hub(c,x,y,r*.15);
   }};
 }
 function rwr(i:Extract<Inst,{k:'rwr'}>,t:Theme):Painter{
@@ -351,12 +398,12 @@ function rwr(i:Extract<Inst,{k:'rwr'}>,t:Theme):Painter{
 function clock(i:Extract<Inst,{k:'clock'}>,t:Theme):Painter{
  const {x,y,r}=i;
  return{
-  bg(c){dialFace(c,x,y,r,t);ticks(c,x,y,r,-Math.PI/2,tau,60,5,t);say(c,word(t,'clock'),x,y+r*.4,Math.max(6,r*.15),t.label);},
+  bg(c){dialFace(c,x,y,r,t);ticks(c,x,y,r,-Math.PI/2,tau,60,5,t);numerals(c,x,y,r,Array.from({length:12},(_,k)=>[-Math.PI/2+tau*(k+1)/12,String(k+1)]),t,.66,.2);},
   fg(c){
    const d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=d.getHours()%12+m/60;
-   needle(c,x,y,-Math.PI/2+tau*h/12,r*.5,t.mark,Math.max(2,r*.07),.1);
-   needle(c,x,y,-Math.PI/2+tau*m/60,r*.8,t.mark,Math.max(1.5,r*.05),.1);
-   needle(c,x,y,-Math.PI/2+tau*d.getSeconds()/60,r*.85,t.accent,1,.2);hub(c,x,y,r*.08);
+   needle(c,x,y,-Math.PI/2+tau*h/12,r*.46,t.mark,Math.max(2,r*.08),.1);
+   needle(c,x,y,-Math.PI/2+tau*m/60,r*.74,t.mark,Math.max(1.4,r*.055),.1);
+   needle(c,x,y,-Math.PI/2+tau*d.getSeconds()/60,r*.82,t.accent,.9,.2);hub(c,x,y,r*.08);
   }};
 }
 /** Soft-key positions shared with the 3D layer so moulded keys line up with the art. */
@@ -416,7 +463,7 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
    c.save();c.translate(cx,cy);c.rotate(-f.roll);c.fillStyle=ink;c.beginPath();c.moveTo(0,-h*.35);c.lineTo(-5,-h*.3);c.lineTo(5,-h*.3);c.fill();c.restore();
    rect(c,x,y,w,16,'#000a');for(let k=-6;k<=6;k++){const d=Math.round(hdg/5)*5+k*5,xx=cx+(d-hdg)*w*.009;seg(c,xx,y,xx,y+(d%10?4:7),ink,1.2);}
   }
-  else{rect(c,x,y,w,h,mono?'#010805':t.screen);say(c,word(t,'att'),cx,cy,Math.min(14,h*.09),ink+'88');}
+  else if(p==='tapes'){rect(c,x,y,w,h,mono?'#010805':t.screen);say(c,word(t,'att'),cx,cy,Math.min(14,h*.09),ink+'88');}
   const tw=Math.min(56,w*.2);
   tape(c,x+3,y+h*.12,tw,h*.7,spdU(f,t),imp(t)?20:50,ink,'#0008',false);
   tape(c,x+w-tw-3,y+h*.12,tw,h*.7,altU(f,t),imp(t)?500:100,ink,'#0008',true);
@@ -440,15 +487,16 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
    c.strokeStyle=ink+'44';c.lineWidth=r*.18;c.beginPath();c.arc(ex,ey,r,a0,a0+sw);c.stroke();
    c.strokeStyle=rpm>101?'#ffb347':ink;c.beginPath();c.arc(ex,ey,r,a0,a0+sw*clamp(rpm/110,0,1));c.stroke();
    say(c,rpm.toFixed(0),ex,ey+2,Math.max(9,r*.45),'#ffffff');say(c,word(t,'rpm'),ex,ey+r*.8,Math.max(7,r*.27),ink);
-   const bh=h*.26,by=y+h*.62;
-   for(const [k,v,max,lab] of [[0,egt,1100,word(t,'egt')],[1,noz,100,'NOZ']] as const){
+   const bh=h*.13,by=y+h*.59;
+   for(const [k,v,max,lab] of [[0,egt,1100,word(t,'egt')],[1,noz,100,t.lang==='zh'?'喷口':t.lang==='ru'?'РС':'NOZ']] as const){
     const bx=ex-18+k*24;rect(c,bx,by,10,bh,ink+'22');rect(c,bx,by+bh*(1-clamp(v/max,0,1)),10,bh*clamp(v/max,0,1),k===0&&v>(f.av?.tLimit??900)?'#ff6a4a':ink);
     say(c,lab,bx+5,by+bh+8,Math.max(6,h*.045),ink,'center',false);say(c,String(Math.round(v)),bx+5,by-7,Math.max(6,h*.05),'#ffffff','center',false);
    }
   }
   const ffv=Math.round(conv('ff',f.av?.ff??0,t)/10)*10,fq=Math.round(fuelU(f.av?.fuel??0,t));
-  say(c,'FF '+ffv+(imp(t)?' PPH':' KG/H'),x+6,y+h-9,Math.min(11,h*.07),ink,'left',false);
-  say(c,word(t,'fuel')+' '+fq,x+w-6,y+h-9,Math.min(11,h*.07),ink,'right',false);
+  const fs=Math.min(11,h*.07,w*.062);seg(c,x+6,y+h-2.6*fs-5,x+w-6,y+h-2.6*fs-5,ink+'55',1);
+  say(c,t.lang==='zh'?'油耗':t.lang==='ru'?'РАСХОД':'FF',x+8,y+h-2*fs-1,fs,ink,'left',false);say(c,ffv+(imp(t)?' PPH':t.lang==='ru'?' КГ/Ч':' kg/h'),x+w-8,y+h-2*fs-1,fs,'#ffffff','right',false);
+  say(c,word(t,'fuel'),x+8,y+h-.8*fs,fs,ink,'left',false);say(c,fq+(imp(t)?' LB':t.lang==='ru'?' КГ':' kg'),x+w-8,y+h-.8*fs,fs,'#ffffff','right',false);
   if(f.av?.ab)say(c,t.lang==='ru'?'ФОРСАЖ':t.lang==='zh'?'加力':'AB',x+w/2,y+10,Math.min(12,h*.08),'#ffb347');
  }else if(p==='sys'){
   c.strokeStyle=ink;c.lineWidth=1.8;const s=Math.min(w,h)*.38;
@@ -511,8 +559,15 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
   const a=f.av,fs=Math.min(12,h*.075),ru=t.lang==='ru',zh=t.lang==='zh';
   const s1=(ru?'α ':zh?'迎角 ':'α ')+a.aoa.toFixed(1),s2=(ru?'n ':zh?'过载 ':'G ')+a.g.toFixed(1),s3=(ru?'М ':zh?'马赫 ':'M ')+a.mach.toFixed(2);
   const yy=ru?y+h-24:y+h*.12+h*.7+fs*1.1;
+  if(zh&&p==='pfd'&&!mono){
+   // data strip under the horizon, so the figures never run over the pitch ladder
+   const sh=fs*2.7,y0=y+h-sh;rect(c,x,y0,w,sh,'#020a0cd8');seg(c,x,y0,x+w,y0,ink+'66',1);
+   const cell=(tx:number,k:number,lab:string,v:string,al:CanvasTextAlign,hot=false)=>say(c,lab+' '+v,tx,y0+fs*(.72+k*1.2),fs*.92,hot?'#ffb347':ink,al,false);
+   cell(x+6,0,'迎角',a.aoa.toFixed(1),'left');cell(x+6,1,'过载',a.g.toFixed(1),'left',a.g>7.5);cell(x+w-6,0,'马赫',a.mach.toFixed(2),'right');cell(x+w-6,1,'升降',a.vs.toFixed(0),'right');
+   say(c,deg3(hdg),cx,y0+sh*.5,fs*1.25,'#ffffff');c.drawImage(glassFinish(w,h,false),x,y);c.restore();return;
+  }
   say(c,s1,x+6,yy,fs,ink,'left',false);say(c,s3,x+w-6,yy,fs,ink,'right',false);
-  say(c,s2,ru?x+6:cx,ru?yy-fs*1.4:zh?y+h-28:y+fs+2,fs,a.g>(f.av.gMax>8?8:7.5)?'#ffb347':ink,ru?'left':'center',false);
+  say(c,s2,ru?x+6:zh?x+Math.min(56,w*.2)+8:cx,ru?yy-fs*1.4:zh?y+24:y+fs+2,fs,a.g>(f.av.gMax>8?8:7.5)?'#ffb347':ink,ru||zh?'left':'center',false);
  }
  c.drawImage(glassFinish(w,h,!!mono),x,y);
  c.restore();
@@ -678,118 +733,106 @@ function conv(src:EngSrc,v:number,t:Theme){
  if(src==='fuel')return fuelU(v,t);
  return v;
 }
-/** Round engine gauge. Two needles (numbered 1 / 2) on Soviet twin tachometers, else one engine per dial. */
 function engGauge(i:Extract<Inst,{k:'eng'}>,t:Theme):Painter{
- const {x,y,r,src}=i,a0=.75*Math.PI,sw=1.5*Math.PI;
+ const {x,y,r,src}=i,a0=.7*Math.PI,sw=1.6*Math.PI;
  return{
   bg(c){
-   const [lo,hi,st]=engScale(src,t);
-   dialFace(c,x,y,r,t);const n=Math.round((hi-lo)/st);ticks(c,x,y,r,a0,sw,n*2,2,t);
-   if(src==='egt'){const lim=.82;c.strokeStyle='#d83a2a';c.lineWidth=Math.max(2,r*.07);c.beginPath();c.arc(x,y,r*.9,a0+sw*lim,a0+sw*.86);c.stroke();}
-   if(src==='rpm'){c.strokeStyle='#3fb950';c.lineWidth=Math.max(2,r*.06);c.beginPath();c.arc(x,y,r*.9,a0+sw*.6,a0+sw*.91);c.stroke();}
-   const every=r<30?2:1;
-   for(let k=0;k<=n;k+=every){const a=a0+sw*k/n,v=lo+k*st;
-    const lab=src==='ff'||src==='fuel'||src==='hyd'&&imp(t)?String(v/1000):String(v);
-    say(c,lab,x+Math.cos(a)*r*.64,y+Math.sin(a)*r*.64,Math.max(7,r*.15),t.mark,undefined,false);}
-   const nm=engName(src,t,i.label);say(c,nm,x,y+r*.34,Math.max(6,Math.min(r*.15,r*1.2/(nm.length*.62))),t.label);
-   if(src==='ff'||src==='fuel')say(c,'×1000',x,y-r*.3,Math.max(6,r*.11),t.label,undefined,false);
-   if(i.digits)rect(c,x-r*.36,y+r*.5,r*.72,r*.24,'#030506',3);
+   const [lo,hi,st]=engScale(src,t),n=Math.round((hi-lo)/st);
+   dialFace(c,x,y,r,t);
+   const band=(a:number,b:number,col:string)=>{c.strokeStyle=col;c.lineWidth=Math.max(1.6,r*.06);c.beginPath();c.arc(x,y,r*.92,a0+sw*a,a0+sw*b);c.stroke();};
+   if(src==='egt'){band(.3,.76,'#3f9a4c');band(.82,.86,'#d23a28');}if(src==='rpm'){band(.58,.91,'#3f9a4c');band(.94,.97,'#d23a28');}
+   ticks(c,x,y,r,a0,sw,n*2,2,t);
+   const div=src==='ff'||src==='fuel'||src==='hyd'&&imp(t)?1000:src==='egt'?100:src==='rpm'?10:1;
+   numerals(c,x,y,r,Array.from({length:n+1},(_,k)=>[a0+sw*k/n,String((lo+k*st)/div)] as [number,string]),t,.63,.2);
+   legendOn(c,engName(src,t,i.label)+(div>1?' ×'+div:''),x,y+r*(i.digits?-.28:.36),r,t,.14,.62);
   },
   fg(c,f){
    const [lo,hi]=engScale(src,t,f),ang=(v:number)=>a0+sw*clamp((v-lo)/(hi-lo),0,1);
    const nE=i.dual?Math.min(2,f.av?.engines??2):1;
+   if(i.digits){const v=conv(src,engVal(f,src,i.e??0),t),s=src==='noz'||src==='rpm'?v.toFixed(0).padStart(3,'0'):String(Math.round(v/10)*10).padStart(4,'0');drums(c,s,x,y+r*.42,r*.24);}
    for(let e=nE-1;e>=0;e--){
     const v=conv(src,engVal(f,src,i.dual?e:(i.e??0)),t);
-    needle(c,x,y,ang(v),r*(e?.7:.86),e?t.accent:t.needle,Math.max(2,r*(e?.045:.055)));
-    if(i.dual){const a=ang(v);say(c,String(e+1),x+Math.cos(a)*r*(e?.5:.66),y+Math.sin(a)*r*(e?.5:.66),Math.max(7,r*.13),'#111');}
+    needle(c,x,y,ang(v),r*(e?.66:.84),e?'#d9b36a':t.needle,Math.max(2,r*(e?.05:.06)));
    }
-   hub(c,x,y,r*.1);
-   if(i.digits){const v=conv(src,engVal(f,src,i.e??0),t);say(c,src==='noz'||src==='rpm'?v.toFixed(0):String(Math.round(v)),x,y+r*.62,Math.max(8,r*.17),t.mark);}
-   glass(c,x,y,r);
+   hub(c,x,y,r*.11);
   }};
 }
-/** Angle-of-attack gauge: US "units" dial (F-4, F-5, F-14, F-15: 0–30/45 units) or degrees. */
 function aoaGauge(i:Extract<Inst,{k:'aoa'}>,t:Theme):Painter{
- const {x,y,r,max}=i,a0=.75*Math.PI,sw=1.5*Math.PI,toU=(deg:number)=>i.mode==='units'?deg*1.25+4:deg;
+ const {x,y,r,max}=i,a0=.8*Math.PI,sw=1.4*Math.PI,toU=(deg:number)=>i.mode==='units'?deg*1.25+4:deg;
  return{
   bg(c){
-   dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,max/(max>30?5:2),max>30?2:5,t);
-   const on=i.on??(i.mode==='units'?19:13);
-   c.strokeStyle='#3fb950';c.lineWidth=Math.max(3,r*.1);c.beginPath();c.arc(x,y,r*.84,a0+sw*(on-1.5)/max,a0+sw*(on+1.5)/max);c.stroke();
-   for(let k=0;k<=max;k+=max>30?10:10){const a=a0+sw*k/max;say(c,String(k),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(7,r*.15),t.mark,undefined,false);}
-   say(c,i.mode==='units'?(t.lang==='ru'?'α ЕД':'AOA UNITS'):(t.lang==='ru'?'α°':'AOA °'),x,y+r*.36,Math.max(6,r*.12),t.label);
+   dialFace(c,x,y,r,t);const on=i.on??(i.mode==='units'?19:13);
+   c.strokeStyle='#3f9a4c';c.lineWidth=Math.max(2,r*.1);c.beginPath();c.arc(x,y,r*.9,a0+sw*(on-1.5)/max,a0+sw*(on+1.5)/max);c.stroke();
+   ticks(c,x,y,r,a0,sw,max/(max>30?5:2),max>30?2:5,t);
+   numerals(c,x,y,r,Array.from({length:Math.floor(max/10)+1},(_,k)=>[a0+sw*k*10/max,String(k*10)] as [number,string]),t);
+   legendOn(c,i.mode==='units'?(t.lang==='ru'?'α ЕД':'AOA UNITS'):(t.lang==='ru'?'α°':'AOA °'),x,y+r*.36,r,t,.14,.62);
   },
-  fg(c,f){const v=toU(f.av?.aoa??0);needle(c,x,y,a0+sw*clamp(v/max,0,1),r*.86,t.needle,Math.max(2.5,r*.05));hub(c,x,y,r*.1);glass(c,x,y,r);}};
+  fg(c,f){needle(c,x,y,a0+sw*clamp(toU(f.av?.aoa??0)/max,0,1),r*.84,t.needle,Math.max(2.2,r*.055));hub(c,x,y,r*.11);}};
 }
-/** Accelerometer (G meter) with max/min followers, like the US three-pointer instruments. */
 function gMeter(i:Extract<Inst,{k:'gm'}>,t:Theme):Painter{
- const {x,y,r}=i,lo=i.min??-4,hi=i.max??10,a0=Math.PI*.5+Math.PI*.25,sw=Math.PI*1.5,ang=(g:number)=>a0+sw*clamp((g-lo)/(hi-lo),0,1);
+ const {x,y,r}=i,lo=i.min??-4,hi=i.max??10,a0=Math.PI*.75,sw=Math.PI*1.5,ang=(g:number)=>a0+sw*clamp((g-lo)/(hi-lo),0,1);
  return{
   bg(c){
-   dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,(hi-lo),1,t);
-   for(let g=lo;g<=hi;g+=2){const a=ang(g);say(c,String(g),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(7,r*.15),t.mark,undefined,false);}
-   say(c,t.lang==='ru'?'ПЕРЕГР':t.lang==='zh'?'过载 G':'G',x,y+r*.36,Math.max(6,r*.13),t.label);
-   const lim=i.limit??9;c.strokeStyle='#d83a2a';c.lineWidth=Math.max(2,r*.07);c.beginPath();c.arc(x,y,r*.9,ang(lim),ang(hi));c.stroke();
+   dialFace(c,x,y,r,t);const lim=i.limit??9;c.strokeStyle='#d23a28';c.lineWidth=Math.max(1.8,r*.07);c.beginPath();c.arc(x,y,r*.91,ang(lim),ang(hi));c.stroke();
+   ticks(c,x,y,r,a0,sw,(hi-lo)*2,2,t);
+   numerals(c,x,y,r,Array.from({length:Math.floor((hi-lo)/2)+1},(_,k)=>[ang(lo+2*k),String(lo+2*k)] as [number,string]),t);
+   legendOn(c,t.lang==='ru'?'ПЕРЕГРУЗКА':t.lang==='zh'?'过载 G':t.lang==='fr'?'ACCÉL. G':'ACCEL G',x,y+r*.36,r,t,.14,.62);
   },
   fg(c,f){
    const a=f.av;
-   if(a){needle(c,x,y,ang(a.gMax),r*.8,t.accent,Math.max(1.5,r*.035));needle(c,x,y,ang(a.gMin),r*.8,t.accent,Math.max(1.5,r*.035));}
-   needle(c,x,y,ang(a?.g??1),r*.86,t.needle,Math.max(2.5,r*.055));hub(c,x,y,r*.1);glass(c,x,y,r);
+   if(a){needle(c,x,y,ang(a.gMax),r*.78,'#b9b4a2',Math.max(1.3,r*.03),0);needle(c,x,y,ang(a.gMin),r*.78,'#b9b4a2',Math.max(1.3,r*.03),0);}
+   needle(c,x,y,ang(a?.g??1),r*.84,t.needle,Math.max(2.2,r*.06));hub(c,x,y,r*.11);
   }};
 }
-/** Soviet combined angle-of-attack and load-factor indicator (UAP type): AoA on the
- * upper scale, normal G on the lower scale, with red limit marks. */
 function uap(i:Extract<Inst,{k:'uap'}>,t:Theme):Painter{
- const {x,y,r}=i,amax=i.amax??40,gmin=-3,gmax=i.gmax??10;
- const aA=(d:number)=>Math.PI*1.15+Math.PI*.7*clamp((d+10)/(amax+10),0,1);
- const aG=(g:number)=>Math.PI*.85-Math.PI*.7*clamp((g-gmin)/(gmax-gmin),0,1);
+ const {x,y,r}=i,amax=i.amax??40,gmin=-2,gmax=i.gmax??10;
+ // left half: angle of attack, right half: load factor, each with its own short hand
+ const aA=(d:number)=>Math.PI*.62+Math.PI*.76*clamp((d+10)/(amax+10),0,1);
+ const aG=(g:number)=>Math.PI*.38-Math.PI*.76*clamp((g-gmin)/(gmax-gmin),0,1);
  return{
   bg(c){
    dialFace(c,x,y,r,t);
-   for(let d=-10;d<=amax;d+=5){const a=aA(d),big=d%10===0;seg(c,x+Math.cos(a)*r*(big?.78:.86),y+Math.sin(a)*r*(big?.78:.86),x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,t.mark,big?2.2:1.2);
-    if(big&&r>34)say(c,String(d),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(7,r*.13),t.mark,undefined,false);}
-   for(let g=gmin;g<=gmax;g++){const a=aG(g),big=g%2===0;seg(c,x+Math.cos(a)*r*(big?.78:.86),y+Math.sin(a)*r*(big?.78:.86),x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,t.mark,big?2.2:1.2);
-    if(big&&r>34)say(c,String(g),x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,Math.max(7,r*.13),t.mark,undefined,false);}
-   c.strokeStyle='#e0402c';c.lineWidth=Math.max(3,r*.08);
-   c.beginPath();c.arc(x,y,r*.9,aA(amax*.8),aA(amax));c.stroke();c.beginPath();c.arc(x,y,r*.9,aG(gmax),aG(gmax*.85));c.stroke();
-   say(c,'α',x-r*.1,y-r*.32,Math.max(8,r*.18),t.label);say(c,'n',x-r*.1,y+r*.32,Math.max(8,r*.18),t.label);say(c,'УАП',x+r*.32,y,Math.max(6,r*.11),t.label);
+   c.strokeStyle='#d23a28';c.lineWidth=Math.max(2,r*.08);c.beginPath();c.arc(x,y,r*.91,aA(amax*.8),aA(amax));c.stroke();c.beginPath();c.arc(x,y,r*.91,aG(gmax),aG(gmax*.85));c.stroke();
+   for(let d=-10;d<=amax;d+=5){const a=aA(d),b=d%10===0;seg(c,x+Math.cos(a)*r*(b?.8:.87),y+Math.sin(a)*r*(b?.8:.87),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,t.mark,b?Math.max(1.4,r*.04):1);}
+   for(let g=gmin;g<=gmax;g++){const a=aG(g),b=g%2===0;seg(c,x+Math.cos(a)*r*(b?.8:.87),y+Math.sin(a)*r*(b?.8:.87),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,t.mark,b?Math.max(1.4,r*.04):1);}
+   numerals(c,x,y,r,Array.from({length:Math.floor(amax/10)+2},(_,k)=>[aA(k*10-10),String(k*10-10)] as [number,string]),t,.64,.18);
+   numerals(c,x,y,r,Array.from({length:Math.floor((gmax-gmin)/2)+1},(_,k)=>[aG(gmin+2*k),String(gmin+2*k)] as [number,string]),t,.64,.18);
+   tag(c,'α',x-r*.22,y+r*.34,Math.max(6,r*.2),t.label);tag(c,'n',x+r*.22,y+r*.34,Math.max(6,r*.2),t.label);
+   seg(c,x,y-r*.9,x,y-r*.3,t.mark+'50',1);seg(c,x,y+r*.5,x,y+r*.9,t.mark+'50',1);
   },
   fg(c,f){
-   const a=f.av;needle(c,x,y,aA(a?.aoa??0),r*.86,t.needle,Math.max(2,r*.05),.05);needle(c,x,y,aG(a?.g??1),r*.86,t.accent,Math.max(2,r*.05),.05);
-   hub(c,x,y,r*.1);glass(c,x,y,r);
+   const a=f.av;needle(c,x-r*.06,y,aA(a?.aoa??0),r*.78,t.needle,Math.max(2,r*.055),.02);needle(c,x+r*.06,y,aG(a?.g??1),r*.78,'#ffb25a',Math.max(2,r*.055),.02);
+   hub(c,x,y,r*.13);
   }};
 }
-/** Soviet combined speed indicator (KUS type): broad needle = indicated, thin needle = true airspeed, km/h. */
 function kus(i:Extract<Inst,{k:'kus'}>,t:Theme):Painter{
- const {x,y,r,max}=i,a0=-Math.PI/2+.25,sw=tau-.5,ang=(v:number)=>a0+sw*clamp(Math.sqrt(v/max),0,1);
+ const {x,y,r,max}=i,a0=-Math.PI/2+.28,sw=tau-.56,ang=(v:number)=>a0+sw*clamp(Math.pow(v/max,.62),0,1);
  return{
   bg(c){
    dialFace(c,x,y,r,t);
-   const step=max>2000?100:50;
-   for(let v=0;v<=max;v+=step){const a=ang(v),big=v%(step*4)===0||v===max;
-    seg(c,x+Math.cos(a)*r*(big?.8:.88),y+Math.sin(a)*r*(big?.8:.88),x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96,t.mark,big?2.2:1);
-    if(big&&v>=200&&r>30)say(c,String(v/100),x+Math.cos(a)*r*.64,y+Math.sin(a)*r*.64,Math.max(7,r*.14),t.mark,undefined,false);}
-   say(c,'КМ/Ч ×100',x,y+r*.36,Math.max(6,r*.11),t.label);say(c,'КУС',x,y-r*.34,Math.max(6,r*.12),t.label);
+   const step=max>2000?100:50,big=max>2000?400:200;
+   for(let v=0;v<=max;v+=step){const a=ang(v),b=v%(step*2)===0;seg(c,x+Math.cos(a)*r*(b?.8:.88),y+Math.sin(a)*r*(b?.8:.88),x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,b?t.mark:t.mark+'a0',b?Math.max(1.4,r*.035):.9);}
+   const list:number[]=[];for(let v=big;v<=max;v+=big)list.push(v);numerals(c,x,y,r,list.map(v=>[ang(v),String(v/100)] as [number,string]),t,.64,.19);
+   legendOn(c,'КМ/ЧАС ×100',x,y+r*.3,r,t,.12,.66);legendOn(c,'СКОРОСТЬ',x,y-r*.28,r,t,.13,.62);
   },
   fg(c,f){
    const ias=(f.av?.ias??f.speed)*3.6,tas=(f.av?.tas??f.speed)*3.6;
-   needle(c,x,y,ang(tas),r*.88,t.mark,Math.max(1.2,r*.02),.1);needle(c,x,y,ang(ias),r*.8,t.needle,Math.max(3,r*.065));hub(c,x,y,r*.1);glass(c,x,y,r);
+   needle(c,x,y,ang(tas),r*.88,'#e9d9a2',Math.max(1.1,r*.025),.1);needle(c,x,y,ang(ias),r*.78,t.needle,Math.max(2.8,r*.075));hub(c,x,y,r*.12);
   }};
 }
-/** Fuel quantity: needle for internal total plus a digital total counter. */
 function fuelq(i:Extract<Inst,{k:'fuelq'}>,t:Theme):Painter{
  const {x,y,r}=i,a0=.75*Math.PI,sw=1.5*Math.PI;
  return{
   bg(c){
-   dialFace(c,x,y,r,t);ticks(c,x,y,r,a0,sw,20,5,t);
-   say(c,t.lang==='ru'?'ТОПЛИВО':t.lang==='zh'?'燃油':t.lang==='fr'?'CARBURANT':t.lang==='sv'?'BRÄNSLE':'FUEL',x,y-r*.32,Math.max(6,r*.12),t.label);
-   say(c,imp(t)?'LBS':'КГ'.replace('КГ',t.lang==='ru'?'КГ':'KG'),x,y+r*.25,Math.max(6,r*.11),t.label);
-   rect(c,x-r*.42,y+r*.42,r*.84,r*.26,'#030506',3);
+   dialFace(c,x,y,r,t);c.strokeStyle='#d23a28';c.lineWidth=Math.max(1.8,r*.07);c.beginPath();c.arc(x,y,r*.91,a0,a0+sw*.12);c.stroke();
+   ticks(c,x,y,r,a0,sw,20,5,t);
+   numerals(c,x,y,r,Array.from({length:5},(_,k)=>[a0+sw*k/4,['0','¼','½','¾','F'][k]!] as [number,string]).map(([a,s])=>[a,s==='F'&&t.lang!=='en'?'1':s] as [number,string]),t);
+   legendOn(c,(t.lang==='ru'?'ТОПЛИВО КГ':t.lang==='zh'?'燃油 kg':t.lang==='fr'?'CARBURANT':t.lang==='sv'?'BRÄNSLE KG':'FUEL LBS'),x,y-r*.3,r,t,.13,.8);
   },
   fg(c,f){
    const cap=fuelU(f.av?.fuelCap??5000,t),q=fuelU(f.av?.fuel??2500,t);
-   needle(c,x,y,a0+sw*clamp(q/cap,0,1),r*.84,t.needle,Math.max(2,r*.05));hub(c,x,y,r*.1);
-   say(c,String(Math.round(q/10)*10).padStart(5,'0'),x,y+r*.55,Math.max(8,r*.18),t.mark);glass(c,x,y,r);
+   if(r>=20)drums(c,String(Math.round(q/10)*10).padStart(5,'0'),x,y+r*.52,r*.24);
+   needle(c,x,y,a0+sw*clamp(q/cap,0,1),r*.82,t.needle,Math.max(2,r*.055));hub(c,x,y,r*.11);
   }};
 }
 /** Approach AoA indexer: slow (upper chevron), on-speed (donut), fast (lower chevron). Lights with gear down. */
@@ -836,6 +879,7 @@ function edp(i:Extract<Inst,{k:'edp'}>,t:Theme):Painter{
 }
 
 function painter(i:Inst,t:Theme):Painter{
+ if(isType(i))return typePainter(i,t);
  switch(i.k){
   case 'asi':return asi(i,t);case 'alt':return alt(i,t);case 'adi':return adi(i,t);case 'hsi':return hsi(i,t);
   case 'vsi':return vsi(i,t);case 'turn':return turn(i,t);case 'mach':return mach(i,t);case 'mini':return mini(i,t);
@@ -849,6 +893,7 @@ function painter(i:Inst,t:Theme):Painter{
 }
 /** Bounding box used by the layout check and the 3D layer. */
 export function box(i:Inst):[number,number,number,number]{
+ if(isType(i))return typeBox(i);
  switch(i.k){
   case 'asi':case 'alt':case 'adi':case 'hsi':case 'vsi':case 'turn':case 'mach':case 'mini':case 'clock':case 'rwr':
   case 'eng':case 'aoa':case 'gm':case 'uap':case 'kus':case 'fuelq':{

@@ -93,13 +93,18 @@ export function openShowcase(close?: () => void) {
   orbit.enableDamping = true; orbit.autoRotateSpeed = .7; orbit.addEventListener('start', () => { orbit.autoRotate = false; });
   let shown: Shown | null = null, job: AbortController | null = null, frame = 0, last = performance.now(), time = 0, gone = false;
   /** Step back (or in) until the whole piece, seen from any side as it turns, sits inside the picture. */
-  function fit(s: Shown) {
+  function fit(s: Shown, previousAspect?: number) {
     if (!s.box) return;
-    const h = s.box.getSize(new THREE.Vector3()), flat = Math.hypot(h.x, h.z) / 2, dir = camera.position.clone().sub(s.at).normalize(), up = Math.hypot(dir.x, dir.z);
-    const tv = Math.tan(camera.fov * Math.PI / 360) * .88, th = tv * (stage.clientWidth / Math.max(1, stage.clientHeight));
-    // nearest edge of the turning cylinder, its half width across and its half height up the picture
-    const near = flat * up, need = Math.max(flat * .93 / th + near * .45, (h.y / 2 * up + flat * Math.abs(dir.y)) / tv + near * .45);
-    camera.position.copy(s.at).addScaledVector(dir, need * 1.08); orbit.update();
+    const offset = camera.position.clone().sub(orbit.target), dir = offset.clone().normalize();
+    const h = s.box.getSize(new THREE.Vector3()), flat = Math.hypot(h.x, h.z) / 2, up = Math.hypot(dir.x, dir.z);
+    const tv = Math.tan(camera.fov * Math.PI / 360) * .88, vertical = (h.y / 2 * up + flat * Math.abs(dir.y)) / tv;
+    const distance = (aspect: number) => (Math.max(flat * .93 / (tv * aspect), vertical) + flat * up * .45) * 1.08;
+    // Keep the user's pan and relative zoom when the stage changes shape.
+    const zoom = previousAspect ? offset.length() / distance(previousAspect) : 1;
+    const fitDistance = distance(camera.aspect);
+    orbit.maxDistance = Math.max(s.far / 6, fitDistance);
+    camera.position.copy(orbit.target).addScaledVector(dir, fitDistance * zoom);
+    if (!previousAspect) orbit.update();
   }
   async function show(it: Item) {
     job?.abort(); const mine = job = new AbortController();
@@ -120,7 +125,12 @@ export function openShowcase(close?: () => void) {
     frame = requestAnimationFrame(draw);
     const dt = Math.min(.1, (now - last) / 1000); last = now; time += dt;
     const W = stage.clientWidth, H = stage.clientHeight, s = renderer.getSize(new THREE.Vector2());
-    if (s.x !== W || s.y !== H) { renderer.setSize(W, H, false); camera.aspect = W / Math.max(1, H); camera.updateProjectionMatrix(); }
+    if (!W || !H) return;
+    if (s.x !== W || s.y !== H || camera.aspect !== W / H) {
+      const previousAspect = camera.aspect;
+      renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+      if (shown && previousAspect !== camera.aspect) fit(shown, previousAspect);
+    }
     orbit.update(); shown?.tick?.(dt, time, camera); renderer.render(scene, camera);
   }
   function leave() {

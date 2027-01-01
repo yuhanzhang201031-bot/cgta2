@@ -440,6 +440,6 @@ const TABLE:Interior[]=[
 const BY=new Map(TABLE.map(t=>[t.id,t]));
 /** Detailed interior for this aircraft id, or undefined while it still uses the generic tub. */
 const HERITAGE_PALETTE:Record<string,Palette>={il28:EARLYSOV,tu16:EARLYSOV,ar234b2:{...EARLYSOV,tub:0x4a4f50,console:0x2c3031,legend:0xeae6da},canberrab2:OLDUS,lightningf6:EURO,jaguargr1:EURO};
-export const interiorOf=(id:string):Interior|undefined=>{const own=BY.get(id),base=own?undefined:BY.get(HERITAGE_BASE[id]??'');return own??(base&&{...base,id,palette:HERITAGE_PALETTE[id]??base.palette});};
+export const interiorOf=(id:string):Interior|undefined=>{const own=BY.get(id),base=own?undefined:BY.get(HERITAGE_BASE[id]??'');return own??(base&&{...base,id,palette:HERITAGE_PALETTE[id]??base.palette,otherControl:id==='strike88'?'stick':base.otherControl});};
 /** Ids finished so far, in the order they were done (one weekly batch per day). */
 export const INTERIOR_IDS=TABLE.map(t=>t.id);

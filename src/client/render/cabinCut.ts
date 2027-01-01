@@ -57,7 +57,7 @@ const BUBBLE=new Set(['f16a','f16b','f16c','f16d','f22','j20','su57']);
 const FLAT:Arch={z:.56,w:.05,post:[.1,.15,.34],rivets:true},CURVED:Arch={z:.62,w:.042};
 const ARCHES:Record<string,Arch>={
  // one frame across both seats
- su24:{z:.6,w:.06,deep:.03,cols:[0],square:2.6,col:0x39484a,rivets:true},su34:{z:.62,w:.055,deep:.03,cols:[0],square:2.6},f111:{z:.6,w:.055,deep:.03,cols:[0],square:2.4},a6:{z:.6,w:.05,deep:.03,cols:[-.42,.42],square:2.6},
+ su24:{z:.6,w:.06,deep:.03,cols:[0],square:2.6,col:0x39484a,rivets:true},su34:{z:.62,w:.055,deep:.03,cols:[0],square:2.6},f111:{z:.6,w:.055,deep:.03,cols:[0],square:2.4},a6:{z:.6,w:.05,deep:.03,cols:[-.42,.42],square:2.6},strike88:{z:.6,w:.05,deep:.03,cols:[-.42,.42],square:2.6},
  t4:{z:.6,w:.06,deep:.035,cols:[-.5,0,.5],square:4,col:0x3f5f5c,rivets:true},tu22m:{z:.6,w:.065,deep:.035,cols:[-.62,-.2,.2,.62],square:4,col:0x46545a,rivets:true},h6k:{z:.6,w:.065,deep:.035,cols:[-.6,-.2,.2,.6],square:5,rivets:true},h6n:{z:.6,w:.065,deep:.035,cols:[-.6,-.2,.2,.6],square:5,rivets:true},
  b1b:{z:.62,w:.06,deep:.035,cols:[-.66,0,.66],square:3.4},b2:{z:.66,w:.07,deep:.04,cols:[-.68,0,.68],square:3},b21:{z:.66,w:.075,deep:.04,cols:[0],square:3},
  // flat armoured centre pane between two uprights
@@ -193,7 +193,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
   }
   both.dispose();
  }
- const B=ARCHES[o.id];
+ const B=archOf(o.id);
  if(B?.cols&&fit?.other){
   // flight deck: a squared frame from sill to sill across both seats, uprights running forward to the deck
   const cx=(fit.wallL+fit.wallR)/2,half=(fit.wallL-fit.wallR)/2*.985,rise=.44,n=B.square??3,N=o.low?24:48,z=B.z,wide=B.w??.055,deep=B.deep??.03;

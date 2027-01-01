@@ -24,3 +24,17 @@ import {faceOf} from '../src/client/radarFace';
 for(const [lang,ids] of Object.entries({zh:['j10a','j10c','j11b','j15','j16','j20','j35','h6k','h6n'],ru:['su27','su57','mig29','mig21','tu22m','yak38','il28','i350','ye152a','yak15'],en:['f16c','f22','j29f','j35f','superetendard','gripen','typhoon']}))
  for(const id of ids)for(const scan of [0,1,2] as const)assert.equal(faceOf(id,{scan,doppler:true,tracks:8} as any).lang,lang,id);
 console.log('radar lettering: own language on every type');
+
+// fuel gauges reach full tanks, turn counters carry whole numbers, every heritage cockpit has engine figures and an interior
+import {HERITAGE_BASE,HERITAGE_ENGINES} from '../src/client/render/heritageCabins';
+import {interiorOf} from '../src/client/render/cockpitInteriorSpecs';
+import {archOf} from '../src/client/render/cabinCut';
+for(const id of Object.keys(HERITAGE_BASE)){
+ assert(HERITAGE_ENGINES[id],id+' has no engine figures');assert(interiorOf(id),id+' has no cockpit interior');
+ for(const i of specOf(id)?.inst??[])if(i.k==='gau'){
+  if(i.v==='fuel'||i.v==='fuelLb'){const full=HERITAGE_ENGINES[id]!.fuel*(i.v==='fuelLb'?2.20462:1)*(i.share??1);assert(i.max>=full,`${id}: ${i.label} ends at ${i.max}, full tanks are ${Math.round(full)}`);}
+  if(i.v==='rpm')for(let v=i.min;v<=i.max+1e-6;v+=i.step){const q=v/(i.div??1);assert(Math.abs(q-Math.round(q))<1e-6,`${id}: ${i.label} is numbered ${q}`);}
+ }
+}
+for(const id of ['f3d2','tu16','tu22b','strike88'])assert(archOf(id)?.cols?.length,id+' has no windscreen frame across both seats');
+console.log('fuel ranges, turn counters, engine figures, side-by-side frames: in order');

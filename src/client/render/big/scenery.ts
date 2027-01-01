@@ -7,7 +7,7 @@ import type { BigWorld } from '../../../shared/big/bigworld';
 import type { Building } from '../../../shared/world';
 import { RNG } from '../../../shared/noise';
 import type { Graphics } from '../../settings';
-import { saplings, sprigAtlas } from '../grove';
+import { lowTouchLeaves, saplings, sprigAtlas } from '../grove';
 import { crownSlot, detailLimit, distantCrowns, isBroadleaf, streetCrowns } from './streetCrowns';
 import { facadeTexture, roadTexture, roofTexture } from '../textures';
 
@@ -197,7 +197,7 @@ export class BigScenery {
   #endif`);
     };
     this.leaf.customProgramCacheKey = () => 'big-leaf';
-    this.twig = this.leaf.clone(); this.twig.map = sprigAtlas(); this.twig.alphaTest = 0.31; this.twig.onBeforeCompile = this.leaf.onBeforeCompile; this.twig.customProgramCacheKey = () => 'big-leaf';
+    this.twig = this.leaf.clone(); this.twig.map = sprigAtlas(); lowTouchLeaves(this.twig.map, q); this.twig.alphaTest = 0.31; this.twig.onBeforeCompile = this.leaf.onBeforeCompile; this.twig.customProgramCacheKey = () => 'big-leaf';
     const tone = w.def.palette.forest;
     const crowns = streetCrowns(tone);
     this.broadleaf = this.twig.clone();

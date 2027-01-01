@@ -8,6 +8,7 @@ import type { VehicleDef } from './vehicles';
 import { VEHICLES } from './vehicles';
 import { AIRFRAMES } from './flight/airframes';
 import { syncAirSpeeds } from './physics';
+import { withLookGun } from './lookGuns';
 
 /** 借谁的手感、游戏里的最高马赫、开加力的推重比、不开加力剩几成、最大过载、失速速度（米每秒） */
 type Row = [slot: string, mach: number, tw: number, dry: number, g: number, stall: number];
@@ -57,13 +58,13 @@ export const lookSource = (id: string): 'data' | 'same' | 'guess' | '' => (Objec
 export const LOOK_FLIGHT_IDS = [...Object.keys(DATA), ...Object.keys(SAME), ...Object.keys(guess)];
 const cache = new Map<string, VehicleDef>();
 /**
- * 换上这架外形自己的飞行性能。编号、武器、血量、体形都留着原来的，所以存档、快照和挂载不受影响。
+ * 换上这架外形自己的飞行性能和机炮（lookGuns.ts）。编号、血量、体形都留着原来的，所以存档、快照和挂载不受影响。
  * 对局和画面必须用同一个结果，不然自己的飞机会被拉回来。
  */
 export function lookDef(base: VehicleDef, look: unknown): VehicleDef {
   if (typeof look !== 'string' || base.cls !== 'jet') return base;
-  const src = lookSource(look); if (!src) return base;
   const key = base.id + '|' + look; let d = cache.get(key); if (d) return d;
+  const src = lookSource(look); base = withLookGun(base, look); if (!src) return base;
   const main = src === 'same' ? SAME[look]! : look, [slot, mach, tw0, dry, gmax, stall0] = src === 'guess' ? guess[look]! : DATA[main]!, h = VEHICLES[slot]!, air = AIRFRAMES[main], tw = ADJUST[main]?.tw ?? tw0, stall = ADJUST[main]?.stall ?? stall0;
   d = { ...base, mach, tw, dry, gmax, stall, wave: mach < 1 ? 1.3 : 1, pitchRate: h.pitchRate, rollRate: h.rollRate, yawRate: h.yawRate, induced: h.induced, accel: h.accel, tvc: !!air && (air.tvc.type === '2d' || air.tvc.type === 'canted'), flightData: main };
   syncAirSpeeds([d]); cache.set(key, d); return d;

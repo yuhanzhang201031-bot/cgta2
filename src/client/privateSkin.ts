@@ -6,7 +6,7 @@
 // A private skin is shown only on this device and only on the player's own aircraft: the paint sent to the server,
 // and so seen by every other player, stays the ordinary skin chosen in the hangar.
 //
-// Where a bundle can come from: a file the player imports on this device (kept in this browser's storage), or
+// Where a bundle can come from: one carried inside a private build's page, a file the player imports on this device (kept in this browser's storage), or
 // `skins/private-skin.bin` next to the game, if whoever built it put one there.
 import { addLiveryArt } from './render/liveryArt';
 import type { Scheme } from '../shared/liveries';
@@ -36,6 +36,9 @@ async function decrypt(b: Bundle, code: string): Promise<Payload | null> {
 
 async function bundles(): Promise<Bundle[]> {
   const out: Bundle[] = [];
+  // a private build may carry its bundle inside the page (the single-file offline edition opens from disk, where
+  // fetch cannot read files next to it); it is still encrypted and opens only with the code
+  const inPage = (globalThis as { __SH_PRIVATE_BUNDLE__?: Bundle }).__SH_PRIVATE_BUNDLE__; if (inPage) out.push(inPage);
   try { const s = localStorage.getItem(BUNDLE_KEY); if (s) out.push(JSON.parse(s)); } catch { /* storage off */ }
   try { const r = await fetch('skins/private-skin.bin', { cache: 'no-store' }); if (r.ok) out.push(await r.json()); } catch { /* none next to the game */ }
   return out.filter((b) => b && b.kdf === 'PBKDF2-SHA256' && b.iv && b.salt && b.data);

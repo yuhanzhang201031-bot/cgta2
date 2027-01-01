@@ -79,6 +79,7 @@ export function buildingMesh(list: Building[], ox: number, oz: number, mats: { m
   house ??= houseGeometry();
   const n = list.length, at = new Float32Array(n * 4), dim = new Float32Array(n * 4), roof = new Float32Array(n * 4), wall = new Float32Array(n * 4);
   const c = new THREE.Color(); let lo = Infinity, hi = -Infinity;
+  let left = Infinity, right = -Infinity, back = Infinity, front = -Infinity;
   list.forEach((b, i) => {
     const hash = Math.abs(Math.sin(b.x * 12.9898 + b.z * 78.233) * 43758.5453) % 1, o = i * 4;
     // the ridge runs along the longer side
@@ -94,12 +95,20 @@ export function buildingMesh(list: Building[], ox: number, oz: number, mats: { m
     if (layer === 2) c.lerp(GLASS, 0.6);
     wall.set([c.r, c.g, c.b, layer], o);
     lo = Math.min(lo, b.y); hi = Math.max(hi, b.y + b.h);
+    // A rotated footprint fits its half diagonal. One extra metre covers
+    // the shader's 0.45 m eaves on both axes, including at the corners.
+    const reach = 0.5 * Math.sqrt(w * w + d * d) + 1;
+    left = Math.min(left, at[o] - reach); right = Math.max(right, at[o] + reach);
+    back = Math.min(back, at[o + 2] - reach); front = Math.max(front, at[o + 2] + reach);
   });
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', house.p); g.setAttribute('normal', house.n); g.setAttribute('aKind', house.k); g.setIndex(house.idx);
   for (const [k, a] of [['aAt', at], ['aDim', dim], ['aRoof', roof], ['aWall', wall]] as const) g.setAttribute(k, new THREE.InstancedBufferAttribute(a, 4));
   g.instanceCount = n;
-  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(CELL / 2, (lo + hi) / 2, CELL / 2), Math.hypot(CELL * 0.75, (hi - lo) / 2 + 20));
+  // Cull the occupied part of the cell. Include the roof lift and the
+  // last instance even while a nearby office temporarily replaces it.
+  const center = new THREE.Vector3((left + right) / 2, (lo + hi) / 2, (back + front) / 2);
+  g.boundingSphere = new THREE.Sphere(center, Math.hypot((right - left) / 2, (hi - lo) / 2 + 1, (front - back) / 2));
   const mesh = new THREE.Mesh(g, mats.m);
   mesh.customDepthMaterial = mats.depth; mesh.castShadow = shadows; mesh.receiveShadow = true; mesh.name = 'big buildings';
   return mesh;

@@ -3,10 +3,10 @@
  * has no quantity for (oxygen, volts) rest at their normal reading and are noted `fix`. */
 import {dialFace,hub,needle,numerals,tag,legendOn,drums,rect,disk,seg,grad,clamp,heading,SANS,type Pen,type Theme,type Values,type Painter,type Inst} from './galleryCabinFaces';
 
-export type Read='ias'|'iasKt'|'tas'|'mach'|'alt'|'altFt'|'km'|'ralt'|'vs'|'fpm'|'rpm'|'egt'|'noz'|'ff'|'pph'|'oil'|'psi'|'oilT'|'hyd'|'hydPsi'|'fuel'|'fuelLb'|'cabin'|'aoa'|'g'|'sweep'|'fix';
+export type Read='ias'|'iasKt'|'tas'|'mach'|'alt'|'altFt'|'km'|'ralt'|'raltFt'|'vs'|'fpm'|'rpm'|'egt'|'noz'|'ff'|'pph'|'oil'|'psi'|'oilT'|'hyd'|'hydPsi'|'fuel'|'fuelLb'|'cabin'|'aoa'|'g'|'sweep'|'fix';
 export type Gauge={k:'gau';x:number;y:number;r:number;v:Read;min:number;max:number;/** numbered step */ step:number;/** small ticks per step */ sub?:number;/** numerals are value / div */ div?:number;
  /** first tick angle and sweep, degrees clockwise from 12 o'clock */ from?:number;sweep?:number;label:string;unit?:string;/** colour bands [from,to,colour] */ zones?:[number,number,string][];
- e?:number;fix?:number;/** counter in a window: digits */ count?:number;/** scale packed towards the top end (<1) or the bottom (>1) */ pow?:number;/** rate-of-climb style: zero at 9 o'clock, climb upwards, packed away from zero */ rate?:boolean;/** second hand: another reading on the same scale */ two?:Read;col?:string;nums?:number};
+ e?:number;fix?:number;/** counter in a window: digits */ count?:number;/** scale packed towards the top end (<1) or the bottom (>1) */ pow?:number;/** rate-of-climb style: zero at 9 o'clock, climb upwards, packed away from zero */ rate?:boolean;/** second hand: another reading on the same scale */ two?:Read;col?:string;nums?:number;/** one of several equal tanks: part of the reading this gauge shows */ share?:number};
 export type TypeInst=Gauge
  |{k:'vtape';x:number;y:number;w:number;h:number;v:Read;step:number;span:number;label:string;zones?:[number,number,string][]}
  |{k:'comp';x:number;y:number;r:number;label:string;/** radio compass: thin needle to the beacon north of the field */ radio?:boolean}
@@ -23,7 +23,7 @@ export function read(f:Values,v:Read,e=0,fix=0):number{
  const a=f.av,n=Math.min(e,(a?.engines??1)-1),rpm=a?.rpm[n]??60+40*(f.thr??.5),vs=a?.vs??f.speed*Math.sin(f.pitch),ias=a?.ias??f.speed;
  switch(v){
   case 'ias':return ias*3.6;case 'iasKt':return ias*1.94384;case 'tas':return (a?.tas??f.speed)*3.6;case 'mach':return a?.mach??f.speed/340;
-  case 'alt':return f.y;case 'altFt':return f.y*3.28084;case 'km':return f.y/1000;case 'ralt':return f.y;case 'vs':return vs;case 'fpm':return vs*196.85;
+  case 'alt':return f.y;case 'altFt':return f.y*3.28084;case 'km':return f.y/1000;case 'ralt':return f.agl??f.y;case 'raltFt':return (f.agl??f.y)*3.28084;case 'vs':return vs;case 'fpm':return vs*196.85;
   case 'rpm':return rpm;case 'egt':return a?.egt[n]??500;case 'noz':return a?.noz[n]??40;case 'ff':return (a?.ff??2000)/Math.max(1,a?.engines??1);case 'pph':return (a?.ff??2000)*2.20462/Math.max(1,a?.engines??1);
   case 'oil':return rpm>20?1.4+2.6*clamp((rpm-50)/50,0,1):0;case 'psi':return rpm>20?20+35*clamp((rpm-50)/50,0,1):0;case 'oilT':return rpm>20?40+55*clamp((rpm-50)/50,0,1):15;
   case 'hyd':return rpm>40?210:rpm*5;case 'hydPsi':return rpm>40?3000:rpm*70;
@@ -53,7 +53,7 @@ function gauge(i:Gauge,t:Theme):Painter{
   fg(c,f){
    if(i.count)drums(c,String(Math.max(0,Math.round(read(f,i.v,i.e,i.fix)))).padStart(i.count,'0').slice(-i.count),x,y+r*.42,r*.25);
    if(i.two)needle(c,x,y,ang(read(f,i.two,i.e,i.fix)),r*.86,'#d8c58c',Math.max(1.1,r*.028),.12);
-   needle(c,x,y,ang(read(f,i.v,i.e,i.fix)),r*.8,i.col??t.needle,Math.max(2,r*.062));hub(c,x,y,r*.11);
+   needle(c,x,y,ang(read(f,i.v,i.e,i.fix)*(i.share??1)),r*.8,i.col??t.needle,Math.max(2,r*.062));hub(c,x,y,r*.11);
   }};
 }
 /** Vertical moving tape behind a window with a fixed index line: F-16 angle of attack and vertical velocity. */

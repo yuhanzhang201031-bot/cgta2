@@ -19,6 +19,27 @@ for(const [id,l] of ALL){
 }
 assert.deepEqual(bad,[]);console.log(`${ALL.length} panels, ${n} instruments: no overlaps`);
 
+// radio altimeters show height above the ground in the type's own unit, and fuel gauges reach full tanks
+import {read} from '../src/client/render/typeDials';
+import {SPECS} from '../src/client/render/galleryCabinSpecs';
+import {Avionics} from '../src/client/render/avionics';
+import {HERITAGE_BASE as EARLY} from '../src/client/render/heritageCabins';
+{
+ const low={speed:200,y:1500,agl:100,pitch:0,roll:0};
+ assert.equal(read(low,'ralt'),100);assert(Math.abs(read(low,'raltFt')-328.084)<1e-6);assert.equal(read(low,'alt'),1500);
+ const av=new Avionics(),wrong:string[]=[];let radio=0,fuel=0;
+ for(const s of SPECS){
+  av.select(s.id);const imp=s.theme.units==='imp';
+  for(const i of s.inst??[])if(i.k==='gau'){
+   if(/^(RAD(AR)? ALT|ПРВ|РВ|RHM)/.test(i.label)&&i.v!==(imp?'raltFt':'ralt'))wrong.push(`${s.id}: ${i.label} reads ${i.v}`);
+   if(i.v==='ralt'||i.v==='raltFt'){radio++;if((i.v==='raltFt')!==imp)wrong.push(`${s.id}: ${i.label} is in the wrong unit`);}
+   // the early jets (heritageRows.ts) take their fuel range from their own engine rows
+   if((i.v==='fuel'||i.v==='fuelLb')&&!(s.id in EARLY)){fuel++;const full=av.out.fuelCap*(i.v==='fuelLb'?2.20462:1)*(i.share??1);if(i.max<full)wrong.push(`${s.id}: ${i.label} ends at ${i.max}, full tanks are ${Math.round(full)}`);}
+  }
+ }
+ assert.deepEqual(wrong,[]);console.log(`${radio} radio altimeters read above ground in their own unit, ${fuel} fuel gauges reach full tanks`);
+}
+
 // lettering on the radar glass follows the maker's language
 import {faceOf} from '../src/client/radarFace';
 for(const [lang,ids] of Object.entries({zh:['j10a','j10c','j11b','j15','j16','j20','j35','h6k','h6n'],ru:['su27','su57','mig29','mig21','tu22m','yak38','il28','i350','ye152a','yak15'],en:['f16c','f22','j29f','j35f','superetendard','gripen','typhoon']}))

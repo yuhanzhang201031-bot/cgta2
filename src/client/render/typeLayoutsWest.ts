@@ -12,13 +12,13 @@ f100:{units:'imp',fid:'photo',basis:'F-100D：按手册图例 32 项排：备用
  theme:{panel:['#3a3f41','#1b1f21'],grain:'crinkle'},
  shape:{outline:[[[12,74],[60,34],[300,14],[332,30],[532,30],[564,14],[804,34],[852,74],[852,222],[690,284],[174,284],[12,222]]],crest:{line:[[-8,-72],[56,-28],[296,-4],[568,-4],[808,-28],[872,-72]],over:58,mid:66,thick:17}},
  inst:[
- {k:'adi',x:72,y:104,r:33},{k:'clock',x:68,y:182,r:28},gau(139,76,25.4,'km',0,200,50,'TACAN NM',{sub:5,from:0,sweep:330}),{k:'mech',x:112,y:216,w:56,h:54},
+ {k:'adi',x:72,y:104,r:33},{k:'clock',x:68,y:182,r:28},gau(139,76,25.4,'fix',0,200,50,'TACAN NM',{fix:0,sub:5,from:0,sweep:330}),{k:'mech',x:112,y:216,w:56,h:54},
  {k:'asi',x:219,y:78,r:41.4,max:800,machWin:true},gau(142,150,26,'fix',0,2,.5,'AC LOAD',{fix:.6}),{k:'gm',x:222,y:178,r:38,min:-5,max:10,limit:7.33},
  {k:'adi',x:329,y:96,r:48},{k:'comp',x:330,y:212,r:46,label:'RMI',radio:true},
  {k:'hsi',x:433,y:86,r:40},{k:'turn',x:432,y:178,r:34},gau(238,252,26,'hydPsi',0,4000,1000,'HYD PSI',{div:1000,zones:[[2800,3200,G]]}),
  {k:'alt',x:529,y:84,r:40.4,style:'3hand'},gau(530,178,37,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2,unit:'1000 FPM'}),
  gau(617,76,33.4,'rpm',0,110,10,'% RPM',US_RPM),gau(616,158,35,'egt',200,1000,100,'EGT °C',{div:100,nums:.17,zones:[[300,620,G],[680,1000,R]]}),gau(616,236,30,'fix',1,3,.5,'E P R',{fix:2.1}),
- gau(694,84,32,'pph',0,12000,3000,'FUEL FLOW',{div:1000,sub:3}),gau(694,160,31,'psi',0,100,20,'OIL PSI',{zones:[[40,50,G]]}),gau(768,98,31,'fuelLb',0,8000,2000,'FUEL FWD',{div:1000}),gau(768,171,28.4,'fuelLb',0,8000,2000,'FUEL TOTAL',{div:1000}),
+ gau(694,84,32,'pph',0,12000,3000,'FUEL FLOW',{div:1000,sub:3}),gau(694,160,31,'psi',0,100,20,'OIL PSI',{zones:[[40,50,G]]}),gau(768,98,31,'fuelLb',0,4000,1000,'FUEL FWD',{div:1000,share:.35}),gau(768,171,28.4,'fuelLb',0,10000,2000,'FUEL TOTAL',{div:1000}),
  ...bank(660,206,44,16,3,[['FIRE',RED],['OVERHEAT',RED],['MASTER',AMB],['BOOST PUMP',AMB],['A / B',GRN,'ab'],['SPD BRK',GRN,'brk']]),lamp(390,240,3,20,5,'rga','LABS'),sw(486,252,4,20),slab(388,266,64,14,'GUN · MISSILE',AMB)]},
 
 // ---------------------------------------------------------------- F-101B
@@ -30,7 +30,7 @@ f101:{units:'imp',fid:'partial',basis:'F-101B：双座截击机前舱，雷达�
  {k:'gm',x:59,y:80,r:31.1,min:-4,max:10,limit:6.33},{k:'clock',x:60,y:158,r:30},{k:'aoa',x:136,y:172,r:36,max:30,mode:'units',on:18},
  {k:'asi',x:145,y:78,r:41.1,max:850,machWin:true},{k:'alt',x:244,y:78,r:42,style:'3hand'},gau(230,172,36,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),
  {k:'adi',x:358,y:76,r:50},{k:'hsi',x:472,y:78,r:48},{k:'mfd',x:364,y:154,w:132,h:112,page:'scope',mono:'#9cff7a',keys:'none'},
- {k:'turn',x:322,y:172,r:26},gau(545,172,30.7,'fuelLb',0,14000,2000,'FUEL LBS',{div:1000,zones:[[0,1500,R]]}),
+ {k:'turn',x:322,y:172,r:26},gau(545,172,30.7,'fuelLb',0,18000,3000,'FUEL LBS',{div:1000,zones:[[0,1500,R]]}),
  gau(580,66,32,'rpm',0,110,10,'L % RPM',US_RPM),gau(654,66,32,'rpm',0,110,10,'R % RPM',{...US_RPM,e:1}),gau(621,138,28.4,'egt',200,1000,100,'L EGT',{div:100,nums:.18}),gau(691,138,28.4,'egt',200,1000,100,'R EGT',{div:100,e:1,nums:.18}),
  gau(622,208,28,'noz',0,100,25,'L NOZ %'),gau(690,208,28,'noz',0,100,25,'R NOZ %',{e:1}),
  gau(728,70,30,'pph',0,12000,3000,'FF L·R',{div:1000,e:1}),...bank(768,34,40,16,2,[['L FIRE',RED],['R FIRE',RED],['PITCH UP',RED],['HYD',AMB],['GEN',AMB],['FUEL',AMB],['A / B',GRN,'ab'],['BRAKE',GRN,'brk']]),{k:'mech',x:768,y:124,w:64,h:62},sw(52,238,6,20),knb(764,210,3,30,8)]},
@@ -42,10 +42,10 @@ f102:{units:'imp',fid:'partial',basis:'F-102A：没有机炮瞄准具，风挡�
  shape:{outline:[[[12,86],[96,40],[330,34],[354,0],[510,0],[534,34],[768,40],[852,86],[852,236],[780,284],[84,284],[12,236]]],crest:{line:[[-8,-86],[92,-34],[324,-26],[356,16],[508,16],[540,-26],[772,-34],[872,-86]],over:56,mid:96,thick:18}},
  inst:[
  {k:'mfd',x:376,y:24,w:112,h:98,page:'scope',mono:'#ffcf7a',keys:'none'},{k:'adi',x:433,y:206,r:51.1},
- {k:'asi',x:220,y:98,r:44,max:850,machWin:true},gau(220,194,34.8,'mach',.4,1.8,.2,'MACH',{from:-150,sweep:300}),gau(318,84,34,'ralt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),{k:'hsi',x:326,y:185,r:42.4},
+ {k:'asi',x:220,y:98,r:44,max:850,machWin:true},gau(220,194,34.8,'mach',.4,1.8,.2,'MACH',{from:-150,sweep:300}),gau(318,84,34,'raltFt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),{k:'hsi',x:326,y:185,r:42.4},
  {k:'gm',x:128,y:108,r:34,min:-4,max:10,limit:7},{k:'clock',x:129,y:186,r:27.1},{k:'mech',x:42,y:104,w:44,h:58},
  {k:'alt',x:544,y:96,r:42,style:'3hand'},gau(544,190,38,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),
- gau(636,88,35,'rpm',0,110,10,'% RPM',US_RPM),gau(636,168,34,'egt',200,1000,100,'EGT °C',{div:100,nums:.17,zones:[[300,610,G],[660,1000,R]]}),gau(716,94,32,'fix',1,3,.5,'E P R',{fix:2}),gau(716,168,31,'fuelLb',0,8000,2000,'FUEL LBS',{div:1000,zones:[[0,1000,R]]}),
+ gau(636,88,35,'rpm',0,110,10,'% RPM',US_RPM),gau(636,168,34,'egt',200,1000,100,'EGT °C',{div:100,nums:.17,zones:[[300,610,G],[660,1000,R]]}),gau(716,94,32,'fix',1,3,.5,'E P R',{fix:2}),gau(716,168,31,'fuelLb',0,10000,2000,'FUEL LBS',{div:1000,zones:[[0,1000,R]]}),
  gau(636,244,28,'pph',0,12000,3000,'FUEL FLOW',{div:1000}),gau(704,240,26,'hydPsi',0,4000,1000,'HYD PSI',{div:1000}),
  ...bank(766,106,38,16,2,[['FIRE',RED],['OVHT',RED],['OIL',AMB],['HYD',AMB],['GEN',AMB],['BAY',AMB],['A / B',GRN,'ab'],['BRK',GRN,'brk']]),...bank(136,236,46,16,3,[['RADAR',GRN],['IR',GRN],['FFAR',GRN],['ARM',RED],['BAY DOOR',AMB],['LOCK',GRN]]),sw(302,264,3,20),knb(750,217,2,30,8)]},
 
@@ -102,9 +102,9 @@ f8:{units:'imp',fid:'partial',basis:'F-8E：海军单座，左上是迎角表，
  {k:'aoa',x:66,y:98,r:34,max:30,mode:'units',on:15},{k:'gm',x:66,y:178,r:32,min:-4,max:10,limit:6.4},
  {k:'asi',x:154,y:82,r:43,max:850,machWin:true},{k:'alt',x:154,y:180,r:40,style:'3hand'},
  {k:'adi',x:258,y:96,r:39.7},{k:'hsi',x:261,y:212,r:37.5},{k:'mfd',x:344,y:44,w:132,h:112,page:'scope',mono:'#ffcf7a',keys:'none'},
- gau(374,212,36,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),gau(456,212,34,'ralt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),
+ gau(374,212,36,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),gau(456,212,34,'raltFt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),
  gau(540,80,34,'rpm',0,110,10,'% RPM',US_RPM),gau(540,160,33,'egt',200,1000,100,'EGT °C',{div:100,nums:.17}),gau(618,84,33,'fix',1,3,.5,'E P R',{fix:2.1}),gau(618,162,32,'pph',0,12000,3000,'FUEL FLOW',{div:1000}),
- gau(693,92,29.7,'fuelLb',0,9000,3000,'FUEL LBS',{div:1000,zones:[[0,1500,R]]}),gau(692,164,28,'psi',0,100,25,'OIL PSI'),{k:'clock',x:536,y:232,r:25},
+ gau(693,92,29.7,'fuelLb',0,12000,3000,'FUEL LBS',{div:1000,zones:[[0,1500,R]]}),gau(692,164,28,'psi',0,100,25,'OIL PSI'),{k:'clock',x:536,y:232,r:25},
  {k:'mech',x:734,y:66,w:58,h:58},...bank(730,136,46,16,2,[['FIRE',RED],['MASTER',AMB],['WING UP',AMB],['HOOK',GRN],['A / B',GRN,'ab'],['BRAKE',GRN,'brk']]),...bank(582,216,40,16,3,[['GUNS',GRN],['AIM-9',GRN],['ARM',RED],['STA 1',GRN],['STA 2',GRN],['STA 3',GRN]]),sw(108,250,4,20)]},
 
 // ---------------------------------------------------------------- A-4E
@@ -117,7 +117,7 @@ a4:{units:'imp',fid:'partial',basis:'A-4E：座舱是整个系列里最窄的，
  {k:'asi',x:208,y:71,r:40.4,max:700},{k:'aoa',x:208,y:159,r:32.4,max:30,mode:'units',on:17.5},
  {k:'alt',x:304,y:72,r:42,style:'3hand'},gau(302,164,31.8,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),
  {k:'adi',x:417,y:84,r:43.6},{k:'hsi',x:413,y:194,r:40.4},{k:'mfd',x:484,y:38,w:86,h:76,page:'scope',mono:'#9cff7a',keys:'none'},
- gau(506,170,33,'ralt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),
+ gau(506,170,33,'raltFt',0,1000,200,'RADAR ALT',{div:100,pow:.7,from:0,sweep:320}),
  gau(619,70,29.7,'rpm',0,110,10,'% RPM',US_RPM),gau(621,142,28.1,'egt',200,900,100,'EGT °C',{div:100,nums:.17}),gau(691,70,28.7,'fix',1,3,.5,'E P R',{fix:2}),gau(690,140,29,'fuelLb',0,6000,1000,'FUEL LBS',{div:1000,zones:[[0,900,R]]}),
  {k:'clock',x:564,y:151,r:18.4},...bank(728,54,36,15,1,[['FIRE',RED],['LADDER',AMB],['GEN',AMB],['LAWS',RED],['WHEELS',RED],['BRAKE',GRN,'brk'],['SPOILER',GRN]]),
  ...bank(318,250,40,14,5,[['STA 1',GRN],['STA 2',GRN],['STA 3',GRN],['STA 4',GRN],['STA 5',GRN],['BOMB',GRN],['RKT',GRN],['GUN',GRN],['NOSE/TAIL',AMB],['MASTER',RED]])]},
@@ -132,7 +132,7 @@ a7:{units:'imp',fid:'photo',basis:'A-7E：按美国国防技术信息中心公�
  gau(58,86,32,'rpm',0,110,10,'% RPM',US_RPM),gau(132,82,32,'egt',200,1100,100,'T O T °C',{div:100,nums:.17}),gau(58,160,30,'fix',0,100,25,'T O P',{fix:68}),gau(128,156,30,'pph',0,12000,3000,'FUEL FLOW',{div:1000}),
  gau(194,188,28,'fuelLb',0,10000,2500,'FUEL LBS',{div:1000,zones:[[0,1500,R]]}),gau(257,186,25.4,'psi',0,100,25,'OIL PSI'),{k:'gm',x:296,y:246,r:26,min:-4,max:10,limit:7},{k:'adi',x:319,y:182,r:24.4},
  {k:'asi',x:520,y:82,r:42,max:700,machWin:true},{k:'alt',x:616,y:78,r:41,style:'drum'},{k:'hsi',x:547,y:184,r:41.7},gau(637,170,32.4,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),
- {k:'aoa',x:708,y:82,r:34,max:30,mode:'units',on:17.5},gau(715,162,31.4,'ralt',0,5000,1000,'RADAR ALT',{div:1000,pow:.55,from:0,sweep:320}),{k:'rwr',x:800,y:88,r:33},
+ {k:'aoa',x:708,y:82,r:34,max:30,mode:'units',on:17.5},gau(715,162,31.4,'raltFt',0,5000,1000,'RADAR ALT',{div:1000,pow:.55,from:0,sweep:320}),{k:'rwr',x:800,y:88,r:33},
  ...bank(758,132,40,15,2,[['FIRE',RED],['CAUTION',AMB],['SAM',RED],['AI',RED],['LOW ALT',RED],['BRAKE',GRN,'brk'],['WHEELS',RED],['LCH BAR',GRN]]),
  {k:'clock',x:596,y:252,r:22},sw(10,219,8,20)]},
 
@@ -222,7 +222,7 @@ tornado:{units:'imp',fid:'partial',basis:'狂风 IDS 前舱：飞行员正中是
  inst:[
  {k:'mfd',x:360,y:115,w:148,h:135,page:'chart',title:'C R P M D'},{k:'mfd',x:276,y:40,w:52,h:110,page:'scope',mono:'#9cff7a',keys:'none'},
  {k:'asi',x:64,y:86,r:38,max:800,machWin:true},{k:'aoa',x:64,y:172,r:32,max:30,mode:'deg',on:12},{k:'adi',x:166,y:88,r:50},{k:'hsi',x:166,y:204,r:48},
- {k:'alt',x:402,y:64,r:25.5,style:'drum'},gau(470,64,25.5,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),gau(262,203,23.5,'ralt',0,5000,1000,'RAD ALT',{div:1000,pow:.55,from:0,sweep:320}),{k:'gm',x:60,y:236,r:22,min:-3,max:8,limit:7.5},
+ {k:'alt',x:402,y:64,r:25.5,style:'drum'},gau(470,64,25.5,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),gau(262,203,23.5,'raltFt',0,5000,1000,'RAD ALT',{div:1000,pow:.55,from:0,sweep:320}),{k:'gm',x:60,y:236,r:22,min:-3,max:8,limit:7.5},
  gau(561,68,28.4,'rpm',0,110,20,'L NH %',{div:10,sub:4,zones:[[65,98,G]]}),gau(631,68,28.4,'rpm',0,110,20,'R NH %',{div:10,sub:4,e:1,zones:[[65,98,G]]}),gau(561,138,28.4,'egt',200,1000,200,'L TBT',{div:100}),gau(631,138,28.4,'egt',200,1000,200,'R TBT',{div:100,e:1}),
  gau(562,206,29,'noz',0,100,25,'L NOZ'),gau(630,206,29,'noz',0,100,25,'R NOZ',{e:1}),gau(701,76,30.4,'sweep',25,67,6,'WING SWEEP',{from:-150,sweep:210,col:'#ffd27a'}),gau(700,152,32,'fuelLb',0,14000,2000,'FUEL LBS',{div:1000}),{k:'rwr',x:702,y:224,r:28},
  ...bank(744,46,42,16,2,[['L FIRE',RED],['R FIRE',RED],['L OVHT',RED],['R OVHT',RED],['HYD',AMB],['GEN',AMB],['FUEL',AMB],['OBOGS',AMB],['REHEAT',GRN,'ab'],['BRAKE',GRN,'brk'],['LIFT D',GRN],['HOOK',GRN]]),{k:'mech',x:758,y:170,w:60,h:58}]},
@@ -265,6 +265,6 @@ meteorf8:{units:'imp',fid:'photo',basis:'流星 F.8：皇家空军标准盲飞�
  {k:'alt',x:312,y:200,r:46,style:'3hand'},{k:'hsi',x:424,y:202,r:46},{k:'turn',x:534,y:200,r:44},
  gau(223,80,30.4,'rpm',0,110,10,'PORT RPM',{div:10,from:-150,sweep:300}),gau(222,154,30,'egt',0,900,100,'PORT JPT',{div:100,nums:.17}),gau(622,80,32,'rpm',0,110,10,'STBD RPM',{div:10,from:-150,sweep:300,e:1}),gau(622,154,30,'egt',0,900,100,'STBD JPT',{div:100,e:1,nums:.17}),
  {k:'mech',x:128,y:64,w:50,h:60},gau(152,164,28,'fix',0,20,5,'BRAKE PSI',{fix:11}),gau(82,118,28,'fix',0,100,25,'OXYGEN',{fix:80}),{k:'clock',x:84,y:184,r:26},gau(226,222,27,'cabin',0,45,15,'CABIN ALT'),
- gau(696,88,28,'psi',0,60,20,'PORT OIL'),gau(760,112,28,'psi',0,60,20,'STBD OIL'),gau(690,156,28,'fuelLb',0,1800,600,'MAIN FUEL',{div:100}),gau(754,180,28,'fuelLb',0,900,300,'VENTRAL',{div:100}),
+ gau(696,88,28,'psi',0,60,20,'PORT OIL'),gau(760,112,28,'psi',0,60,20,'STBD OIL'),gau(690,156,28,'fuelLb',0,1800,600,'MAIN FUEL',{div:100,share:2/3}),gau(754,180,28,'fuelLb',0,900,300,'VENTRAL',{div:100,share:1/3}),
  ...bank(606,214,44,15,3,[['FIRE P',RED],['FIRE S',RED],['GEN',AMB],['LP FUEL',AMB],['GUNS',GRN],['AIRBRAKE',GRN,'brk']]),lamp(118,222,3,20,6,'rgg'),sw(246,277,2,20)]},
 };

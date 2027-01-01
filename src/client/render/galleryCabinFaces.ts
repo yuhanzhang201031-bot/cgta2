@@ -6,7 +6,7 @@
 export type Pen=CanvasRenderingContext2D;
 import type {Avio} from './avionics';
 import {typePainter,typeBox,isType,type TypeInst} from './typeDials';
-export type Values={speed:number;y:number;pitch:number;roll:number;yaw?:number;thr?:number;gear?:boolean;hook?:boolean;laser?:boolean;av?:Avio};
+export type Values={speed:number;y:number;/** metres above the ground, deck or sea below (radio altimeter); `y` is above sea level */ agl?:number;pitch:number;roll:number;yaw?:number;thr?:number;gear?:boolean;hook?:boolean;laser?:boolean;av?:Avio};
 export type Lang='en'|'ru'|'zh'|'fr'|'sv';
 export type Grain='crinkle'|'smooth'|'enamel'|'carbon'|'matte';
 export type Theme={

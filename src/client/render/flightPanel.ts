@@ -509,6 +509,8 @@ export class FlightPanel {
   laser=true;
   /** Detailed cockpit interior level: 0 full, 1 for phones and the low graphics preset (set by the owner from settings). */
   interiorDetail:0|1=0;
+  /** World height under the aircraft's wheels (ground, deck or sea), set by the owner each frame: the radio altimeters read from it. */
+  groundY=0;
   private installed?: { visible:boolean; root:T.Object3D; mesh:T.Mesh; old:T.Material | T.Material[] };
   private live?: T.MeshBasicMaterial;
   private background?: HTMLCanvasElement;
@@ -561,7 +563,7 @@ export class FlightPanel {
     const pen=(map.image as HTMLCanvasElement).getContext('2d')!;
     pen.setTransform(SHARP,0,0,SHARP,0,0);
     if(this.gallery){
-      this.gallery.draw(pen,{speed:f.speed,y:f.y,pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
+      this.gallery.draw(pen,{speed:f.speed,y:f.y,agl:f.onGround?0:Math.max(0,f.y-this.groundY),pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
       const slot=this.gallery?.radar;
       if(slot&&radar){pen.save();radar(pen,...slot);pen.restore();}
     }else{

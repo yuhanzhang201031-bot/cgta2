@@ -71,7 +71,7 @@ a6:{units:'imp',fid:'photo',basis:'A-6E：并列双座但不对称：左座正�
  shape:{outline:[[[6,36],[44,10],[470,10],[486,26],[824,26],[858,50],[858,184],[530,196],[508,232],[356,232],[334,196],[6,176]]],crest:{line:[[-8,-34],[40,-2],[130,8],[320,8],[466,-2],[490,-18],[828,-18],[872,-46]],over:58,mid:44,thick:18}},
  inst:[
  {k:'mfd',x:160,y:28,w:114,h:96,page:'adi',mono:'#b6ffbf',keys:'side'},{k:'asi',x:112,y:48,r:26,max:600},{k:'aoa',x:112,y:108,r:24,max:30,mode:'units',on:22},{k:'adi',x:54,y:58,r:22},{k:'gm',x:54,y:118,r:21,min:-3,max:8,limit:6.5},
- {k:'hsi',x:217,y:170,r:22},{k:'alt',x:324,y:46,r:25,style:'3hand'},gau(324,104,24,'fpm',-6000,6000,2000,'V/S',{rate:true,div:1000,sub:2}),gau(290,164,19,'ralt',0,5000,1000,'RAD ALT',{div:1000,pow:.55,from:0,sweep:320}),
+ {k:'hsi',x:217,y:170,r:22},{k:'alt',x:324,y:46,r:25,style:'3hand'},gau(324,104,24,'fpm',-6000,6000,2000,'V/S',{rate:true,div:1000,sub:2}),gau(290,164,19,'raltFt',0,5000,1000,'RAD ALT',{div:1000,pow:.55,from:0,sweep:320}),
  RPM(383,42,20,'L RPM'),RPM(433,42,20,'R RPM',1),EGT(383,92,20,'L EGT'),EGT(433,92,20,'R EGT',1),gau(383,144,20,'pph',0,8000,2000,'FF',{div:1000}),gau(433,144,20,'fuelLb',0,16000,4000,'FUEL',{div:1000}),
  {k:'mfd',x:494,y:46,w:82,h:82,page:'tv',mono:'#d6ffd9',keys:'none',title:'FLIR'},{k:'mfd',x:598,y:42,w:124,h:104,page:'scope',mono:'#9cff7a',keys:'none',title:'SEARCH RADAR'},knb(740,154,4,24,7),{k:'keypad',x:742,y:46,cols:5,rows:4,kw:14,kh:12,labels:'123NE456SW789*C0#-+.'},
  ...bank(742,118,40,14,2,[['ARM',RED],['ATTACK',GRN]]),...bank(370,182,38,14,3,[['FIRE',RED],['CAUTION',AMB],['HOOK',GRN],['GEAR',GRN,'gear'],['BRAKE',GRN,'brk'],['LAUNCH',AMB]]),{k:'clock',x:512,y:168,r:14}]},
@@ -117,7 +117,7 @@ b1b:{units:'imp',fid:'photo',basis:'B-1B：前面两座，仪表板横贯全舱�
  inst:[
  ...B1_PILOT,...again(430,B1_PILOT),{k:'mech',x:34,y:46,w:38,h:44},{k:'clock',x:54,y:120,r:17},
  ...['rpm','egt','pph'].flatMap((v,j)=>[0,1].map(k=>({k:'vtape',x:336+(j*2+k)*21+(k?0:0),y:34,w:13,h:78,v,step:v==='rpm'?10:v==='egt'?100:2000,span:v==='rpm'?60:v==='egt'?500:9000,label:''} as Inst))),
- plate(354,132,'RPM %',5.5),plate(396,132,'EGT',5.5),plate(438,132,'FF',5.5),gau(488,50,20,'sweep',15,67.5,17.5,'SWEEP',{from:-150,sweep:210,col:'#ffd27a'}),gau(488,98,20,'fuelLb',0,200000,50000,'FUEL',{div:1000}),
+ plate(354,132,'RPM %',5.5),plate(396,132,'EGT',5.5),plate(438,132,'FF',5.5),gau(488,50,20,'sweep',15,67.5,17.5,'SWEEP',{from:-150,sweep:210,col:'#ffd27a'}),gau(488,98,20,'fuelLb',0,300000,50000,'FUEL',{div:1000}),
  ...bank(346,148,40,14,4,[['FIRE 1',RED],['FIRE 2',RED],['FIRE 3',RED],['FIRE 4',RED],['TFR',GRN],['SCAS',AMB],['A / B',GRN,'ab'],['BRAKE',GRN,'brk']]),{k:'gearLamp',x:432,y:202},...bank(760,40,40,14,2,[['CAUTION',AMB],['OXY',AMB],['BAY 1',GRN],['BAY 2',GRN],['BAY 3',GRN],['NUC LK',GRN]])]},
 
 // ---------------------------------------------------------------- B-2A
@@ -165,7 +165,7 @@ f3d2:{units:'imp',fid:'partial',basis:'F3D-2：并排双座夜间战斗机，左
  theme:{panel:['#2f3436','#131618'],grain:'matte'},
  shape:{outline:[DECK(228)],crest:{line:[[-8,-32],[36,0],[217,8],[432,2],[647,8],[828,0],[872,-32]],over:54,mid:44,thick:18}},
  inst:[
- ...F3D_LEFT,{k:'mech',x:34,y:40,w:34,h:42},{k:'gm',x:284,y:46,r:24,min:-3,max:8,limit:5},gau(284,104,23,'ralt',0,1000,500,'RAD ALT',{div:100,from:0,sweep:320}),
+ ...F3D_LEFT,{k:'mech',x:34,y:40,w:34,h:42},{k:'gm',x:284,y:46,r:24,min:-3,max:8,limit:5},gau(284,104,23,'raltFt',0,1000,500,'RAD ALT',{div:100,from:0,sweep:320}),
  RPM(342,44,22,'L RPM'),RPM(394,44,22,'R RPM',1),EGT(342,96,21,'L EGT'),EGT(394,96,21,'R EGT',1),gau(446,44,22,'fuelLb',0,12000,4000,'FUEL',{div:1000}),gau(446,96,21,'psi',0,100,50,'OIL PSI'),
  ...bank(354,128,38,14,3,[['FIRE L',RED],['FIRE R',RED],['HYD',AMB],['GEAR',GRN,'gear'],['BRAKE',GRN,'brk'],['HOOK',GRN]]),sw(380,210,6,20),
  {k:'mfd',x:522,y:36,w:96,h:96,page:'scope',mono:'#ffcf7a',keys:'none',title:'SEARCH'},{k:'mfd',x:652,y:44,w:82,h:82,page:'chart',mono:'#ffcf7a',keys:'none',title:'TRACK'},knb(536,166,5,26,7),{k:'alt',x:784,y:56,r:24,style:'3hand'},{k:'asi',x:784,y:116,r:23,max:600}]},

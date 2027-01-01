@@ -22,7 +22,7 @@ import { Surf } from '../shared/world';
 import { BigWorld } from '../shared/big/bigworld';
 import { MiniTiles } from './big/minimap';
 import { AD_SYSTEMS, slotGroup } from '../shared/naval';
-import { machAt } from '../shared/physics';
+import { gearHeight, machAt } from '../shared/physics';
 import { getLang, t, td } from './i18n';
 import { settings } from './settings';
 import { RadarScope } from './radarScope';
@@ -179,6 +179,7 @@ export class Hud {
     this.flight.classList.toggle('in-cockpit', !!(r?.model.cockpit && g.local));
     if (!r?.model.cockpit || !g.local || r.model.cockpit.userData.rigSeat) { this.instruments.hide(); this.scope.dock(false); return; }
     this.instruments.interiorDetail=settings.gfx.effects==='low'?1:0;
+    this.instruments.groundY=Math.max(0,g.world.groundAt(g.local.x,g.local.z,g.local.y))+gearHeight(VEHICLES[g.myVid]);
     // Real-type cockpit (interior, instruments, HUD) in every match, online and offline: only the own seat, display only.
     this.instruments.show(r.model.root, panelStyle(r.model.cockpit.userData.seatAs||g.myVid,r.model.skin), g.local, g.t, this.reducedMotion?.matches,undefined,
       {id:r.model.cockpit.userData.seatAs||r.model.root.userData.formalAirId||g.myVid,seat:r.model.cockpit,hinge:r.model.canopyHinge},this.scope.paintBoard);

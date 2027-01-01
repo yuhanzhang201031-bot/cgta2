@@ -16,7 +16,7 @@ import {metroRampRail,METRO_RAMP_RAIL} from './metroRampRail';
 // Static world dressing: buildings, vegetation, rocks, roads, runways, bridges, tunnels, piers and objective markers.
 // Geometry is merged per material and per 1 km tile so it can be frustum and distance culled.
 import * as THREE from 'three';
-import { saplings, sprigAtlas } from './grove';
+import { lowTouchLeaves, saplings, sprigAtlas } from './grove';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Building, HALF, ROCK_SOLID, World } from '../../shared/world';
 import { renderRoadJoins, roadRibbon } from '../../shared/roadmesh';
@@ -560,13 +560,7 @@ export class Environment3D {
     };
     const twigMat = leafMat.clone();
     twigMat.map = sprigAtlas(); twigMat.alphaTest = .31;
-    // Keep the 1024px cutout and its mip chain on low-detail touch screens.
-    // This linear atlas can use RGBA4 without converting any colour textures.
-    if (this.gfx.effects === 'low' && typeof matchMedia === 'function' &&
-        matchMedia('(pointer: coarse) and (hover: none)').matches && !matchMedia('(any-pointer: fine)').matches) {
-      twigMat.map.type = THREE.UnsignedShort4444Type;
-      twigMat.map.anisotropy = 2;
-    }
+    lowTouchLeaves(twigMat.map, this.gfx.effects);
     // Same texture serves relief; no second texture allocation. Restrict the
     // extra taps to nearby trees and graphics profiles with surface normals.
     if(this.gfx.detailNormals){ twigMat.bumpMap=twigMat.map; twigMat.bumpScale=.18; }

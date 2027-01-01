@@ -6,6 +6,8 @@
  * artwork is drawn from scratch: no photo, texture or model is copied. Canvas coordinates: 864 × 288. */
 import {G,R,gau,slab,plate,sw,knb,lamp,bank,type TypeLayout} from './typeParts';
 import {GLASS_LAYOUTS} from './typeLayoutsGlass';
+import {SOVIET_LAYOUTS} from './typeLayoutsSoviet';
+import {WEST_LAYOUTS} from './typeLayoutsWest';
 
 const STEAM:Record<string,TypeLayout>={
 // ---------------------------------------------------------------- MiG-15bis
@@ -282,11 +284,11 @@ mig19:{units:'met',fid:'partial',basis:'米格-19С：双发，转速表双针�
 /** Sub-versions whose front panel differs from a type above only in the listed points. */
 const but=(from:string,o:Partial<TypeLayout>,swap:(list:TypeLayout['inst'])=>TypeLayout['inst']=l=>l):TypeLayout=>({...STEAM[from]!,...o,inst:swap(STEAM[from]!.inst)});
 const at=(x:number,y:number)=>(i:TypeLayout['inst'][number])=>i.x===x&&i.y===y;
-export const TYPE_LAYOUTS:Record<string,TypeLayout>={...STEAM,...GLASS_LAYOUTS,
+export const TYPE_LAYOUTS:Record<string,TypeLayout>={...STEAM,...GLASS_LAYOUTS,...SOVIET_LAYOUTS,...WEST_LAYOUTS,
  f15a:but('f15c',{basis:'F-15A：同 F-15C 的表和位置；左下没有彩色显示器，是早期的武器控制面板（挂点灯和开关）'},l=>[...l.filter(i=>!at(40,174)(i)),
   plate(92,166,'ARMAMENT CONTROL SET',6.5),...bank(30,176,38,16,3,[['MRM','#8fe08a'],['SRM','#8fe08a'],['GUN','#8fe08a'],['STA 2','#8fe08a'],['STA 5','#8fe08a'],['STA 8','#8fe08a'],['CTR','#8fe08a'],['COMBAT','#ffc14a'],['ARM','#ff6a4a']]),sw(48,262,4,24)]),
  f16d:but('f16c',{basis:'F-16D Block 50 前舱：仪表板与 F-16C Block 50 相同'}),
  su27ub:but('su27',{basis:'苏-27УБ 前舱：与苏-27С 同一块仪表板，告警灯板多两只教员呼叫灯'},l=>[...l,slab(836,26,1,1,'')].filter(i=>!('w' in i&&i.w===1)).concat(bank(722,106,36,15,3,[['ИНСТР','#8fe08a'],['СВЯЗЬ','#8fe08a'],['КАБ 2','#8fe08a']]))),
  su33:but('su27',{basis:'苏-33：沿用苏-27 的圆表布局，左侧加着舰迎角指示灯和拦阻钩灯，时钟下移，蓝绿色漆略深',theme:{...STEAM.su27!.theme,panel:['#578f92','#2c5a5c']}},l=>[...l.filter(i=>!at(190,262)(i)).map(i=>at(548,170)(i)?{...i,x:554}:at(548,234)(i)?{...i,x:554}:i),
-  {k:'aoaIdx',x:508,y:255,on:10},slab(178,246,58,15,'ГАК ВЫПУЩЕН','#ffb347'),slab(178,264,58,15,'ПОСАДКА АВ','#8fe08a','gear')]),
+  slab(178,246,58,15,'ГАК ВЫПУЩЕН','#ffb347'),slab(178,264,58,15,'ПОСАДКА АВ','#8fe08a','gear')]),
 };

@@ -12,6 +12,7 @@
 import * as T from 'three';
 import {Part} from './kit';
 import {interiorOf,type Interior,type Module,type Hud,type Mirror,type Palette} from './cockpitInteriorSpecs';
+import {HUDS} from './hudSymbology';
 
 /** Where the airframe's cockpit opening is, relative to the seat node (set by canopyAndCockpit). */
 export type CabinFit={wallL:number;wallR:number;sill:number;floor:number;zFront:number;zRear:number;rear?:[number,number,number];
@@ -443,7 +444,7 @@ export function cockpitInterior(id:string,seat:T.Object3D,hinge:T.Object3D|undef
  if(fit.other)sideSeat(k,s,fit,z0,z1,depth,panelTop);
  else consoleSide(k,s,fit,-1,z0,z1,s.right,s.id+'R',false);
  const glare=panelTop+.014;
- const hud=s.hud&&hudUnit(k,s.hud,depth,glare,id);
+ const hud=HUDS[id]!==null&&s.hud&&hudUnit(k,s.hud,depth,glare,id);
  if(s.bowHandle&&!arch)k.tube([new T.Vector3(-.06,.2,.4),new T.Vector3(-.05,.17,.38),new T.Vector3(.05,.17,.38),new T.Vector3(.06,.2,.4)],.008,0x2b2d2e,10);
  rearCockpit(k,s,fit,true);
  const group=new T.Group();group.name='cockpit-interior:'+id;seat.add(group);

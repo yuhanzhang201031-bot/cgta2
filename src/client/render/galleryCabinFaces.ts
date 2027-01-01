@@ -16,7 +16,7 @@ export type Theme={
  /** imp: knots, feet, ft/min, lb (US, NATO, France); met: km/h, metres, m/s, kg (USSR/Russia, China, Sweden pre-NATO) */
  units?:'imp'|'met';
 };
-export type Page='pfd'|'adi'|'hsi'|'eng'|'sys'|'chart'|'scope'|'data'|'periscope'|'check'|'tapes';
+export type Page='pfd'|'adi'|'hsi'|'eng'|'sys'|'chart'|'scope'|'data'|'periscope'|'check'|'tapes'|'tv';
 export type Inst=
  |{k:'asi';x:number;y:number;r:number;max:number;machWin?:boolean}
  |{k:'alt';x:number;y:number;r:number;style:'3hand'|'drum'|'1hand'}
@@ -550,6 +550,9 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
   for(const s of [-1,1])seg(c,cx+s*w*.04,cy+h*.45,cx+s*w*.2,cy-h*.02,'#e8e6da',2);
   seg(c,cx-12,cy,cx+12,cy,ink,2);seg(c,cx,cy-12,cx,cy+12,ink,2);
   say(c,'ПЕРИСКОП',x+8,y+12,Math.min(12,h*.08),ink,'left');
+ }else if(p==='tv'){ // television sight: a grey picture of what is ahead, with the aiming cross and a frame
+  attitude(c,cx,cy,w,h,f,{...t,sky:['#8f9894','#b9c0ba'],ground:['#6a716b','#3f4642']},{k:h*1.6,ladder:false,symbol:false});
+  const a=Math.min(w,h)*.14;for(const s of [-1,1]){seg(c,cx+s*a*.5,cy,cx+s*a*2,cy,'#f2f4ee',1.6);seg(c,cx,cy+s*a*.5,cx,cy+s*a*2,'#f2f4ee',1.6);for(const q of [-1,1]){seg(c,cx+s*w*.34,cy+q*h*.34,cx+s*w*.26,cy+q*h*.34,'#f2f4ee',1.4);seg(c,cx+s*w*.34,cy+q*h*.34,cx+s*w*.34,cy+q*h*.24,'#f2f4ee',1.4);}}
  }else if(p==='check'){
   const lines=['CANOPY ......... '+(f.gear?'SET':'OK'),'HARNESS ........ OK','TRIM ........... SET','FLAPS .......... '+(f.gear?'T/O':'UP'),word(t,'gear')+' ......... '+(f.gear?word(t,'dn'):word(t,'up'))];
   lines.forEach((s,k)=>say(c,s,x+10,y+16+k*Math.min(22,(h-20)/5),Math.min(12,h*.075),ink,'left',false));
@@ -589,7 +592,7 @@ function glassFinish(w:number,h:number,mono:boolean){
 function mfd(i:Extract<Inst,{k:'mfd'}>,t:Theme):Painter{
  const keys=osb(i);
  return{
-  bg(c){screenFrame(c,i.x,i.y,i.w,i.h,t,keys);if(i.title)say(c,i.title,i.x+i.w/2,i.y+i.h+(keys.length?27:13),9,t.label);},
+  bg(c){screenFrame(c,i.x,i.y,i.w,i.h,t,keys);if(i.title)say(c,i.title,i.x+i.w/2,i.y+i.h+(keys.length?27:18),8,t.label);},
   fg(c,f){page(c,i.page,i.x,i.y,i.w,i.h,f,t,i.mono);}};
 }
 function wide(i:Extract<Inst,{k:'wide'}>,t:Theme):Painter{
@@ -900,7 +903,7 @@ export function box(i:Inst):[number,number,number,number]{
    const r=i.r*1.1+3;return [i.x-r,i.y-r,i.x+r,i.y+r];}
   case 'aoaIdx':return [i.x-15,i.y-32,i.x+15,i.y+32];
   case 'edp':return [i.x-5,i.y-5,i.x+i.w+5,i.y+i.h+5];
-  case 'mfd':{const p=osb(i).length?16:7;return [i.x-p-2,i.y-p-2,i.x+i.w+p+2,i.y+i.h+p+2+(i.title?16:0)];}
+  case 'mfd':{const p=osb(i).length?16:7;return [i.x-p-2,i.y-p-2,i.x+i.w+p+2,i.y+i.h+p+2+(i.title?14:0)];}
   case 'wide':return [i.x-9,i.y-9,i.x+i.w+9,i.y+i.h+9+(i.title||i.tabs?12:0)];
   case 'tape':return [i.x-5,i.y-5,i.x+i.w+5,i.y+i.h+19];
   case 'lcd':case 'text':case 'bars':return [i.x-4,i.y-4,i.x+i.w+4,i.y+i.h+(i.k==='bars'?15:4)];

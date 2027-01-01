@@ -52,7 +52,7 @@ function outside(mesh:T.Mesh,toSeat:T.Matrix4,box:Box):T.BufferGeometry|undefine
  * ahead of (+) or behind (-) its top; w = frame width; post = half-spacing at the top and bottom of the two uprights of a
  * flat-pane windscreen (older types), with how far ahead their feet stand. Types with a one-piece bubble have none. */
 export type Arch={z:number;lean?:number;w?:number;deep?:number;post?:[top:number,foot:number,ahead:number];col?:number;rivets?:boolean};
-const BUBBLE=new Set(['f16a','f16b','f16c','f16d','f22','j20','su57','f117','b2','b21']);
+const BUBBLE=new Set(['f16a','f16b','f16c','f16d','f22','j20','su57','b2','b21']);
 const FLAT:Arch={z:.56,w:.05,post:[.1,.15,.34],rivets:true},CURVED:Arch={z:.62,w:.042};
 const ARCHES:Record<string,Arch>={
  // flat armoured centre pane between two uprights
@@ -60,6 +60,7 @@ const ARCHES:Record<string,Arch>={
  mig19:{...FLAT,z:.52,col:0x3a4344},mig21:{...FLAT,col:0x39484a},mig23:{...FLAT,col:0x39484a},mig25:{...FLAT,col:0x39484a},mig27:{...FLAT,col:0x39484a},mig31:{...FLAT,col:0x39484a},
  su7:{...FLAT,col:0x39484a},su9:{...FLAT,col:0x39484a},su15:{...FLAT,col:0x39484a},su17:{...FLAT,col:0x39484a},su24:{...FLAT,col:0x39484a},su25:{...FLAT,w:.065,deep:.03,col:0x39484a},tu128:FLAT,yak38:{...FLAT,col:0x39484a},
  f86:{z:.54,w:.045,post:[.1,.15,.32]},f100:FLAT,f101:FLAT,f102:{...FLAT,post:[.012,.012,.4]},f106:{...FLAT,post:[.012,.012,.4]},f104:FLAT,f105:FLAT,f8:FLAT,a4:FLAT,a6:FLAT,a7:FLAT,f4e:{...FLAT,post:[.12,.16,.36]},f5e:CURVED,
+ f117:{z:.56,w:.085,deep:.03,post:[.115,.17,.42]},yf12:{z:.58,w:.06,deep:.03,post:[.014,.014,.42]},
  f14d:{z:.6,w:.05,post:[.13,.17,.36]},f111:FLAT,meteorf8:{z:.5,w:.05,post:[.1,.14,.3]},mirage3c:FLAT,tornado:FLAT,
  // single curved windscreen behind one arch
  f15a:{z:.62,w:.05,lean:-.02},f15c:{z:.62,w:.05,lean:-.02},f15e:{z:.62,w:.05,lean:-.02},f15ex:{z:.62,w:.05,lean:-.02},
@@ -147,7 +148,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
   const v=new T.Vector3(),mx=new T.Matrix4();
   for(const m of opaque){
    const g=m.geometry as T.BufferGeometry,Q=g.attributes.position as T.BufferAttribute|undefined;if(!Q)continue;mx.multiplyMatrices(toSeat,m.matrixWorld);
-   const out=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++){v.fromBufferAttribute(Q,i).applyMatrix4(mx);out[i]=v.y>Math.min(sill,fit?.sill??0)-.16&&v.z>-.1&&v.z<(near?1.1:1.6)&&(!near||Math.abs(v.x)<.7)?1:0;}
+   const out=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++){v.fromBufferAttribute(Q,i).applyMatrix4(mx);out[i]=v.y>Math.min(sill,fit?.sill??0)-.16&&v.z>-.1&&v.z<(near?1.1:o.id==='yf12'?2.6:1.6)&&(!near||Math.abs(v.x)<.7)?1:0;}
    const ix=g.index?Array.from(g.index.array):Array.from({length:Q.count},(_,i)=>i),keep:number[]=[];
    for(let t=0;t+2<ix.length;t+=3){const a=ix[t]!,b=ix[t+1]!,c=ix[t+2]!;if(out[a]!+out[b]!+out[c]!<2)keep.push(a,b,c);}
    if(keep.length===ix.length)continue;

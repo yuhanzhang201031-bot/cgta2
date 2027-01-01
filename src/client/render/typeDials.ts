@@ -63,7 +63,7 @@ function vtape(i:Extract<TypeInst,{k:'vtape'}>,t:Theme):Painter{
    const v=read(f,i.v),pp=h/i.span;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();rect(c,x,y,w,h,'#0b0c0d');
    for(const [a,b,col] of i.zones??[]){const ya=y+h/2-(b-v)*pp,yb=y+h/2-(a-v)*pp;rect(c,x,ya,w*.2,yb-ya,col);}
    const b0=Math.floor((v-i.span/2)/i.step)*i.step;
-   for(let s=b0;s<=v+i.span/2+i.step;s+=i.step/5){const yy=y+h/2-(s-v)*pp,big=Math.abs(s/i.step-Math.round(s/i.step))<.02;seg(c,x+w*(big?.5:.72),yy,x+w,yy,t.mark,big?1.6:1);if(big)tag(c,String(Math.abs(Math.round(Math.abs(s)>=1000?s/1000:s))),x+w*.34,yy+.5,Math.min(11,w*.42),t.mark);}
+   for(let s=b0;s<=v+i.span/2+i.step;s+=i.step/5){const yy=y+h/2-(s-v)*pp,big=Math.abs(s/i.step-Math.round(s/i.step))<.02;seg(c,x+w*(big?.5:.72),yy,x+w,yy,t.mark,big?1.6:1);if(big)tag(c,i.step<1?Math.max(0,s).toFixed(1):i.step===500?(s/1000).toFixed(1):String(Math.abs(Math.round(Math.abs(s)>=1000?s/1000:s))),x+w*.34,yy+.5,Math.min(11,w*.42),t.mark);}
    const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#000000c8');g.addColorStop(.3,'#00000000');g.addColorStop(.7,'#00000000');g.addColorStop(1,'#000000c8');rect(c,x,y,w,h,g);
    c.restore();seg(c,x-2,y+h/2,x+w+2,y+h/2,'#f2683c',1.6);
   }};
@@ -138,7 +138,7 @@ function pages(i:Extract<TypeInst,{k:'pages'}>,t:Theme):Painter{
    const now=new Date(),hms=[now.getHours(),now.getMinutes(),now.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
    rect(c,x,y,w,h,'#020504');const row=(k:number,n:number,l:string,r='',cl=ink)=>{const yy=y+h*(k+.5)/n,px=Math.min(h/n*.78,w/17);c.font='600 '+px+'px "DejaVu Sans Mono", ui-monospace, Consolas, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", monospace';c.textBaseline='middle';c.fillStyle=cl;c.textAlign='left';c.fillText(l,x+4,yy+.5);c.textAlign='right';c.fillText(r,x+w-4,yy);};
    if(i.kind==='ded'){row(0,5,' UHF  305.00','STPT  1');row(1,5,'');row(2,5,' VHF  127.00',hms);row(3,5,' HDG  '+p3(hdg),'M '+(a?.mach??0).toFixed(2));row(4,5,' M1 3 C','T 75X');}
-   else if(i.kind==='icaws'){const g=!!f.gear,lines:[string,string,string?][]=[['FUEL',String(Math.round(read(f,'fuelLb')/100)*100)],['L ENG',Math.round(read(f,'rpm',0))+'%'],['R ENG',Math.round(read(f,'rpm',1))+'%'],[g?'GEAR DOWN':'GEAR UP','',g?'#7dff9a':undefined],[a?.brk?'SPD BRK':a?.ab?'A/B':'','','#ffc14a']];lines.forEach(([l,r,q],k)=>row(k,5,l,r,q??ink));}
+   else if(i.kind==='icaws'){const g=!!f.gear,lines:[string,string,string?][]=[['FUEL',String(Math.round(read(f,'fuelLb')/100)*100)],...((a?.engines??2)>1?[['L ENG',Math.round(read(f,'rpm',0))+'%'],['R ENG',Math.round(read(f,'rpm',1))+'%']]:[['RPM',Math.round(read(f,'rpm'))+'%'],['EGT',Math.round(read(f,'egt'))+'°C']]) as [string,string][],[g?'GEAR DOWN':'GEAR UP','',g?'#7dff9a':undefined],[a?.brk?'SPD BRK':a?.ab?'A/B':'','','#ffc14a']];lines.forEach(([l,r,q],k)=>row(k,5,l,r,q??ink));}
    else if(i.kind==='comm'){
     const w0={en:['COM 1','COM 2','NAV','IFF','TIME'],ru:['РАДИО 1','РАДИО 2','РСБН','СРО','ВРЕМЯ'],zh:['电台 1','电台 2','塔康','识别','时间'],fr:['RADIO 1','RADIO 2','TACAN','IFF','HEURE'],sv:['RADIO 1','RADIO 2','NAV','IK','TID']}[t.lang];
     const L:[string,string][]=[[w0[0]!,'305.000'],[w0[1]!,'127.000'],[w0[2]!,t.lang==='ru'?'К 21':'75X'],[w0[3]!,'3/C'],[w0[4]!,hms]];const use=h<40?[L[0]!,L[2]!,L[4]!]:L;use.forEach(([l,r],k)=>row(k,use.length,l,r));}

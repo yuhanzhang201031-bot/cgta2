@@ -90,7 +90,7 @@ function mech(i:Extract<TypeInst,{k:'mech'}>,t:Theme):Painter{
    rect(c,x-4,y-4,w+8,h+8,'#060707',5);rect(c,x-3,y-3,w+6,h+6,grad(c,y,h,'#2b2f31','#121415'),4.5);rect(c,x,y,w,h,'#0b0d0e',3);
    c.strokeStyle=t.mark;c.lineWidth=1.3;c.beginPath();
    for(const m of [1,-1]){c.moveTo(cx,cy-s);c.lineTo(cx+m*s*.12,cy-s*.5);c.lineTo(cx+m*s*.95,cy+s*.3);c.lineTo(cx+m*s*.95,cy+s*.44);c.lineTo(cx+m*s*.2,cy+s*.36);c.lineTo(cx+m*s*.4,cy+s*.86);c.lineTo(cx,cy+s*.74);}c.stroke();
-   tag(c,ru?'ШАССИ':t.lang==='zh'?'起落架':'GEAR',cx,y+h-6,Math.min(8,h*.12),t.label);
+   void ru;tag(c,{ru:'ШАССИ',zh:'起落架',fr:'TRAIN',sv:'STÄLL',en:'GEAR'}[t.lang],cx,y+h-6,Math.min(8,h*.12),t.label);
   },
   fg(c,f){
    const gear=!!f.gear,lamp=(u:number,v:number,on:boolean,col:string)=>{const q=Math.max(2.6,s*.1);if(on){c.save();c.shadowColor=col;c.shadowBlur=7;disk(c,cx+u*s,cy+v*s,q,col);c.restore();}else disk(c,cx+u*s,cy+v*s,q,'#1b211d');};
@@ -139,8 +139,11 @@ function pages(i:Extract<TypeInst,{k:'pages'}>,t:Theme):Painter{
    rect(c,x,y,w,h,'#020504');const row=(k:number,n:number,l:string,r='',cl=ink)=>{const yy=y+h*(k+.5)/n,px=Math.min(h/n*.78,w/17);c.font='600 '+px+'px "DejaVu Sans Mono", ui-monospace, Consolas, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", monospace';c.textBaseline='middle';c.fillStyle=cl;c.textAlign='left';c.fillText(l,x+4,yy+.5);c.textAlign='right';c.fillText(r,x+w-4,yy);};
    if(i.kind==='ded'){row(0,5,' UHF  305.00','STPT  1');row(1,5,'');row(2,5,' VHF  127.00',hms);row(3,5,' HDG  '+p3(hdg),'M '+(a?.mach??0).toFixed(2));row(4,5,' M1 3 C','T 75X');}
    else if(i.kind==='icaws'){const g=!!f.gear,lines:[string,string,string?][]=[['FUEL',String(Math.round(read(f,'fuelLb')/100)*100)],['L ENG',Math.round(read(f,'rpm',0))+'%'],['R ENG',Math.round(read(f,'rpm',1))+'%'],[g?'GEAR DOWN':'GEAR UP','',g?'#7dff9a':undefined],[a?.brk?'SPD BRK':a?.ab?'A/B':'','','#ffc14a']];lines.forEach(([l,r,q],k)=>row(k,5,l,r,q??ink));}
-   else if(i.kind==='comm'){const z=t.lang==='zh',L:[string,string][]=z?[['电台 1','305.000'],['电台 2','127.000'],['塔康','75X'],['时间',hms]]:[['COM 1','305.000'],['COM 2','127.000'],['NAV','TCN 75X'],['IFF','3/C'],['TIME',hms]];const n=h<40?3:L.length,use=h<40?[L[0]!,L[2]!,L[L.length-1]!]:L;use.forEach(([l,r],k)=>row(k,n,l,r));}
-   else if(i.kind==='fuel'){const z=t.lang==='zh',m=t.units==='met';row(0,3,z?'燃油':'FUEL',Math.round(read(f,m?'fuel':'fuelLb')/10)*10+(m?' kg':' LB'));row(1,3,z?'油耗':'FF',Math.round(read(f,m?'ff':'pph')/10)*10+(m?' kg/h':' PPH'));row(2,3,z?'过载':'G',(a?.g??1).toFixed(1));}
+   else if(i.kind==='comm'){
+    const w0={en:['COM 1','COM 2','NAV','IFF','TIME'],ru:['РАДИО 1','РАДИО 2','РСБН','СРО','ВРЕМЯ'],zh:['电台 1','电台 2','塔康','识别','时间'],fr:['RADIO 1','RADIO 2','TACAN','IFF','HEURE'],sv:['RADIO 1','RADIO 2','NAV','IK','TID']}[t.lang];
+    const L:[string,string][]=[[w0[0]!,'305.000'],[w0[1]!,'127.000'],[w0[2]!,t.lang==='ru'?'К 21':'75X'],[w0[3]!,'3/C'],[w0[4]!,hms]];const use=h<40?[L[0]!,L[2]!,L[4]!]:L;use.forEach(([l,r],k)=>row(k,use.length,l,r));}
+   else if(i.kind==='fuel'){const m=t.units==='met',w0={en:['FUEL','FF','G'],ru:['ТОПЛИВО','РАСХОД','n'],zh:['燃油','油耗','过载'],fr:['CARBU','DÉBIT','G'],sv:['BRÄNSLE','FLÖDE','G']}[t.lang],kg=t.lang==='ru'?' КГ':' kg';
+    row(0,3,w0[0]!,Math.round(read(f,m?'fuel':'fuelLb')/10)*10+(m?kg:' LB'));row(1,3,w0[1]!,Math.round(read(f,m?'ff':'pph')/10)*10+(m?kg+(t.lang==='ru'?'/Ч':'/h'):' PPH'));row(2,3,w0[2]!,(a?.g??1).toFixed(1));}
    else{
     // standby flight group: horizon with speed and height windows
     c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.translate(x+w/2,y+h/2);c.rotate(-f.roll);const off=clamp(f.pitch*h*1.3,-h,h);rect(c,-w,-w*2+off,2*w,2*w,t.sky[0]);rect(c,-w,off,2*w,2*w,t.ground[0]);seg(c,-w,off,w,off,'#fff',1.6);

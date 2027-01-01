@@ -495,7 +495,7 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
   }
   const ffv=Math.round(conv('ff',f.av?.ff??0,t)/10)*10,fq=Math.round(fuelU(f.av?.fuel??0,t));
   const fs=Math.min(11,h*.07,w*.062);seg(c,x+6,y+h-2.6*fs-5,x+w-6,y+h-2.6*fs-5,ink+'55',1);
-  say(c,t.lang==='zh'?'油耗':t.lang==='ru'?'РАСХОД':'FF',x+8,y+h-2*fs-1,fs,ink,'left',false);say(c,ffv+(imp(t)?' PPH':t.lang==='ru'?' КГ/Ч':' kg/h'),x+w-8,y+h-2*fs-1,fs,'#ffffff','right',false);
+  say(c,{zh:'油耗',ru:'РАСХОД',fr:'DÉBIT',sv:'FLÖDE',en:'FF'}[t.lang],x+8,y+h-2*fs-1,fs,ink,'left',false);say(c,ffv+(imp(t)?' PPH':t.lang==='ru'?' КГ/Ч':' kg/h'),x+w-8,y+h-2*fs-1,fs,'#ffffff','right',false);
   say(c,word(t,'fuel'),x+8,y+h-.8*fs,fs,ink,'left',false);say(c,fq+(imp(t)?' LB':t.lang==='ru'?' КГ':' kg'),x+w-8,y+h-.8*fs,fs,'#ffffff','right',false);
   if(f.av?.ab)say(c,t.lang==='ru'?'ФОРСАЖ':t.lang==='zh'?'加力':'AB',x+w/2,y+10,Math.min(12,h*.08),'#ffb347');
  }else if(p==='sys'){
@@ -559,11 +559,11 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
   const a=f.av,fs=Math.min(12,h*.075),ru=t.lang==='ru',zh=t.lang==='zh';
   const s1=(ru?'α ':zh?'迎角 ':'α ')+a.aoa.toFixed(1),s2=(ru?'n ':zh?'过载 ':'G ')+a.g.toFixed(1),s3=(ru?'М ':zh?'马赫 ':'M ')+a.mach.toFixed(2);
   const yy=ru?y+h-24:y+h*.12+h*.7+fs*1.1;
-  if(zh&&p==='pfd'&&!mono){
+  if(!ru&&p==='pfd'&&!mono){
    // data strip under the horizon, so the figures never run over the pitch ladder
    const sh=fs*2.7,y0=y+h-sh;rect(c,x,y0,w,sh,'#020a0cd8');seg(c,x,y0,x+w,y0,ink+'66',1);
    const cell=(tx:number,k:number,lab:string,v:string,al:CanvasTextAlign,hot=false)=>say(c,lab+' '+v,tx,y0+fs*(.72+k*1.2),fs*.92,hot?'#ffb347':ink,al,false);
-   cell(x+6,0,'迎角',a.aoa.toFixed(1),'left');cell(x+6,1,'过载',a.g.toFixed(1),'left',a.g>7.5);cell(x+w-6,0,'马赫',a.mach.toFixed(2),'right');cell(x+w-6,1,'升降',a.vs.toFixed(0),'right');
+   const L=zh?['迎角','过载','马赫','升降']:['α','G','M','V/S'];cell(x+6,0,L[0]!,a.aoa.toFixed(1),'left');cell(x+6,1,L[1]!,a.g.toFixed(1),'left',a.g>7.5);cell(x+w-6,0,L[2]!,a.mach.toFixed(2),'right');cell(x+w-6,1,L[3]!,String(Math.round(vsU(f,t)/(imp(t)?10:1))*(imp(t)?10:1)),'right');
    say(c,deg3(hdg),cx,y0+sh*.5,fs*1.25,'#ffffff');c.drawImage(glassFinish(w,h,false),x,y);c.restore();return;
   }
   say(c,s1,x+6,yy,fs,ink,'left',false);say(c,s3,x+w-6,yy,fs,ink,'right',false);
@@ -865,7 +865,7 @@ function edp(i:Extract<Inst,{k:'edp'}>,t:Theme):Painter{
     [t.lang==='ru'?'МАСЛ':t.lang==='zh'?'滑油':'OIL',e=>conv('oil',engVal(f,'oil',e),t).toFixed(imp(t)?0:1)],
    ];
    if(h<110)rows.splice(2,1),rows.splice(3,1);
-   const lh=(h-28)/rows.length,col=(k:number)=>x+w*(n===1?.72:k===0?.52:.84);
+   const lh=(h-28-(h>=110?13:0))/rows.length,col=(k:number)=>x+w*(n===1?.72:k===0?.52:.84);
    say(c,i.title??(t.lang==='ru'?'ДВИГ':t.lang==='zh'?'发动机':'ENGINE'),x+4,y+10,Math.min(11,lh*.5,w*.1),ink,'left');
    for(let k=0;k<n;k++)say(c,n>1?(k?'R':'L'):'',col(k),y+10,Math.min(11,lh*.5),ink);
    rows.forEach(([lab,fn],r)=>{const yy=y+24+lh*(r+.5);say(c,lab,x+4,yy,Math.min(12,lh*.55,w*.105),ink+'cc','left',false);

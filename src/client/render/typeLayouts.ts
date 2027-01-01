@@ -4,23 +4,10 @@
  * Basis of each arrangement is in `basis`, sources in `src`. Instrument names, numbers and dial ranges follow the lists in
  * publicly available manuals; positions follow those lists and published cockpit photographs, and are approximate. The
  * artwork is drawn from scratch: no photo, texture or model is copied. Canvas coordinates: 864 × 288. */
-import type {Inst,Theme} from './galleryCabinFaces';
-import type {Gauge,Read} from './typeDials';
-import type {Layout} from './instrumentLayouts';
-import type {Cab} from './galleryCabinSpecs';
+import {G,R,gau,slab,plate,sw,knb,lamp,bank,type TypeLayout} from './typeParts';
+import {GLASS_LAYOUTS} from './typeLayoutsGlass';
 
-export type TypeLayout=Layout&{theme?:Partial<Theme>;cab?:Partial<Cab>};
-const G='#3f9a4c',R='#d23a28',Y='#d9a21e',B='#3f86c9',WHITE='#f2efe2';
-const gau=(x:number,y:number,r:number,v:Read,min:number,max:number,step:number,label:string,o:Partial<Gauge>={}):Inst=>({k:'gau',x,y,r,v,min,max,step,label,...o});
-const slab=(x:number,y:number,w:number,h:number,text:string,col?:string,lit?:'gear'|'ab'|'brk'|'always'):Inst=>({k:'slab',x,y,w,h,text,col,lit});
-const plate=(x:number,y:number,text:string,size=7,align?:CanvasTextAlign):Inst=>({k:'plate',x,y,text,size,align});
-const sw=(x:number,y:number,n:number,dx=18,guard?:boolean):Inst=>({k:'switches',x,y,n,dx,guard});
-const knb=(x:number,y:number,n:number,dx=26,r=8):Inst=>({k:'knobs',x,y,n,dx,r});
-const lamp=(x:number,y:number,n:number,dx:number,r:number,colors:string,label?:string):Inst=>({k:'lamps',x,y,n,dx,r,colors,label});
-/** rows of lettered lamps */
-const bank=(x:number,y:number,w:number,h:number,cols:number,items:[string,string?,('gear'|'ab'|'brk')?][],gap=3):Inst[]=>items.map(([s,c,l],k)=>slab(x+(k%cols)*(w+gap),y+Math.floor(k/cols)*(h+gap),w,h,s,c,l));
-
-export const TYPE_LAYOUTS:Record<string,TypeLayout>={
+const STEAM:Record<string,TypeLayout>={
 // ---------------------------------------------------------------- MiG-15bis
 mig15:{units:'met',fid:'photo',basis:'米格-15比斯：飞行手册仪表板图例 31 项中的主要仪表（ВД-17 高度表、КУС-1200 空速表、АЧС-1 时钟、АГК-47Б 地平仪、ВАР-75 升降速度表、ДГМК-3 罗盘、АРК-5 无线电罗盘、ТЭ-15 转速表、ТГЗ-47 排温表、ЭМИ-3Р 三针表、КЭС-857 油量表、УВПД-3 座舱压力表、М-0.95 马赫表、ПРВ-46 无线电高度表等），板面中央有改出螺旋用的白色竖线；位置按公开照片近似',
  src:['DCS: MiG-15bis Flight Manual，图 4.5 仪表板图例（仪表名称与编号）','米格-15比斯座舱公开照片'],
@@ -291,4 +278,15 @@ mig19:{units:'met',fid:'partial',basis:'米格-19С：双发，转速表双针�
  gau(756,80,30,'cabin',0,12,3,'УВПД',{from:-150,sweep:210,sub:3,unit:'КАБИНА КМ'}),{k:'mech',x:728,y:128,w:70,h:62},
  ...bank(734,210,50,16,2,[['ПОЖАР Л','#ff5a45'],['ПОЖАР П','#ff5a45'],['ФОРСАЖ','#ffb347','ab'],['ТОРМОЗ','#8fe08a','brk']]),
  ...bank(440,244,48,16,4,[['ГЕН Л','#ff6a4a'],['ГЕН П','#ff6a4a'],['ОСТАТОК','#ffc14a'],['АРУ','#8fe08a']]),sw(112,262,4,22),knb(208,262,1,20,8)]},
+};
+/** Sub-versions whose front panel differs from a type above only in the listed points. */
+const but=(from:string,o:Partial<TypeLayout>,swap:(list:TypeLayout['inst'])=>TypeLayout['inst']=l=>l):TypeLayout=>({...STEAM[from]!,...o,inst:swap(STEAM[from]!.inst)});
+const at=(x:number,y:number)=>(i:TypeLayout['inst'][number])=>i.x===x&&i.y===y;
+export const TYPE_LAYOUTS:Record<string,TypeLayout>={...STEAM,...GLASS_LAYOUTS,
+ f15a:but('f15c',{basis:'F-15A：同 F-15C 的表和位置；左下没有彩色显示器，是早期的武器控制面板（挂点灯和开关）'},l=>[...l.filter(i=>!at(40,174)(i)),
+  plate(92,166,'ARMAMENT CONTROL SET',6.5),...bank(30,176,38,16,3,[['MRM','#8fe08a'],['SRM','#8fe08a'],['GUN','#8fe08a'],['STA 2','#8fe08a'],['STA 5','#8fe08a'],['STA 8','#8fe08a'],['CTR','#8fe08a'],['COMBAT','#ffc14a'],['ARM','#ff6a4a']]),sw(48,262,4,24)]),
+ f16d:but('f16c',{basis:'F-16D Block 50 前舱：仪表板与 F-16C Block 50 相同'}),
+ su27ub:but('su27',{basis:'苏-27УБ 前舱：与苏-27С 同一块仪表板，告警灯板多两只教员呼叫灯'},l=>[...l,slab(836,26,1,1,'')].filter(i=>!('w' in i&&i.w===1)).concat(bank(722,106,36,15,3,[['ИНСТР','#8fe08a'],['СВЯЗЬ','#8fe08a'],['КАБ 2','#8fe08a']]))),
+ su33:but('su27',{basis:'苏-33：沿用苏-27 的圆表布局，左侧加着舰迎角指示灯和拦阻钩灯，时钟下移，蓝绿色漆略深',theme:{...STEAM.su27!.theme,panel:['#578f92','#2c5a5c']}},l=>[...l.filter(i=>!at(190,262)(i)).map(i=>at(548,170)(i)?{...i,x:554}:at(548,234)(i)?{...i,x:554}:i),
+  {k:'aoaIdx',x:508,y:255,on:10},slab(178,246,58,15,'ГАК ВЫПУЩЕН','#ffb347'),slab(178,264,58,15,'ПОСАДКА АВ','#8fe08a','gear')]),
 };

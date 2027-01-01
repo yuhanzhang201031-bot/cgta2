@@ -94,15 +94,24 @@ for (const [tag,url] of html.matchAll(/<script\b(?![^>]*type="module")[^>]*\bdef
   const js = (await readFile(await local(client,url),'utf8')).replace(/<\/script/gi,'<\\/script');
   new Script(js,{filename:url}); classic += '<script>'+js+'</script>\n';
 }
+// An encrypted skin file next to the game (public/skins/private-skin.bin) is read with fetch online; a page opened
+// from disk cannot fetch, so the offline edition carries it in the page. It stays encrypted: only a redeem code opens it.
+let skinBundle = '';
+try {
+  const b = JSON.parse(await readFile(join(client,'skins','private-skin.bin'),'utf8'));
+  if (b.kdf !== 'PBKDF2-SHA256' || !b.salt || !b.iv || !b.data) throw new Error('skins/private-skin.bin is not an encrypted skin file.');
+  const keep = {v:b.v,kdf:b.kdf,iter:b.iter,salt:b.salt,iv:b.iv,data:b.data};
+  skinBundle = '<script>window.__SH_PRIVATE_BUNDLE__=' + JSON.stringify(keep).replace(/</g,'\\u003c') + ';</script>\n';
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 let page = html.replace(/<link\b[^>]*>/gi,'').replace(scripts[0][0],'').replace(/<script\b(?![^>]*type="module")[^>]*\bdefer\b[^>]*>\s*<\/script>/gi,'');
 if (/<script\b|\b(src|href)=["'][^"'#]/i.test(page)) throw new Error('Unrecognized external HTML asset.');
 const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src data: blob:; frame-src about:; object-src 'none'; base-uri 'none'";
 page = page.replace('<head>', '<head>\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n')
-  .replace('</head>',()=>icon+'<style>'+styles+'</style>\n</head>')
+  .replace('</head>',()=>icon+skinBundle+'<style>'+styles+'</style>\n</head>')
   .replace('</body>',()=>classic+'<script>'+code+'</script>\n</body>');
 await mkdir(dirname(output),{recursive:true});
 await writeFile(output,page,'utf8');
 console.log(JSON.stringify({
-  file:basename(output),bytes:Buffer.byteLength(page),embeddedResources:resources.size,
+  file:basename(output),bytes:Buffer.byteLength(page),embeddedResources:resources.size, encryptedSkin:!!skinBundle,
   sourceEntry:relative(client,entry), sha256:createHash('sha256').update(page).digest('hex'),
 },null,2));

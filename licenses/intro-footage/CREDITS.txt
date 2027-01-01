@@ -1,15 +1,51 @@
+# 中国舰船与航母编队开场实拍
+
+两版视频与海报均为 1280 × 720。视频为 18.018 秒，540 帧，30000/1001 fps。MP4 使用 H.264 并启用快速起播，WebM 使用 VP9。海报取自 MP4 第 106 帧，帧号从零开始。
+
+前 9.009 秒选用美国海军拍摄的中国海军舰船公开航行画面，后 9.009 秒选用另一场活动中的美国海军航母和飞机编队。两组画面来自不同年份和活动，不能据此称为同一支编队、中国航母或中美联合航母行动。未采用中国官媒素材。
+
+## 声明与使用范围
+
 The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
 
-U.S. Navy footage via DVIDS · Edited excerpts · Audio omitted
+三个入选视频的 DVIDS 独立页面均在版权区显示 PUBLIC DOMAIN 并链接到 [DVIDS 使用条款](https://www.dvidshub.net/about/copyright)。网页署名模板中另有较早的 DoD 称谓，本次画面沿用使用条款页的 DoW 声明。请保留声明，不得暗示任何政府或军方为游戏背书。公共领域标记涉及美国版权状态，无法据此确认所有司法辖区及商标、军方标志、肖像等权利。广告或宣传物应另行审查并按条款处理可识别的军事标记。
 
-Ships sail in formation during Valiant Shield 2022
-Video by Seaman Aleksandr Freutel, USS Abraham Lincoln (CVN 72), via DVIDS
-https://www.dvidshub.net/video/846878/ships-sail-formation-during-valiant-shield-2022
-220612-N-DF558-2001 · PUBLIC DOMAIN
+## 原始署名与媒体
 
-Ships sail in formation during Valiant Shield 2022
-Video by Petty Officer 3rd Class Lake Fultz, USS Abraham Lincoln (CVN 72), via DVIDS
-https://www.dvidshub.net/video/846879/ships-sail-formation-during-valiant-shield-2022
-220612-N-DN347-1001 · PUBLIC DOMAIN
+前两段均由 Commander, U.S. 3rd Fleet 发布。两页的 Video by 及版权区作者均为 Kezia Engrums，正文与实拍片头署名为 Paul Seeber。两处记录一致地指向美国海军素材，无法独立核实二人的具体分工，因此同时列明。
 
-https://www.dvidshub.net/about/copyright
+### 衡水舰 · DVIDS 477728
+
+[Chinese Navy multi-role frigate Hengshui (572) - Forty Ships and Submarines Steam in Close Formation During RIMPAC](https://www.dvidshub.net/video/477728/chinese-navy-multi-role-frigate-hengshui-572-forty-ships-and-submarines-steam-close-formation-during-rimpac)
+
+页面署名 Petty Officer 2nd Class Kezia Engrums，原片署名 Chief (select) Mass Communication Specialist Paul Seeber, U.S. Navy。VIRIN 160728-N-KL795-008。原片视频流 46.613233 秒。实际采用 [官方 1080p 播放列表](https://d34w7g4gy10iej.cloudfront.net/video/1608/DOD_103526618/DOD_103526618-1920x1080-6221k-hls.m3u8)，来自 [DVIDS 主播放列表](https://www.dvidshub.net/video/477728.m3u8)。[播放器 MP4](https://d34w7g4gy10iej.cloudfront.net/video/1608/DOD_103526618/DOD_103526618-1024x576-1769k.mp4) 仅作筛选。
+
+### 西安舰 · DVIDS 477879
+
+[Chinese Navy guided-missile destroyer Xian (153) - Forty Ships and Submarines Steam in Close Formation During RIMPAC](https://www.dvidshub.net/video/477879/chinese-navy-guided-missile-destroyer-xian-153-forty-ships-and-submarines-steam-close-formation-during-rimpac)
+
+页面署名 Petty Officer 2nd Class Kezia Engrums，原片署名 Chief (select) Mass Communication Specialist Paul Seeber, U.S. Navy。VIRIN 160728-N-KL795-033。原片视频流 51.785067 秒。实际采用 [官方 1080p 播放列表](https://d34w7g4gy10iej.cloudfront.net/video/1608/DOD_103526934/DOD_103526934-1920x1080-6221k-hls.m3u8)，来自 [DVIDS 主播放列表](https://www.dvidshub.net/video/477879.m3u8)。[播放器 MP4](https://d34w7g4gy10iej.cloudfront.net/video/1608/DOD_103526934/DOD_103526934-1024x576-1769k.mp4) 仅作筛选。
+
+### 美国航母编队 · DVIDS 846879
+
+[Ships sail in formation during Valiant Shield 2022](https://www.dvidshub.net/video/846879/ships-sail-formation-during-valiant-shield-2022)
+
+Petty Officer 3rd Class Lake Fultz, USS Abraham Lincoln (CVN 72), U.S. Navy via DVIDS. VIRIN 220612-N-DN347-1001。原始视频流 102.502400 秒。[原播放器 MP4](https://d34w7g4gy10iej.cloudfront.net/video/2206/DOD_109052508/DOD_109052508.mp4)。复用上一版无字母版中第 183 至 272 帧和第 350 至 529 帧，保留原版调色与片尾淡黑。
+
+## 剪辑位置
+
+以下均为媒体文件内的相对秒数，含入点，不含出点。下表为成片使用的实际公开素材。
+
+| 画面 | 成片秒数 | DVIDS | 原片秒数 |
+|---|---|---|---|
+| 中国海军衡水舰与远处舰群 | 0.000000–5.505500 | 477728 | 25.358667–30.864167 |
+| 中国海军西安舰航行远景 | 5.505500–9.009000 | 477879 | 16.516500–20.020000 |
+| 美国海军双航母与同行舰只 | 9.009000–12.012000 | 846879 | 14.447767–17.450767 |
+| 飞机编队飞越美国海军舰群 | 12.012000–18.018000 | 846879 | 77.544133–83.550133 |
+
+## 复核与未采用素材
+
+另外复核了 [长岛舰 477881](https://www.dvidshub.net/video/477881/chinese-navy-submarine-rescue-ship-changdao-867-transits-close-formation-during-rimpac) 和 [和平方舟 477857](https://www.dvidshub.net/video/477857/chinese-navy-hospital-ship-peace-ark-866)。两条均署名 Paul Seeber，版权区显示 PUBLIC DOMAIN。前者以单舰为主，后者有显著医疗标识，均未入片。
+
+四条候选均直接核对 DVIDS 官方页面、公开播放器媒体地址和片头或画面，未查到第三方音乐署名。所有下载数据均直接以 FFmpeg 只映射视频流，未提取、播放或保留音轨，无法对原始音频的具体内容作独立认证。两版成片已全片解码，均只有一条视频流，没有声音或音乐。
+

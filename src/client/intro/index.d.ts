@@ -1,5 +1,6 @@
 export interface IntroOptions<T> {
   lang?: 'zh-CN' | 'en' | 'ja';
+  autoEnter?: boolean;
   load?(ctx: { signal: AbortSignal; report(fraction: number, label?: string): void }): Promise<T>;
   onEnter?(result: T): void;
   onError?(e: unknown): void;

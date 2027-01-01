@@ -24,9 +24,12 @@ import {read} from '../src/client/render/typeDials';
 import {SPECS} from '../src/client/render/galleryCabinSpecs';
 import {Avionics} from '../src/client/render/avionics';
 import {HERITAGE_BASE as EARLY} from '../src/client/render/heritageCabins';
+import {props} from '../src/client/render/fgCockpit';
 {
  const low={speed:200,y:1500,pitch:0,roll:0,av:{...new Avionics().out,agl:100}};
  assert.equal(read(low,'ralt'),100);assert(Math.abs(read(low,'raltFt')-328.084)<1e-6);assert.equal(read(low,'alt'),1500);
+ // the converted MiG-21 cockpit: radio altimeter above ground, main altimeter above sea level
+ const fg=props(low,{t0:0,sx:0,sy:0});assert(Math.abs(fg['position/altitude-agl-ft']!-328.084)<1e-6);assert(Math.abs(fg['instrumentation/altimeter/indicated-altitude-ft']!-4921.26)<1e-6);
  const av=new Avionics(),wrong:string[]=[];let radio=0,fuel=0;
  for(const s of SPECS){
   av.select(s.id);const imp=s.theme.units==='imp';

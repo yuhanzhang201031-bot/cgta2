@@ -560,10 +560,13 @@ export class FlightPanel {
     const map=this.live!.map!;
     const pen=(map.image as HTMLCanvasElement).getContext('2d')!;
     pen.setTransform(SHARP,0,0,SHARP,0,0);
-    if(this.gallery)this.gallery.draw(pen,{speed:f.speed,y:f.y,pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
-    const slot=this.gallery?.radar;
-    if(slot&&radar){pen.save();radar(pen,...slot);pen.restore();}
-    else paint(pen,this.background!,style,f,quiet ? .52 : time,course);
+    if(this.gallery){
+      this.gallery.draw(pen,{speed:f.speed,y:f.y,pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
+      const slot=this.gallery?.radar;
+      if(slot&&radar){pen.save();radar(pen,...slot);pen.restore();}
+    }else{
+      paint(pen,this.background!,style,f,quiet ? .52 : time,course);
+    }
     map.needsUpdate=true;
   }
   dispose() {

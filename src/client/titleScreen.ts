@@ -2,12 +2,8 @@ import type { Lang } from './i18n';
 import { BRAND_CAPS, gameName } from './brand';
 
 // the title itself comes from brand.ts (gameName, BRAND_CAPS); only the button words live here
-const copy={
-  'zh-CN':['进入主菜单','轻触屏幕开始'],
-  en:['Enter main menu','Tap to start'],
-  ja:['メインメニューへ','タップして開始']
-} as const;
-const duration=7.5, revealAt=5.2;
+const copy={ 'zh-CN':'轻触屏幕开始', en:'Tap to start', ja:'タップして開始' } as const;
+const titleLead=2.3; // Keep the title over the final seconds, independent of film length.
 
 // Draw the same cut-metal lettering on phones and desktops, without a font download.
 const letters:Record<string,[number,string]>={
@@ -46,140 +42,143 @@ export function titleEligible(hash:string,search:string){
   return !hash&&!new URLSearchParams(search).get('room');
 }
 
-// The opening is the live 3D formation (intro/, credits in intro/SOURCES.md). ?title=film plays the earlier harbour
-// film, which also stands in if the 3D code cannot be fetched.
+function enterMenu(start:()=>void){
+  start();
+  const next=[document.querySelector<HTMLElement>('#b-missions'),document.querySelector<HTMLElement>('.dock-app button')].find(n=>n?.getClientRects().length);
+  next?.focus({preventScroll:true});
+}
+
+// Play the local film by default. Keep the formation available via ?title=scene.
 export function showOpening(lang:Lang,start:()=>void){
   const app=document.getElementById('app');
   if(!app||!titleEligible(location.hash,location.search)){start();return;}
-  if(new URLSearchParams(location.search).get('title')==='film'){showTitleScreen(lang,start);return;}
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches){enterMenu(start);return;}
+  if(new URLSearchParams(location.search).get('title')!=='scene'){showTitleScreen(lang,start);return;}
   const stage=document.createElement('main');
   stage.className='sh-opening';
   stage.style.cssText='position:fixed;inset:0;z-index:97;background:#0b1118';
   app.appendChild(stage);
+  // The scene's own deadline only starts after its module arrives.
+  const deadline=window.setTimeout(finish,12000);
+  motion.addEventListener('change',finish);
+  function stopWaiting(){
+    window.clearTimeout(deadline);
+    motion.removeEventListener('change',finish);
+  }
+  function finish(){
+    if(!stage.isConnected)return;
+    stopWaiting();
+    stage.remove();
+    enterMenu(start);
+  }
   import('./intro/index.js').then(({mountIntro})=>{
-    mountIntro(stage,{lang,onEnter(){
-      stage.remove();
-      start();
-      const next=[document.querySelector<HTMLElement>('#b-missions'),document.querySelector<HTMLElement>('.dock-app button')].find(n=>n?.getClientRects().length);
-      next?.focus({preventScroll:true});
-    }});
-  }).catch(e=>{console.warn('opening scene unavailable',e);stage.remove();showTitleScreen(lang,start);});
+    if(!stage.isConnected)return;
+    stopWaiting();
+    mountIntro(stage,{lang,autoEnter:true,onEnter:finish});
+  }).catch(e=>{
+    if(!stage.isConnected)return;
+    stopWaiting();
+    console.warn('opening scene unavailable',e);
+    stage.remove();
+    showTitleScreen(lang,start);
+  });
 }
 
 export function showTitleScreen(lang:Lang,start:()=>void){
   if(!titleEligible(location.hash,location.search)){start();return;}
   const app=document.getElementById('app');
   if(!app){start();return;}
-  const [enter,play]=copy[lang];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches){enterMenu(start);return;}
+  const play=copy[lang];
   const stage=document.createElement('main');
   stage.className='sh-title';
   stage.lang=lang;
   stage.innerHTML=`
     <div class="sh-title-art" aria-hidden="true">
-      <video playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"></video>
-      <i class="sh-title-bar"></i><i class="sh-title-bar"></i>
+      <video muted playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"></video>
     </div>
     <h1><span>${gameName(lang)}</span>${mark}<i aria-hidden="true"></i></h1>
-    <button type="button" id="sh-title-play" hidden><span>${play}</span></button>
-    <button type="button" id="sh-title-enter" hidden disabled>${enter}<span aria-hidden="true">⟶</span></button>`;
+    <button type="button" id="sh-title-play" hidden><span>${play}</span></button>`;
   const video=stage.querySelector('video')!;
-  const entry=stage.querySelector<HTMLButtonElement>('#sh-title-enter')!;
   const resume=stage.querySelector<HTMLButtonElement>('#sh-title-play')!;
   app.appendChild(stage);
-  let ready=false, still=false, watchdog=0;
+  let ready=false, watchdog=0, lastTime=0;
+  const revealAt=()=>Number.isFinite(video.duration)?Math.max(0,video.duration-titleLead):Infinity;
   const reveal=()=>stage.classList.add('revealed');
   function complete(){
     if(ready)return;
     ready=true;
     window.clearTimeout(watchdog);
-    reveal();
-    stage.classList.add('complete');
-    resume.hidden=true;
-    entry.disabled=entry.hidden=false;
-    entry.focus({preventScroll:true});
-  }
-  entry.addEventListener('click',()=>{
-    if(!ready||!stage.isConnected)return;
-    stage.remove();
-    start();
-    const next=[document.querySelector<HTMLElement>('#b-missions'),document.querySelector<HTMLElement>('.dock-app button')].find(n=>n?.getClientRects().length);
-    next?.focus({preventScroll:true});
-  });
-  // If neither codec can play, give the still artwork the same remaining screen time.
-  function fallback(){
-    if(still||ready)return;
-    still=true;
-    window.clearTimeout(watchdog);
-    const elapsed=Math.min(video.currentTime||0,revealAt);
+    motion.removeEventListener('change',complete);
     video.pause();
-    resume.hidden=true;
-    stage.classList.remove('playing');
-    stage.classList.add('still');
-    window.setTimeout(reveal,(revealAt-elapsed)*1000);
-    window.setTimeout(complete,(duration-elapsed)*1000);
+    video.removeAttribute('src');
+    video.load();
+    stage.remove();
+    enterMenu(start);
   }
+  motion.addEventListener('change',complete);
   const sources:string[]=[];
   if(video.canPlayType('video/mp4; codecs="avc1.64001f"')) sources.push(new URL('./dawn.mp4',import.meta.url).href);
-  if(video.canPlayType('video/webm; codecs="vp9, opus"')) sources.push(new URL('./dawn.webm',import.meta.url).href);
+  if(video.canPlayType('video/webm; codecs="vp9"')) sources.push(new URL('./dawn.webm',import.meta.url).href);
   function watch(){
     window.clearTimeout(watchdog);
-    if(!still&&!ready&&resume.hidden)watchdog=window.setTimeout(fallback,20000);
+    watchdog=window.setTimeout(complete,20000);
   }
   function promptPlay(){
-    if(still||ready||video.ended)return;
-    window.clearTimeout(watchdog);
+    if(ready||video.ended)return;
+    // Keep the deadline active while a browser waits for a gesture.
     resume.hidden=false;
     resume.focus({preventScroll:true});
   }
   function run(fromTap=false){
-    if(still||ready)return;
+    if(ready)return;
     resume.hidden=true;
     watch();
     const src=video.src;
     void video.play().catch(err=>{
-      if(ready||still||src!==video.src)return;
-      if(err.name==='NotAllowedError'&&fromTap){
-        // A restrictive embedded view can reject even an explicit gesture.
-        // Keep entry reachable without skipping the film.
-        video.muted=true;
-        void video.play().catch(()=>{if(src===video.src)fallback();});
-      }else if(err.name==='NotAllowedError'||err.name==='AbortError')promptPlay();
+      if(ready||src!==video.src)return;
+      if(err.name==='NotAllowedError'||err.name==='AbortError'){
+        if(fromTap)complete();
+        else promptPlay();
+      }
       // Media errors are handled once by the video error event.
     });
   }
   function load(){
-    if(ready||still)return;
+    if(ready)return;
     const src=sources.shift();
-    if(!src){fallback();return;}
-    video.muted=false;
+    if(!src){complete();return;}
+    lastTime=0;
+    stage.classList.remove('revealed','playing');
+    video.muted=true;
     video.src=src;
     run();
   }
-  // A trusted tap starts the same film with its embedded score on restricted browsers.
+  // Some mobile browsers still require a gesture even when muted.
   resume.addEventListener('click',()=>run(true));
   video.addEventListener('playing',()=>{
-    if(still||ready)return;
+    if(ready)return;
     stage.classList.add('playing');
     // Use the film clock for the title hit, even on a slow connection.
     if('requestVideoFrameCallback' in video){
       const frame:VideoFrameRequestCallback=(_,data)=>{
-        if(ready||still||video.paused||video.ended)return;
-        if(data.mediaTime>=revealAt-.001)reveal();
+        if(ready||video.paused||video.ended)return;
+        if(data.mediaTime>=revealAt()-.001)reveal();
         else video.requestVideoFrameCallback(frame);
       };
       video.requestVideoFrameCallback(frame);
     }
     resume.hidden=true;
-
-    watch();
   });
   video.addEventListener('timeupdate',()=>{
-    if(ready||still)return;
-    watch();
-    if(video.currentTime>=revealAt)reveal();
+    if(ready)return;
+    if(video.currentTime>lastTime){lastTime=video.currentTime;watch();}
+    if(video.currentTime>=revealAt())reveal();
   });
   video.addEventListener('pause',promptPlay);
   video.addEventListener('error',load);
-  video.addEventListener('ended',()=>{if(!still)complete();});
+  video.addEventListener('ended',complete);
   load();
 }

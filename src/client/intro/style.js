@@ -47,7 +47,7 @@ button:focus-visible {outline:2px solid white}
 .control:hover {color:#ffc078}
 .control svg {width:1.3em;height:1.3em}
 .pause {padding:0 4px;position:relative;justify-content:center;width:40px}
-.pause:after {content:"";display:block;height:15px;width:1px;background:#fff5;position:absolute;left:calc(100% + .46cqw)}
+[data-state=ready] .pause:after {content:"";display:block;height:15px;width:1px;background:#fff5;position:absolute;left:calc(100% + .46cqw)}
 
 .identity { position:absolute;left:var(--gutter);top:50%;width:min(35.4cqw,78cqh);transform:translateY(-50%);
  transition:top .5s, opacity .64s, translate .74s cubic-bezier(.16,1,.3,1); }
@@ -99,7 +99,6 @@ footer {margin-top:clamp(20px,3cqh,46px)}
 .telemetry i {display:inline-block;margin:0 .85em;width:1px;height:.93em;background:#fff6;transform:skewX(-16deg)}
 [data-state=ready] .status,[data-state=ready] .track,[data-state=error] .number,[data-state=error] .track {display:none}
 [data-state=ready] footer,[data-state=error] footer {border-top:1px solid #d1e5fd47;padding-top:clamp(15px,2.25cqh,32px)}
-[data-state=hold] .pause:after {display:none}
 .paused * {animation-play-state:paused!important}
 @container (max-aspect-ratio: 1.12) {
   .shade {background:linear-gradient(180deg,#051630b0,rgba(4,22,53,.43) 26%,transparent 42%,transparent 65%,#03142bd4 87%,#04152bf5)}

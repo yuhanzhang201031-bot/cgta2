@@ -1,4 +1,4 @@
-/* Keep the film edge-to-edge. The title is a single vector wordmark. */
+/* Fit the complete frame, including the on-film credit, on every display. */
 .sh-title {
   position:fixed; inset:0; z-index:260; isolation:isolate; overflow:hidden;
   background:#040a12; color:#fff6e5; font-family:var(--font);
@@ -6,16 +6,12 @@
 .sh-title-art,.sh-title-art video,.sh-title-art::after {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
 }
-.sh-title-art { z-index:-1; overflow:hidden; background:center/cover no-repeat url('./dawn.jpg') }
-.sh-title-art video { object-fit:cover; opacity:0 }
-.sh-title.playing video {opacity:1;animation:sh-focus 1.15s ease-out both}
-@keyframes sh-focus {from{filter:blur(12px) brightness(.4);transform:scale(1.05)} to{filter:none;transform:none}}
+.sh-title-art { z-index:-1; overflow:hidden; background:#081320 center/contain no-repeat url('./dawn.jpg') }
+.sh-title-art video { object-fit:contain; opacity:0 }
+.sh-title.playing video {opacity:1;animation:sh-focus .4s ease-out both}
+@keyframes sh-focus {from{filter:brightness(.5)} to{filter:none}}
 .sh-title-art::after {content:"";background:radial-gradient(ellipse at 50% 48%,#09202a6b,#03111daf 85%),linear-gradient(transparent 50%,#040b16c4);opacity:0;transition:opacity 1.2s}
 .sh-title.revealed .sh-title-art::after {opacity:1}
-.sh-title-bar {position:absolute;left:0;right:0;height:max(0px,calc((100% - 100vw / 2.39) / 2));background:#03070c;transition:transform 1s cubic-bezier(.6,0,.2,1)}
-.sh-title-bar:first-of-type {top:0;transform-origin:top}
-.sh-title-bar:last-of-type {bottom:0;transform-origin:bottom}
-.sh-title.revealed .sh-title-bar {transform:scaleY(0)}
 .sh-title h1 {
   position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);margin:0;
   width:min(80vw,133vh,1460px);opacity:0;pointer-events:none;
@@ -40,23 +36,11 @@
   touch-action:manipulation;cursor:pointer;margin:0;white-space:nowrap;
 }
 .sh-title button[hidden] {display:none!important}
-.sh-title #sh-title-enter {
-  bottom:max(12vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  padding:.9em 2em;letter-spacing:.12em;border-inline-color:transparent;
-  background:linear-gradient(90deg,transparent,#0c1724cf 28% 72%,transparent);
-}
-.sh-title #sh-title-enter {animation:sh-entry .64s ease-out both}
-@keyframes sh-entry {from{opacity:0;transform:translate(-50%,9px)} to{opacity:1;transform:translate(-50%,0)}}
-.sh-title button span {margin-inline-start:1.3em;color:#ffd58f}
 .sh-title button:focus-visible {outline:2px solid #ffe0a3;outline-offset:5px}
 .sh-title button:hover {color:#ffd895;border-color:#f6c478}
 @media (orientation:portrait) {
-  .sh-title-art {background-size:auto 64%;background-color:#081320}
-  .sh-title-art video {height:64%;top:18%;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
-  .sh-title-bar {display:none}
-  .sh-title h1 {width:91vw}
+  .sh-title h1 {width:91vw;top:50%}
   .sh-title h1 i {top:170%}
-  .sh-title #sh-title-enter {bottom:20vh}
 }
 @media(prefers-reduced-motion:reduce) {
   .sh-title *,.sh-title *::before,.sh-title *::after {animation:none!important;transition:none!important}

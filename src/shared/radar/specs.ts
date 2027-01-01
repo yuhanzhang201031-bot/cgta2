@@ -61,6 +61,9 @@ export const JAMMERS = {
  */
 export const GUIDE: Record<string, { link: 'semi' | 'active'; seekerM: number }> = {
   aim7: { link: 'semi', seekerM: 0 },
+  // 老式雷达弹都是半主动：打中以前要一直锁着
+  aim7e: { link: 'semi', seekerM: 0 }, aim4f: { link: 'semi', seekerM: 0 }, rb27: { link: 'semi', seekerM: 0 }, r530: { link: 'semi', seekerM: 0 }, super530: { link: 'semi', seekerM: 0 }, rs2us: { link: 'semi', seekerM: 0 }, r8mr: { link: 'semi', seekerM: 0 }, r98: { link: 'semi', seekerM: 0 }, k9: { link: 'semi', seekerM: 0 }, r4r: { link: 'semi', seekerM: 0 }, r24r: { link: 'semi', seekerM: 0 }, r27r: { link: 'semi', seekerM: 0 }, r40r: { link: 'semi', seekerM: 0 },
+  aim47: { link: 'active', seekerM: 1500 }, pl12: { link: 'active', seekerM: 1800 },
   aim120: { link: 'active', seekerM: 1800 }, micaem: { link: 'active', seekerM: 1700 }, r77: { link: 'active', seekerM: 1700 }, r77m: { link: 'active', seekerM: 2000 },
   meteor: { link: 'active', seekerM: 2200 }, pl15: { link: 'active', seekerM: 2200 }, aim54: { link: 'active', seekerM: 2000 }, r37: { link: 'active', seekerM: 2200 },
 };

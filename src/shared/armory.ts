@@ -4,7 +4,9 @@
 // payload capacity allows it and the airframe supports its guidance type. This is a game rule, not a claim that every
 // combination has been integrated on the real aircraft. What an aircraft starts with (factory presets, AI pilots and
 // the offline appearances) uses its own side's stores only: see storeOrigins.
-import { EXTRA_AIR_STORES, MissileRole, MissileSpec, StationKind, roleOf, storeInfo } from './missiles';
+import { EXTRA_AIR_STORES, LEGACY, MissileRole, MissileSpec, StationKind, roleOf, storeInfo } from './missiles';
+import { DUEL_STORES } from './duelair';
+import { withLookGun } from './lookGuns';
 import { AIRCRAFT, Slot, VEHICLES, VehicleDef, air } from './vehicles';
 
 /** Hardpoints as drawn on each airframe (keyed by model kind); x > 0 means a left/right pair. Shared with the 3D model. */
@@ -89,7 +91,9 @@ export const MAX_PER_STORE = 48;
 
 /** Store origins of an aircraft's own side, for what it starts with (its own nation, plus partners whose stores it really carries). */
 const ORIGINS_BY_NATION: Record<string, string[]> = {
-  usa: ['usa'], russia: ['russia'], china: ['china'], france: ['france'], uk: ['uk', 'usa', 'europe'], europe: ['europe', 'uk'], sweden: ['sweden'],
+  usa: ['usa'], russia: ['russia'], china: ['china'], france: ['france'], uk: ['uk', 'usa', 'europe'], europe: ['europe', 'uk'],
+  // no dogfight missile of their own in the game: they fly with the ones their air forces really bought
+  sweden: ['sweden', 'usa'], italy: ['europe', 'usa'], japan: ['japan', 'usa'], korea: ['europe', 'usa'],
 };
 /** Aircraft whose real counterparts are cleared for stores from more origins than their nation's default. */
 const ORIGINS_BY_AIRCRAFT: Record<string, string[]> = {
@@ -109,29 +113,46 @@ export function storeOrigins(def: VehicleDef, nation?: string): string[] {
 export const ownSide = (def: VehicleDef, sp: MissileSpec, nation?: string) => storeOrigins(def, nation).includes(sp.nation ?? '');
 
 /**
- * Offline formal air battle: each extra appearance flies the F-16C slot (LOOK_BASE) but carries its own nation's
- * dogfight pair instead of the slot's AIM-9X and AIM-120. The Meteor F.8 carried no missiles (guns only).
+ * Offline formal air battle: each extra appearance flies the F-16C slot (LOOK_BASE) but carries its own weapons
+ * instead of the slot's AIM-9X and AIM-120.
  */
 export const LOOK_BASE = 'f16c';
-const PAIR: Record<string, Item[]> = {
-  usa: [['aim9x', 2], ['aim120', 4]], russia: [['r73', 2], ['r77', 4]], china: [['pl10', 2], ['pl15', 4]],
-  france: [['magic', 2], ['micaem', 2]], uk: [],
-};
-const LOOK_NATION: Record<string, string> = {
-  j35: 'china', f16a: 'usa', f16b: 'usa', f16d: 'usa', f15a: 'usa', f15c: 'usa', f15e: 'usa',
-  su27: 'russia', su27ub: 'russia', su30sm: 'russia', su33: 'russia', j11b: 'china', j15: 'china',
-  meteorf8: 'uk', mirage3c: 'france', t4: 'russia', h6k: 'china', tu22m: 'russia', b1b: 'usa', b2: 'usa', b21: 'usa', h6n: 'china',
-};
-/** Older airframes: heat-seekers only (their radar missiles are not in the game), never another era's AIM-120. */
-const OLD_LOOK: Record<string, [string, Item[]]> = {};
-for (const id of ['mig21', 'su9', 'su11c', 'su15', 'su15tm', 'mig23', 'mig23ml', 'mig25', 'mig25p']) OLD_LOOK[id] = ['russia', [['r73', 2]]];
-for (const id of ['f104', 'f104c', 'f5e', 'f8', 'f8e', 'f101', 'f102', 'f102a', 'f106', 'f106a']) OLD_LOOK[id] = ['usa', [['aim9m', 2]]];
-OLD_LOOK.mig29 = ['russia', [['r73', 2], ['r77', 2]]];
+interface Look { nation: string; items: Item[] }
+const LOOKS: Record<string, Look> = {};
+/** items as a network code ('r73:2,r27r:4'; '' = gun only), then the appearances that carry them. nation: whose stores these are. */
+const arm = (nation: string, code: string, ids: string) => { const items = code ? code.split(',').map((c) => { const [id, n] = c.split(':'); return [id, Number(n)] as Item; }) : []; for (const id of ids.split(' ')) LOOKS[id] = { nation, items }; };
+/**
+ * What each appearance carries: the weapons of its own service and time. One that is missing here would go up with the
+ * F-16C's own AIM-9X and AIM-120 (that is how a Su-47 came to carry them), so scripts/storecheck.ts fails when an
+ * appearance has no entry. Their guns are in lookGuns.ts.
+ */
+// Soviet and Russian
+arm('russia', 'r73:2,r77:4', 'su47 mig144'); arm('russia', 'r73:4,r27r:2', 'mig29'); arm('russia', 'r60:4', 'mig21');
+arm('russia', 'r60:4,r24r:2', 'mig23 mig23ml'); arm('russia', 'r40r:4', 'mig25 mig25p'); arm('russia', 'rs2us:4', 'su9 su9fishpot'); arm('russia', 'r8mr:2', 'su11c');
+arm('russia', 'r98:2,r60:2', 'su15 su15tm'); arm('russia', 'r4r:4', 'tu128'); arm('russia', 'k9:2', 'ye152a');
+arm('russia', 'r60:2,s8:2,fab500:2', 'su25 mig27 su17 su17m4'); arm('russia', 'r60:2,kh29t:2,fab500:2', 'su24'); arm('russia', 'r60:2,s8:2', 'yak38'); arm('russia', 's8:2,fab500:2', 'su7 su7b');
+arm('russia', 'fab500:4', 'il28'); arm('russia', 'fab500:6', 'tu16 tu22b');
+arm('russia', '', 'mig15 mig15bis mig15uti mig17 mig17f mig19 mig19s yak15 yak17 yak19 yak23 yak25p47 yak30 mig9 la15 la168 la176 i350');
+// American
+arm('usa', 'aim9x:2,aim120:4', 'yf23'); arm('usa', 'aim9l:2,aim7:2', 'f20'); arm('usa', 'aim9j:2', 'f5e'); arm('usa', 'aim9b:2', 'f104 f104c f86f40'); arm('usa', 'aim9b:4', 'f11f1 f9f8');
+arm('usa', 'aim9d:4', 'f8 f8e'); arm('usa', 'aim9b:2,aim7e:2', 'f3h2'); arm('usa', 'aim9b:2,ffar:2', 'f4d1'); arm('usa', 'aim4d:2,aim4f:2', 'f101 f102 f102a f106 f106a'); arm('usa', 'aim47:3', 'yf12');
+arm('usa', 'ffar:2', 'f86d f94c'); arm('usa', 'ffar:4', 'f89d');
+arm('usa', 'aim9l:2,agm65:4,mk82:4', 'a10'); arm('usa', 'aim9l:2,agm65:2,gbu12:2', 'av8b'); arm('usa', 'aim9b:2,mk82:6', 'f100 f100d f105 f105d'); arm('usa', 'aim9j:2,gbu12:4', 'f111');
+arm('usa', 'mk82:6', 'a4 a4e'); arm('usa', 'mk82:10', 'a6'); arm('usa', 'aim9l:2,mk82:8', 'a7 a7e'); arm('usa', 'gbu12:2', 'f117');
+arm('usa', 'hydra70:2,mk82:4', 'f84g f84f f80c'); arm('usa', '', 'f86 f86f30 rf86f40 f9f2 f2h2 f3d2 f107a fj1 p59a bellx5 t33a t38a');
+// British, French, Swedish and the rest; where a service flew bought weapons, nation is the one whose list covers them
+arm('uk', 'aim9l:2,pavewayiv:2,mk82:2', 'tornado'); arm('uk', 'aim9l:2,mk82:6', 'jaguargr1'); arm('uk', 'redtop:2', 'lightningf6'); arm('uk', 'mk82:6', 'canberrab2'); arm('uk', 'hydra70:2', 'strike88 hunterf6');
+arm('uk', '', 'e2839 e2839late hawkt1 gnatt1 swiftfr5');
+arm('france', 'magic:2,super530:2', 'miragef1c'); arm('france', 'magic:2,exocet:1', 'superetendard'); arm('usa', 'aim9b:2', 'smb2'); arm('france', '', 'md450 mystere4a');
+arm('sweden', 'rb27:2,rb28:2', 'j35f'); arm('sweden', 'aim9l:2,agm65:2', 'viggen'); arm('sweden', 'aim9b:2', 'j29f'); arm('sweden', 'hydra70:2', 'a32a');
+arm('italy', 'aim9l:2,mk82:6', 'amxa1a'); arm('italy', 'hydra70:2', 'g91r3'); arm('italy', '', 'mb326'); arm('japan', 'aim9l:4', 'mitsuf1'); arm('korea', 'irist:2,meteor:4', 'kf21');
+arm('neutral', 'sc500:3', 'ar234b2'); arm('neutral', 't50b:1', 'kikka'); arm('germany', '', 'me262a he162a2 alphajeta'); arm('czech', '', 'l29 l39c');
 /** Nation and stores of an offline appearance, or null for an unknown id. */
-export function lookLoadout(look: unknown): { nation: string; items: Item[] } | null {
-  if (typeof look === 'string' && Object.prototype.hasOwnProperty.call(OLD_LOOK, look)) return { nation: OLD_LOOK[look]![0], items: OLD_LOOK[look]![1].map(([id, n]) => [id, n] as Item) };
-  const nation = typeof look === 'string' && Object.prototype.hasOwnProperty.call(LOOK_NATION, look) ? LOOK_NATION[look] : '';
-  return nation ? { nation, items: (PAIR[nation] ?? []).map(([id, n]) => [id, n] as Item) } : null;
+export function lookLoadout(look: unknown): Look | null {
+  if (typeof look !== 'string') return null;
+  // an airframe with its own armory: as many of its air-combat missiles as the F-16C slot's stations take
+  if (Object.hasOwn(ARMED_ART, look)) { const a = ARMED_ART[look]!; return { nation: a.nation, items: (a.air ?? []).map(([id, n], i) => [id, Math.min(n, i ? 4 : 2)] as Item) }; }
+  return Object.hasOwn(LOOKS, look) ? { nation: LOOKS[look]!.nation, items: LOOKS[look]!.items.map(([id, n]) => [id, n] as Item) } : null;
 }
 
 export type Item = [string, number]; // [store id, stores hung]
@@ -155,7 +176,7 @@ export function airframe(def: VehicleDef): Airframe {
 export const AIR_STORES: MissileSpec[] = (() => {
   const seen = new Map<string, MissileSpec>();
   for (const v of AIRCRAFT) for (const l of v.loadouts ?? []) for (const s of l.weapons) if ((s.kind === 'missile' || s.kind === 'bomb') && !seen.has(s.missile.id)) seen.set(s.missile.id, s.missile);
-  for (const m of EXTRA_AIR_STORES) if (!seen.has(m.id)) seen.set(m.id, m);
+  for (const m of [...EXTRA_AIR_STORES, DUEL_STORES.sc500, DUEL_STORES.t50b]) if (!seen.has(m.id)) seen.set(m.id, m);
   return [...seen.values()];
 })();
 export const STORE_BY_ID = new Map(AIR_STORES.map((m) => [m.id, m]));
@@ -292,7 +313,7 @@ export function mixedLoadout(def: VehicleDef, rnd: () => number): Item[] | null 
   if (rnd() < 0.5) groups.push([['pgm', 'glideBomb', 'lightAShM', 'heavyAShM', 'fastAShM'], 2]);
   let items: Item[] = [];
   for (const [roles, want] of groups) {
-    const pool = AIR_STORES.filter((s) => roles.includes(roleOf(s)) && ownSide(def, s) && !whyNot(def, items, s.id));
+    const pool = AIR_STORES.filter((s) => roles.includes(roleOf(s)) && !LEGACY.has(s.id) && ownSide(def, s) && !whyNot(def, items, s.id));
     if (!pool.length) continue;
     const sp = pool[Math.floor(rnd() * pool.length) % pool.length];
     for (let k = 0; k < want && !whyNot(def, items, sp.id); k++) items = add(items, sp.id, 1);
@@ -307,15 +328,22 @@ export const originsOf = (items: Item[]) => [...new Set(items.map(([id]) => STOR
 /**
  * The 22 offline-only airframes fly the F-16C arcade slot but carry their own stores: their stations, bays, payload
  * capacity and guidance limits come from the tables above (keyed by their model kind and id). Only a local game
- * accepts them; the network roster is unchanged.
+ * accepts them; the network roster is unchanged. air: its real air-combat load. prefer: signature stores, hung first. only: the stores the presets of an
+ * older airframe may use, so they match its era (the player can still hang anything that fits).
  */
-export const ARMED_ART: Record<string, { kind: string; nation: string; prefer?: string[] }> = {
-  j35: { kind: 'carrier35', nation: 'china' },
-  f16a: { kind: 'f16a', nation: 'usa' }, f16b: { kind: 'f16b', nation: 'usa' }, f16d: { kind: 'f16d', nation: 'usa' },
-  f15a: { kind: 'f15a', nation: 'usa' }, f15c: { kind: 'f15c', nation: 'usa' }, f15e: { kind: 'f15e', nation: 'usa' },
-  su27: { kind: 'su27', nation: 'russia' }, su27ub: { kind: 'su27ub', nation: 'russia' }, su30sm: { kind: 'su30sm', nation: 'russia' },
-  su33: { kind: 'su33', nation: 'russia' }, j11b: { kind: 'j11b', nation: 'china' }, j15: { kind: 'j15', nation: 'china' },
-  meteorf8: { kind: 'meteorf8', nation: 'uk' }, mirage3c: { kind: 'mirage3c', nation: 'france' },
+export const ARMED_ART: Record<string, { kind: string; nation: string; air?: Item[]; prefer?: string[]; only?: string[] }> = {
+  j35: { kind: 'carrier35', nation: 'china', air: [['pl10', 2], ['pl15', 4]] },
+  f16a: { kind: 'f16a', nation: 'usa', air: [['aim9l', 6]], only: ['aim9l', 'agm65', 'mk82', 'mk84'] }, f16b: { kind: 'f16b', nation: 'usa', air: [['aim9l', 6]], only: ['aim9l', 'agm65', 'mk82', 'mk84'] },
+  f16d: { kind: 'f16d', nation: 'usa', air: [['aim9x', 2], ['aim120', 4]] },
+  f15a: { kind: 'f15a', nation: 'usa', air: [['aim9l', 4], ['aim7', 4]], only: ['aim9l', 'aim7', 'mk82', 'mk84'] },
+  f15c: { kind: 'f15c', nation: 'usa', air: [['aim9x', 4], ['aim120', 4]], only: ['aim9x', 'aim120', 'mk82', 'mk84'] },
+  f15e: { kind: 'f15e', nation: 'usa', air: [['aim9x', 4], ['aim120', 4]] },
+  su27: { kind: 'su27', nation: 'russia', air: [['r73', 4], ['r27r', 6]], only: ['r73', 'r27r', 's8', 'fab500'] },
+  su27ub: { kind: 'su27ub', nation: 'russia', air: [['r73', 4], ['r27r', 6]], only: ['r73', 'r27r', 's8', 'fab500'] },
+  su30sm: { kind: 'su30sm', nation: 'russia', air: [['r73', 4], ['r77', 6]], only: ['r73', 'r77', 'kh29t', 'kab500', 'kab500s', 'fab500', 'kh31a', 'kh35'] },
+  su33: { kind: 'su33', nation: 'russia', air: [['r73', 4], ['r27r', 6]], only: ['r73', 'r27r', 's8', 'fab500'] },
+  j11b: { kind: 'j11b', nation: 'china', air: [['pl8', 4], ['pl12', 6]], only: ['pl8', 'pl12', 'ls6'] }, j15: { kind: 'j15', nation: 'china', air: [['pl8', 4], ['pl12', 4]], only: ['pl8', 'pl12', 'ls6', 'kd88', 'yj83k'] },
+  meteorf8: { kind: 'meteorf8', nation: 'uk', only: ['hydra70', 'mk82'] }, mirage3c: { kind: 'mirage3c', nation: 'france', air: [['magic', 2], ['r530', 2]], only: ['magic', 'r530', 'as30l'] },
   t4: { kind: 't4', nation: 'russia', prefer: ['kh31a', 'kh59'] }, h6k: { kind: 'h6k', nation: 'china', prefer: ['kd20', 'yj12'] }, h6n: { kind: 'h6n', nation: 'china', prefer: ['kd20', 'yj12'] },
   tu22m: { kind: 'tu22m', nation: 'russia', prefer: ['kh22', 'kh101'] }, b1b: { kind: 'b1b', nation: 'usa', prefer: ['lrasm', 'jassm', 'gbu31'] }, b2: { kind: 'b2', nation: 'usa', prefer: ['jassm', 'gbu31'] }, b21: { kind: 'b21', nation: 'usa', prefer: ['jassm', 'lrasm'] },
 };
@@ -329,9 +357,12 @@ export function armedDef(id: string): VehicleDef | undefined {
   if (d) return d;
   const b = VEHICLES[ART_BASE];
   d = { ...b, id, shape: { ...b.shape, kind: a.kind }, nation: a.nation as VehicleDef['nation'], loadouts: b.loadouts!.slice(0, 1), stealth: BAYS[a.kind] && !AIR_HP[a.kind]?.length ? 1 : 0 } as VehicleDef;
+  d = withLookGun(d, id);
   const dd = d;
-  dd.loadouts = PLAN_ROLES.map((r) => ({ name: PRESET_NAME[r], weapons: customWeapons(dd, planItems(dd, autoPlan(dd, r))) }))
-    .filter((l) => l.weapons.some((w) => w.kind === 'missile' || w.kind === 'bomb'));
+  dd.loadouts = PLAN_ROLES.map((r) => ({ name: PRESET_NAME[r], weapons: customWeapons(dd, r === 'air' && a.air ? a.air : planItems(dd, autoPlan(dd, r))), role: r }))
+    // a preset is offered only when it carries something for its job (no "Anti-ship" made of dogfight missiles)
+    .filter((l) => l.weapons.some((w) => (w.kind === 'missile' || w.kind === 'bomb') && ROLE_SET[l.role].includes(roleOf(w.missile))))
+    .map(({ name, weapons }) => ({ name, weapons }));
   armedCache.set(id, dd);
   return dd;
 }
@@ -409,7 +440,18 @@ const PREFS: Record<PlanRole, Partial<Record<StationKind, MissileRole[]>>> = {
   sea: { tip: ['srAAM'], wing: ['lightAShM', 'mrAAM', 'srAAM'], wingIn: ['heavyAShM', 'fastAShM', 'lightAShM'], fus: ['mrAAM', 'lightAShM'], belly: ['fastAShM', 'heavyAShM'], bay: ['heavyAShM', 'lightAShM'], side: ['srAAM'] },
 };
 const ROLE_SET: Record<PlanRole, MissileRole[]> = { air: ['srAAM', 'mrAAM', 'lrAAM'], ground: ['cruise', 'glideBomb', 'ironBomb', 'pgm', 'rocketPod'], sea: ['lightAShM', 'heavyAShM', 'fastAShM'] };
-/** One-tap preset: fill every station with a sensible store of that role, the aircraft's own nation first. */
+/**
+ * The store an automatic loadout hangs, out of those that fit: one it already carries, else one from the aircraft's own
+ * factory presets (racks of small bombs aside), else its own side's, nearest origin first. Never another side's: the station stays empty instead.
+ */
+function pickOwn(def: VehicleDef, plan: Plan, fits: MissileSpec[]): MissileSpec | undefined {
+  const art = ARMED_ART[def.id], from = storeOrigins(def), used = new Set(plan.filter(Boolean));
+  const own = fits.filter((sp) => ownSide(def, sp) && (art?.only ? art.only.includes(sp.id) : !LEGACY.has(sp.id)));
+  const factory = new Set(art ? [] : (def.loadouts ?? []).flatMap((_, i) => presetItems(def, i).map(([id]) => id)));
+  return own.find((sp) => used.has(sp.id)) ?? own.find((sp) => factory.has(sp.id) && storeInfo(sp).perStation === 1)
+    ?? own.sort((a, b) => from.indexOf(a.nation!) - from.indexOf(b.nation!))[0];
+}
+/** One-tap preset: fill every station with a sensible store of that role, from the aircraft's own side only. */
 export function autoPlan(def: VehicleDef, role: PlanRole): Plan {
   const groups = stationGroups(def), plan: Plan = groups.map(() => '');
   let bayN = 0;
@@ -422,10 +464,8 @@ export function autoPlan(def: VehicleDef, role: PlanRole): Plan {
     if (fav && g.kind !== 'tip' && g.kind !== 'side') { plan[i] = fav; return; }
     for (const r of roles) {
       const cands = AIR_STORES.filter((sp) => roleOf(sp) === r && !planWhy(def, plan, i, sp.id));
-      if (!cands.length) continue;
-      const used = new Set(plan.filter(Boolean));
-      const pick = cands.find((sp) => used.has(sp.id)) ?? cands.find((sp) => sp.nation === def.nation) ?? cands[0];
-      plan[i] = pick.id; break;
+      const pick = pickOwn(def, plan, cands);
+      if (pick) { plan[i] = pick.id; break; }
     }
   });
   return plan;
@@ -471,9 +511,7 @@ export function strikeItems(def: VehicleDef): Item[] | null {
   groups.forEach((g, i) => {
     const roles: MissileRole[] = g.kind === 'tip' || g.kind === 'side' ? ['srAAM'] : ['glideBomb', 'ironBomb'];
     for (const r of roles) {
-      const used = new Set(plan.filter(Boolean));
-      const cands = AIR_STORES.filter((sp) => roleOf(sp) === r && !sp.nuke && !planWhy(def, plan, i, sp.id));
-      const pick = cands.find((sp) => used.has(sp.id)) ?? cands.find((sp) => sp.nation === def.nation) ?? cands[0];
+      const pick = pickOwn(def, plan, AIR_STORES.filter((sp) => roleOf(sp) === r && !sp.nuke && !planWhy(def, plan, i, sp.id)));
       if (pick) { plan[i] = pick.id; break; }
     }
   });

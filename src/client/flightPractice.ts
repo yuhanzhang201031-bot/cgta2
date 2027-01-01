@@ -611,6 +611,7 @@ export class FlightPractice {
       cockpitEye(this.cam.position,this.cam.quaternion,plane.cockpit!,s.q,now.lookYaw,now.lookPitch);
       this.cam.fov=practicePanelFov(this.cam.position,s.q,now.plane.id,this.cam.aspect,settings.fov);
       this.panel.interiorDetail=settings.gfx.effects==='low'?1:0;
+      this.panel.groundY=Math.max(0,now.world.groundAt(s.x,s.z,s.y))+gearHeight(now.plane);
       this.panel.show(plane.root,panelStyle(now.plane.id,plane.skin),
         {speed:s.speed,y:s.y,yaw:s.yaw,pitch:s.pitch,roll:s.roll,thr:s.thr,gear:s.gear,hook:now.hookDown,caught:now.caught,
          vx:s.vx,vy:s.vy,vz:s.vz,q:s.q,mach:s.mach,ab:s.ab,brk:s.brk,onGround:s.onGround,sink:s.sink,fuelFrac:now.fuelFraction,

@@ -866,11 +866,11 @@ function edp(i:Extract<Inst,{k:'edp'}>,t:Theme):Painter{
    ];
    if(h<110)rows.splice(2,1),rows.splice(3,1);
    const lh=(h-28)/rows.length,col=(k:number)=>x+w*(n===1?.72:k===0?.52:.84);
-   say(c,i.title??(t.lang==='ru'?'ДВИГ':t.lang==='zh'?'发动机':'ENGINE'),x+6,y+10,Math.min(11,lh*.5),ink,'left');
+   say(c,i.title??(t.lang==='ru'?'ДВИГ':t.lang==='zh'?'发动机':'ENGINE'),x+4,y+10,Math.min(11,lh*.5,w*.1),ink,'left');
    for(let k=0;k<n;k++)say(c,n>1?(k?'R':'L'):'',col(k),y+10,Math.min(11,lh*.5),ink);
-   rows.forEach(([lab,fn],r)=>{const yy=y+24+lh*(r+.5);say(c,lab,x+6,yy,Math.min(12,lh*.55),ink+'cc','left',false);
-    for(let k=0;k<n;k++)say(c,fn(k),col(k),yy,Math.min(15,lh*.7),'#ffffff');});
-   const fuel=Math.round(fuelU(a?.fuel??0,t)),fs=Math.min(12,Math.max(8,h*.08));
+   rows.forEach(([lab,fn],r)=>{const yy=y+24+lh*(r+.5);say(c,lab,x+4,yy,Math.min(12,lh*.55,w*.105),ink+'cc','left',false);
+    for(let k=0;k<n;k++)say(c,fn(k),col(k),yy,Math.min(15,lh*.7,w*(n>1?.118:.2)),'#ffffff');});
+   const fuel=Math.round(fuelU(a?.fuel??0,t)),fs=Math.min(12,Math.max(6.5,Math.min(h*.08,w*.095)));
    if(h>=110){
     say(c,(t.lang==='ru'?'ТОПЛ ':t.lang==='zh'?'燃油 ':'FUEL ')+fuel+(imp(t)?' LB':' KG'),x+w-6,y+h-8,fs,ink,'right');
     if(a?.ab)say(c,t.lang==='ru'?'ФОРСАЖ':t.lang==='zh'?'加力':'AB',x+6,y+h-8,fs,'#ffb347','left');

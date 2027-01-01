@@ -6,13 +6,18 @@ import type { RadarContact, RadarView } from '../shared/radar';
 
 /** early: round tube. us80 / ru80: green tubes. mfd: one-colour multifunction screen. wide: colour screen. */
 export type FaceKind = 'early' | 'us80' | 'ru80' | 'mfd' | 'wide';
-export interface Face { kind: FaceKind; ink: string; hot: string; glass: string; bezel: string; /** seconds a mark needs to fade away */ glow: number; east: boolean }
+export interface Face { kind: FaceKind; ink: string; hot: string; glass: string; bezel: string; /** seconds a mark needs to fade away */ glow: number; east: boolean; /** language of the lettering on the glass: the maker's own */ lang: 'ru' | 'zh' | 'en' }
 
-const EAST = /^(mig|su|yak|il|tu|j\d|h6|ye|la)/;
+const CHINA = /^(j(10|11|15|16|20|35)[a-z]?|h6[a-z]?)$/, WEST = new Set(['j29f', 'j35f', 'superetendard']); // names that only look Soviet or Chinese: Saab 29 and 35, Super Étendard
+const isEast = (id: string) => !WEST.has(id) && /^(mig|su|yak|il|tu|j\d|h6|ye|la)/.test(id);
+/** search, track while scan, locked; height and distance units */
+const WORDS = { ru: ['ОБЗ', 'СНП', 'АТК', 'Н', 'км'], zh: ['搜索', '跟踪', '锁定', '高', '公里'], en: ['SRCH', 'TWS', 'STT', 'ALT', 'km'] } as const;
+const modeText = (f: Face, v: Pick<RadarView, 'tracks'>, locked: unknown) => WORDS[f.lang][locked ? 2 : v.tracks > 4 ? 1 : 0];
 const EARLY = new Set(['f101', 'f102', 'f102a', 'f104', 'f104c', 'f105', 'f105d', 'f106', 'f106a', 'f8', 'f8e', 'j35f', 'lightningf6', 'mirage3c', 'f3h2', 'f4d1', 'f89d', 'f94c', 'f86d', 'f3d2', 'f107a']);
 const WIDE_INK: Record<string, string> = { f22: '#7fe3a8', f35a: '#79d0ff', f35c: '#79d0ff', su57: '#5fd8e6', su35: '#74e0b0', j20: '#92b6ff', j35: '#92b6ff', j16: '#8fc3ff', j10c: '#8fc3ff', rafale: '#a9d97c', typhoon: '#8ad7f2', kf21: '#79d0ff' };
-export function faceOf(id: string, v: Pick<RadarView, 'scan' | 'doppler' | 'tracks'>): Face {
-  const east = EAST.test(id);
+export function faceOf(id: string, v: Pick<RadarView, 'scan' | 'doppler' | 'tracks'>): Face { return { ...look(id, v), lang: WEST.has(id) ? 'en' : CHINA.test(id) ? 'zh' : isEast(id) ? 'ru' : 'en' }; }
+function look(id: string, v: Pick<RadarView, 'scan' | 'doppler' | 'tracks'>): Omit<Face, 'lang'> {
+  const east = isEast(id);
   if (v.scan === 2 || id === 'su35' || id === 'typhoon') return { kind: 'wide', ink: WIDE_INK[id] ?? (east ? '#62d2ea' : '#7fdcc4'), hot: '#ffffff', glass: '#04111b', bezel: '#20272d', glow: 6, east };
   if (v.scan === 1 || (v.doppler && v.tracks >= 4)) return { kind: 'mfd', ink: east ? '#a5e88a' : '#6dff8f', hot: '#f2fff0', glass: '#050a07', bezel: east ? '#39433f' : '#25292b', glow: 5, east };
   if (v.doppler) return { kind: east ? 'ru80' : 'us80', ink: '#55f58d', hot: '#deffe8', glass: '#03180d', bezel: east ? '#4d6b69' : '#2c2f30', glow: 4.5, east };
@@ -201,9 +206,9 @@ function scopeRu(c: Ctx, p: FaceInput, x: number, y: number, w: number, h: numbe
     if (m.state === 2) { c.lineWidth = 1; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mx + s * 5, my - 5); c.lineTo(mx + s * 8, my - 5); c.lineTo(mx + s * 8, my + 8); c.lineTo(mx + s * 5, my + 8); c.stroke(); } }
     if (m.state === 3) { c.beginPath(); c.arc(mx, my + 1.5, 9, 0, 7); c.stroke(); tri(c, l - 5, my, 5, 0); shootCue(c, p, l - 4, t, b, sy); }
   }
-  c.globalAlpha = 1; text(c, face, tiny); c.fillStyle = face.ink; c.textAlign = 'left'; c.fillText(locked ? 'АТК' : 'ОБЗ', x + 9, y + (tiny ? 8 : 10));
+  c.globalAlpha = 1; text(c, face, tiny); c.fillStyle = face.ink; c.textAlign = 'left'; c.fillText(WORDS[face.lang][locked ? 2 : 0], x + 9, y + (tiny ? 8 : 10));
   readout(c, p, locked, x + w - 14, y + (tiny ? 8 : 10));
-  if (locked) { c.textAlign = 'center'; c.fillStyle = face.hot; c.fillText('Н ' + kmText(p.own.heightOf(locked.az, locked.el, locked.d)), (l + r) / 2, b + (tiny ? 14 : 17)); }
+  if (locked) { c.textAlign = 'center'; c.fillStyle = face.hot; c.fillText(WORDS[face.lang][3] + ' ' + kmText(p.own.heightOf(locked.az, locked.el, locked.d)), (l + r) / 2, b + (tiny ? 14 : 17)); }
   scan(c, p, x, y, w, h); c.restore();
   return out;
 }
@@ -221,7 +226,7 @@ function mfd(c: Ctx, p: FaceInput, x: number, y: number, w: number, h: number, p
   // eastern sets show a fan from the nose with labelled arcs
   c.fillStyle = face.glass; c.fillRect(x, y, w, h); c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
   const out = fan(c, p, x + 2, y + 14, w - 4, h - 26, face.ink, face.hot);
-  const tiny = w < 120, locked = p.marks.find(m => m.state === 3); text(c, face, tiny); c.fillStyle = face.ink; c.globalAlpha = 1; c.textAlign = 'left'; c.fillText(locked ? 'АТК' : v.tracks > 4 ? 'СНП' : 'ОБЗ', x + 4, y + 8);
+  const tiny = w < 120, locked = p.marks.find(m => m.state === 3); text(c, face, tiny); c.fillStyle = face.ink; c.globalAlpha = 1; c.textAlign = 'left'; c.fillText(modeText(face, v, locked), x + 4, y + 8);
   readout(c, p, locked, x + w - 10, y + 8); if (!locked) { c.textAlign = 'right'; c.fillText(kmText(v.rangeM, 0), x + w - 10, y + 8); }
   scan(c, p, x, y, w, h); c.restore();
   return out;
@@ -237,7 +242,7 @@ function wide(c: Ctx, p: FaceInput, x: number, y: number, w: number, h: number) 
   const R = Math.min(h - 33, (w / 2 - 4) / (v.halfAzDeg > 90 ? 1 : Math.sin(v.halfAzDeg * RAD))), free = h - 30 - R - 10;
   if (free > 26 && v.halfAzDeg <= 90) side(c, p, x + (tiny ? 14 : 18), y + (tiny ? 17 : 20), w - (tiny ? 20 : 26), Math.min(48, free - 4));
   text(c, face, tiny); c.globalAlpha = 1; c.fillStyle = '#0d2d3f'; c.fillRect(x, y, w, tiny ? 12 : 14); c.fillStyle = face.ink; c.textAlign = 'left';
-  c.fillText(locked ? 'TRK' : 'TWS', x + 5, y + (tiny ? 7 : 8)); c.textAlign = 'center'; c.fillText(headingText(p.own.heading), x + w / 2, y + (tiny ? 7 : 8)); c.textAlign = 'right'; c.fillText(kmText(v.rangeM, 0) + ' km', x + w - 19, y + (tiny ? 7 : 8));
+  c.fillText(face.lang === 'en' ? locked ? 'TRK' : 'TWS' : WORDS[face.lang][locked ? 2 : 1], x + 5, y + (tiny ? 7 : 8)); c.textAlign = 'center'; c.fillText(headingText(p.own.heading), x + w / 2, y + (tiny ? 7 : 8)); c.textAlign = 'right'; c.fillText(kmText(v.rangeM, 0) + ' ' + WORDS[face.lang][4], x + w - 19, y + (tiny ? 7 : 8));
   if (locked) {
     const n = p.name(locked.id); c.textAlign = 'left'; c.fillStyle = FOE; c.fillText(n, x + 5, y + h - 8, w * .42);
     c.textAlign = 'right'; c.fillStyle = '#fff'; c.fillText(`${kmText(locked.d)}  ${kmText(p.own.heightOf(locked.az, locked.el, locked.d))}▲  ${Math.round(locked.closing)}`, x + w - 5, y + h - 8, w * .55);

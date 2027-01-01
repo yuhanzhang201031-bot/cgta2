@@ -16,3 +16,9 @@ for(const [id,l] of Object.entries(TYPE_LAYOUTS)){
  }
 }
 assert.deepEqual(bad,[]);console.log(`${Object.keys(TYPE_LAYOUTS).length} panels, ${n} instruments: no overlaps`);
+
+// lettering on the radar glass follows the maker's language
+import {faceOf} from '../src/client/radarFace';
+for(const [lang,ids] of Object.entries({zh:['j10a','j10c','j11b','j15','j16','j20','j35','h6k','h6n'],ru:['su27','su57','mig29','mig21','tu22m','yak38','il28'],en:['f16c','f22','j29f','j35f','superetendard','gripen','typhoon']}))
+ for(const id of ids)for(const scan of [0,1,2] as const)assert.equal(faceOf(id,{scan,doppler:true,tracks:8} as any).lang,lang,id);
+console.log('radar lettering: own language on every type');

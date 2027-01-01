@@ -3,7 +3,7 @@
  * has no quantity for (oxygen, volts) rest at their normal reading and are noted `fix`. */
 import {dialFace,hub,needle,numerals,tag,legendOn,drums,rect,disk,seg,grad,clamp,heading,SANS,type Pen,type Theme,type Values,type Painter,type Inst} from './galleryCabinFaces';
 
-export type Read='ias'|'iasKt'|'tas'|'mach'|'alt'|'altFt'|'km'|'ralt'|'vs'|'fpm'|'rpm'|'egt'|'noz'|'ff'|'pph'|'oil'|'psi'|'oilT'|'hyd'|'hydPsi'|'fuel'|'fuelLb'|'cabin'|'aoa'|'g'|'fix';
+export type Read='ias'|'iasKt'|'tas'|'mach'|'alt'|'altFt'|'km'|'ralt'|'vs'|'fpm'|'rpm'|'egt'|'noz'|'ff'|'pph'|'oil'|'psi'|'oilT'|'hyd'|'hydPsi'|'fuel'|'fuelLb'|'cabin'|'aoa'|'g'|'sweep'|'fix';
 export type Gauge={k:'gau';x:number;y:number;r:number;v:Read;min:number;max:number;/** numbered step */ step:number;/** small ticks per step */ sub?:number;/** numerals are value / div */ div?:number;
  /** first tick angle and sweep, degrees clockwise from 12 o'clock */ from?:number;sweep?:number;label:string;unit?:string;/** colour bands [from,to,colour] */ zones?:[number,number,string][];
  e?:number;fix?:number;/** counter in a window: digits */ count?:number;/** scale packed towards the top end (<1) or the bottom (>1) */ pow?:number;/** rate-of-climb style: zero at 9 o'clock, climb upwards, packed away from zero */ rate?:boolean;/** second hand: another reading on the same scale */ two?:Read;col?:string;nums?:number};
@@ -27,7 +27,7 @@ export function read(f:Values,v:Read,e=0,fix=0):number{
   case 'hyd':return rpm>40?210:rpm*5;case 'hydPsi':return rpm>40?3000:rpm*70;
   case 'fuel':return a?.fuel??1000;case 'fuelLb':return (a?.fuel??1000)*2.20462;
   case 'cabin':return f.y<2000?f.y/1000:2+Math.max(0,f.y/1000-2)*.42;
-  case 'aoa':return a?.aoa??0;case 'g':return a?.g??1;case 'fix':return fix;
+  case 'aoa':return a?.aoa??0;case 'g':return a?.g??1;case 'sweep':return 20+48*clamp(((a?.mach??f.speed/340)-.7)/.3,0,1);case 'fix':return fix;
  }
 }
 const D=Math.PI/180,UP=-Math.PI/2;
@@ -84,7 +84,7 @@ function comp(i:Extract<TypeInst,{k:'comp'}>,t:Theme):Painter{
 }
 /** Undercarriage, flap and air-brake indicator: aircraft outline with lamps. */
 function mech(i:Extract<TypeInst,{k:'mech'}>,t:Theme):Painter{
- const {x,y,w,h}=i,ru=t.lang==='ru',cx=x+w/2,cy=y+h*.46,s=Math.min(w*.46,h*.42);
+ const {x,y,w,h}=i,ru=t.lang==='ru',cx=x+w/2,cy=y+h*.42,s=Math.min(w*.46,h*.37);
  return{
   bg(c){
    rect(c,x-4,y-4,w+8,h+8,'#060707',5);rect(c,x-3,y-3,w+6,h+6,grad(c,y,h,'#2b2f31','#121415'),4.5);rect(c,x,y,w,h,'#0b0d0e',3);
@@ -116,7 +116,7 @@ function fbar(i:Extract<TypeInst,{k:'fbar'}>,t:Theme):Painter{
   bg(c){rect(c,x-4,y-4,w+8,h+8,'#050606',4);rect(c,x-3,y-3,w+6,h+6,grad(c,y,h,'#2e3234','#121415'),3.5);rect(c,x,y,w,h,'#0b0c0d',2);tag(c,i.label,x+w/2,y+8,Math.min(8.5,w*.18),t.label);},
   fg(c,f){
    const cap=f.av?.fuelCap??9400,q=f.av?.fuel??4700,y0=y+17,hh=h-38,n=5;
-   for(let k=0;k<=n*2;k++){const yy=y0+hh*(1-k/(n*2));seg(c,x+w*.42,yy,x+w*(k%2?.5:.58),yy,t.mark,k%2?.9:1.5);if(k%2===0)tag(c,String(Math.round(cap*k/(n*2)/1000)),x+w*.75,yy,Math.min(8.5,w*.2),t.mark);}
+   for(let k=0;k<=n*2;k++){const yy=y0+hh*(1-k/(n*2));seg(c,x+w*.42,yy,x+w*(k%2?.5:.58),yy,t.mark,k%2?.9:1.5);if(k%2===0)tag(c,cap>=5000?String(Math.round(cap*k/(n*2)/1000)):(cap*k/(n*2)/1000).toFixed(1),x+w*.75,yy,Math.min(8.5,w*.2),t.mark);}
    for(const [u,v,col] of [[.12,clamp(q/cap,0,1),'#f4f1e2'],[.27,clamp(q/cap*1.8,0,1),'#ffb25a']] as const){rect(c,x+w*u,y0,w*.11,hh,'#1a1d1e');rect(c,x+w*u,y0+hh*(1-v),w*.11,hh*v,col);}
    drums(c,String(Math.round(q/10)*10).padStart(4,'0'),x+w/2,y+h-10,11);
   }};

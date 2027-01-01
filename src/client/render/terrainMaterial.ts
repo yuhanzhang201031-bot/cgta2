@@ -13,14 +13,14 @@ const columns = 4;
 const scales = [
   [10, 5.1, 219], // grass
   [14, 4.9, 181], // straw
-  [14, 3.8, 168], // soil
-  [11, 4.2, 201], // gravel
+  [14, 2.8, 168], // soil
+  [11, 3.4, 201], // gravel
   [11, 8.2, 272], // cliff
   [12, 4.8, 263], // sand
   [12, 3.7, 203], // wet sand
   [13, 5.0, 328], // snow
   [8, 5.8, 82],   // asphalt
-  [9, 6.5, 97],   // concrete
+  [9, 4.8, 97],   // concrete
 ].map(([layer, near, far]) => new THREE.Vector3(layer, near, far));
 type Shader = Parameters<THREE.Material['onBeforeCompile']>[0];
 
@@ -129,11 +129,16 @@ vec2 d1Noise(vec2 uv) {
   return vec2(texture2D(map, uv).r, texture2D(map, uv.yx + vec2(.37,.61)).r) - .585;
 }
 
+// These scans have no directional marks. Keep all other near UVs intact.
+bool d1Granular(float layer) {
+  return layer == 2. || layer == 3. || layer == 9.;
+}
+
 #ifndef D1_LOW
 vec4 d1Offset(float layer, vec2 p, vec2 dx, vec2 dy, vec2 shift) {
   // Rotate aerial samples independently around each lattice point to avoid
   // aligned furrows. Keep the horizontal bedding of close cliff scans.
-  if (layer >= 10.) {
+  if (layer >= 10. || d1Granular(layer)) {
     vec2 axis = normalize(vec2(1.01, .13) + shift * 2. - 1.);
     mat2 turn = mat2(axis, vec2(-axis.y,axis.x));
     p = turn * p;
@@ -148,9 +153,20 @@ vec4 d1Offset(float layer, vec2 p, vec2 dx, vec2 dy, vec2 shift) {
 // Random translations therefore cannot trigger the coarsest mip at a seam.
 vec4 d1Tile(float layer, vec2 p, vec2 dx, vec2 dy) {
 #ifdef D1_LOW
-  // Break up the aerial repeat in world space without a second texture tap.
-  // Near materials and the painted built surfaces keep their original UVs.
-  if (layer >= 10.) {
+  // Keep one tap on low. Bounded cross-axis shifts prevent folds on dry
+  // ground, including its aerial layer. Transform mip gradients with the UVs.
+  if (d1Granular(layer) || layer == 14.) {
+    mat2 turn = mat2(.8, -.6, .6, .8);
+    p = turn * p;
+    dx = turn * dx;
+    dy = turn * dy;
+    vec2 a = p.yx * 1.62 + vec2(.8, 2.3);
+    vec2 b = p.yx * 3.57 + vec2(2.1, -.2);
+    vec2 slope = (.14 * 1.62) * cos(a) + (.031 * 3.57) * cos(b);
+    p += .14 * sin(a) + .031 * sin(b);
+    dx += slope * dx.yx;
+    dy += slope * dy.yx;
+  } else if (layer >= 10.) {
     vec2 a = mat2(1.29, -1.03, 1.06, 1.37) * p;
     vec2 b = mat2(2.43, .84, -.87, 2.62) * p;
     p += .33 * sin(a) + .18 * sin(b.yx);
@@ -166,9 +182,15 @@ vec4 d1Tile(float layer, vec2 p, vec2 dx, vec2 dy) {
   vec2 a = d1Hash(cell + upper);
   vec2 b = d1Hash(cell + vec2(1., 0.));
   vec2 c = d1Hash(cell + vec2(0., 1.));
-  return d1Offset(layer, p, dx, dy, a) * w.x
-       + d1Offset(layer, p, dx, dy, b) * w.y
-       + d1Offset(layer, p, dx, dy, c) * w.z;
+  vec4 tile = d1Offset(layer, p, dx, dy, a) * w.x
+            + d1Offset(layer, p, dx, dy, b) * w.y
+            + d1Offset(layer, p, dx, dy, c) * w.z;
+  // Blending independent samples flattens colour most at cell centres.
+  // Restore bounded contrast about the atlas mean, leaving height alone.
+  if (d1Granular(layer)) {
+    tile.rgb = .5 + (tile.rgb - .5) * min(1.48, inversesqrt(dot(w, w)));
+  }
+  return tile;
 #endif
 }
 
@@ -206,7 +228,17 @@ vec4 d1Surface(D1Frame f, float fine, float aerial, float metres, float span) {
   if (aerial == 12.) span *= 2.;
 #endif
   if (broad > 0.) farScan = d1Project(f, aerial, span);
-  return mix(detail, mix(middle, farScan, broad), fade);
+  vec4 surface = mix(detail, mix(middle, farScan, broad), fade);
+  if (d1Granular(fine)) {
+    // Keep the cross-fades from washing out at equal contribution. Mips
+    // and the projected footprint retire the extra grit at shallow angles.
+    vec3 w = vec3(1. - fade, fade * (1. - broad), fade * broad);
+    float gain = min(1.34, inversesqrt(dot(w, w)));
+    float resolved = 1. - smoothstep(.025, .24, max(length(f.dx), length(f.dy)));
+    float local = fine == 9. ? .52 : .18;
+    surface.rgb = .5 + (surface.rgb - .5) * gain * (1. + local * resolved);
+  }
+  return surface;
 }
 
 // Each component represents a real surface weight. Samples with zero weight
@@ -352,7 +384,7 @@ const bump = /* glsl */ `
 export function terrainMaterial(w: World, gfx: Graphics, material: THREE.MeshStandardMaterial) {
   const id = w.def.id;
   if (!['pacific','desert','alpine','metro'].includes(id)) return;
-  const low = gfx.effects === 'low';
+  let low = gfx.effects === 'low';
   let atlas: THREE.DataArrayTexture | undefined;
   let mask: THREE.DataArrayTexture | undefined;
   let disposed = false;
@@ -364,7 +396,12 @@ export function terrainMaterial(w: World, gfx: Graphics, material: THREE.MeshSta
     detail?.dispose(); // Per-terrain clone, not the shared texture cache.
     atlas = mask = undefined;
   });
-  material.userData.terrainReady = loadArray(low, () => disposed).then(texture => {
+  material.userData.terrainReady = loadArray(low, () => disposed).catch(error => {
+    // The small colour atlas stands alone if either large input is missing.
+    if (low || disposed) throw error;
+    low = true;
+    return loadArray(true, () => disposed);
+  }).then(texture => {
     if (!texture) return;
     if (disposed) { texture.dispose(); return; }
     mask = surfaceMask(w);

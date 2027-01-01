@@ -19,7 +19,7 @@ export const patchSize = (R: number) => (ROOT_HALF * 2) / 2 ** R;
 
 export interface Patch {
   R: number; x: number; z: number; x0: number; z0: number; size: number;
-  mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; u: { uMap: { value: THREE.Texture | null }; uWin: { value: THREE.Vector3 } };
+  mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; u: { uMap: { value: THREE.Texture | null }; uWin: { value: THREE.Vector3 }; uJoin: { value: THREE.Vector4 } };
   h: Float32Array; minY: number; maxY: number; colour: ColourTile | null; used: number; split: boolean; shown: number;
 }
 
@@ -70,22 +70,42 @@ export class BigTerrain {
 
   // -------------------------------------------------------------------------------------- materials
   private material(size: number) {
-    const u = { uMap: { value: null as THREE.Texture | null }, uWin: { value: new THREE.Vector3(0, 0, 1) }, uSize: { value: size }, uDetail: { value: this.detail }, uBump: { value: this.bump } };
+    const u = { uMap: { value: this.detail as THREE.Texture | null }, uWin: { value: new THREE.Vector3(0, 0, 0) }, uJoin: { value: new THREE.Vector4(0, 0, 0, 0) }, uSize: { value: size }, uDetail: { value: this.detail }, uBump: { value: this.bump } };
     const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
     const bump = !!this.bump;
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, u);
-      sh.vertexShader = 'varying vec3 vPatch;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPatch = position;');
-      sh.fragmentShader = `varying vec3 vPatch;\nuniform sampler2D uMap; uniform vec3 uWin; uniform float uSize; uniform sampler2D uDetail; uniform sampler2D uBump;\n` + sh.fragmentShader
+      sh.vertexShader = 'varying vec3 vPatch; varying vec2 vBacking;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vPatch = position;
+        // Only the missing-image backing needs a broad, continuous phase.
+        mat2 backdrop = mat2( .625, -.34375, .34375, .625 );
+        vBacking = fract(backdrop * (modelMatrix[3].xz / 400.)) + backdrop * (position.xz / 400.);`);
+      sh.fragmentShader = `varying vec3 vPatch; varying vec2 vBacking;\nuniform sampler2D uMap; uniform vec3 uWin; uniform vec4 uJoin; uniform float uSize; uniform sampler2D uDetail; uniform sampler2D uBump;\n` + sh.fragmentShader
         .replace('#include <map_fragment>', `
-  vec2 pUv = clamp( vPatch.xz / uSize, 0.0005, 0.9995 );
-  vec3 photo = texture2D( uMap, uWin.xy + pUv * uWin.z ).rgb;
+  // Sample the window continuously. The texture itself clamps at its outer edge.
+  vec2 winUv = uWin.xy + (vPatch.xz / uSize) * uWin.z;
+  bool fallback = uWin.z == 0.;
+  vec4 tile = texture2D( uMap, fallback ? vBacking : winUv );
+  vec3 base = vec3(.092, .136, .046);
+  vec3 photo = fallback ? base * (.18 + 1.394 * tile.r) : mix(base, tile.rgb, tile.a);
+  if (any(greaterThan(uJoin, vec4(0.)))) {
+    // Only a loaded patch touching an uncovered neighbour needs this extra tap.
+    vec4 dist = vec4(vPatch.xz, uSize - vPatch.xz);
+    vec4 edge = uJoin * (1. - smoothstep(vec4(0.), vec4(min(72., .15*uSize)), dist));
+    float weight = max(max(edge.x, edge.y), max(edge.z, edge.w));
+    photo = mix(photo, base * (.18 + 1.394 * texture2D(uDetail, vBacking).r), weight);
+  }
   float camD = length( vViewPosition );
-  // all the repeats divide 400 m, so the pattern runs on across patches
-  float nearK = 1.0 - smoothstep( 30.0, 260.0, camD );
-  float dMid = texture2D( uDetail, vPatch.xz / 25.0 ).r, dFine = texture2D( uDetail, vPatch.xz / 3.125 ).r, dWide = texture2D( uDetail, vPatch.xz / 200.0 ).r;
-  float closeK = 1.0 - smoothstep( 8.0, 70.0, camD );
-  photo *= mix( 1.0, dMid * 1.55 * mix( 1.0, dFine * 1.7, closeK ), nearK * 0.7 ) * mix( 1.0, 0.72 + dWide * 0.45, 0.35 );
+  // Independent grain bands, both centred on the source's linear 150/255 mean.
+  // Integral turns per 400 m patch keep phase continuous across the LOD seam.
+  vec2 p = vPatch.xz / 400.0;
+  vec2 mediumUv = mat2( 9., 5., -5., 9. ) * p;
+  vec2 fineUv = mat2( 31., -13., 13., 31. ) * p;
+  float nearK = 1. - smoothstep(30., 275., camD);
+  float closeK = 1. - smoothstep(12., 105., camD);
+  float dMid = texture2D(uDetail, mediumUv).r - .5882353;
+  float dFine = texture2D(uDetail, fineUv).r - .5882353;
+  photo *= max(.35, 1. + .84 * nearK * dMid + .89 * closeK * dFine);
   // a photograph of concrete, gravel or dry grass already holds the sunlight it was taken in: ease the bright end down
   float lum = dot( photo, vec3( 0.2126, 0.7152, 0.0722 ) );
   diffuseColor.rgb = photo * mix( 1.1, 0.62, smoothstep( 0.22, 0.75, lum ) );`)
@@ -93,13 +113,13 @@ export class BigTerrain {
   {
     float k1 = ( 1.0 - smoothstep( 40.0, 320.0, camD ) ) * 0.55, k2 = closeK * 0.5;
     if ( k1 > 0.002 ) {
-      vec3 b1 = texture2D( uBump, vPatch.xz / 25.0 ).xyz * 2.0 - 1.0, b2 = texture2D( uBump, vPatch.xz / 3.125 ).xyz * 2.0 - 1.0;
-      vec2 b = b1.xy * k1 + b2.xy * k2;
+      vec2 b = (texture2D(uBump, mediumUv).xy * 2. - 1.) * k1;
+      b += (texture2D(uBump, fineUv * 4.).xy * 2. - 1.) * k2;
       normal = normalize( normal + ( viewMatrix * vec4( b.x, 0.0, b.y, 0.0 ) ).xyz );
     }
   }` : '');
     };
-    m.customProgramCacheKey = () => 'big-terrain' + (bump ? '-n' : '');
+    m.customProgramCacheKey = () => 'big-terrain-cover1' + (bump ? '-n' : '');
     return { m, u };
   }
 
@@ -228,18 +248,39 @@ export class BigTerrain {
     if (d < 95000) this.show(p, d, seen);
   }
 
-  private _w = new THREE.Vector3();
   private show(p: Patch, d: number, seen: boolean) {
     // one 1024 px picture covers four patches, so a patch shows about 512 px across
     // (behind the camera a quarter of the detail will do until it turns, which keeps texture memory down)
     const L = Math.max(0, Math.min(seen || d < 700 ? p.R - 1 : p.R - 3, this.colour.maxLevel)), k = p.R - L;
     const t = this.colour.want(L, p.x >> k, p.z >> k, seen ? d : d * 3 + 3000);
-    if (t && t !== p.colour) {
-      p.colour = t; p.u.uMap.value = t.tex;
-      ColourCache.window(t, p.R, p.x, p.z, this._w); p.u.uWin.value.copy(this._w);
+    if (t !== p.colour) {
+      // A zero window marks an absent image. Never resubmit an evicted texture.
+      p.colour = t; p.u.uMap.value = t?.tex ?? this.detail;
+      if (t) ColourCache.window(t, p.R, p.x, p.z, p.u.uWin.value);
+      else p.u.uWin.value.set(0, 0, 0);
     }
     this.drawn.push(p); p.shown = this.frame;
-    p.mesh.visible = seen && !!p.colour;
+    p.mesh.visible = seen;
+  }
+
+  // Visual fade only. Never change patch selection, vertex positions or height data.
+  private blendGaps() {
+    const gaps = this.drawn.filter(q => q.mesh.visible && !q.colour);
+    for (const p of this.drawn) {
+      const e = p.u.uJoin.value.set(0, 0, 0, 0);
+      if (!p.mesh.visible || !p.colour || !gaps.length) continue;
+      for (const q of gaps) {
+        const x = q.x0 - p.x0, z = q.z0 - p.z0;
+        if (z < p.size && z + q.size > 0) {
+          if (x + q.size === 0) e.x = 1;
+          if (x === p.size) e.z = 1;
+        }
+        if (x < p.size && x + q.size > 0) {
+          if (z + q.size === 0) e.y = 1;
+          if (z === p.size) e.w = 1;
+        }
+      }
+    }
   }
 
   update(cam: THREE.Vector3, frustum: THREE.Frustum) {
@@ -247,6 +288,7 @@ export class BigTerrain {
     const before = this.drawn; this.drawn = []; this.want.length = 0;
     const root = this.patches.get(0)!;
     this.pick(root, cam, frustum);
+    this.blendGaps();
     for (const p of before) if (p.shown !== this.frame) p.mesh.visible = false;
     this.fine();
     this.want.sort((a, b) => a.d - b.d);

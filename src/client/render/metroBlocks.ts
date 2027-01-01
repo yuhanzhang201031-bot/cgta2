@@ -101,6 +101,23 @@ export class MetroBlocks {
   }
   private async fetchNear(id: Id) {
     const s = this.sheets[id]; s.asked = true;
+    // Optional daytime facade choice. Reuse the existing near batches and transforms.
+    if (!this.night && typeof location !== 'undefined' && new URLSearchParams(location.search).get('civicBistro') === '1') {
+      try {
+        const { loadCivicSkin } = await import('./civicBistro/skins');
+        if (this.gone) return;
+        const skin = await loadCivicSkin(id, T[id].head.size, () => this.gone,
+          (g, m, name) => this.instanced(g, m, MOST[id], name));
+        if (skin) {
+          s.near = skin;
+          this.dirty = true;
+          return;
+        }
+      } catch (error) {
+        console.warn('Optional city skin unavailable, keeping original:', id, error);
+      }
+      if (this.gone) return;
+    }
     try {
       const r = await fetch(FILES[id][0]); if (!r.ok) return; const buf = await r.arrayBuffer(); if (this.gone) return;
       this.kinds ??= {

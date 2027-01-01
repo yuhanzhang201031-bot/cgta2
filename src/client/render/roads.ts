@@ -140,12 +140,11 @@ float d2Rough = 0.;
   // Sample the finish in continuous world space. A gentle bend in both
   // axes breaks the repeat without moving the existing paint or shoulders.
   vec2 worn = p + .39 * sin(skew.yx * .61) + .66 * sin(p.yx * .27);
-  float resolved = 1. - smoothstep(.022, .23, max(length(dFdx(p)), length(dFdy(p))));
-  // A single continuous surface below the city markings, independent of
-  // road orientation, road type and which crossing triangle wins depth.
-  d2Junction = vec3(0.076, 0.079, 0.083) * clamp(1.0 + 2.35 * broad + mottle, 0.36, 1.74);
+  float footprint = max(length(dFdx(p)), length(dFdy(p)));
+  float resolved = 1. - smoothstep(${dirt ? '.022, .23' : low ? '.003, .020' : '.007, .095'}, footprint);
   vec3 gravel = d2Shoulder * clamp(1.0 + 3.6 * stone + 1.22 * mottle, 0.22, 2.0);
   ${dirt ? `
+  d2Junction = vec3(0.076, 0.079, 0.083) * clamp(1.0 + 2.35 * broad + mottle, 0.36, 1.74);
   float rut = abs(abs(lateral + mottle * 0.54 + 0.09 * sin(along * 0.44)) - width * 0.235);
   float tread = 1.0 - smoothstep(0.22, 0.79 + aa, rut);
   float crest = d2Stripe(rut - 0.83, 0.13, px);
@@ -163,7 +162,7 @@ float d2Rough = 0.;
   float aggregate = mix(broad, scan, 0.49 + 0.14 * sin(dot(p, vec2(0.37, 0.13))));
   ${low ? '' : `
   float grain = texture2D(d2Asphalt, skew / 1.72).r - 0.355;
-  aggregate = mix(aggregate, 0.80 * aggregate + 0.63 * grain, nearRoad);
+  aggregate = mix(aggregate, 0.80 * aggregate + 0.63 * grain, 1. - smoothstep(.14, 1.85, footprint));
   `}
   float verge = min(width * 0.105, ${street ? '0.62' : highway ? '1.68' : '1.18'});
   float chip = (0.64 * stone + 0.23 * aggregate + 0.55 * mottle) * nearRoad;
@@ -181,13 +180,17 @@ float d2Rough = 0.;
   float polished = 1.0 - smoothstep(0.08, 0.49 + aa, track);
   float seam = d2Stripe(cut - 0.04, 0.045, px);
   float tone = clamp(1.0 + 3.07 * aggregate + 0.84 * mottle, 0.35, 1.87);
-  tone *= 1.0 - 0.146 * polished * nearRoad - 0.36 * seam;
   // Pull fine aggregate from gravel so the tar cracks do not repeat
   // at a second, smaller scale. Apply the grain before painting.
   float pores = texture2D(d2Gravel, worn / 1.09).g - .265;
   tone *= clamp(1. + 2.5 * pores * resolved, .48, 1.75);
   d2Rough = clamp(.035 - .62 * pores, -.08, .11) * resolved;
-  vec3 asphalt = vec3(0.078, 0.081, 0.085) * tone;
+  // Share the world-space aggregate across the whole crossing. Only
+  // ribbon-specific wear and paint fade out with streetPaint.
+  d2Junction = vec3(0.078, 0.081, 0.085) * tone;
+  vec3 asphalt = d2Junction * (1.0 - 0.146 * polished * nearRoad - 0.36 * seam);
+  // Preserve average wear without tying a crossing to either road's axis.
+  d2Junction *= 1.0 - .045 * resolved;
   ${street ? `
   // Flush gutter, saw-cut joints, and the narrow dark joint against the curb.
   float joint = d2Stripe(mod(along + 1.5, 3.0) - 1.5, 0.023, py);

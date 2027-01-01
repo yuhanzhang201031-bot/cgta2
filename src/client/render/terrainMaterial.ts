@@ -153,9 +153,20 @@ vec4 d1Offset(float layer, vec2 p, vec2 dx, vec2 dy, vec2 shift) {
 // Random translations therefore cannot trigger the coarsest mip at a seam.
 vec4 d1Tile(float layer, vec2 p, vec2 dx, vec2 dy) {
 #ifdef D1_LOW
-  // Keep one tap on low. Bounded cross-axis shifts prevent folds on dry
-  // ground, including its aerial layer. Transform mip gradients with the UVs.
-  if (d1Granular(layer) || layer == 14.) {
+  // Keep one tap on low. Transform mip gradients with the local UV warp.
+  if (layer == 9.) {
+    // Oblique phases move both coordinates between adjacent repeats.
+    // The bounded warp and its Jacobian keep the single concrete tap
+    // continuous as its footprint changes. No per-cell UV resets.
+    mat2 phase = mat2(1.86, 1.59, -1.59, 1.86);
+    vec2 q = phase * p + vec2(.8, 2.3);
+    vec2 slope = .124 * cos(q);
+    p += .124 * sin(q);
+    // A small footprint margin damps subpixel sparkle in motion.
+    dx = 1.075 * (dx + slope * (phase * dx));
+    dy = 1.075 * (dy + slope * (phase * dy));
+  } else if (d1Granular(layer) || layer == 14.) {
+    // Keep bounded cross-axis shifts on dry ground and its aerial layer.
     mat2 turn = mat2(.8, -.6, .6, .8);
     p = turn * p;
     dx = turn * dx;
@@ -323,10 +334,25 @@ vec4 d1Ground(vec3 original, float distanceToEye, out vec3 tone) {
   // never sampled in the low variant, which has no relief atlas.
   vec4 sum = vec4(0.);
   float total = 0.;
+#ifdef D1_LOW
+  // Compact the ten weights before the expensive sample loop. Visit
+  // active layers in the original order with the same coverage cutoff.
+  int activeLayers = 0;
+  for (int k=0; k<10; ++k) {
+    if (k < 8) cover[k] *= 1.-paved;
+    activeLayers |= (cover[k] >= .003 ? 1 : 0) << k;
+  }
+  while (activeLayers != 0) {
+    int bit = activeLayers & -activeLayers;
+    int i = int(log2(float(bit)) + .5);
+    activeLayers ^= bit;
+    float amount = cover[i];
+#else
   for (int i=0; i<d1Count; ++i) {
     float amount = cover[i];
     if (i < 8) amount *= 1.-paved;
     if (amount < .003) continue;
+#endif
     vec3 spec = d1Scales[i];
     vec4 sampleD1 = d1Surface(f, float(i), spec.x, spec.y, spec.z);
 #ifndef D1_LOW

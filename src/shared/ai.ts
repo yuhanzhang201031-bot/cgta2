@@ -241,6 +241,12 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
       const g = near((t) => !isAir(t.def.cls) && t.kind !== 'drone', 9000);
       b.target = g.length ? g[0].t.id : -1;
     } else b.target = -1;
+    // the 200 km map: nobody close, so go for the nearest one the radar holds far out (the same distance, grown like the
+    // radars). A jet with ground weapons keeps to its ground job where there are ground targets
+    if (b.target < 0 && R && R.reach > 1 && !capper && (!strike || m.opts.mode === 'air')) {
+      const out = near((t) => isAir(t.def.cls) && !laserCover(m, e.team, t.s.x, t.s.y, t.s.z, 300), 7500 * R.reach);
+      if (out.length) b.target = out[0].t.id;
+    }
   }
   let tgt = R ? R.pilots.picture(e, b.target) : m.ents.get(b.target);
   // out of sight: it flies to where the target was last seen, looks around there, then gives it up
@@ -357,6 +363,8 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
   if (R && !threat && !raid && skill >= PILOT.skilled) {
     b.beamT ??= 0;
     const by = R.core.locker(e.id), ground = Math.max(0, m.w.heightAt(s.x, s.z)), near = tgt && tgt.alive ? Math.hypot(tgt.s.x - s.x, tgt.s.y - s.y, tgt.s.z - s.z) : 1e9;
+    // the 200 km map: a lock from far outside every missile's reach is no reason to turn away yet (one from an unknown place is)
+    const who = by && R.reach > 1 ? R.pilots.picture(e, by.id) : undefined, far = R.reach > 1 && (by ? !!who && who.pos().distanceTo(pos) > PILOT.farM : near > PILOT.farM);
     // the lock is broken: a moment more, then go looking for whoever it was, along the bearing the receiver gave
     if (b.beamT > 0 && by) { b.seekTo = Math.atan2(fwd.x, fwd.z) - by.azDeg * (Math.PI / 180); b.seekT = PILOT.brokeS + PILOT.seekS; }
     else if (b.beamT > PILOT.brokeS) b.beamT = PILOT.brokeS;
@@ -365,13 +373,13 @@ function jetBot(m: Match, e: Ent, b: Brain, dt: number, skill: number) {
     if (b.beamT <= 0 && b.seekT > 0 && !(tgt && tgt.alive)) dir = new Vector3(Math.sin(b.seekTo!), clamp((ground + 1500 - s.y) / 2500, 0, 0.3), Math.cos(b.seekTo!));
     const hide = b.seekT > PILOT.seekS - PILOT.stayS && near > PILOT.beamNearM; // stays low for a while after breaking the lock, then comes up
 
-    if (by && !stand && b.beamT <= 0 && !(b.beamCd! > 0) && near > PILOT.beamNearM && R.guiding(e) < 0 && !(e.lockProgress >= 1 && (e.wpn[b.ws]?.ammo ?? 0) > 0)) { b.beamT = PILOT.beamS; b.beamCd = PILOT.beamS + PILOT.beamGapS; b.beamSide = by.azDeg > 0 || (by.azDeg === 0 && e.id % 2 === 0) ? 90 : -90; }
+    if (by && !far && !stand && b.beamT <= 0 && !(b.beamCd! > 0) && near > PILOT.beamNearM && R.guiding(e) < 0 && !(e.lockProgress >= 1 && (e.wpn[b.ws]?.ammo ?? 0) > 0)) { b.beamT = PILOT.beamS; b.beamCd = PILOT.beamS + PILOT.beamGapS; b.beamSide = by.azDeg > 0 || (by.azDeg === 0 && e.id % 2 === 0) ? 90 : -90; }
     if (b.beamT > 0 && (by || b.beamTo !== undefined)) {
       // the radar goes on the wing tip it is nearer to; the heading is kept after the lock breaks, or it would turn straight back into it
       if (by) b.beamTo = Math.atan2(fwd.x, fwd.z) - (by.azDeg - b.beamSide!) * (Math.PI / 180);
       const a = b.beamTo!;
       dir = new Vector3(Math.sin(a), clamp((ground + PILOT.lowM - 90 - s.y) / 700, -0.5, 0.1), Math.cos(a));
-    } else if (hide || (near > 4500 && near < 1e8 && b.lowT > 0 && R.core.warned(e.id) > 0 && !capper)) dir = dir.clone().setY(Math.min(dir.y, clamp((ground + PILOT.lowM - s.y) / 1100, -0.35, 0.1)));
+    } else if (hide || (near > 4500 && near < 1e8 && !far && b.lowT > 0 && R.core.warned(e.id) > 0 && !capper)) dir = dir.clone().setY(Math.min(dir.y, clamp((ground + PILOT.lowM - s.y) / 1100, -0.35, 0.1)));
   }
   // bounds, then terrain and sea avoidance last, so turning back from the map edge can never fly the jet into the
   // ground or the water (the edge turn used to replace the climb command and spiral bots into the sea)

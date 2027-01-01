@@ -25,7 +25,7 @@ import { updateShipLod } from './render/shipLod';
 import * as THREE from 'three';
 import { F, MODE_CLASSES, PlayerInfo, RoomOpts } from '../shared/protocol';
 import { readEngines, type EngineScene, type EngineState } from './engineHud';
-import { decodeExtra, decodeRadar, decodeScreen } from '../shared/radar';
+import { decodeExtra, decodeRadar, decodeScreen, nextContact } from '../shared/radar';
 import type { RadarExtra, RadarScreen, RadarView, ScanWidth } from '../shared/radar';
 import { envForTime } from '../shared/daytime';
 import { MAP_BY_ID } from '../shared/maps';
@@ -1479,13 +1479,20 @@ export class Game {
 
   /** Radar missiles of a room with radar rules take their target from the radar's contacts, nothing else. */
   private byRadar(spec: MissileSpec | null) { return !!this.radar && !!spec && spec.guidance === 'radar'; }
+  private tried = new Set<number>(); private triedAt = -9;
   private pickRadar(manual: boolean) {
     const v = this.radar!;
     if (!v.fitted) { if (manual) this.hud.note(t('rdr.none')); this.lockTarget = -1; this.manualLock = false; return; }
     // a radar lock is always asked for (lock key, a tap on the scope, or the missile button); it is never taken by itself
     if (!manual) { if (!v.contacts.some((c) => c.id === this.lockTarget)) { this.lockTarget = -1; this.manualLock = false; } return; }
     const list = v.contacts.filter((c) => this.remotes.get(c.id)?.alive && c.id !== this.lockTarget);
-    list.sort((a, b) => Math.hypot(a.azDeg, a.elDeg) - Math.hypot(b.azDeg, b.elDeg));
+    if (this.world instanceof BigWorld) {
+      // tens of kilometres of contacts: those the missile can reach first, and pressing again goes round all of them
+      if (this.lockTarget < 0 || this.t - this.triedAt > 4) this.tried.clear();
+      if (list.every((c) => this.tried.has(c.id))) this.tried.clear();
+      const q = nextContact(list, this.lockTarget, v.weapon?.maxM ?? 0, this.tried); list.length = 0;
+      if (q) { list.push(q); this.tried.add(q.id); this.triedAt = this.t; }
+    } else list.sort((a, b) => Math.hypot(a.azDeg, a.elDeg) - Math.hypot(b.azDeg, b.elDeg));
     if (list[0]) { this.lockTarget = list[0].id; this.manualLock = true; audio.click(); }
     else if (this.lockTarget >= 0) { this.lockTarget = -1; this.manualLock = false; audio.click(); this.hud.note(t('rdr.release')); }
     else this.hud.note(t('rdr.noContact'));

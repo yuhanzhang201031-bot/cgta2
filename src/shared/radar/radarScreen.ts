@@ -4,7 +4,7 @@
 // 单位：距离、高度米，角度度，时间秒，速度米每秒。左右以机头为 0、右正左负；高低以地平线为 0、上正下负。
 // 飞机的滚转已经去掉，压坡度时画面不会歪。
 import type { LostWhy } from './core';
-import type { ScanKind } from './radarWire';
+import type { RadarContact, RadarView, ScanKind } from './radarWire';
 
 /** none 这架飞机没有雷达；off 有雷达但没开（停在地面）；search 搜索；track 搜索，同时跟着目标；locking 正在锁；lock 锁住了，还在扫别处；stt 锁住了，天线只盯这一个 */
 export type RadarMode = 'none' | 'off' | 'search' | 'track' | 'locking' | 'lock' | 'stt';
@@ -111,4 +111,20 @@ export function decodeScreen(me: any): RadarScreen | null {
     warnings: (w.w ?? []).map((q) => ({ kind: KINDS[q[0] - 1] ?? 'search', id: q[1], azDeg: q[2], spreadDeg: q[3], distM: q[4] < 0 ? null : q[4], source: q[5] ?? '' })),
     sightings: w.v ?? [], sightM: w.vm ?? 0, simple: !!w.q,
   };
+}
+
+// ---------------------------------------------------------------- 200 公里大地图的画面。10 公里的小地图不用下面这几样
+/** 雷达屏按现在的距离档画：没锁人时是全程（40 多公里），锁着近处目标时放大到一半或四分之一，近战才看得清 */
+export function scaledView(v: RadarView, s: RadarScreen | null): RadarView {
+  const m = s?.set.rangeScaleM ?? 0;
+  return m > 0 && m < v.rangeM ? { ...v, rangeM: m } : v;
+}
+/** 角落小地图的边长，米：飞机的跟着雷达距离档走，最小还是 24 公里；没有雷达（或联机房间）是 24 公里 */
+export function miniSpanM(s: RadarScreen | null): number {
+  return Math.max(24000, Math.round((s?.set.rangeScaleM ?? 0) * 2.1));
+}
+/** 按锁定键时选谁：先选导弹够得着的，再选离机头近的；选过的排到后面，连按就轮着来。选不出返回 undefined */
+export function nextContact<T extends Pick<RadarContact, 'id' | 'azDeg' | 'elDeg' | 'distM'>>(list: readonly T[], now: number, maxM: number, tried: ReadonlySet<number>): T | undefined {
+  const key = (c: T) => (tried.has(c.id) ? 2000 : 0) + (c.distM <= maxM ? 0 : 1000) + Math.hypot(c.azDeg, c.elDeg);
+  return list.filter((c) => c.id !== now).sort((a, b) => key(a) - key(b) || a.id - b.id)[0];
 }

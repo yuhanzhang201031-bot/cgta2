@@ -6,7 +6,7 @@ import {dialFace,hub,needle,numerals,tag,legendOn,drums,rect,disk,seg,grad,clamp
 export type Read='ias'|'iasKt'|'tas'|'mach'|'alt'|'altFt'|'km'|'ralt'|'vs'|'fpm'|'rpm'|'egt'|'noz'|'ff'|'pph'|'oil'|'psi'|'oilT'|'hyd'|'hydPsi'|'fuel'|'fuelLb'|'cabin'|'aoa'|'g'|'sweep'|'fix';
 export type Gauge={k:'gau';x:number;y:number;r:number;v:Read;min:number;max:number;/** numbered step */ step:number;/** small ticks per step */ sub?:number;/** numerals are value / div */ div?:number;
  /** first tick angle and sweep, degrees clockwise from 12 o'clock */ from?:number;sweep?:number;label:string;unit?:string;/** colour bands [from,to,colour] */ zones?:[number,number,string][];
- e?:number;fix?:number;/** counter in a window: digits */ count?:number;/** scale packed towards the top end (<1) or the bottom (>1) */ pow?:number;/** rate-of-climb style: zero at 9 o'clock, climb upwards, packed away from zero */ rate?:boolean;/** second hand: another reading on the same scale */ two?:Read;col?:string;nums?:number};
+ e?:number;fix?:number;/** counter in a window: digits */ count?:number;/** scale packed towards the top end (<1) or the bottom (>1) */ pow?:number;/** rate-of-climb style: zero at 9 o'clock, climb upwards, packed away from zero */ rate?:boolean;/** second hand: another reading on the same scale */ two?:Read;col?:string;nums?:number;/** one of several equal tanks: part of the reading this gauge shows */ share?:number};
 export type TypeInst=Gauge
  |{k:'vtape';x:number;y:number;w:number;h:number;v:Read;step:number;span:number;label:string;zones?:[number,number,string][]}
  |{k:'comp';x:number;y:number;r:number;label:string;/** radio compass: thin needle to the beacon north of the field */ radio?:boolean}
@@ -53,7 +53,7 @@ function gauge(i:Gauge,t:Theme):Painter{
   fg(c,f){
    if(i.count)drums(c,String(Math.max(0,Math.round(read(f,i.v,i.e,i.fix)))).padStart(i.count,'0').slice(-i.count),x,y+r*.42,r*.25);
    if(i.two)needle(c,x,y,ang(read(f,i.two,i.e,i.fix)),r*.86,'#d8c58c',Math.max(1.1,r*.028),.12);
-   needle(c,x,y,ang(read(f,i.v,i.e,i.fix)),r*.8,i.col??t.needle,Math.max(2,r*.062));hub(c,x,y,r*.11);
+   needle(c,x,y,ang(read(f,i.v,i.e,i.fix)*(i.share??1)),r*.8,i.col??t.needle,Math.max(2,r*.062));hub(c,x,y,r*.11);
   }};
 }
 /** Vertical moving tape behind a window with a fixed index line: F-16 angle of attack and vertical velocity. */

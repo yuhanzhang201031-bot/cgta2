@@ -560,6 +560,13 @@ export class Environment3D {
     };
     const twigMat = leafMat.clone();
     twigMat.map = sprigAtlas(); twigMat.alphaTest = .31;
+    // Keep the 1024px cutout and its mip chain on low-detail touch screens.
+    // This linear atlas can use RGBA4 without converting any colour textures.
+    if (this.gfx.effects === 'low' && typeof matchMedia === 'function' &&
+        matchMedia('(pointer: coarse) and (hover: none)').matches && !matchMedia('(any-pointer: fine)').matches) {
+      twigMat.map.type = THREE.UnsignedShort4444Type;
+      twigMat.map.anisotropy = 2;
+    }
     // Same texture serves relief; no second texture allocation. Restrict the
     // extra taps to nearby trees and graphics profiles with surface normals.
     if(this.gfx.detailNormals){ twigMat.bumpMap=twigMat.map; twigMat.bumpScale=.18; }

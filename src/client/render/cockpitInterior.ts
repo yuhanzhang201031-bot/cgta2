@@ -13,6 +13,7 @@ import * as T from 'three';
 import {Part} from './kit';
 import {interiorOf,type Interior,type Module,type Hud,type Mirror,type Palette} from './cockpitInteriorSpecs';
 import {HUDS} from './hudSymbology';
+import {specOf} from './galleryCabinSpecs';
 
 /** Where the airframe's cockpit opening is, relative to the seat node (set by canopyAndCockpit). */
 export type CabinFit={wallL:number;wallR:number;sill:number;floor:number;zFront:number;zRear:number;rear?:[number,number,number];
@@ -303,6 +304,7 @@ function sideSeat(k:Kit,s:Interior,fit:CabinFit,z0:number,z1:number,depth:number
   k.cyl(.011,.009,.3,ox,fit.floor+.08,.34,0x7d8387,10,-.12);
   k.cyl(.02,.018,.11,ox,fit.floor+.37,.31,0x1a1b1c,12,-.2);
  }
+ if(specOf(s.id)?.shape?.crest)return; // the board itself runs across to the other seat
  const n=Math.max(1,s.rear?.screens??2),w=.6,pitch=w/n;
  k.box(w+.04,.26,.08,ox,panelTop-.13,depth+.04,s.palette.plate);
  k.box(w+.06,.03,.2,ox,panelTop+.01,depth+.08,0x2a2d2f);

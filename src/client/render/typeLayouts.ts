@@ -8,6 +8,7 @@ import {G,R,gau,slab,plate,sw,knb,lamp,bank,type TypeLayout} from './typeParts';
 import {GLASS_LAYOUTS} from './typeLayoutsGlass';
 import {SOVIET_LAYOUTS} from './typeLayoutsSoviet';
 import {WEST_LAYOUTS} from './typeLayoutsWest';
+import {CREW_LAYOUTS} from './typeLayoutsCrew';
 
 const STEAM:Record<string,TypeLayout>={
 // ---------------------------------------------------------------- MiG-15bis
@@ -284,7 +285,7 @@ mig19:{units:'met',fid:'partial',basis:'米格-19С：双发，转速表双针�
 /** Sub-versions whose front panel differs from a type above only in the listed points. */
 const but=(from:string,o:Partial<TypeLayout>,swap:(list:TypeLayout['inst'])=>TypeLayout['inst']=l=>l):TypeLayout=>({...STEAM[from]!,...o,inst:swap(STEAM[from]!.inst)});
 const at=(x:number,y:number)=>(i:TypeLayout['inst'][number])=>i.x===x&&i.y===y;
-export const TYPE_LAYOUTS:Record<string,TypeLayout>={...STEAM,...GLASS_LAYOUTS,...SOVIET_LAYOUTS,...WEST_LAYOUTS,
+export const TYPE_LAYOUTS:Record<string,TypeLayout>={...STEAM,...GLASS_LAYOUTS,...SOVIET_LAYOUTS,...WEST_LAYOUTS,...CREW_LAYOUTS,
  f15a:but('f15c',{basis:'F-15A：同 F-15C 的表和位置；左下没有彩色显示器，是早期的武器控制面板（挂点灯和开关）'},l=>[...l.filter(i=>!at(40,174)(i)),
   plate(92,166,'ARMAMENT CONTROL SET',6.5),...bank(30,176,38,16,3,[['MRM','#8fe08a'],['SRM','#8fe08a'],['GUN','#8fe08a'],['STA 2','#8fe08a'],['STA 5','#8fe08a'],['STA 8','#8fe08a'],['CTR','#8fe08a'],['COMBAT','#ffc14a'],['ARM','#ff6a4a']]),sw(48,262,4,24)]),
  f16d:but('f16c',{basis:'F-16D Block 50 前舱：仪表板与 F-16C Block 50 相同'}),

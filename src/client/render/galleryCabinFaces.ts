@@ -505,7 +505,7 @@ function page(c:Pen,p:Page,x:number,y:number,w:number,h:number,f:Values,t:Theme,
   c.lineTo(cx-s*.9,cy+s*.25);c.lineTo(cx-s*.9,cy+s*.1);c.lineTo(cx-s*.12,cy-s*.4);c.closePath();c.stroke();
   for(const [gx,gy] of [[0,-s*.55],[-s*.3,s*.2],[s*.3,s*.2]] as const)disk(c,cx+gx,cy+gy,4,f.gear?'#6ee07a':'#384238');
   say(c,word(t,'gear')+' '+(f.gear?word(t,'dn'):word(t,'up')),x+8,y+12,Math.min(12,h*.08),ink,'left');
-  say(c,word(t,'fuel')+' '+Math.round(fuelU(f.av?.fuel??0,t))+(imp(t)?' LB':' KG'),x+w-8,y+12,Math.min(12,h*.08),ink,'right');
+  say(c,word(t,'fuel')+' '+Math.round(fuelU(f.av?.fuel??0,t))+(imp(t)?' LB':' KG'),x+w-8,w<175?y+h-10:y+12,Math.min(12,h*.08),ink,'right');
  }else if(p==='chart'&&!mono){
   // heading-up moving map: shaded terrain, a river, the 10 km grid, range rings and the planned route (no contacts)
   const R=Math.hypot(w,h);
@@ -593,7 +593,9 @@ function mfd(i:Extract<Inst,{k:'mfd'}>,t:Theme):Painter{
  const keys=osb(i);
  return{
   bg(c){screenFrame(c,i.x,i.y,i.w,i.h,t,keys);if(i.title)say(c,i.title,i.x+i.w/2,i.y+i.h+(keys.length?27:18),8,t.label);},
-  fg(c,f){page(c,i.page,i.x,i.y,i.w,i.h,f,t,i.mono);}};
+  // a narrow screen shows the same page drawn smaller, so its lettering keeps clear of itself
+  fg(c,f){const k=i.w<100&&!i.mono?Math.max(.55,i.w/130):1;if(k===1){page(c,i.page,i.x,i.y,i.w,i.h,f,t,i.mono);return;}
+   c.save();c.translate(i.x,i.y);c.scale(k,k);page(c,i.page,0,0,i.w/k,i.h/k,f,t,i.mono);c.restore();}};
 }
 function wide(i:Extract<Inst,{k:'wide'}>,t:Theme):Painter{
  const n=i.panes.length;

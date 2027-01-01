@@ -51,20 +51,24 @@ function outside(mesh:T.Mesh,toSeat:T.Matrix4,box:Box):T.BufferGeometry|undefine
 /** Canopy frame as the pilot sees it. z = where the windscreen arch stands ahead of the eye, m; lean = how far its feet sit
  * ahead of (+) or behind (-) its top; w = frame width; post = half-spacing at the top and bottom of the two uprights of a
  * flat-pane windscreen (older types), with how far ahead their feet stand. Types with a one-piece bubble have none. */
-export type Arch={z:number;lean?:number;w?:number;deep?:number;post?:[top:number,foot:number,ahead:number];col?:number;rivets?:boolean};
-const BUBBLE=new Set(['f16a','f16b','f16c','f16d','f22','j20','su57','b2','b21']);
+export type Arch={z:number;lean?:number;w?:number;deep?:number;post?:[top:number,foot:number,ahead:number];col?:number;rivets?:boolean;/** side-by-side cabins: uprights, as fractions of the half width, and how square the frame is */ cols?:number[];square?:number};
+const BUBBLE=new Set(['f16a','f16b','f16c','f16d','f22','j20','su57']);
 const FLAT:Arch={z:.56,w:.05,post:[.1,.15,.34],rivets:true},CURVED:Arch={z:.62,w:.042};
 const ARCHES:Record<string,Arch>={
+ // one frame across both seats
+ su24:{z:.6,w:.06,deep:.03,cols:[0],square:2.6,col:0x39484a,rivets:true},su34:{z:.62,w:.055,deep:.03,cols:[0],square:2.6},f111:{z:.6,w:.055,deep:.03,cols:[0],square:2.4},a6:{z:.6,w:.05,deep:.03,cols:[-.42,.42],square:2.6},
+ t4:{z:.6,w:.06,deep:.035,cols:[-.5,0,.5],square:4,col:0x3f5f5c,rivets:true},tu22m:{z:.6,w:.065,deep:.035,cols:[-.62,-.2,.2,.62],square:4,col:0x46545a,rivets:true},h6k:{z:.6,w:.065,deep:.035,cols:[-.6,-.2,.2,.6],square:5,rivets:true},h6n:{z:.6,w:.065,deep:.035,cols:[-.6,-.2,.2,.6],square:5,rivets:true},
+ b1b:{z:.62,w:.06,deep:.035,cols:[-.66,0,.66],square:3.4},b2:{z:.66,w:.07,deep:.04,cols:[-.68,0,.68],square:3},b21:{z:.66,w:.075,deep:.04,cols:[0],square:3},
  // flat armoured centre pane between two uprights
  mig15:{z:.5,w:.055,deep:.03,lean:.03,post:[.085,.125,.3],col:0x3a4344,rivets:true},mig17:{z:.5,w:.055,deep:.03,lean:.03,post:[.085,.125,.3],col:0x3a4344,rivets:true},
  mig19:{...FLAT,z:.52,col:0x3a4344},mig21:{...FLAT,col:0x39484a},mig23:{...FLAT,col:0x39484a},mig25:{...FLAT,col:0x39484a},mig27:{...FLAT,col:0x39484a},mig31:{...FLAT,col:0x39484a},
- su7:{...FLAT,col:0x39484a},su9:{...FLAT,col:0x39484a},su15:{...FLAT,col:0x39484a},su17:{...FLAT,col:0x39484a},su24:{...FLAT,col:0x39484a},su25:{...FLAT,w:.065,deep:.03,col:0x39484a},tu128:FLAT,yak38:{...FLAT,col:0x39484a},
- f86:{z:.54,w:.045,post:[.1,.15,.32]},f100:FLAT,f101:FLAT,f102:{...FLAT,post:[.012,.012,.4]},f106:{...FLAT,post:[.012,.012,.4]},f104:FLAT,f105:FLAT,f8:FLAT,a4:FLAT,a6:FLAT,a7:FLAT,f4e:{...FLAT,post:[.12,.16,.36]},f5e:CURVED,
+ su7:{...FLAT,col:0x39484a},su9:{...FLAT,col:0x39484a},su15:{...FLAT,col:0x39484a},su17:{...FLAT,col:0x39484a},su25:{...FLAT,w:.065,deep:.03,col:0x39484a},tu128:FLAT,yak38:{...FLAT,col:0x39484a},
+ f86:{z:.54,w:.045,post:[.1,.15,.32]},f100:FLAT,f101:FLAT,f102:{...FLAT,post:[.012,.012,.4]},f106:{...FLAT,post:[.012,.012,.4]},f104:FLAT,f105:FLAT,f8:FLAT,a4:FLAT,a7:FLAT,f4e:{...FLAT,post:[.12,.16,.36]},f5e:CURVED,
  f117:{z:.56,w:.085,deep:.03,post:[.115,.17,.42]},yf12:{z:.58,w:.06,deep:.03,post:[.014,.014,.42]},
- f14d:{z:.6,w:.05,post:[.13,.17,.36]},f111:FLAT,meteorf8:{z:.5,w:.05,post:[.1,.14,.3]},mirage3c:FLAT,tornado:FLAT,
+ f14d:{z:.6,w:.05,post:[.13,.17,.36]},meteorf8:{z:.5,w:.05,post:[.1,.14,.3]},mirage3c:FLAT,tornado:FLAT,
  // single curved windscreen behind one arch
  f15a:{z:.62,w:.05,lean:-.02},f15c:{z:.62,w:.05,lean:-.02},f15e:{z:.62,w:.05,lean:-.02},f15ex:{z:.62,w:.05,lean:-.02},
- su27:{z:.64,w:.05,col:0x33403f},su33:{z:.64,w:.05,col:0x33403f},su30:{z:.64,w:.05,col:0x2c3338},su34:{z:.62,w:.05},su35:{z:.64,w:.045},mig29:{z:.6,w:.05,col:0x33403f},
+ su27:{z:.64,w:.05,col:0x33403f},su33:{z:.64,w:.05,col:0x33403f},su30:{z:.64,w:.05,col:0x2c3338},su35:{z:.64,w:.045},mig29:{z:.6,w:.05,col:0x33403f},
  f35a:{z:.5,w:.034,deep:.02},f35b:{z:.5,w:.034,deep:.02},f35c:{z:.5,w:.034,deep:.02},
 };
 export const archOf=(id:string):Arch|undefined=>BUBBLE.has(id)?undefined:ARCHES[id]??CURVED;
@@ -116,7 +120,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
  // ---- cockpit sides: padded sill rail and lining from behind the seat to the foot of the windscreen, closing in ahead of
  // the board. The tub built with the exterior stops short, and below elbow height one looked straight out of the aircraft.
  const rail=railOf(o.id,fit?.sill);
- if(fit&&!fit.other){
+ if(fit){
   const pos:number[]=[],ix:number[]=[],col:number[]=[],N=18,deep=rail-fit.sill;
   for(const [wx,sg] of [[fit.wallL,1],[fit.wallR,-1]] as const){
    const b0=pos.length/3,ring:[number,number,number][]=[[.07,-.012,.9],[.045,.008,1.2],[.004,.012,1.3],[-.02,.002,1],[-.026,-.018,.6],[-.014,-.032,.45],[-.008,-.036,.8],[-.004,-deep*.55,.95],[-.004,-deep-.1,.55]];
@@ -129,14 +133,14 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
  }
  // ---- glazing and frames
  let archPts:T.Vector3[]|undefined;
- const shell=hinge?hinge.parent??hinge:seat.userData.seatAs?root:undefined,near=!hinge&&seat.getWorldPosition(new T.Vector3());
+ const shell=hinge?hinge.parent??hinge:seat.userData.seatAs||fit?.other?root:undefined,near=!hinge&&seat.getWorldPosition(new T.Vector3());
  if(shell){
   const clear=new T.MeshStandardMaterial({color:0xdfeaf0,roughness:.04,metalness:0,transparent:true,opacity:.035,depthWrite:false,side:T.DoubleSide,envMapIntensity:.9});
   undo.push(()=>clear.dispose());
   const glass:T.Mesh[]=[],opaque:T.Mesh[]=[],both=new T.MeshBasicMaterial({side:T.DoubleSide});
   shell.traverse(x=>{
    const m=x as T.Mesh;if(!m.isMesh||Array.isArray(m.material)||!m.visible||(m as unknown as T.SkinnedMesh).isSkinnedMesh)return;
-   if(near){if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere!.clone().applyMatrix4(m.matrixWorld).distanceToPoint(near)>.8)return;}
+   if(near){if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere!.clone().applyMatrix4(m.matrixWorld).distanceToPoint(near)>(fit?.other?1.4:.8))return;}
    for(let p:T.Object3D|null=x;p;p=p.parent)if(/^cockpit-interior/.test(p.name)||p===seat)return;
    if((m.material as T.Material).transparent){
     const t=new T.Mesh(m.geometry,both);t.matrixWorld.copy(m.matrixWorld);t.matrixAutoUpdate=false;glass.push(t);
@@ -148,7 +152,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
   const v=new T.Vector3(),mx=new T.Matrix4();
   for(const m of opaque){
    const g=m.geometry as T.BufferGeometry,Q=g.attributes.position as T.BufferAttribute|undefined;if(!Q)continue;mx.multiplyMatrices(toSeat,m.matrixWorld);
-   const out=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++){v.fromBufferAttribute(Q,i).applyMatrix4(mx);out[i]=v.y>Math.min(sill,fit?.sill??0)-.16&&v.z>-.1&&v.z<(near?1.1:o.id==='yf12'?2.6:1.6)&&(!near||Math.abs(v.x)<.7)?1:0;}
+   const out=new Uint8Array(Q.count);for(let i=0;i<Q.count;i++){v.fromBufferAttribute(Q,i).applyMatrix4(mx);out[i]=v.y>Math.min(sill,fit?.sill??0)-.16&&v.z>-.1&&v.z<(near?1.1:o.id==='yf12'?2.6:1.6)&&(!near||(v.x>(fit?.other?fit.wallR-.1:-.7)&&v.x<(fit?.other?fit.wallL+.1:.7)))?1:0;}
    const ix=g.index?Array.from(g.index.array):Array.from({length:Q.count},(_,i)=>i),keep:number[]=[];
    for(let t=0;t+2<ix.length;t+=3){const a=ix[t]!,b=ix[t+1]!,c=ix[t+2]!;if(out[a]!+out[b]!+out[c]!<2)keep.push(a,b,c);}
    if(keep.length===ix.length)continue;
@@ -187,6 +191,21 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
    const mesh=new T.Mesh(g,mat);mesh.name='cockpit-interior-frames';seat.add(mesh);undo.push(()=>{mesh.removeFromParent();g.dispose();mat.dispose();});
   }
   both.dispose();
+ }
+ const B=ARCHES[o.id];
+ if(B?.cols&&fit?.other){
+  // flight deck: a squared frame from sill to sill across both seats, uprights running forward to the deck
+  const cx=(fit.wallL+fit.wallR)/2,half=(fit.wallL-fit.wallR)/2*.985,rise=.44,n=B.square??3,N=o.low?24:48,z=B.z,wide=B.w??.055,deep=B.deep??.03;
+  const at=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return new T.Vector3(cx+Math.sign(c)*Math.abs(c)**(2/n)*half,rail+Math.abs(s)**(2/n)*rise,z);};
+  const pts=Array.from({length:N+1},(_,i)=>at(Math.PI*i/N));pts[0]!.y-=.08;pts[N]!.y-=.08;archPts=pts;
+  const mid=new T.Vector3(cx,rail+.1,z),geos=strip(pts,new T.Vector3(0,0,1),p=>mid.clone().sub(p).normalize(),wide,deep,!!B.rivets&&!o.low);
+  for(const u of B.cols){
+   const x=cx+u*half,y=rail+rise*(1-Math.abs(u)**n)**(1/n),a=new T.Vector3(x,y-.005,z+.01),b=new T.Vector3(cx+(x-cx)*1.03,rail-.03,z+.42),run=Array.from({length:7},(_,i)=>a.clone().lerp(b,i/6).add(new T.Vector3(0,.02*Math.sin(Math.PI*i/6),0)));
+   const d=b.clone().sub(a).normalize(),side=new T.Vector3(1,0,0),nn=new T.Vector3().crossVectors(d,side).normalize();if(nn.z>0)nn.negate();
+   geos.push(...strip(run,side,()=>nn.clone(),wide*.72,deep*.9,false,true));
+  }
+  const mat=new T.MeshStandardMaterial({color:B.col??0x1e2122,roughness:.7,metalness:.15,side:T.DoubleSide}),g=mergeGeometries(geos,false)!;for(const q of geos)q.dispose();
+  const mesh=new T.Mesh(g,mat);mesh.name='cockpit-interior-frames';seat.add(mesh);undo.push(()=>{mesh.removeFromParent();g.dispose();mat.dispose();});
  }
  return {arch:archPts,dispose(){while(undo.length)undo.pop()!();}};
 }

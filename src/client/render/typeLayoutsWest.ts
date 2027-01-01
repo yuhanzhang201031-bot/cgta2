@@ -93,19 +93,6 @@ f106:{units:'imp',fid:'photo',basis:'F-106A（竖表型）：空速马赫竖表�
  {k:'vtape',x:664,y:62,w:30,h:136,v:'rpm',step:10,span:60,label:'RPM'},{k:'vtape',x:702,y:62,w:30,h:136,v:'egt',step:50,span:300,label:'EGT'},{k:'vtape',x:740,y:62,w:34,h:136,v:'pph',step:1000,span:6000,label:'FF'},
  ...bank(790,88,46,16,1,[['FIRE',RED],['OVHT',RED],['HYD',AMB],['GEN',AMB],['A / B',GRN,'ab'],['BRAKE',GRN,'brk'],['DATA LINK',GRN]]),gau(286,246,24.4,'fuelLb',0,10000,2500,'FUEL LBS',{div:1000}),gau(560,246,24.4,'hydPsi',0,4000,1000,'HYD PSI',{div:1000})]},
 
-// ---------------------------------------------------------------- F-111F
-f111:{units:'imp',fid:'photo',basis:'F-111F：并列双座，左座是空速迎角竖表、姿态、高度竖表一组，右座武器官面前是雷达显示器和 Pave Tack 虚像显示器；中间双发表与后掠角，整块板像客机一样横贯全舱',
- src:['twz.com「Flying the iconic swing-wing F-111」','MIT OCW 16.885J: F-111 system study','F-111F 座舱公开照片（美国空军博物馆）'],
- theme:{panel:['#3f4547','#1c2022'],grain:'crinkle'},
- shape:{outline:[[[6,40],[40,14],[380,14],[400,26],[464,26],[484,14],[824,14],[858,40],[858,250],[826,278],[38,278],[6,250]]],crest:{line:[[-8,-40],[36,-8],[90,6],[340,6],[388,-10],[476,-10],[524,6],[774,6],[828,-8],[872,-40]],over:72,mid:66,thick:20}},
- inst:[
- {k:'vtape',x:34,y:48,w:30,h:120,v:'aoa',step:5,span:30,label:'AOA'},{k:'vtape',x:72,y:48,w:40,h:120,v:'iasKt',step:50,span:300,label:'KTS'},{k:'adi',x:180,y:88,r:52},{k:'hsi',x:183,y:212,r:40.9},
- {k:'vtape',x:246,y:48,w:44,h:120,v:'altFt',step:500,span:3000,label:'ALT FT'},{k:'vtape',x:300,y:48,w:24,h:120,v:'fpm',step:1000,span:8000,label:'V/S'},{k:'adi',x:70,y:227,r:26.5},{k:'asi',x:272,y:223,r:27.7,max:800},
- gau(369,68,26.4,'rpm',0,110,20,'L RPM',{div:10,sub:4}),gau(435,68,26.4,'rpm',0,110,20,'R RPM',{div:10,sub:4,e:1}),gau(369,134,26.4,'egt',200,1400,200,'L TIT',{div:100}),gau(435,134,26.4,'egt',200,1400,200,'R TIT',{div:100,e:1}),
- gau(367,201,25.8,'sweep',16,72,8,'WING SWEEP',{from:-150,sweep:210,col:'#ffd27a'}),gau(435,201,26.1,'fuelLb',0,35000,5000,'FUEL LBS',{div:1000}),{k:'gearLamp',x:400,y:252},
- {k:'mfd',x:490,y:38,w:156,h:140,page:'scope',mono:'#9cff7a',keys:'none',title:'ATTACK RADAR'},{k:'mfd',x:676,y:46,w:150,h:124,page:'tv',mono:'#c9ffcf',keys:'none',title:'VSD  PAVE TACK'},
- knb(504,212,5,32,9),{k:'keypad',x:684,y:202,cols:6,rows:3,kw:18,kh:14,labels:'123456789*0#NSEWCE'},...bank(486,238,44,15,4,[['TFR',GRN],['ARM',RED],['LASER',AMB],['BOMB',GRN],['L FIRE',RED],['R FIRE',RED],['A / B',GRN,'ab'],['BRAKE',GRN,'brk']])]},
-
 // ---------------------------------------------------------------- F-8E
 f8:{units:'imp',fid:'partial',basis:'F-8E：海军单座，左上是迎角表，雷达显示器在正中最上方、瞄准具后面，姿态仪在它左下；有变迎角机翼位置指示灯；发动机表一列在右边',
  src:['English Wikipedia: Vought F-8 Crusader','F-8E/J 座舱公开照片（美国海军航空博物馆）'],
@@ -134,19 +121,6 @@ a4:{units:'imp',fid:'partial',basis:'A-4E：座舱是整个系列里最窄的，
  gau(619,70,29.7,'rpm',0,110,10,'% RPM',US_RPM),gau(621,142,28.1,'egt',200,900,100,'EGT °C',{div:100,nums:.17}),gau(691,70,28.7,'fix',1,3,.5,'E P R',{fix:2}),gau(690,140,29,'fuelLb',0,6000,1000,'FUEL LBS',{div:1000,zones:[[0,900,R]]}),
  {k:'clock',x:564,y:151,r:18.4},...bank(728,54,36,15,1,[['FIRE',RED],['LADDER',AMB],['GEN',AMB],['LAWS',RED],['WHEELS',RED],['BRAKE',GRN,'brk'],['SPOILER',GRN]]),
  ...bank(318,250,40,14,5,[['STA 1',GRN],['STA 2',GRN],['STA 3',GRN],['STA 4',GRN],['STA 5',GRN],['BOMB',GRN],['RKT',GRN],['GUN',GRN],['NOSE/TAIL',AMB],['MASTER',RED]])]},
-
-// ---------------------------------------------------------------- A-6E
-a6:{units:'imp',fid:'photo',basis:'A-6E：并列双座但不对称：左座正前方一块大竖向显示器（VDI）显示合成地面和航道，右座轰炸员低头看带长筒罩的雷达和红外显示器；圆表缩到两侧，中间一列双发表',
- src:['twz.com「Confessions of an A-6 Intruder pilot」','A-6 flight manual（archive.org 扫描件）','A-6E 座舱公开照片（美国海军航空博物馆）'],
- theme:{panel:['#353b3d','#15191b'],grain:'matte'},
- shape:{outline:[[[6,46],[60,14],[430,14],[452,40],[804,40],[858,66],[858,256],[820,280],[44,280],[6,256]]],crest:{line:[[-8,-46],[56,-8],[140,10],[300,10],[426,-6],[456,-32],[808,-32],[872,-62]],over:74,mid:64,thick:20}},
- inst:[
- {k:'mfd',x:138,y:40,w:144,h:132,page:'adi',mono:'#b6ffbf',keys:'side'},
- {k:'asi',x:68,y:84,r:38,max:600},{k:'aoa',x:66,y:166,r:32,max:30,mode:'units',on:22},{k:'adi',x:66,y:240,r:30},{k:'hsi',x:160,y:236,r:36},gau(238,238,32,'fpm',-6000,6000,1000,'V / S',{rate:true,div:1000,sub:2}),
- {k:'alt',x:354,y:76,r:34.8,style:'3hand'},gau(353,158,32.4,'ralt',0,5000,1000,'RADAR ALT',{div:1000,pow:.55,from:0,sweep:320}),
- gau(420,70,22.4,'rpm',0,110,20,'L RPM',{div:10,sub:4}),gau(478,82,26,'rpm',0,110,20,'R RPM',{div:10,sub:4,e:1}),gau(418,134,26,'egt',200,900,100,'L EGT',{div:100,nums:.19}),gau(478,144,26,'egt',200,900,100,'R EGT',{div:100,e:1,nums:.19}),gau(417,200,25.1,'pph',0,8000,2000,'FF L·R',{div:1000,e:1}),gau(479,208,25.1,'fuelLb',0,16000,4000,'FUEL LBS',{div:1000}),
- {k:'mfd',x:524,y:62,w:162,h:138,page:'scope',mono:'#9cff7a',keys:'none',title:'SEARCH RADAR'},{k:'mfd',x:710,y:84,w:112,h:100,page:'tv',mono:'#d6ffd9',keys:'none',title:'FLIR'},
- knb(540,240,5,30,9),{k:'keypad',x:712,y:214,cols:5,rows:3,kw:18,kh:14,labels:'123456789*0#NSE'},...bank(344,240,40,15,4,[['FIRE',RED],['CAUTION',AMB],['ARM',RED],['ATTACK',GRN],['HOOK',GRN],['GEAR',GRN,'gear'],['BRAKE',GRN,'brk'],['LAUNCH',AMB]])]},
 
 // ---------------------------------------------------------------- A-7E
 a7:{units:'imp',fid:'photo',basis:'A-7E：按美国国防技术信息中心公开报告的座舱图图号排：姿态指引仪居中，投影地图显示器在正下方，雷达显示器在左上，左侧下方是发动机和油量一组（与多数飞机相反），右侧空速、高度、升降速度、迎角，右上电子战威胁显示',

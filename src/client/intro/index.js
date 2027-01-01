@@ -12,7 +12,7 @@ const clamp = (x) => Math.min(1, Math.max(0, x));
  * introductory sequence itself. The ready gate is always the load promise.
  * @returns {{skip:Function, replay:Function, retry:Function, dispose:Function}}
  */
-export function mountIntro(parent, { load, onEnter, onError, onFallback, lang = 'zh-CN' } = {}) {
+export function mountIntro(parent, { load, onEnter, onError, onFallback, autoEnter = false, lang = 'zh-CN' } = {}) {
   if (!(parent instanceof HTMLElement)) throw TypeError('A5 requires a container');
   const ui = makeHUD(parent, lang),
     w = words(lang);
@@ -164,10 +164,21 @@ export function mountIntro(parent, { load, onEnter, onError, onFallback, lang = 
       t += dt;
       x += (mouseX - x) * (1 - Math.exp(-dt * 3));
       y += (mouseY - y) * (1 - Math.exp(-dt * 3));
-      stage.draw(width, height, t, x, y, exitTime);
+      try {
+        stage.draw(width, height, t, x, y, exitTime);
+      } catch (error) {
+        fallback(error);
+        return;
+      }
     }
     if (t > 0.65 || paused || (!settled && now - created > 650)) view.classList.remove('waiting');
     const ended = settled && t >= duration;
+    // The menu host goes straight into the existing fade. Keep preview/retry controls unchanged.
+    if (autoEnter && ended && complete && !failed) {
+      if (leaving) wake();
+      else enter();
+      return;
+    }
     let message = label;
     if (!load) {
       target = settled ? clamp(t / duration) : 0;
@@ -216,7 +227,6 @@ export function mountIntro(parent, { load, onEnter, onError, onFallback, lang = 
   observer.observe(view);
   resize();
   view.classList.add('waiting');
-  listen(ui.skipButton, 'click', skip);
   listen(ui.again, 'click', replay);
   listen(ui.pauseButton, 'click', () => setPause(!paused));
   listen(ui.start, 'click', enter);

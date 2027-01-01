@@ -3,6 +3,7 @@
  *    fuselage top under the canopy, which put a slab of painted skin across the instrument panel);
  *  - the tinted outside glazing becomes clear glass, as it is from the inside;
  *  - the round tubes that stand in for the canopy frames outside become flat riveted frames following the same glazing. */
+import {HERITAGE_BASE} from './heritageCabins';
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type {CabinFit} from './cockpitInterior';
@@ -71,10 +72,10 @@ const ARCHES:Record<string,Arch>={
  su27:{z:.64,w:.05,col:0x33403f},su33:{z:.64,w:.05,col:0x33403f},su30:{z:.64,w:.05,col:0x2c3338},su35:{z:.64,w:.045},mig29:{z:.6,w:.05,col:0x33403f},
  f35a:{z:.5,w:.034,deep:.02},f35b:{z:.5,w:.034,deep:.02},f35c:{z:.5,w:.034,deep:.02},
 };
-export const archOf=(id:string):Arch|undefined=>BUBBLE.has(id)?undefined:ARCHES[id]??CURVED;
+export const archOf=(id:string):Arch|undefined=>BUBBLE.has(id)?undefined:ARCHES[id]??ARCHES[HERITAGE_BASE[id]??'']??CURVED;
 
 /** Height of the cockpit rail under the eye, m: low on bubble canopies, about shoulder height on the older narrow ones. */
-export const railOf=(id:string,sill=-.3)=>Math.max(sill+.02,BUBBLE.has(id)?-.235:ARCHES[id]?.post?-.125:-.165);
+export const railOf=(id:string,sill=-.3)=>Math.max(sill+.02,BUBBLE.has(id)?-.235:archOf(id)?.post?-.125:-.165);
 
 /** Flat section swept along a run of points: inner face, chamfers, two edges, rivet heads. `side` = frame width direction. */
 function strip(pts:T.Vector3[],side:T.Vector3,inward:(p:T.Vector3)=>T.Vector3,wide:number,deep:number,rivets:boolean,closedEnds=false):T.BufferGeometry[]{
@@ -102,7 +103,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
  const toSeat=new T.Matrix4().copy(seat.matrixWorld).invert();
  // ---- skin: a box as wide as the tub, from behind the seat to just past the back of the panel, up to the top of the shield
  if(fit){
-  const wide=Math.min(.46,Math.max(.3,Math.abs(fit.wallR)))+.01,left=Math.min(.46,Math.max(.3,fit.wallL))+.01;
+  const wide=Math.min(.62,Math.max(.3,Math.abs(fit.wallR)))+.01,left=Math.min(.62,Math.max(.3,fit.wallL))+.01;
   const boxes:Box[]=[{min:new T.Vector3(fit.other?fit.wallR:-wide,fit.floor-.02,-.5),max:new T.Vector3(left,Math.max(-.02,fit.sill+.01),depth+.1)}];
   // and the wedge the pilot looks through over the glare shield: nothing of the airframe may stand in front of the sight
   boxes.push({min:new T.Vector3(-.24,-.2,-.3),max:new T.Vector3(.24,.2,depth+.06)});

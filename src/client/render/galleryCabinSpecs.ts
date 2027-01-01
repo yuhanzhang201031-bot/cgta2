@@ -9,6 +9,7 @@ import {NEW_SPECS,NEW_STICK,NEW_THROTTLE,NEW_LASER} from './galleryCabinNewJets'
 import {LAYOUTS,type Fid,type Shape3d} from './instrumentLayouts';
 import {TYPE_LAYOUTS} from './typeLayouts';
 import {CW_SPECS,CW_STICK,CW_THROTTLE} from './galleryCabinColdWar';
+import {HERITAGE_SPECS,HERITAGE_STICK,HERITAGE_THROTTLE} from './heritageCabins';
 
 /** 3D dressing around the face. Colours are hex numbers for vertex colours. */
 export type Cab={depth:number;shell:number;glare:number;alloy:number;console:'knobs'|'switches'|'levers'|'none';rivets?:boolean;hood?:'flat'|'tall'|'split'};
@@ -374,6 +375,8 @@ for(const s of SPECS){
 }
 // Cold War US/Soviet jets and prototypes not in the game yet: ready for when their models arrive.
 SPECS.push(...CW_SPECS);
+// Early jets and trainers (heritageRows.ts).
+SPECS.push(...HERITAGE_SPECS);
 for(const s of SPECS){const l=TYPE_LAYOUTS[s.id];if(!l)continue;
  s.inst=l.inst;s.plates=l.plates??[];s.theme={...s.theme,...l.theme,units:l.units};s.cab={...s.cab,...l.cab};s.basis=l.basis;s.fid=l.fid;s.src=l.src;s.shape=l.shape;}
 /** All types now use the layout painter; the draft artwork for Meteor F.8 and F-35A is retired. */
@@ -408,6 +411,8 @@ for(const [k,v] of Object.entries(NEW_THROTTLE))THROTTLE[k as Throttle].push(...
 Object.assign(LASER,NEW_LASER);
 for(const [k,v] of Object.entries(CW_STICK))STICK[k as Stick].push(...(v??[]));
 for(const [k,v] of Object.entries(CW_THROTTLE))THROTTLE[k as Throttle].push(...(v??[]));
+for(const [k,v] of Object.entries(HERITAGE_STICK))STICK[k as Stick].push(...(v??[]));
+for(const [k,v] of Object.entries(HERITAGE_THROTTLE))THROTTLE[k as Throttle].push(...(v??[]));
 export function controlsOf(id:string):ControlSpec|undefined{
  const stick=(Object.keys(STICK) as Stick[]).find(k=>STICK[k].includes(id));
  const throttle=(Object.keys(THROTTLE) as Throttle[]).find(k=>THROTTLE[k].includes(id));

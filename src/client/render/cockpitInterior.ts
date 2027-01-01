@@ -13,6 +13,7 @@ import * as T from 'three';
 import {Part} from './kit';
 import {interiorOf,type Interior,type Module,type Hud,type Mirror,type Palette} from './cockpitInteriorSpecs';
 import {HUDS} from './hudSymbology';
+import {HERITAGE_BASE} from './heritageCabins';
 import {specOf} from './galleryCabinSpecs';
 
 /** Where the airframe's cockpit opening is, relative to the seat node (set by canopyAndCockpit). */
@@ -263,6 +264,9 @@ function tub(k:Kit,s:Interior,fit:CabinFit,zFrontPanel:number,wells:number[]=[0]
  }
  // rear bulkhead behind the seat(s)
  k.box(span,fit.sill-fit.floor+.12,.016,cx,(fit.sill+fit.floor+.12)/2,z0+.008,p.tub);
+ // a tub that stops level with the panel is carried on to a bulkhead behind it, or one sees the ground past the rudder pedals
+ if(z1<zFrontPanel+.16){const e=zFrontPanel+.42,n=e-z1,zm=(e+z1)/2,hw=fit.sill-fit.floor;
+  k.box(span,hw,.016,cx,fit.floor+hw/2,e,p.tub);k.box(span,.012,n,cx,fit.floor-.006,zm,p.floor);for(const x of [fit.wallL,fit.wallR])k.box(.012,hw,n,x,fit.floor+hw/2,zm,p.tub);}
  // front foot well below the instrument panel: knee panel, side walls and rudder pedals
  const zk=zFrontPanel+.05,top=-.3,bot=fit.floor+.27;
  for(const wx of wells){
@@ -320,7 +324,7 @@ const INK=0x17191a,EDGE=0x2b2e30,GRIPS=0x0c0d0d;
 
 function hudUnit(k:Kit,h:Hud,depth:number,glare:number,id=''):HudPose{
  const [bw,bh,bd]=h.base,zb=depth+.005,z0=zb-bd/2,z1=zb+bd/2;
- const kind=SIGHT[id];
+ const kind=SIGHT[id]??SIGHT[HERITAGE_BASE[id]??''];
  const y=glare+h.lift,z=depth-.025,a=-h.tilt;
  const cw=h.w/2+.004,ch=h.h/2+.004;
  const local=(px:number,py:number,pz=0)=>new T.Vector3(px,py*Math.cos(a)-pz*Math.sin(a),py*Math.sin(a)+pz*Math.cos(a)).add(new T.Vector3(0,y,z));

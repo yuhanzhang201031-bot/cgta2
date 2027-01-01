@@ -9,7 +9,7 @@ export type FaceKind = 'early' | 'us80' | 'ru80' | 'mfd' | 'wide';
 export interface Face { kind: FaceKind; ink: string; hot: string; glass: string; bezel: string; /** seconds a mark needs to fade away */ glow: number; east: boolean; /** language of the lettering on the glass: the maker's own */ lang: 'ru' | 'zh' | 'en' }
 
 const CHINA = /^(j(10|11|15|16|20|35)[a-z]?|h6[a-z]?)$/, WEST = new Set(['j29f', 'j35f', 'superetendard']); // names that only look Soviet or Chinese: Saab 29 and 35, Super Étendard
-const isEast = (id: string) => !WEST.has(id) && /^(mig|su|yak|il|tu|j\d|h6|ye|la)/.test(id);
+const isEast = (id: string) => !WEST.has(id) && /^(mig|su|yak|il|tu|j\d|h6|ye|la|i350)/.test(id);
 /** search, track while scan, locked; height and distance units */
 const WORDS = { ru: ['ОБЗ', 'СНП', 'АТК', 'Н', 'км'], zh: ['搜索', '跟踪', '锁定', '高', '公里'], en: ['SRCH', 'TWS', 'STT', 'ALT', 'km'] } as const;
 const modeText = (f: Face, v: Pick<RadarView, 'tracks'>, locked: unknown) => WORDS[f.lang][locked ? 2 : v.tracks > 4 ? 1 : 0];

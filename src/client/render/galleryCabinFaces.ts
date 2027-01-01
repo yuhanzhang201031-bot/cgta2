@@ -15,6 +15,8 @@ export type Theme={
  sky:[string,string];ground:[string,string];
  /** imp: knots, feet, ft/min, lb (US, NATO, France); met: km/h, metres, m/s, kg (USSR/Russia, China, Sweden pre-NATO) */
  units?:'imp'|'met';
+ /** lettering that replaces the built-in word of this language (German, Italian and Japanese cockpits) */
+ words?:Record<string,string>;
 };
 export type Page='pfd'|'adi'|'hsi'|'eng'|'sys'|'chart'|'scope'|'data'|'periscope'|'check'|'tapes'|'tv';
 export type Inst=
@@ -73,7 +75,7 @@ const WORDS:Record<Lang,Record<string,string>>={
   fuel:'BRÄNSLE',oil:'OLJA',hyd:'HYDR',rpm:'VARV',egt:'TEMP',clock:'KLOCKA'},
 };
 const IMPW:Record<Lang,Record<string,string>>={en:{spd:'KNOTS',alt:'FEET',vs:'FT/MIN ×1000'},ru:{spd:'УЗЛ',alt:'ФУТ'},zh:{spd:'节',alt:'英尺'},fr:{spd:'KT',alt:'FT',vs:'FT/MN ×1000'},sv:{spd:'KNOP',alt:'FOT'}};
-export const word=(t:Theme,k:string)=>(t.units==='imp'?IMPW[t.lang][k]:undefined)??WORDS[t.lang][k]??k;
+export const word=(t:Theme,k:string)=>t.words?.[k]??(t.units==='imp'?IMPW[t.lang][k]:undefined)??WORDS[t.lang][k]??k;
 
 // ---------- primitives ----------
 export const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
@@ -230,7 +232,7 @@ function platePanel(c:Pen,[x,y,w,h]:[number,number,number,number],t:Theme){
 
 /** Soft contact shadow and a lit top edge, baked once, so each unit sits in the panel. */
 function shadowUnder(c:Pen,i:Inst,t:Theme){
- if(i.k==='plate'||i.k==='stripe'||i.k==='slab'||i.k==='annun'||i.k==='switches'||i.k==='knobs'||i.k==='lamps')return;
+ if(i.k==='plate'||i.k==='stripe'||i.k==='sub'||i.k==='slab'||i.k==='annun'||i.k==='switches'||i.k==='knobs'||i.k==='lamps')return;
  const [x0,y0,x1,y1]=box(i);
  c.save();c.shadowColor='#000000b0';c.shadowBlur=12;c.shadowOffsetY=4;c.fillStyle=t.panel[1];c.beginPath();
  if('r' in i)c.arc(i.x,i.y,(x1-x0)/2-1,0,tau);else c.roundRect(x0+1,y0+1,x1-x0-2,y1-y0-2,6);

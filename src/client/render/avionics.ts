@@ -19,6 +19,7 @@ import {VEHICLES} from '../../shared/vehicles';
 import {BY_ID} from '../ext/engines/engineData.js';
 import {spoolStep,abStep,atmosphere} from '../ext/engines/enginePerf.js';
 import {CW_ENGINES} from './galleryCabinColdWar';
+import {HERITAGE_ENGINES} from './heritageCabins';
 
 export type FlightIn=Readonly<{
  speed:number;y:number;yaw:number;pitch:number;roll:number;thr:number;gear:boolean;hook?:boolean;
@@ -59,7 +60,7 @@ export class Avionics{
  /** Choose the aircraft. Resets followers (G max/min) like a fresh sortie. */
  select(id:string,fallbackVid?:string){
   if(id===this.id)return;
-  this.id=id;this.eng=BY_ID[id]??(CW_ENGINES[id]?{id,...CW_ENGINES[id]}:undefined)??(fallbackVid?BY_ID[fallbackVid]:undefined);
+  this.id=id;this.eng=BY_ID[id]??(CW_ENGINES[id]??HERITAGE_ENGINES[id]?{id,...(CW_ENGINES[id]??HERITAGE_ENGINES[id])}:undefined)??(fallbackVid?BY_ID[fallbackVid]:undefined);
   const def=(VEHICLES as Record<string,any>)[id]??(fallbackVid?(VEHICLES as Record<string,any>)[fallbackVid]:undefined);
   this.stall=def?.stall??50;this.gLim=this.eng?.g??def?.gmax??8;this.aoaMax=AOA_MAX[id]??25;
   const n=this.eng?.n??1,o=this.out;

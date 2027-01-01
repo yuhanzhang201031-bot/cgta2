@@ -1,4 +1,5 @@
 import {ownershipPlate,sovietCabins} from './ownershipPlate';
+import {HERITAGE_BASE} from './heritageCabins';
 /** Display-only scenery for the local seat. Coordinates in artwork pixels with
  * +Z towards the viewer. No input handlers, simulation or contact data.
  * Every aircraft in the gallery roster gets its own panel: Meteor F.8 and F-35A
@@ -177,7 +178,7 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
    const [x0,y0,x1,y1]=box(i);block((x0+x1)/2,y0+1.5,4,x1-x0,3,6,coal);block((x0+x1)/2,y1-1.5,4,x1-x0,3,6,coal);break;}
   case 'mech':case 'spo':case 'fbar':case 'vtape':case 'pages':{const [x0,y0,x1,y1]=box(i);frame(x0,y0,x1-x0,y1-y0,4,5,2,6,coal);for(const [u,v] of [[x0+3,y0+3],[x1-3,y0+3],[x0+3,y1-3],[x1-3,y1-3]] as const)cap(u,v,8,1.8,alloy);break;}
   case 'slab':{block(i.x+i.w/2,i.y-.5,3,i.w+2,1.6,4,coal);block(i.x+i.w/2,i.y+i.h+.5,3,i.w+2,1.6,4,coal);break;}
-  case 'stripe':break;
+  case 'stripe':case 'sub':break;
   case 'edp':{const [x0,y0,x1,y1]=box(i);frame(x0,y0,x1-x0,y1-y0,5,6,2,7,coal);break;}
   case 'aoaIdx':block(i.x,i.y,4,32,66,8,coal);break;
   case 'lamps':for(let k=0;k<i.n;k++)ringAt(i.x+k*i.dx,i.y,i.r+1.8,1.6,2.5,0x15191b);break;
@@ -187,7 +188,7 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
 
 /** Game entries that are the same aircraft, or a sub-version with the same front panel, as a type with its own cockpit. */
 const SAME:Record<string,string>={mig15bis:'mig15',mig15uti:'mig15',mig17f:'mig17',mig19s:'mig19',su7b:'su7',su9fishpot:'su9',su15tm:'su15',mig23ml:'mig23',mig25p:'mig25',su17m4:'su17',
- f86f30:'f86',f86f40:'f86',rf86f40:'f86',f100d:'f100',f102a:'f102',f104c:'f104',f105d:'f105',f106a:'f106',a4e:'a4',a7e:'a7',f8e:'f8',b1a:'b1b'};
+ f86f30:'f86',f86f40:'f86',rf86f40:'f86',f100d:'f100',f102a:'f102',f104c:'f104',f105d:'f105',f106a:'f106',a4e:'a4',a7e:'a7',f8e:'f8',b1a:'b1b',e2839late:'e2839'};
 export const cabinType=(id:string)=>SAME[id]??id;
 export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicMaterial,make:()=>HTMLCanvasElement=()=>document.createElement('canvas'),detail:Detail=0){
  const id=cabinType(entry),spec=specOf(id);
@@ -198,7 +199,7 @@ export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicM
  const fit=seat.userData.cabinFit as CabinFit|undefined,span=fit&&!fit.other?Math.min(fit.wallL,-fit.wallR)*2:0;
  // side-by-side cabins carry one board from wall to wall, its left quarter in front of the pilot
  const both=fit?.other&&spec.shape?.crest?fit:undefined;
- const unit=both?(both.wallL-both.wallR)*.95/W:depth*.00156*(legacy||!span?1:Math.min(1.16,Math.max(1,(span*.96)/(depth*.00156*(W+40)))));
+ const unit=both?(both.wallL-both.wallR)*.95/W:depth*.00156*(legacy||!span?1:Math.min(HERITAGE_BASE[id]?1.5:1.16,Math.max(HERITAGE_BASE[id]?.84:1,(span*.96)/(depth*.00156*(W+40)))));
  const group=new T.Group();group.name='gallery-cabin:'+id;
  group.rotation.y=Math.PI;group.scale.set(unit,unit,both?unit*.6:unit);
  group.position.set(both?(both.wallL+both.wallR)/2:0,.038-depth*.16,depth);seat.add(group);

@@ -20,6 +20,12 @@ const B1_PILOT:Inst[]=[
  {k:'vtape',x:280,y:32,w:32,h:92,v:'altFt',step:500,span:2600,label:'ALT FT'},{k:'hsi',x:217,y:150,r:28},{k:'gm',x:152,y:160,r:17,min:-1,max:4,limit:3},{k:'adi',x:282,y:160,r:18}];
 const B2_PILOT:Inst[]=[{k:'mfd',x:34,y:36,w:68,h:88,page:'eng'},{k:'mfd',x:138,y:30,w:68,h:94,page:'pfd'},{k:'mfd',x:242,y:30,w:68,h:94,page:'hsi'}];
 
+const TU16_PILOT:Inst[]=[
+ gau(112,46,26,'ias',0,1200,200,'КУС-1200',{div:100,sub:4,from:0,sweep:336,unit:'КМ/ЧАС ×100'}),{k:'adi',x:217,y:52,r:31},gau(284,46,26,'alt',0,10000,1000,'ВД-17',{div:1000,sub:2,from:0,sweep:360,count:5}),gau(112,108,25,'vs',-50,50,10,'ВР-50',{rate:true,unit:'М/СЕК'}),
+ {k:'comp',x:217,y:126,r:31,label:'ГПК-48'},{k:'comp',x:284,y:108,r:25,label:'АРК-5',radio:true},gau(164,36,14,'ralt',0,1200,400,'РВ',{div:100,from:0,sweep:320}),{k:'turn',x:164,y:98,r:18},gau(160,152,18,'mach',.3,1,.1,'М',{from:-150,sweep:300})];
+const F3D_LEFT:Inst[]=[
+ {k:'asi',x:105,y:44,r:22,max:600,machWin:true},{k:'adi',x:218,y:54,r:32},{k:'alt',x:157,y:42,r:20,style:'3hand'},{k:'hsi',x:217,y:128,r:30},gau(103,106,23,'fpm',-6000,6000,2000,'V/S',{rate:true,div:1000,sub:2}),{k:'turn',x:158,y:100,r:21},{k:'clock',x:54,y:112,r:18}];
+
 export const CREW_LAYOUTS:Record<string,TypeLayout>={
 // ---------------------------------------------------------------- Su-24M
 su24:{units:'met',fid:'partial',basis:'苏-24М：并列双座，一整块仪表板横贯全舱；左边飞行员面前是圆表，中间竖排双发表和后掠角，右边领航员面前是雷达显示管和「卡拉」电视显示管，下面带操作键盘',
@@ -132,5 +138,36 @@ b21:{units:'imp',fid:'inferred',basis:'B-21：座舱没有公开照片，只知�
  inst:[
  {k:'wide',x:46,y:30,w:322,h:118,panes:['eng','pfd','hsi']},{k:'wide',x:496,y:30,w:322,h:118,panes:['chart','pfd','sys']},
  {k:'pages',x:394,y:32,w:76,h:50,kind:'comm'},{k:'keypad',x:398,y:98,cols:4,rows:3,kw:15,kh:13,labels:'123456789*0#'},{k:'pages',x:392,y:164,w:80,h:42,kind:'stby'},...bank(200,164,44,14,3,[['CAUTION',AMB],['GEAR',GRN,'gear'],['BRAKE',GRN,'brk']]),...bank(520,164,44,14,3,[['BAY',GRN],['ANT',GRN],['FIRE',RED]])]},
+
+// ---------------------------------------------------------------- Tu-16
+tu16:{units:'met',fid:'partial',basis:'图-16：正副驾驶并排，一整块深灰皱纹漆仪表板左右各一套飞行表，中间是两台 АМ-3 的转速、排气温度、滑油压力和燃油流量，再下面是自动驾驶 АП-6Е 和弹舱灯，用驾驶盘；没有找到逐项图例，排列按公开照片近似',
+ src:['English Wikipedia: Tupolev Tu-16','图-16 座舱公开照片（莫尼诺、基辅博物馆）'],
+ theme:{panel:['#4e5553','#242928'],grain:'crinkle',sky:['#1c2022','#0e1011'],ground:['#2b2723','#171411']},
+ shape:{outline:[DECK(240)],crest:{line:[[-8,-32],[36,0],[432,6],[828,0],[872,-32]],over:54,mid:52,thick:18}},
+ inst:[
+ ...TU16_PILOT,...again(430,TU16_PILOT),{k:'mech',x:38,y:42,w:38,h:44},gau(56,122,20,'fix',0,160,40,'КИСЛ',{fix:122}),gau(800,54,22,'cabin',0,12,3,'КАБИНА'),gau(800,114,22,'hyd',0,300,100,'ГИДРО'),
+ RPM(346,42,23,'АМ-3 Л'),RPM(400,42,23,'АМ-3 П',1),EGT(346,98,22,'Т°С Л',0,900),EGT(400,98,22,'Т°С П',1,900),gau(456,42,23,'fuel',0,36000,12000,'КЕРОСИН Т',{div:1000,from:-130,sweep:260}),gau(456,98,22,'oil',0,8,2,'МАСЛО'),gau(346,150,19,'ff',0,9000,3000,'РАСХОД',{div:1000}),
+ ...bank(376,134,40,14,3,[['ПОЖ Л',RED],['ПОЖ П',RED],['ГЕН',AMB],['ЛЮК',GRN],['АП-6Е',GRN],['ОСТ',AMB],['ШАССИ',GRN,'gear'],['ЩИТКИ',GRN],['АНТИОБЛ',GRN]]),sw(374,218,7,20)]},
+// ---------------------------------------------------------------- Tu-22B
+tu22b:{units:'met',fid:'partial',basis:'图-22Б：实机只有一名飞行员、坐在偏左，右半边仪表板是燃油、重心、襟翼和自动驾驶的管理表；模型里有右座，这里右边仍按管理面板做，不摆第二套飞行表；超音速，所以有 М 数表和重心指示；没有找到逐项图例，排列按公开照片近似',
+ src:['English Wikipedia: Tupolev Tu-22','图-22 座舱公开照片'],
+ theme:{panel:['#6f9592','#3c5b59'],grain:'enamel',label:'#f4f1e4'},
+ shape:{outline:[DECK(232)],crest:{line:[[-8,-32],[36,0],[217,10],[400,2],[828,0],[872,-32]],over:60,mid:48,thick:18}},
+ inst:[
+ ...TU_PILOT,{k:'mech',x:38,y:42,w:38,h:44},gau(56,122,20,'fix',0,160,40,'КИСЛ',{fix:120}),
+ RPM(348,44,23,'ВД-7 Л'),RPM(402,44,23,'ВД-7 П',1),EGT(348,98,22,'Т°С Л'),EGT(402,98,22,'Т°С П',1),gau(460,44,24,'mach',.4,1.6,.2,'ЧИСЛО М',{from:-150,sweep:300}),gau(460,98,22,'fix',20,50,10,'ЦТ %',{fix:34}),
+ ...bank(362,132,44,14,3,[['ПОЖАР Л',RED],['ПОЖАР П',RED],['ОТКАЗ',RED],['ГЕН',AMB],['КРЕН',AMB],['ГИДРО',AMB],['ФОРСАЖ',GRN,'ab'],['ТОРМОЗ',GRN,'brk'],['ШАССИ',GRN,'gear']]),sw(374,214,7,20),
+ ...[0,1,2,3].map(k=>gau(540+k*58,46,24,'fuel',0,14000,7000,'БАК '+(k+1),{div:1000,from:-130,sweep:260})),...[0,1,2,3].map(k=>gau(540+k*58,104,22,k%2?'hyd':'ff',0,k%2?300:20000,k%2?100:5000,k%2?'ГИДРО '+(k>1?2:1):'РАСХОД '+(k>1?'П':'Л'),{div:k%2?1:1000})),
+ {k:'mfd',x:766,y:34,w:70,h:72,page:'scope',mono:'#c9f5a0',keys:'none'},...bank(532,142,44,14,5,[['АП',GRN],['КРЫЛО',GRN],['ХВОСТ',GRN],['ПЕРЕКАЧ',AMB],['СЛИВ',RED],['ЛЮК',GRN],['РЛС',GRN],['ПУШКА',GRN],['ОБОГРЕВ',GRN],['КОНД',GRN]])]},
+// ---------------------------------------------------------------- F3D-2
+f3d2:{units:'imp',fid:'partial',basis:'F3D-2：并排双座夜间战斗机，左座飞行表，中间双发表，右座雷达员面前是 AN/APQ-35 的搜索和跟踪两块显示器；黑色板；没有找到逐项图例，排列按公开照片近似',
+ src:['English Wikipedia: Douglas F3D Skyknight','F3D-2 座舱公开照片（美国海军航空博物馆）'],
+ theme:{panel:['#2f3436','#131618'],grain:'matte'},
+ shape:{outline:[DECK(228)],crest:{line:[[-8,-32],[36,0],[217,8],[432,2],[647,8],[828,0],[872,-32]],over:54,mid:44,thick:18}},
+ inst:[
+ ...F3D_LEFT,{k:'mech',x:34,y:40,w:34,h:42},{k:'gm',x:284,y:46,r:24,min:-3,max:8,limit:5},gau(284,104,23,'ralt',0,1000,500,'RAD ALT',{div:100,from:0,sweep:320}),
+ RPM(342,44,22,'L RPM'),RPM(394,44,22,'R RPM',1),EGT(342,96,21,'L EGT'),EGT(394,96,21,'R EGT',1),gau(446,44,22,'fuelLb',0,12000,4000,'FUEL',{div:1000}),gau(446,96,21,'psi',0,100,50,'OIL PSI'),
+ ...bank(354,128,38,14,3,[['FIRE L',RED],['FIRE R',RED],['HYD',AMB],['GEAR',GRN,'gear'],['BRAKE',GRN,'brk'],['HOOK',GRN]]),sw(380,210,6,20),
+ {k:'mfd',x:522,y:36,w:96,h:96,page:'scope',mono:'#ffcf7a',keys:'none',title:'SEARCH'},{k:'mfd',x:652,y:44,w:82,h:82,page:'chart',mono:'#ffcf7a',keys:'none',title:'TRACK'},knb(536,166,5,26,7),{k:'alt',x:784,y:56,r:24,style:'3hand'},{k:'asi',x:784,y:116,r:23,max:600}]},
 };
 CREW_LAYOUTS.h6n={...CREW_LAYOUTS.h6k!,basis:'轰-6N：同轰-6К 一类的玻璃仪表板，机头装受油管，左侧多一只受油指示灯；排列按公开照片近似',inst:[...CREW_LAYOUTS.h6k!.inst,slab(40,148,50,14,'受油就绪',GRN)]};

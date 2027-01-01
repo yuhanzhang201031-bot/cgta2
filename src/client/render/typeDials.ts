@@ -14,6 +14,8 @@ export type TypeInst=Gauge
  |{k:'spo';x:number;y:number;w:number;h:number}
  |{k:'fbar';x:number;y:number;w:number;h:number;label:string}
  |{k:'slab';x:number;y:number;w:number;h:number;text:string;col?:string;lit?:'gear'|'ab'|'brk'|'always'}
+ /** separate sub-panel on shock mounts under a group of dials */
+ |{k:'sub';x:number;y:number;w:number;h:number}
  |{k:'stripe';x:number;y:number;w:number;h:number;col:string}
  |{k:'pages';x:number;y:number;w:number;h:number;kind:'ded'|'icaws'|'comm'|'stby'|'fuel';col?:string};
 
@@ -60,6 +62,12 @@ function vtape(i:Extract<TypeInst,{k:'vtape'}>,t:Theme):Painter{
  return{
   bg(c){rect(c,x-5,y-5,w+10,h+21,'#08090a',4);rect(c,x-4,y-4,w+8,h+19,grad(c,y,h,'#303436','#15181a'),3.5);tag(c,i.label,x+w/2,y+h+8,7.4,t.label);},
   fg(c,f){
+   if(w>h*2){ // strip read from left to right under a fixed line
+    const v=read(f,i.v),q=w/i.span;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();rect(c,x,y,w,h,'#0b0c0d');
+    const b=Math.floor((v-i.span/2)/i.step)*i.step;
+    for(let s=b;s<=v+i.span/2+i.step;s+=i.step/5){const xx=x+w/2+(s-v)*q,big=Math.abs(s/i.step-Math.round(s/i.step))<.02;seg(c,xx,y+h*(big?.6:.76),xx,y+h,t.mark,big?1.6:1);if(big)tag(c,String(Math.max(0,Math.round(s))),xx,y+h*.34,Math.min(10,h*.42),t.mark);}
+    c.restore();seg(c,x+w/2,y-2,x+w/2,y+h+2,'#f2683c',1.6);return;
+   }
    const v=read(f,i.v),pp=h/i.span;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();rect(c,x,y,w,h,'#0b0c0d');
    for(const [a,b,col] of i.zones??[]){const ya=y+h/2-(b-v)*pp,yb=y+h/2-(a-v)*pp;rect(c,x,ya,w*.2,yb-ya,col);}
    const b0=Math.floor((v-i.span/2)/i.step)*i.step;
@@ -90,7 +98,7 @@ function mech(i:Extract<TypeInst,{k:'mech'}>,t:Theme):Painter{
    rect(c,x-4,y-4,w+8,h+8,'#060707',5);rect(c,x-3,y-3,w+6,h+6,grad(c,y,h,'#2b2f31','#121415'),4.5);rect(c,x,y,w,h,'#0b0d0e',3);
    c.strokeStyle=t.mark;c.lineWidth=1.3;c.beginPath();
    for(const m of [1,-1]){c.moveTo(cx,cy-s);c.lineTo(cx+m*s*.12,cy-s*.5);c.lineTo(cx+m*s*.95,cy+s*.3);c.lineTo(cx+m*s*.95,cy+s*.44);c.lineTo(cx+m*s*.2,cy+s*.36);c.lineTo(cx+m*s*.4,cy+s*.86);c.lineTo(cx,cy+s*.74);}c.stroke();
-   void ru;tag(c,{ru:'ШАССИ',zh:'起落架',fr:'TRAIN',sv:'STÄLL',en:'GEAR'}[t.lang],cx,y+h-6,Math.min(8,h*.12),t.label);
+   void ru;tag(c,t.words?.gear??{ru:'ШАССИ',zh:'起落架',fr:'TRAIN',sv:'STÄLL',en:'GEAR'}[t.lang],cx,y+h-6,Math.min(8,h*.12),t.label);
   },
   fg(c,f){
    const gear=!!f.gear,lamp=(u:number,v:number,on:boolean,col:string)=>{const q=Math.max(2.6,s*.1);if(on){c.save();c.shadowColor=col;c.shadowBlur=7;disk(c,cx+u*s,cy+v*s,q,col);c.restore();}else disk(c,cx+u*s,cy+v*s,q,'#1b211d');};
@@ -157,6 +165,10 @@ export function typePainter(i:TypeInst,t:Theme):Painter{
  switch(i.k){
   case 'gau':return gauge(i,t);case 'vtape':return vtape(i,t);case 'comp':return comp(i,t);case 'mech':return mech(i,t);case 'spo':return spo(i,t);case 'fbar':return fbar(i,t);
   case 'slab':return slab(i,t);case 'pages':return pages(i,t);
+  case 'sub':return{bg(c){
+    rect(c,i.x-2,i.y-1,i.w+6,i.h+6,'#00000066',9);rect(c,i.x-1,i.y-1,i.w+2,i.h+2,'#9aa1a055',8);rect(c,i.x,i.y,i.w,i.h,grad(c,i.y,i.h,'#1d2122','#0e1011'),7);
+    for(const [u,v] of [[0,0],[1,0],[0,1],[1,1],[.5,0],[.5,1]] as const){const sx=i.x+7+u*(i.w-14),sy=i.y+7+v*(i.h-14);disk(c,sx,sy,4.2,'#3a4042');disk(c,sx,sy,2.6,'#8b9294');seg(c,sx-2,sy-1,sx+2,sy+1,'#23282a',1);}
+   },fg(){}};
   case 'stripe':return{bg(c){rect(c,i.x,i.y,i.w,i.h,i.col);for(let k=0;k<26;k++)rect(c,i.x+(k*7)%i.w,i.y+(k*53)%i.h,1.5,2+k%4,'#00000024');},fg(){}};
  }
 }
@@ -165,8 +177,8 @@ export function typeBox(i:TypeInst):[number,number,number,number]{
   case 'gau':case 'comp':{const r=i.r*1.1+3;return [i.x-r,i.y-r,i.x+r,i.y+r];}
   case 'vtape':return [i.x-5,i.y-5,i.x+i.w+5,i.y+i.h+16];
   case 'pages':return [i.x-6,i.y-6,i.x+i.w+6,i.y+i.h+6];
-  case 'slab':case 'stripe':return [i.x,i.y,i.x+i.w,i.y+i.h];
+  case 'slab':case 'stripe':case 'sub':return [i.x,i.y,i.x+i.w,i.y+i.h];
   default:return [i.x-4,i.y-4,i.x+i.w+4,i.y+i.h+4];
  }
 }
-export const isType=(i:Inst):i is TypeInst=>['gau','vtape','comp','mech','spo','fbar','slab','stripe','pages'].includes(i.k);
+export const isType=(i:Inst):i is TypeInst=>['gau','vtape','comp','mech','spo','fbar','slab','stripe','sub','pages'].includes(i.k);

@@ -33,6 +33,7 @@ export type Avio={
  /** kg/h, all engines */ ff:number;fuel:number;fuelCap:number;engines:number;
  ab:boolean;brk:boolean;ground:boolean;
  /** flight path angle and drift (radians) for HUD velocity vector */ fpa:number;drift:number;
+ /** metres above the ground, deck or sea below (radio altimeter), set by FlightPanel */ agl?:number;
  /** HUD helpers */ hasAB:boolean;tLimit:number;
 };
 

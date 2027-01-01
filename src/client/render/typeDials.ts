@@ -23,7 +23,7 @@ export function read(f:Values,v:Read,e=0,fix=0):number{
  const a=f.av,n=Math.min(e,(a?.engines??1)-1),rpm=a?.rpm[n]??60+40*(f.thr??.5),vs=a?.vs??f.speed*Math.sin(f.pitch),ias=a?.ias??f.speed;
  switch(v){
   case 'ias':return ias*3.6;case 'iasKt':return ias*1.94384;case 'tas':return (a?.tas??f.speed)*3.6;case 'mach':return a?.mach??f.speed/340;
-  case 'alt':return f.y;case 'altFt':return f.y*3.28084;case 'km':return f.y/1000;case 'ralt':return f.agl??f.y;case 'raltFt':return (f.agl??f.y)*3.28084;case 'vs':return vs;case 'fpm':return vs*196.85;
+  case 'alt':return f.y;case 'altFt':return f.y*3.28084;case 'km':return f.y/1000;case 'ralt':return a?.agl??f.y;case 'raltFt':return (a?.agl??f.y)*3.28084;case 'vs':return vs;case 'fpm':return vs*196.85;
   case 'rpm':return rpm;case 'egt':return a?.egt[n]??500;case 'noz':return a?.noz[n]??40;case 'ff':return (a?.ff??2000)/Math.max(1,a?.engines??1);case 'pph':return (a?.ff??2000)*2.20462/Math.max(1,a?.engines??1);
   case 'oil':return rpm>20?1.4+2.6*clamp((rpm-50)/50,0,1):0;case 'psi':return rpm>20?20+35*clamp((rpm-50)/50,0,1):0;case 'oilT':return rpm>20?40+55*clamp((rpm-50)/50,0,1):15;
   case 'hyd':return rpm>40?210:rpm*5;case 'hydPsi':return rpm>40?3000:rpm*70;

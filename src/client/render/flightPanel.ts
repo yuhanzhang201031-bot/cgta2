@@ -554,6 +554,7 @@ export class FlightPanel {
     }
     const avio=this.gallery?this.avionics:undefined;
     if(seat)avio?.select(seat.id);
+    if(avio)avio.out.agl=f.onGround?0:Math.max(0,f.y-this.groundY);
     const av=avio?.update(f,time);
     if(av&&f.fuelFrac!==undefined&&Number.isFinite(f.fuelFrac)){av.fuel=av.fuelCap*Math.max(0,Math.min(1,f.fuelFrac));this.fuelDriven=true;}
     else if(av&&this.fuelDriven){av.fuel=av.fuelCap*.5;this.fuelDriven=false;} // back to avionics' reference half load
@@ -563,7 +564,7 @@ export class FlightPanel {
     const pen=(map.image as HTMLCanvasElement).getContext('2d')!;
     pen.setTransform(SHARP,0,0,SHARP,0,0);
     if(this.gallery){
-      this.gallery.draw(pen,{speed:f.speed,y:f.y,agl:f.onGround?0:Math.max(0,f.y-this.groundY),pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
+      this.gallery.draw(pen,{speed:f.speed,y:f.y,pitch:f.pitch,roll:f.roll,yaw:f.yaw,thr:f.thr,gear:f.gear,hook:f.hook,laser:this.laser,av});
       const slot=this.gallery?.radar;
       if(slot&&radar){pen.save();radar(pen,...slot);pen.restore();}
     }else{

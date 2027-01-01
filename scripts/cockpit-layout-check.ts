@@ -25,7 +25,7 @@ import {SPECS} from '../src/client/render/galleryCabinSpecs';
 import {Avionics} from '../src/client/render/avionics';
 import {HERITAGE_BASE as EARLY} from '../src/client/render/heritageCabins';
 {
- const low={speed:200,y:1500,agl:100,pitch:0,roll:0};
+ const low={speed:200,y:1500,pitch:0,roll:0,av:{...new Avionics().out,agl:100}};
  assert.equal(read(low,'ralt'),100);assert(Math.abs(read(low,'raltFt')-328.084)<1e-6);assert.equal(read(low,'alt'),1500);
  const av=new Avionics(),wrong:string[]=[];let radio=0,fuel=0;
  for(const s of SPECS){

@@ -23,6 +23,21 @@ const FILES:Record<string,{near:[string,string];low:[string,string]}>={
  su27:{near:[new URL('./cockpitModels/fg-su27.bin',import.meta.url).href,new URL('./cockpitModels/fg-su27.webp',import.meta.url).href],
   low:[new URL('./cockpitModels/fg-su27-low.bin',import.meta.url).href,new URL('./cockpitModels/fg-su27-low.webp',import.meta.url).href]},
 };
+/** Needles the source model drives wrongly for the dial they sit on, by group name (checked against the dial artwork). */
+const FIXES:Record<string,Record<string,(o:Op)=>void>>={
+ su27:{
+  // 40 m read as about 70: the source table has 73 degrees between 21 (20 m) and 54 (50 m)
+  'rdr.altimtr.needle':o=>{o.tab=o.tab?.map(([v,a])=>[v,v===40?43:a]);},
+  // the load scale runs anticlockwise from 0 up to 9
+  'G-indic-Gload-needle':o=>{o.tab=o.tab?.map(([v,a])=>[v,-a]);},
+  // the turn needle leans towards the turn
+  'DA-200.Needle1':o=>{o.f=-(o.f??1);},
+  // this dial is marked in m/s, the value comes in ft/s
+  'DA-200.Needle2':o=>{o.tab=o.tab?.map(([v,a])=>[v*3.28084,a]);},
+  // marked 0 to 1200 degrees C, the value comes in Fahrenheit
+  'Turbine-Needle-right':o=>{o.tab=[[32,0],[2192,262]];},
+ },
+};
 export const hasCockpitModel=(id:string)=>id in FILES;
 /** Part of the live instrument canvas (face units) that the model's display shows. */
 export const SCREEN_SLOT:[number,number,number,number]=[0,0,384,286];
@@ -102,6 +117,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.31,.25),ckP*.5*smoothstep(.845,.
 export function buildCockpitModel(buf:ArrayBuffer,img:TexImageSource,low:boolean,live:T.Texture):CockpitModel{
  const head=new DataView(buf);if(head.getUint32(0,true)!==0x32474653)throw new Error('cockpit file');
  const nj=head.getUint32(4,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,nj))) as Meta;
+ for(const g of M.groups){const fix=FIXES[M.id]?.[g.name];if(fix)g.ops.forEach(fix);}
  const S=M.stride,at=8+nj,dv=new DataView(buf,at,M.verts*S),raw=new Uint8Array(buf,at,M.verts*S),idx=new Uint32Array(buf.slice(at+M.verts*S,at+M.verts*S+M.index*4));
  const group=new T.Group();group.name='cockpit-model:'+M.id;
  const tex=new T.Texture(img as HTMLImageElement);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=low?2:8;tex.needsUpdate=true;

@@ -61,6 +61,9 @@ export const JAMMERS = {
  */
 export const GUIDE: Record<string, { link: 'semi' | 'active'; seekerM: number }> = {
   aim7: { link: 'semi', seekerM: 0 },
+  // 老式雷达弹都是半主动：打中以前要一直锁着
+  aim7e: { link: 'semi', seekerM: 0 }, aim4f: { link: 'semi', seekerM: 0 }, rb27: { link: 'semi', seekerM: 0 }, r530: { link: 'semi', seekerM: 0 }, super530: { link: 'semi', seekerM: 0 }, rs2us: { link: 'semi', seekerM: 0 }, r8mr: { link: 'semi', seekerM: 0 }, r98: { link: 'semi', seekerM: 0 }, k9: { link: 'semi', seekerM: 0 }, r4r: { link: 'semi', seekerM: 0 }, r24r: { link: 'semi', seekerM: 0 }, r27r: { link: 'semi', seekerM: 0 }, r40r: { link: 'semi', seekerM: 0 },
+  aim47: { link: 'active', seekerM: 1500 }, pl12: { link: 'active', seekerM: 1800 },
   aim120: { link: 'active', seekerM: 1800 }, micaem: { link: 'active', seekerM: 1700 }, r77: { link: 'active', seekerM: 1700 }, r77m: { link: 'active', seekerM: 2000 },
   meteor: { link: 'active', seekerM: 2200 }, pl15: { link: 'active', seekerM: 2200 }, aim54: { link: 'active', seekerM: 2000 }, r37: { link: 'active', seekerM: 2200 },
 };
@@ -151,14 +154,21 @@ function scanOf(id: string, tier: RadarTier): Partial<RadarSpec> {
   return v ? { halfAz: v[0], halfEl: v[1], rate: v[2], layers: v[3], ...edge } : edge;
 }
 const cache = new Map<string, Sensors>();
-/** 一架飞机的雷达、隐身、干扰机和告警器。表里没有的，按飞机定义猜：没有雷达距离的就是没雷达，隐身机用最好的一档，其余用普通一档。 */
-export function sensorsOf(id: string, def: { radar?: number; stealth?: number }): Sensors {
-  const key = id + '|' + (def.radar ?? 0) + '|' + (def.stealth ?? 0);
+/**
+ * 200 公里大地图上，所有雷达的探测距离一起乘这个数；10 公里的小地图是 1，数值不变。调大地图的雷达远近只改这里。
+ * 4.75 让现代战斗机落在 40 到 50 公里（F-15EX 49.9，苏-35 47.5，F-22 42.8），别的飞机按同样比例放大，新老差距不变。
+ */
+export const BIG_MAP_RADAR = 4.75;
+/** 这张地图的雷达距离倍数。half 是地图半边长，米 */
+export const mapRadarScale = (half: number) => (half > 20000 ? BIG_MAP_RADAR : 1);
+/** 一架飞机的雷达、隐身、干扰机和告警器。scale 是这张地图的距离倍数，见 mapRadarScale。表里没有的，按飞机定义猜：没有雷达距离的就是没雷达，隐身机用最好的一档，其余用普通一档。 */
+export function sensorsOf(id: string, def: { radar?: number; stealth?: number }, scale = 1): Sensors {
+  const key = id + '|' + (def.radar ?? 0) + '|' + (def.stealth ?? 0) + '|' + scale;
   let s = cache.get(key);
   if (!s) {
     const own = AIR_SENSORS[id] as AirSensors | undefined;
     const a: AirSensors = own ?? { tier: !def.radar ? 'none' : (def.stealth ?? 0) > 0 ? 'aesa' : 'doppler', rwr: !!def.radar };
-    const rangeM = a.rangeM ?? def.radar ?? 0;
+    const rangeM = Math.round((a.rangeM ?? def.radar ?? 0) * scale);
     const radar = a.tier === 'none' || (rangeM <= 0 && a.tier !== 'gunsight') ? null : { ...TIERS[a.tier], rangeM, ...scanOf(id, a.tier) };
     cache.set(key, (s = { radar, stealth: a.stealth ?? def.stealth ?? 0, jammer: a.jammer ? JAMMERS[a.jammer] : null, rwr: a.rwr ?? true, warner: a.rwr === false ? 'none' : a.warner ?? (a.tier === 'doppler2' || a.tier === 'pesa' || a.tier === 'aesa' ? 'new' : 'old') }));
   }

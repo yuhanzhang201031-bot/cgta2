@@ -2,9 +2,10 @@
 import { createServer, IncomingMessage, ServerResponse } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, dirname, sep } from 'node:path';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
-import { WebSocketServer, WebSocket } from 'ws';
+import { RawData, WebSocketServer, WebSocket } from 'ws';
 import { Room, makeCode, sanitizeOpts } from '../shared/room';
 import { PROTOCOL_VERSION } from '../shared/protocol';
 import { BIG_MAPS } from '../shared/maps';
@@ -47,10 +48,12 @@ const MIME: Record<string, string> = {
 const PRECOMPRESSED = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.webmanifest', '.wasm']);
 
 function serveStatic(req: IncomingMessage, res: ServerResponse) {
-  const url = new URL(req.url ?? '/', 'http://x');
+  // an address that cannot be read (a stray %, //) is the caller's mistake: 400, never an exception that ends the process
+  let url: URL, p: string;
+  try { url = new URL(req.url ?? '/', 'http://x'); p = decodeURIComponent(url.pathname); }
+  catch { res.writeHead(400, { 'content-type': 'text/plain' }); res.end('bad address'); return; }
   if (url.pathname === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: true, rooms: rooms.size, players: sessions.size, v: PROTOCOL_VERSION })); return; }
   if (url.pathname === '/api/rooms') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }); res.end(JSON.stringify(publicRooms())); return; }
-  let p = decodeURIComponent(url.pathname);
   if (p.endsWith('/')) p += 'index.html';
   if (p.startsWith('/maps/')) { serveTile(req, res, p.slice(6)); return; }
   const file = normalize(join(STATIC_DIR, p));
@@ -67,7 +70,7 @@ function serveStatic(req: IncomingMessage, res: ServerResponse) {
     ...(enc ? { 'content-encoding': enc.name } : {}), vary: 'Accept-Encoding',
   });
   if (req.method === 'HEAD') { res.end(); return; }
-  createReadStream(enc ? target + enc.ext : target).pipe(res);
+  sendFile(enc ? target + enc.ext : target, res);
 }
 
 /** Map tiles: a missing one is a plain 404 (never the page), and one that is there never changes under its name. */
@@ -77,8 +80,11 @@ function serveTile(req: IncomingMessage, res: ServerResponse, p: string) {
   const ext = extname(file);
   res.writeHead(200, { 'content-type': MIME[ext] ?? 'application/octet-stream', 'content-length': statSync(file).size, 'cache-control': ext === '.json' ? 'no-cache' : 'public, max-age=604800', 'access-control-allow-origin': '*' });
   if (req.method === 'HEAD') { res.end(); return; }
-  createReadStream(file).pipe(res);
+  sendFile(file, res);
 }
+
+/** Streams a file out. One that cannot be read ends this answer only, and a caller who hangs up half way leaves no file open. */
+function sendFile(file: string, res: ServerResponse) { pipeline(createReadStream(file), res, () => { /* pipeline has closed both ends */ }); }
 
 /** Brotli, else gzip, when the request accepts it (q > 0) and the precompressed copy exists. */
 function pickEncoding(header: string | string[] | undefined, file: string): { name: string; ext: string } | null {
@@ -138,7 +144,7 @@ function cleanName(n: any) {
 wss.on('connection', (ws, req) => {
   let s: Session | null = null;
   const ip = req.socket.remoteAddress;
-  ws.on('message', (raw) => {
+  const onMessage = (raw: RawData) => {
     let msg: any;
     try { msg = JSON.parse(raw.toString()); } catch { return; }
     if (!msg || typeof msg.t !== 'string') return;
@@ -178,10 +184,11 @@ wss.on('connection', (ws, req) => {
       case 'list': send(ws, { t: 'rooms', list: publicRooms() }); return;
       case 'create': {
         if (rooms.size >= MAX_ROOMS) { send(ws, { t: 'error', code: 'full', m: 'The server has reached its room limit. Try joining an existing room.' }); return; }
+        const opts = sanitizeOpts(msg.opts); // before leaving the old room: unusable options must not cost the player it
         leaveRoom(s);
         let code = makeCode();
         while (rooms.has(code)) code = makeCode();
-        const room = new Room(code, sanitizeOpts(msg.opts));
+        const room = new Room(code, opts);
         rooms.set(code, room);
         s.room = room;
         room.join(s.pid, s.name, s.token, (m) => send(sess.ws, m));
@@ -204,6 +211,12 @@ wss.on('connection', (ws, req) => {
       default:
         if (s.room) s.room.message(s.pid, msg);
     }
+  };
+  // fields come straight from the network, so one of the wrong kind can throw anywhere in there: that message is
+  // dropped (the first from each connection is logged) and every room plays on
+  let logged = false;
+  ws.on('message', (raw) => {
+    try { onMessage(raw); } catch (err) { if (!logged) { logged = true; log('bad message from', s?.name ?? ip, (err as Error).message); } }
   });
   ws.on('close', () => {
     if (!s || s.ws !== ws) return;
@@ -233,7 +246,7 @@ setInterval(() => {
       if (!r.emptySince) r.emptySince = now;
       else if (now - r.emptySince > EMPTY_ROOM_MS) {
         for (const s of sessions.values()) if (s.room === r) s.room = null;
-        rooms.delete(code); log('close room', code);
+        rooms.delete(code); r.close(); log('close room', code);
       }
     } else r.emptySince = 0;
   }

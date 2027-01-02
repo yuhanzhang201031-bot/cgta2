@@ -1,7 +1,12 @@
 // Store catalogue consistency check (headless). Every missile or bomb id must have exactly one definition, the client's
 // missile lookup must know every store the armory can hang, and a factory preset must fly the same stores when it is
 // picked in the armory. usage: npx tsx scripts/storecheck.ts
-import { AIR_STORES, LOOK_BASE, STORE_BY_ID, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, presetItems, storeOrigins, validLoadout, whyNot } from '../src/shared/armory';
+import { AIR_STORES, ARMED_ART, Item, LOOK_BASE, PLAN_ROLES, STORE_BY_ID, armedDef, autoPlan, customWeapons, itemsCode, lookLoadout, mixedLoadout, ownSide, planItems, presetItems, storeOrigins, strikeItems, validLoadout, whyNot } from '../src/shared/armory';
+import { lookDef } from '../src/shared/lookFlight';
+import { lookGun } from '../src/shared/lookGuns';
+import { AIR_SENSORS, GUIDE } from '../src/shared/radar/specs';
+import { isDuelAir } from '../src/shared/duelair';
+import { extraAirLooks } from '../src/client/formalAirLooks';
 import { RNG } from '../src/shared/noise';
 import { EXTRA_AIR_STORES, MissileSpec } from '../src/shared/missiles';
 import { AD_SYSTEMS } from '../src/shared/naval';
@@ -37,7 +42,7 @@ for (const sp of AIR_STORES) if (!client.has(sp.id)) client.set(sp.id, sp);
 for (const sp of AIR_STORES) {
   if (sig(client.get(sp.id)!) !== sig(sp)) fail(`armory store '${sp.id}' differs from the client's copy`);
   if (!sp.nation) fail(`armory store '${sp.id}' has no origin label`);
-  if (!AIRCRAFT.some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
+  if (![...AIRCRAFT, ...Object.keys(ARMED_ART).map((id) => armedDef(id)!)].some((v) => v.loadouts && !whyNot(v, [], sp.id))) fail(`armory store '${sp.id}' fits no aircraft`);
 }
 
 // 3. a factory preset picked in the armory flies the same stores, rounds and salvos
@@ -71,12 +76,30 @@ for (const v of AIRCRAFT) {
   }
   if (!made) fail(`${v.id}: no AI loadout could be built`);
 }
-for (const look of ['su27', 'su27ub', 'su30sm', 'su33', 'j11b', 'j15', 'j35', 'f15c', 'mirage3c', 'meteorf8', 'h6k', 'tu22m', 'b2']) {
+// every appearance the player can pick, except those with their own weapons (duelair.ts)
+for (const look of extraAirLooks.filter((id) => !isDuelAir(id))) {
   const l = lookLoadout(look);
   if (!l) { fail(`no loadout for appearance ${look}`); continue; }
   if (!validLoadout(VEHICLES[LOOK_BASE], l.items)) fail(`appearance ${look} loadout ${itemsCode(l.items)} is not valid on ${LOOK_BASE}`);
-  const bad = l.items.filter(([id]) => !ownSide(VEHICLES[LOOK_BASE], STORE_BY_ID.get(id)!, l.nation));
+  const bad = l.items.filter(([id]) => STORE_BY_ID.get(id)!.nation !== 'neutral' && !ownSide(VEHICLES[LOOK_BASE], STORE_BY_ID.get(id)!, l.nation));
+  // its own gun, for the simulation and the client alike, and a radar for the missiles that need one
+  const gun = lookDef(VEHICLES[LOOK_BASE], look).weapons.filter((s) => s.kind === 'gun');
+  if (gun.length !== 1 || gun[0] !== lookGun(look)) fail(`appearance ${look} has no gun entry in lookGuns.ts`);
+  const radar = AIR_SENSORS[look]?.tier;
+  if (l.items.some(([id]) => STORE_BY_ID.get(id)!.guidance === 'radar') && (!radar || radar === 'none' || radar === 'gunsight')) fail(`appearance ${look} carries radar missiles without a radar`);
+  for (const [id] of l.items) if (STORE_BY_ID.get(id)!.guidance === 'radar' && !GUIDE[id]) fail(`${id} has no guidance entry in radar/specs.ts`);
   if (bad.length) fail(`appearance ${look} (${l.nation}) starts with foreign stores: ${itemsCode(bad)}`);
+}
+// the presets of the offline airframes, the one-tap loads and the AI's airfield strike load: own side only, and valid
+for (const d of [...AIRCRAFT, ...Object.keys(ARMED_ART).map((id) => armedDef(id)!)]) {
+  const sets: [string, Item[] | null][] = [['airfield strike', strikeItems(d)], ...PLAN_ROLES.map((r) => [`one-tap ${r}`, planItems(d, autoPlan(d, r))] as [string, Item[]])];
+  if (ARMED_ART[d.id]) { if (!d.loadouts!.length) fail(`${d.id} has no preset`); d.loadouts!.forEach((l, i) => sets.push([l.name, presetItems(d, i)])); }
+  for (const [name, items] of sets) {
+    if (!items) continue;
+    if (!validLoadout(d, items)) fail(`${d.id} ${name} is not valid: ${itemsCode(items)}`);
+    const bad = items.filter(([id]) => !ownSide(d, STORE_BY_ID.get(id)!));
+    if (bad.length) fail(`${d.id} ${name} carries foreign stores: ${itemsCode(bad)}`);
+  }
 }
 if (whyNot(VEHICLES.su35, [], 'aim120')) fail('the armory no longer lets a player hang an AIM-120 on the Su-35S');
 

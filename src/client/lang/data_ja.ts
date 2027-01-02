@@ -38,7 +38,7 @@ export const JA_DATA: Record<string, string> = {
   "A silver destroyer with a terraced glass gallery and a raised dome.": "銀色の船体に段状のガラス展望室とドーム。",
   "A long cruiser with an elevated skybridge and twin lantern towers.": "灯りがともる二本の塔を空中回廊で結ぶ。",
   // loadouts
-  'Nuclear gravity bomb': '核爆弾', 'Nuclear cruise missile': '核巡航ミサイル', 'Ground attack': '対地攻撃', 'Anti-ship': '対艦', 'Air superiority': '制空', 'Strike': '対地攻撃', 'Fleet defence': '艦隊防空', 'Bombcat': 'ボムキャット', 'Maritime strike': '対艦攻撃', 'Interceptor': '迎撃', 'SEAD': '防空制圧',
+  'No gun': '機関砲なし', 'Nuclear gravity bomb': '核爆弾', 'Nuclear cruise missile': '核巡航ミサイル', 'Ground attack': '対地攻撃', 'Anti-ship': '対艦', 'Air superiority': '制空', 'Strike': '対地攻撃', 'Fleet defence': '艦隊防空', 'Bombcat': 'ボムキャット', 'Maritime strike': '対艦攻撃', 'Interceptor': '迎撃', 'SEAD': '防空制圧',
   // aircraft
   'F-22 Raptor': 'F-22 ラプター', 'Stealth air superiority': 'ステルス制空戦闘機', 'Superb energy retention, thrust vectoring and a small radar signature.': '優れたエネルギー保持、推力偏向、小さなレーダー反射。',
   'F-35A Lightning II': 'F-35A ライトニング II', 'Stealth multirole': 'ステルス多用途機', 'Excellent sensors and strike capability; single engine and modest top speed.': 'センサーと攻撃能力は優秀。単発で最高速度は控えめ。',

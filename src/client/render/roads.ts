@@ -33,19 +33,24 @@ function roadScan(image: HTMLImageElement, low: boolean) {
 export function roadFinish(w: World, gfx: Graphics) {
   const tint = shoulders[w.def.id];
   if (!tint) return;
-  const low = gfx.effects === 'low';
+  let low = gfx.effects === 'low';
   const shoulder = new THREE.Color(tint);
   const desert = w.def.id==='desert';
   const owners = new Set<THREE.MeshStandardMaterial>();
   let scans: { asphalt: THREE.Texture; gravel: THREE.Texture } | undefined;
-  const ready = Promise.all([
+  const readPair = () => Promise.all([
     readScan(low
       ? new URL('./d2/asphalt_02-512.webp', import.meta.url).href
       : new URL('./d2/asphalt_02-1024.webp', import.meta.url).href),
     readScan(low
       ? new URL('./d2/rocky_gravel-512.webp', import.meta.url).href
       : new URL('./d2/rocky_gravel-1024.webp', import.meta.url).href),
-  ]).then(([tar, grit]) => {
+  ]);
+  const ready = readPair().catch(error => {
+    if (low || !owners.size) throw error;
+    low = true;
+    return readPair();
+  }).then(([tar, grit]) => {
     if (!owners.size) return;
     const asphalt = roadScan(tar, low);
     const gravel = roadScan(grit, low);
@@ -86,6 +91,8 @@ export function roadFinish(w: World, gfx: Graphics) {
         // M17's streetPaint and metro crossings still operate after the new finish.
         shader.fragmentShader = roadHeader + shader.fragmentShader
           .replace('#include <map_fragment>', roadSurface(kind, low, desert))
+          .replace('#include <roughnessmap_fragment>',
+            '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + d2Rough, 0., 1.);')
           .replace('mix(vec3(0.073,0.076,0.079), diffuseColor.rgb,', 'mix(d2Junction, diffuseColor.rgb,');
       };
     },
@@ -112,6 +119,7 @@ function roadSurface(kind: Road['kind'], low: boolean, desert: boolean) {
   const dirt = kind === 'dirt';
   return `
 vec3 d2Junction;
+float d2Rough = 0.;
 {
   // Width is in metres. The existing V coordinate advances once per
   // two road widths and follows the centreline through every bend.
@@ -129,17 +137,23 @@ vec3 d2Junction;
   float stone = dot(grit, vec3(0.51, 0.36, 0.13)) - 0.323;
   float mottle = texture2D(d2Asphalt, p / 48.0).g - 0.352;
   float broad = texture2D(d2Asphalt, skew / 7.1).g - 0.352;
-  // A single continuous surface below the city markings, independent of
-  // road orientation, road type and which crossing triangle wins depth.
-  d2Junction = vec3(0.076, 0.079, 0.083) * clamp(1.0 + 2.35 * broad + mottle, 0.36, 1.74);
+  // Sample the finish in continuous world space. A gentle bend in both
+  // axes breaks the repeat without moving the existing paint or shoulders.
+  vec2 worn = p + .39 * sin(skew.yx * .61) + .66 * sin(p.yx * .27);
+  float footprint = max(length(dFdx(p)), length(dFdy(p)));
+  float resolved = 1. - smoothstep(${dirt ? '.022, .23' : low ? '.003, .020' : '.007, .095'}, footprint);
   vec3 gravel = d2Shoulder * clamp(1.0 + 3.6 * stone + 1.22 * mottle, 0.22, 2.0);
   ${dirt ? `
+  d2Junction = vec3(0.076, 0.079, 0.083) * clamp(1.0 + 2.35 * broad + mottle, 0.36, 1.74);
   float rut = abs(abs(lateral + mottle * 0.54 + 0.09 * sin(along * 0.44)) - width * 0.235);
   float tread = 1.0 - smoothstep(0.22, 0.79 + aa, rut);
   float crest = d2Stripe(rut - 0.83, 0.13, px);
   vec3 dust = mix(d2Shoulder, vec3(0.285, 0.173, 0.084), 0.55);
   dust *= 1.0 + 1.38 * mottle + stone * (1.91 - 1.1 * tread);
   dust *= 1.0 - 0.33 * tread + 0.09 * crest * nearRoad;
+  vec3 chips = texture2D(d2Gravel, worn / 1.63).rgb - vec3(.411, .265, .142);
+  dust *= clamp(1. + chips * (3.2 - .85 * tread) * resolved, .46, 1.80);
+  d2Rough = -.09 * smoothstep(.03, .21, chips.g) * resolved;
   diffuseColor.rgb = mix(gravel, dust, smoothstep(0.03, 1.12 + aa, edge + stone));
   ` : `
   // Keep the scanned cracks out of phase with parallel road edges.
@@ -148,7 +162,7 @@ vec3 d2Junction;
   float aggregate = mix(broad, scan, 0.49 + 0.14 * sin(dot(p, vec2(0.37, 0.13))));
   ${low ? '' : `
   float grain = texture2D(d2Asphalt, skew / 1.72).r - 0.355;
-  aggregate = mix(aggregate, 0.80 * aggregate + 0.63 * grain, nearRoad);
+  aggregate = mix(aggregate, 0.80 * aggregate + 0.63 * grain, 1. - smoothstep(.14, 1.85, footprint));
   `}
   float verge = min(width * 0.105, ${street ? '0.62' : highway ? '1.68' : '1.18'});
   float chip = (0.64 * stone + 0.23 * aggregate + 0.55 * mottle) * nearRoad;
@@ -166,8 +180,17 @@ vec3 d2Junction;
   float polished = 1.0 - smoothstep(0.08, 0.49 + aa, track);
   float seam = d2Stripe(cut - 0.04, 0.045, px);
   float tone = clamp(1.0 + 3.07 * aggregate + 0.84 * mottle, 0.35, 1.87);
-  tone *= 1.0 - 0.146 * polished * nearRoad - 0.36 * seam;
-  vec3 asphalt = vec3(0.078, 0.081, 0.085) * tone;
+  // Pull fine aggregate from gravel so the tar cracks do not repeat
+  // at a second, smaller scale. Apply the grain before painting.
+  float pores = texture2D(d2Gravel, worn / 1.09).g - .265;
+  tone *= clamp(1. + 2.5 * pores * resolved, .48, 1.75);
+  d2Rough = clamp(.035 - .62 * pores, -.08, .11) * resolved;
+  // Share the world-space aggregate across the whole crossing. Only
+  // ribbon-specific wear and paint fade out with streetPaint.
+  d2Junction = vec3(0.078, 0.081, 0.085) * tone;
+  vec3 asphalt = d2Junction * (1.0 - 0.146 * polished * nearRoad - 0.36 * seam);
+  // Preserve average wear without tying a crossing to either road's axis.
+  d2Junction *= 1.0 - .045 * resolved;
   ${street ? `
   // Flush gutter, saw-cut joints, and the narrow dark joint against the curb.
   float joint = d2Stripe(mod(along + 1.5, 3.0) - 1.5, 0.023, py);
@@ -190,6 +213,7 @@ vec3 d2Junction;
   float dash = d2Stripe(mod(along + 4.5, 9.0) - 4.5, 1.83, py);
   float center = d2Stripe(lateral, 0.105, px) * mix(dash, 0.407, smoothstep(1.5, 6.0, py));
   float scuff = clamp(0.79 + 1.96 * aggregate + 0.99 * mottle, 0.18, 0.96);
+  d2Rough *= (1. - max(edgeInk, center) * scuff) * smoothstep(-aa, aa, cut);
   vec3 paint = vec3(0.79, 0.775, 0.687);
   vec3 stripe = ${highway ? 'vec3(0.86, 0.505, 0.075)' : 'paint'};
   surface = mix(surface, paint, edgeInk * scuff);

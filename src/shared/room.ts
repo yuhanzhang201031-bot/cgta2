@@ -11,6 +11,7 @@ import { RADAR_ROOMS } from './radar/switch';
 import { ENGINE_ROOMS } from './engineOut';
 import { MAPFIT_ROOMS, fitGroundNav, forgetOnNewTiles, warmGunnery } from './mapFit';
 import { shapedWorlds } from './buildingShape';
+import { releaseGround } from './big/keepNear';
 
 export type Send = (msg: any) => void;
 
@@ -133,8 +134,13 @@ export class Room {
     if (p) { p.ping = Math.max(0, Math.min(9999, Math.round(ms))); }
   }
 
+  private closed = false;
+  /** The room is gone for good: it stops stepping and gives back the map tiles it was keeping loaded (big/store.ts). */
+  close() { this.closed = true; releaseGround(this.match); }
+
   /** Advance by real elapsed seconds using a fixed tick. */
   advance(elapsed: number) {
+    if (this.closed) return;
     const dt = 1 / TICK_HZ;
     this.acc = Math.min(this.acc + elapsed, dt * 8);
     while (this.acc >= dt) { this.acc -= dt; this.match.step(dt); }

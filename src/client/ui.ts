@@ -54,6 +54,7 @@ import { skinSwatch } from './render/skins';
 import { TOP_MACH_ALT, atmosphere, gearHeight } from '../shared/physics';
 import { AIR_STORES, Item, PLAN_ROLES, Plan, PlanRole, STORE_BY_ID, add as addItem, airframe, armedDef, assignStations, autoPlan, customWeapons, itemsCode, loadCost, lookLoadout, originsOf, planFromItems, planItems, planWhy, presetItems, setStationPlan, stationGroups, validLoadout, validPlan, whyNot } from '../shared/armory';
 import { MissileRole, ROLES, StationKind, roleOf, storeInfo } from '../shared/missiles';
+import { lookGun } from '../shared/lookGuns';
 
 /** The custom armory loadout saved for an aircraft (validated; its first factory preset if none or invalid). */
 export function customFor(def: VehicleDef): Item[] {
@@ -1151,10 +1152,14 @@ export class UI {
       const ri=this.$('#rinfo');if(!this.respawnAt)this.respawnAt='air';
       const own=isDuelAir(art)?VEHICLES[art]:undefined; // its own flight data and weapons (duelair.ts): presets only
       const ad=own??armedDef(art), lo=own?duelLoadout(art):artLoadout(art);
+      // a look without an armory of its own: one fixed load, listed with its gun
+      const fixed=ad?null:lookLoadout(art);
       if(ad&&!own)this.preview.setStores(itemsCode(jetItems(ad,lo)));
+      else if(fixed)this.preview.setStores(itemsCode(fixed.items));
+      const fixedList=fixed?[td((lookGun(art) as {name:string}|undefined)?.name??''),...fixed.items.map(([id,n])=>`${n}× ${td(STORE_BY_ID.get(id)!.name)}`)].filter(Boolean):[];
       ri.innerHTML=`<h3>${esc(lookName(art))}</h3><p class="dim small">${esc(own?td(own.desc):lookWords().note)}</p>${own?statBars(own):''}
         ${own?`<div class="loadouts">${own.loadouts!.map((l,i)=>`<button class="lo ${i===lo?'on':''}" data-i="${i}">${esc(td(l.name))}</button>`).join('')}</div>`:ad?loadoutButtons(ad,lo,false):''}
-        ${ad?`<div class="wlist small">${weaponSummary(ad,lo).map((w) => `<div>${esc(w)}</div>`).join('')}</div>`:''}
+        ${ad?`<div class="wlist small">${weaponSummary(ad,lo).map((w) => `<div>${esc(w)}</div>`).join('')}</div>`:fixedList.length?`<div class="wlist small">${fixedList.map((w)=>`<div>${esc(w)}</div>`).join('')}</div>`:''}
         ${(()=>{const ns=this.host.nukeStatus?.(),items=ad&&!own?jetItems(ad,lo):[];if(!ns||!items.some(([id])=>id.startsWith('nuke')))return'';return `<p class="small ${ns.ok?'good':'bad'}">${esc(t(ns.ok?'sk.respawnOk':'sk.respawnNo',{need:ns.need,lead:ns.lead}))}</p>`;})()}
         ${this.skinPicker(def)}
         <div class="loadouts"><b>${esc(t('rs.start'))}</b>${['air','airfield'].map(at=>`<button class="at ${this.respawnAt===at?'on':''}" data-at="${at}">${esc(t(at==='air'?'rs.inAir':'rs.runway'))}</button>`).join('')}</div>`;

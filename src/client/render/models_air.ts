@@ -2731,7 +2731,8 @@ function buildNewJet(def: VehicleDef, nj: { raw: any; spec: AirSpec }): AirModel
   // In the new-jet data `side` marks a side-hinged canopy (MiG-29, Su-25, A-10, Tornado, Viggen); the game
   // reads it as side-by-side seating and sat the pilot off the centre line. All ten seat on the centre line.
   // Two-seat entries with a wide canopy (Su-24, F-111, A-6) do seat their crew side by side.
-  const wide = nj.spec.canopy.seats > 1 && nj.spec.canopy.w >= .7;
+  // The Strikemaster's canopy is just under that width (.693), and its crew sit side by side too.
+  const wide = nj.spec.canopy.seats > 1 && (nj.spec.canopy.w >= .7 || nj.raw.id === 'strike88');
   const root = ext.root, near = ext.near, far = ext.far, s = {...nj.spec, canopy: {...nj.spec.canopy, side: wide}};
   // The standalone builder bakes factory colour into vertices. Mark only its airframe coating.
   root.traverse(node=>{

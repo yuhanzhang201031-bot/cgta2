@@ -1,4 +1,5 @@
 import {ownershipPlate,sovietCabins} from './ownershipPlate';
+import {HERITAGE_BASE} from './heritageCabins';
 /** Display-only scenery for the local seat. Coordinates in artwork pixels with
  * +Z towards the viewer. No input handlers, simulation or contact data.
  * Every aircraft in the gallery roster gets its own panel: Meteor F.8 and F-35A
@@ -10,10 +11,12 @@ import {Part} from './kit';
 import {radarSlot,facePainter,osb,box,type Values,type Inst,W,H} from './galleryCabinFaces';
 import {specOf,LEGACY,controlsOf,type Cab} from './galleryCabinSpecs';
 import {galleryControls} from './galleryControls';
-import {cockpitInterior,type Detail} from './cockpitInterior';
+import {cockpitInterior,FALLBACK,type Detail} from './cockpitInterior';
 import {hudCombiner} from './hudCombiner';
 import {hasFgCockpit,loadFgCockpit,type FgCockpit} from './fgCockpit';
-import {panel3d,chooseFold,foldMeshes,coaming,outlineOf,panelBody} from './galleryPanel3d';
+import {panel3d,chooseFold,foldMeshes,glareShield,outlineOf,panelBody,type Crest} from './galleryPanel3d';
+import {cabinCut,railOf} from './cabinCut';
+import type {CabinFit} from './cockpitInterior';
 
 type Pen=CanvasRenderingContext2D;
 export type {Values};
@@ -141,6 +144,9 @@ function seal(hinge:T.Object3D,classic:boolean,tint:number){
  return trim;
 }
 
+/** Glare shields are matt black or very dark brown-grey cloth, leather or rubber in every one of these types; the layout's
+ * tint only nudges it. */
+const shieldColour=(tint:number,lang:string)=>{const q=(v:number)=>Math.round(14+v*.14);return q(tint>>16&255)<<16|q(tint>>8&255)<<8|(q(tint&255)+(lang==='ru'?1:0));};
 const hex=(s:string)=>parseInt(s.replace('#','').slice(0,6),16);
 /** Moulded detail derived from the layout so the 3D keys and rims sit on the art. */
 function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:number,col:number,angle?:number)=>void,
@@ -149,7 +155,7 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
  const coal=cab.shell,alloy=cab.alloy;
  switch(i.k){
   case 'asi':case 'alt':case 'adi':case 'hsi':case 'vsi':case 'turn':case 'mach':case 'mini':case 'clock':case 'rwr':
-  case 'eng':case 'aoa':case 'gm':case 'uap':case 'kus':case 'fuelq':{
+  case 'eng':case 'aoa':case 'gm':case 'uap':case 'kus':case 'fuelq':case 'gau':case 'comp':{
    ringAt(i.x,i.y,i.r*1.1+2,Math.max(2,i.r*.06),5,coal);ringAt(i.x,i.y,i.r*1.06,Math.max(1.2,i.r*.03),9,alloy);
    // mounting screws at the corners of every larger dial; riveted types get heavier heads
    if(i.r>=24)for(const u of [-1,1])for(const v of [-1,1])cap(i.x+u*i.r*.95,i.y+v*i.r*.95,4,Math.max(2.4,i.r*(cab.rivets?.075:.055)),cab.rivets?alloy:0x3b4246);
@@ -170,6 +176,9 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
   case 'gearLamp':block(i.x+30,i.y,10,8,34,12,alloy);cap(i.x+30,i.y-18,18,7,0xdedcd2);break;
   case 'tape':case 'lcd':case 'text':case 'bars':case 'annun':{
    const [x0,y0,x1,y1]=box(i);block((x0+x1)/2,y0+1.5,4,x1-x0,3,6,coal);block((x0+x1)/2,y1-1.5,4,x1-x0,3,6,coal);break;}
+  case 'mech':case 'spo':case 'fbar':case 'vtape':case 'pages':{const [x0,y0,x1,y1]=box(i);frame(x0,y0,x1-x0,y1-y0,4,5,2,6,coal);for(const [u,v] of [[x0+3,y0+3],[x1-3,y0+3],[x0+3,y1-3],[x1-3,y1-3]] as const)cap(u,v,8,1.8,alloy);break;}
+  case 'slab':{block(i.x+i.w/2,i.y-.5,3,i.w+2,1.6,4,coal);block(i.x+i.w/2,i.y+i.h+.5,3,i.w+2,1.6,4,coal);break;}
+  case 'stripe':case 'sub':break;
   case 'edp':{const [x0,y0,x1,y1]=box(i);frame(x0,y0,x1-x0,y1-y0,5,6,2,7,coal);break;}
   case 'aoaIdx':block(i.x,i.y,4,32,66,8,coal);break;
   case 'lamps':for(let k=0;k<i.n;k++)ringAt(i.x+k*i.dx,i.y,i.r+1.8,1.6,2.5,0x15191b);break;
@@ -177,13 +186,23 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
  }
 }
 
-export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMaterial,make:()=>HTMLCanvasElement=()=>document.createElement('canvas'),detail:Detail=0){
- const spec=specOf(id);
+/** Game entries that are the same aircraft, or a sub-version with the same front panel, as a type with its own cockpit. */
+const SAME:Record<string,string>={mig15bis:'mig15',mig15uti:'mig15',mig17f:'mig17',mig19s:'mig19',su7b:'su7',su9fishpot:'su9',su15tm:'su15',mig23ml:'mig23',mig25p:'mig25',su17m4:'su17',
+ f86f30:'f86',f86f40:'f86',rf86f40:'f86',f100d:'f100',f102a:'f102',f104c:'f104',f105d:'f105',f106a:'f106',a4e:'a4',a7e:'a7',f8e:'f8',b1a:'b1b',e2839late:'e2839'};
+export const cabinType=(id:string)=>SAME[id]??id;
+export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicMaterial,make:()=>HTMLCanvasElement=()=>document.createElement('canvas'),detail:Detail=0){
+ const id=cabinType(entry),spec=specOf(id);
  if(!spec)return;
- const legacy=LEGACY.has(id),classic=id==='meteorf8',cab=spec.cab,depth=cab.depth,unit=depth*.00156;
+ const legacy=LEGACY.has(id),classic=id==='meteorf8',cab=spec.cab,depth=cab.depth;
+ // The board spans the cockpit from wall to wall; it used to stop short, with sky showing past both ends.
+ if(seat.userData.seatAs)seat.userData.cabinFit??={...FALLBACK}; // rigged exteriors give no opening: use the usual one
+ const fit=seat.userData.cabinFit as CabinFit|undefined,span=fit&&!fit.other?Math.min(fit.wallL,-fit.wallR)*2:0;
+ // side-by-side cabins carry one board from wall to wall, its left quarter in front of the pilot
+ const both=fit?.other&&spec.shape?.crest?fit:undefined;
+ const unit=both?(both.wallL-both.wallR)*.95/W:depth*.00156*(legacy||!span?1:Math.min(HERITAGE_BASE[id]?1.5:1.16,Math.max(HERITAGE_BASE[id]?.84:1,(span*.96)/(depth*.00156*(W+40)))));
  const group=new T.Group();group.name='gallery-cabin:'+id;
- group.rotation.y=Math.PI;group.scale.setScalar(unit);
- group.position.set(0,.038-depth*.16,depth);seat.add(group);
+ group.rotation.y=Math.PI;group.scale.set(unit,unit,both?unit*.6:unit);
+ group.position.set(both?(both.wallL+both.wallR)/2:0,.038-depth*.16,depth);seat.add(group);
  // Solid panel (cut sheet, dial wells, cover glasses, folded wings) where the type has a layout;
  // the old flat page stays only for the two legacy faces.
  const solid=!legacy&&spec.inst.length>0;
@@ -192,7 +211,7 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
  const p3=solid?panel3d(spec.inst,live,make,fold!,{gloss:classic?0:.1,outline}):undefined;
  if(p3)group.add(p3.group);
  else{const page=new T.Mesh(new T.PlaneGeometry(W,H),live);page.position.set(0,-H/2,0);page.name='gallery-glass';group.add(page);}
- const part=new Part(),metal=new T.MeshStandardMaterial({vertexColors:true,roughness:classic?.66:.43,metalness:.3});
+ const part=new Part(),metal=new T.MeshStandardMaterial({vertexColors:true,roughness:classic?.66:.43,metalness:.3}),cloth=new T.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0});
  function block(x:number,y:number,z:number,w:number,h:number,d:number,col:number,angle=0){
   part.add(metal,new T.BoxGeometry(w,h,d).rotateZ(angle).translate(x-432,-y,z),col);
  }
@@ -214,42 +233,49 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
  // panel body behind the sheet; pushed back on the solid panel so the dial wells have room
  if(outline)for(const g of panelBody(outline))part.add(metal,g,coal);
  else block(432,164,-35,900,360,66,coal);
- // Glare shield: flat lip (draft), a taller shade, or a split pair of hoods.
- if(cab.hood==='tall'){block(432,-14,-10,888,32,104,cab.glare);block(432,-30,30,860,6,10,alloy);}
- else if(cab.hood==='split'){for(const s of [-1,1])block(432+s*222,-10,-12,440,22,92,cab.glare,s*-.035);block(432,-3,33,884,5,6,alloy);}
- else if(outline){
-  // glare shield over the top polygon(s); a slim lip over lower side plates
-  const [over,thick]=spec.shape?.coaming??[104,24],[lo,lt]=spec.shape?.lip??[0,0];
-  const highest=Math.min(...outline.map(p=>Math.min(...p.map(q=>q[1]))));
-  for(const poly of outline){
-   const xs=poly.map(p=>p[0]),top=Math.min(...poly.map(p=>p[1])),x0=Math.min(...xs),x1=Math.max(...xs);
-   const isTop=top<=highest+2,w=(x1-x0)+(isTop&&!spec.shape?12:6);
-   if(isTop)part.add(metal,coaming(w,over,thick,cab.glare).translate((x0+x1)/2-432,-Math.max(0,top),0));
-   else if(lo>0)part.add(metal,coaming(w,lo,lt,cab.glare).translate((x0+x1)/2-432,-top,0));
+ // Glare shield: a padded matt shield with each type's own top line (shape.crest), or one of four general ones.
+ if(legacy){block(432,-8,-12,888,20,88,classic?0x232523:0x1d2226);block(432,-3,33,884,5,6,0x2b2f31);}
+ else{
+  const own=spec.shape?.crest,hood=cab.hood??'flat',dark=shieldColour(cab.glare,spec.theme.lang);
+  const general:Record<string,{line:Crest;over:number;mid?:number;thick:number}>={
+   flat:{line:[[-8,2],[120,10],[300,14],[564,14],[744,10],[872,2]],over:74,thick:20},
+   tall:{line:[[-8,4],[150,20],[300,27],[564,27],[714,20],[872,4]],over:92,mid:104,thick:24},
+   split:{line:[[-8,6],[180,15],[330,7],[534,7],[684,15],[872,6]],over:80,mid:62,thick:20},
+  };
+  if(outline&&spec.shape&&!own){
+   // separate panels (F-16): a shield over the tallest one, a slim lip over the lower side panels
+   const [over,thick]=spec.shape.coaming??[104,24],[lo,lt]=spec.shape.lip??[0,0],highest=Math.min(...outline.map(p=>Math.min(...p.map(q=>q[1]))));
+   for(const poly of outline){const xs=poly.map(p=>p[0]),top=Math.min(...poly.map(p=>p[1])),l=Math.min(...xs)-3,r=Math.max(...xs)+3,isTop=top<=highest+2;
+    if(isTop||lo>0)part.add(cloth,glareShield([[l,top],[l+30,top-4],[r-30,top-4],[r,top]],{over:isTop?over:lo,thick:isTop?thick:lt,col:dark,seam:0x3a3c3b,back:isTop?300:60,taper:isTop?.8:1,rise:isTop?22:0}));}
+  }else{
+   const g=own??general[hood]!,mid=g.mid??g.over;
+   part.add(cloth,glareShield(g.line.map(([x,y])=>[x,-y] as [number,number]),{over:x=>g.over+(mid-g.over)*Math.exp(-(((x-432)/170)**2)),thick:g.thick,col:dark,seam:0x3a3c3b,back:300,taper:.66,rise:26}));
   }
  }
- else{block(432,-8,-12,888,20,88,legacy?(classic?0x393b39:0x36495c):cab.glare);block(432,-3,33,884,5,6,alloy);}
- // side posts and switch boxes beside a plain board; shaped panels get their sides from the interior's consoles
- for(const side of spec.shape?[]:[-1,1]){
-  const x=432+side*439;
-  block(x,150,4,23,310,34,0x242b31);
-  block(x+side*31,47,3,27,130,65,coal,side*.46);
-  if(cab.console!=='none')block(x+side*74,170,12,103,196,44,0x303840,side*.16);
-  for(let j=0;j<4;j++){
-   if(cab.console==='knobs'||legacy){
-    block(x+side*(60+6*j),102+j*37,38,59,22,18,0x161d23,side*.16);
-    block(x+side*(60+6*j),100+j*37,49,39,13,9,j===1?0xc88445:alloy,side*.16);
-   }else if(cab.console==='switches'){
-    block(x+side*(60+6*j),102+j*37,38,59,22,10,0x161d23,side*.16);
-    for(let s=0;s<3;s++){const sx=x+side*(44+6*j+s*16);cap(sx,102+j*37,46,4,alloy);block(sx,96+j*37,54,3,12,3,0xd8d8cf);}
-   }else if(cab.console==='levers'){
-    block(x+side*(64+6*j),110+j*37,34,48,10,12,0x161d23,side*.16);
-    if(j%2===0){block(x+side*(64+6*j),96+j*37,58,8,8,40,0x2a2f33);cap(x+side*(64+6*j),96+j*37,80,9,j===0?0xb88040:0x2b2b2b);}
-   }
-  }
-  for(const y of [19,194,270])cap(x,y,22,6,alloy);
+ // the board's side plates run on to the cockpit wall, each with a swivelling air outlet
+ const gap=span?Math.max(0,span/2/unit-W/2):0;
+ for(const side of legacy?[]:[-1,1]){
+  // top of the board at its outer edge, so the plate starts below a sloping shoulder
+  const top=outline?Math.max(34,...outline.flatMap(p=>p.filter(q=>Math.abs(432+side*420-q[0])<40&&q[1]<144).map(q=>q[1])))+14:0;
+  // no higher than the sill rail beside it: above that there is glass
+  const low=Math.max(top,(group.position.y-railOf(id,fit?.sill))/unit-26),w=Math.max(40,gap+34),x=432+side*(W/2+w/2-20),h=Math.max(20,306-low);
+  block(x,low+h/2,spec.shape?-34:-16,w,h,12,spec.shape?0x1a1d1f:parseInt(spec.theme.panel[1].slice(1,7),16));if(!spec.shape)block(432+side*(W/2-1),150,-1,5,308,6,alloy);
+  if(w>=56&&!spec.shape){const q=x+side*8,v=low+22;ringAt(q,v,13,3,-8,0x15181a);cap(q,v,-7,11,0x0b0c0d);block(q,v,-3,20,2.4,4,0x33393c,.5);block(q,v,-3,2.4,20,4,0x33393c,.5);}
  }
- if(cab.rivets)for(let x=40;x<=824;x+=56)cap(x,-1,30,4,alloy);
+ let knee:{w:number;h:number;y:number}|undefined;
+ // knee panel under the board: closes the black gap down to the pedals, with what hangs there in most types
+ for(const cx of legacy?[]:both?[-215,215]:[0]){
+  const bottom=outline?both?182:Math.max(...outline.flatMap(p=>p.map(q=>q[1]))):H,kc=new T.Color(spec.theme.panel[1]).getHex(),seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0,pick=(n:number,k:number)=>(seed>>>(k*3))%n;
+  const kw=both?210:300+40*pick(4,1),kh=both?84:150+20*pick(3,2);
+  part.add(metal,new T.BoxGeometry(kw,kh,10).rotateX(-.32).translate(cx,-bottom-kh/2-2,-34),kc);if(!both)knee={w:kw,h:kh,y:-bottom-kh/2-2};
+  const at=(x:number,y:number)=>[x+cx,bottom+6+y*.95,-34-( y-kh/2)*.33+6] as const; // on the sloping face
+  const col=0x15181a,n=3+pick(3,3);
+  for(let k=0;k<n;k++){const [x,y,z]=at(432-kw/2+kw*(k+.5)/n,26);block(x,y,z,kw/n-10,34,4,col);for(let q=0;q<3;q++)pick(2,k+q)?cap(x-18+q*18,y,z+4,4.4,alloy):block(x-18+q*18,y-4,z+9,3,14,4,0xd2d4cc);}
+  for(let k=0;k<2;k++){const [x,y,z]=at(432+(k?1:-1)*kw*.3,kh*.55);ringAt(x,y,17,3.4,z+3,0x24282a);cap(x,y,z+2,15,0x0b0c0d);for(let q=-1;q<2;q++)block(x,y+q*7,z+5,24,1.8,3,0x2c3133);}
+  {const [x,y,z]=at(432,kh*.6);block(x,y,z,72,46,5,col);for(let r=0;r<2;r++)for(let q=0;q<4;q++)cap(x-25+q*17,y-10+r*20,z+5,4.6,0x0c0d0e);}
+  for(const u of [-1,1])for(const v of [8,kh-10]){const [x,y,z]=at(432+u*(kw/2-8),v);cap(x,y,z+1,3,alloy);}
+ }
+ if(cab.rivets&&!spec.shape?.crest)for(let x=40;x<=824;x+=56)cap(x,-1,30,4,alloy);
  if(legacy&&classic){
   for(const x of [208,432,656]){
    for(const [r,t,z,col] of [[98,7,4,coal],[93,4,8,alloy],[89,4,12,0x363632]]){
@@ -281,7 +307,6 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
   for(const i of spec.inst)dress(i,block,cap,ringAt,cab,frame);
  }
  part.build(group,false);
- if(fold)foldMeshes(group,fold);
  const hidden:T.Object3D[]=[];
  if(sovietCabins.has(id)){
    // The live console sits ahead of the static one. Keep one visible plate.
@@ -290,12 +315,18 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
    if(aircraft.userData.air)aircraft.traverse(o=>{
      if(o.name==='soviet-property-plate'&&o.visible){hidden.push(o);o.visible=false;}
    });
-   const plate=ownershipPlate(415);plate.position.set(0,-316,6);group.add(plate);
+   if(both||!knee){const plate=ownershipPlate(both?150:415);if(both)plate.position.set(106-432,-154,14);else{plate.position.set(0,-H-132,-50);plate.rotation.x=-.32;}group.add(plate);}
+   else{ // riveted to the lower edge of the knee panel, in plain sight under the dials
+    const plate=ownershipPlate(knee.w-34);plate.rotation.x=-.32;
+    plate.position.set(0,-(knee.h/2-19),6.5).applyAxisAngle(new T.Vector3(1,0,0),-.32).add(new T.Vector3(0,knee.y,-34));group.add(plate);
+   }
  }
- const edge=hinge&&seal(hinge,classic,legacy?0x8ab7c5:hex(spec.theme.ink));
+ if(fold)foldMeshes(group,fold); // the plate bends with the board it is riveted to
+ const cut=cabinCut(seat,hinge,depth,{id,low:detail===1});
+ const edge=hinge&&legacy&&seal(hinge,classic,legacy?0x8ab7c5:hex(spec.theme.ink));
  // detailed seat, consoles, tub, pedals, HUD housing and mirrors where this type has them (cockpitInteriorSpecs.ts)
  // Built before the HUD so its 'sh-hud-mount' (glass centre and size) is there for hudCombiner to find.
- const interior=cockpitInterior(id,seat,hinge,depth,.038-depth*.16,detail);
+ const interior=cockpitInterior(id,seat,hinge,depth,.038-depth*.16,detail,cut.arch);
  const ctl=controlsOf(id),controls=ctl&&galleryControls(seat,ctl,depth,.038-depth*.16,make,interior?.hud);
  // Head-up display: conformal symbology on the interior's HUD glass, or above the glare shield (null for types without one).
  const shieldTopPx=cab.hood==='tall'?33:cab.hood==='split'?21:18;
@@ -319,7 +350,7 @@ export function galleryCabin({id,seat,hinge}:GallerySeat,live:T.MeshBasicMateria
   get radar(){return fg||legacy?undefined:slot;},
   dispose(){
    for(const o of hidden)o.visible=true;
-   gone=true;fg?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();
+   gone=true;cut.dispose();fg?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();
    for(const part of [group,edge])if(part){
     part.removeFromParent();
     for(const child of part.children)if(child instanceof T.Mesh){

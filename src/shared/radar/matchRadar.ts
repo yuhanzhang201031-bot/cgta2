@@ -5,7 +5,7 @@ import type { Ent, Missile } from '../entity';
 import { RadarCore } from './core';
 import type { RadarMissile, RadarUnit, WeaponInfo } from './core';
 import { atan2Deg, cosDeg, roll } from './dmath';
-import { sensorsOf } from './specs';
+import { mapRadarScale, sensorsOf } from './specs';
 import type { ScanWidth } from './specs';
 import { GUIDE, GUIDE_LOSS, SEEKER } from './specs';
 import type { ScreenWire } from './radarScreen';
@@ -60,7 +60,7 @@ export class MatchRadar {
     const m = this.m;
     if (m.tick <= this.last) { this.core.reset(); this.units.clear(); this.flares.clear(); this.knobs.clear(); this.bays.clear(); this.known.clear(); this.cut.clear(); this.eyes.reset(); this.pilots.reset(); } // 新的一局
     this.last = m.tick;
-    if (this.sight.w !== m.w) this.sight = new SightMap(m.w);
+    if (this.sight.w !== m.w) { this.sight = new SightMap(m.w); this.known.clear(); }
     this.sight.prepare();
     const list: RadarUnit[] = [];
     for (const e of m.ents.values()) {
@@ -114,9 +114,11 @@ export class MatchRadar {
     this.knobs.set(e.id, k);
   }
 
+  /** 这张地图的雷达距离是表里的几倍：小地图 1，大地图见 BIG_MAP_RADAR */
+  get reach() { return mapRadarScale(this.m.w.half); }
   private sensors(e: Ent) {
     const id = this.opts.idOf?.(e) ?? (e.look || e.def.id), k = this.known.get(e.id); if (k && k.id === id && k.def === e.def) return k.s;
-    const s = sensorsOf(id, e.def); this.known.set(e.id, { id, def: e.def, s }); return s;
+    const s = sensorsOf(id, e.def, this.reach); this.known.set(e.id, { id, def: e.def, s }); return s;
   }
   private known = new Map<number, { id: string; def: Ent['def']; s: ReturnType<typeof sensorsOf> }>();
   /** 有没有雷达告警器。没有的飞机，锁定告警和导弹告警都不给 */

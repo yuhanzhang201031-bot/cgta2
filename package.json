@@ -14,6 +14,7 @@
     "start": "node dist/server/server.mjs",
     "test:sim": "tsx scripts/simtest.ts",
     "test:net": "tsx scripts/nettest.ts",
+    "test:server": "tsx scripts/server-bad-requests.ts",
     "test:repair": "tsx scripts/landRepairTest.ts",
     "test:flight": "tsx scripts/flight-model-check.ts && tsx scripts/flight-online-check.ts && tsx scripts/flight-nozzle-art-check.ts && tsx scripts/flight-bot-check.ts",
     "test:browser": "tsx dev/play.ts",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
+    "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^22.0.0",
     "@types/three": "^0.186.0",
     "@types/ws": "^8.5.12",

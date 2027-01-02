@@ -23,7 +23,7 @@ import oflSmiley from '../../../licenses/Smiley-OFL.txt?raw';
 import gpl3 from '../../../licenses/GPL-3.0.txt?raw';
 
 /** Public address of the game's complete source. Empty until one exists: the link is then not shown. */
-export const SOURCE_URL = 'https://github.com/yuhanzhang201031-bot/cgta2/tree/claude/v177';
+export const SOURCE_URL = 'https://github.com/yuhanzhang201031-bot/cgta2/tree/claude/v181';
 
 const L = (zh: string, en: string, ja: string) => getLang() === 'zh-CN' ? zh : getLang() === 'ja' ? ja : en;
 const esc = (s: string) => String(s).replace(/[&<>"']/g, (k) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[k]!));

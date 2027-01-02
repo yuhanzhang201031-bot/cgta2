@@ -38,7 +38,7 @@ export const ZH_DATA: Record<string, string> = {
   "A silver destroyer with a terraced glass gallery and a raised dome.": "银灰色舰体，舰尾有阶梯式玻璃观景廊和高位穹顶。",
   "A long cruiser with an elevated skybridge and twin lantern towers.": "双塔之间由空中连廊连接，夜间可见塔灯。",
   // loadouts
-  'Nuclear gravity bomb': '核航弹', 'Nuclear cruise missile': '核巡航导弹', 'Ground attack': '对地攻击', 'Anti-ship': '反舰', 'Air superiority': '空优', 'Strike': '对地打击', 'Fleet defence': '舰队防空', 'Bombcat': '炸弹猫', 'Maritime strike': '对海打击', 'Interceptor': '截击', 'SEAD': '防空压制',
+  'No gun': '无机炮', 'Nuclear gravity bomb': '核航弹', 'Nuclear cruise missile': '核巡航导弹', 'Ground attack': '对地攻击', 'Anti-ship': '反舰', 'Air superiority': '空优', 'Strike': '对地打击', 'Fleet defence': '舰队防空', 'Bombcat': '炸弹猫', 'Maritime strike': '对海打击', 'Interceptor': '截击', 'SEAD': '防空压制',
   // aircraft
   'F-22 Raptor': 'F-22 猛禽', 'Stealth air superiority': '隐身空优战斗机', 'Superb energy retention, thrust vectoring and a small radar signature.': '出色的能量保持、推力矢量和极小的雷达特征。',
   'F-35A Lightning II': 'F-35A 闪电 II', 'Stealth multirole': '隐身多用途战斗机', 'Excellent sensors and strike capability; single engine and modest top speed.': '传感器和打击能力出色；单发，最高速度一般。',

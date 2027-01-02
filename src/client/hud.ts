@@ -22,10 +22,11 @@ import { Surf } from '../shared/world';
 import { BigWorld } from '../shared/big/bigworld';
 import { MiniTiles } from './big/minimap';
 import { AD_SYSTEMS, slotGroup } from '../shared/naval';
-import { machAt } from '../shared/physics';
+import { gearHeight, machAt } from '../shared/physics';
 import { getLang, t, td } from './i18n';
 import { settings } from './settings';
 import { RadarScope } from './radarScope';
+import { miniSpanM, scaledView } from '../shared/radar';
 
 const el = (tag: string, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -179,6 +180,7 @@ export class Hud {
     this.flight.classList.toggle('in-cockpit', !!(r?.model.cockpit && g.local));
     if (!r?.model.cockpit || !g.local || r.model.cockpit.userData.rigSeat) { this.instruments.hide(); this.scope.dock(false); return; }
     this.instruments.interiorDetail=settings.gfx.effects==='low'?1:0;
+    this.instruments.groundY=Math.max(0,g.world.groundAt(g.local.x,g.local.z,g.local.y))+gearHeight(VEHICLES[g.myVid]);
     // Real-type cockpit (interior, instruments, HUD) in every match, online and offline: only the own seat, display only.
     this.instruments.show(r.model.root, panelStyle(r.model.cockpit.userData.seatAs||g.myVid,r.model.skin), g.local, g.t, this.reducedMotion?.matches,undefined,
       {id:r.model.cockpit.userData.seatAs||r.model.root.userData.formalAirId||g.myVid,seat:r.model.cockpit,hinge:r.model.canopyHinge},this.scope.paintBoard);
@@ -201,7 +203,8 @@ export class Hud {
     this.focus.update(g, dt, g.strikePanel);
     this.drawOverlay();
     this.drawMini();
-    this.scope.update(g.inMatch && g.alive && g.kindKey === 'air' ? g.radar : null, dt, g.input.touchActive, g.radarExtra);
+    const big = g.world instanceof BigWorld; // the 200 km map: the scope changes scale, see scaledView
+    this.scope.update(g.inMatch && g.alive && g.kindKey === 'air' ? (big && g.radar ? scaledView(g.radar, g.radarScreen) : g.radar) : null, dt, g.input.touchActive, g.radarExtra);
     this.engine.update(g.inMatch && g.alive && g.kindKey === 'air' ? g.engines : null, g.engineScene());
     this.board.style.display = g.showBoard ? 'block' : 'none';
     if (g.showBoard) this.updateBoard();
@@ -757,7 +760,7 @@ export class Hud {
     const focus = g.local ? g.local : { x: g.camera.position.x, z: g.camera.position.z };
     // on the 200 km map the big map is everything for pilots, and the 48 km round the player for the others
     const wide = g.world instanceof BigWorld, all = big && (!wide || g.kindKey === 'air');
-    const span = all ? HALF * 2 : big ? 48000 : g.kindKey === 'air' ? (wide ? 24000 : 9000) : g.kindKey === 'ship' ? 9000 : 3600;
+    const span = all ? HALF * 2 : big ? 48000 : g.kindKey === 'air' ? (wide ? miniSpanM(g.alive ? g.radarScreen : null) : 9000) : g.kindKey === 'ship' ? (wide ? 32000 : 9000) : 3600; // ships see other ships up to 16 km away
     const ox = all ? -HALF : focus.x - span / 2, oz = all ? -HALF : focus.z - span / 2;
     const k = S / span;
     const toS = (x: number, z: number): [number, number] => [(x - ox) * k, (z - oz) * k];
@@ -770,9 +773,21 @@ export class Hud {
     // Decorative backlight only. The large map and all symbols are untouched.
     if (!big && g.kindKey === 'air' && g.inMatch && g.alive && g.local) {
       const style = panelStyle(g.myVid,g.remotes.get(g.myEnt)?.model.skin);
-      c.save(); c.translate(S/2,S/2); c.scale(S/220,S/220);
-      paintSweep(c, style, this.reducedMotion?.matches ? .52 : g.t, true);
-      c.restore();
+      const rs = wide ? g.radarScreen : null, R = rs ? rs.set.rangeScaleM * k : 0;
+      if (rs && R > 0) {
+        // the 200 km map: not a decoration but what the radar really looks at now, from the nose out to its range
+        const a = Math.PI / 2 - g.local.yaw, D = Math.PI / 180, mid = a + rs.pattern.centerAzDeg * D, h = rs.pattern.halfAzDeg * D, beam = a + rs.antenna.azDeg * D;
+        c.save(); c.translate(S/2,S/2); c.strokeStyle = c.fillStyle = style.ink; c.lineWidth = Math.max(1, S/220);
+        c.beginPath(); c.moveTo(0,0); c.arc(0,0,R,mid-h,mid+h); c.closePath(); c.globalAlpha = .1; c.fill(); c.globalAlpha = .55; c.stroke();
+        c.globalAlpha = .3; c.beginPath(); c.arc(0,0,R/2,mid-h,mid+h); c.stroke();
+        if (rs.mode !== 'off') { c.globalAlpha = .6; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(beam)*R, Math.sin(beam)*R); c.stroke(); }
+        c.globalAlpha = .95; c.font = `600 ${Math.round(S/20)}px system-ui`; c.textAlign = 'left'; c.fillText(Math.round(rs.set.rangeScaleM/1000) + ' km', -S/2 + S/40, -S/2 + S/14);
+        c.restore();
+      } else {
+        c.save(); c.translate(S/2,S/2); c.scale(S/220,S/220);
+        paintSweep(c, style, this.reducedMotion?.matches ? .52 : g.t, true);
+        c.restore();
+      }
     }
     // airfields and service points
     for (const sv of g.world.service) { const [x, y] = toS(sv.x, sv.z); c.strokeStyle = sv.team === g.team ? '#58a8ff' : '#ff5a4a'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, Math.max(2, sv.r * k), 0, Math.PI * 2); c.stroke(); }

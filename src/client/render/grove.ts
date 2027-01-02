@@ -16,6 +16,14 @@ type Vec=T.Vector3;
 type Band='close'|'mid'|'far';
 type Knot=[number,number,number,number]; // centre and radius
 
+/** Cheaper close foliage on low-detail touch screens, for the sprigAtlas of every map. Keeps the 1024px cutout and its
+ * mip chain. For this linear atlas only: RGBA4 would lose the colour conversion of an sRGB texture. */
+export function lowTouchLeaves(atlas:T.Texture,effects:string){
+  if(effects!=='low'||typeof matchMedia!=='function')return;
+  if(!matchMedia('(pointer: coarse) and (hover: none)').matches||matchMedia('(any-pointer: fine)').matches)return;
+  atlas.type=T.UnsignedShort4444Type;atlas.anisotropy=2;
+}
+
 /** Four 512px squares: a leafy shoot, needles, a split palm frond and ridged bark.
  * Draw twigs underneath the leaves so open sky shows through real gaps. */
 export function sprigAtlas() {

@@ -28,7 +28,7 @@ function decode(b64:string):Uint8Array{
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 
 /** FlightGear property values from the game's flight values (same sources as the built-in panel). */
-function props(f:Values,st:{t0:number;sx:number;sy:number;last?:Values}):Record<string,number>{
+export function props(f:Values,st:{t0:number;sx:number;sy:number;last?:Values}):Record<string,number>{
  const a=f.av,deg=180/Math.PI,ias=a?a.ias:Math.max(0,f.speed),alt=f.y*3.28084,hdg=f.yaw===undefined?0:heading(f.yaw);
  if(st.last){let dr=f.roll-st.last.roll;dr=Math.atan2(Math.sin(dr),Math.cos(dr));const dp=f.pitch-st.last.pitch;
   st.sx+=(clamp(dr*20/1.5,-1,1)-st.sx)*.3;st.sy+=(clamp(dp*20/.6,-1,1)-st.sy)*.3;}
@@ -38,7 +38,7 @@ function props(f:Values,st:{t0:number;sx:number;sy:number;last?:Values}):Record<
  return{
   'instrumentation/airspeed-indicator/indicated-speed-kt':ias*1.94384,
   'instrumentation/airspeed-indicator/indicated-mach':a?a.mach:Math.max(0,f.speed)/340.3,
-  'instrumentation/altimeter/indicated-altitude-ft':alt,'position/altitude-agl-ft':Math.max(0,alt),
+  'instrumentation/altimeter/indicated-altitude-ft':alt,'position/altitude-agl-ft':Math.max(0,(a?.agl??f.y)*3.28084),
   'orientation/pitch-deg':f.pitch*deg,'orientation/roll-deg':f.roll*deg,
   'orientation/heading-magnetic-deg':hdg,'instrumentation/heading-indicator/indicated-heading-deg':hdg,
   'autopilot/internal/vert-speed-fpm':(a?a.vs:f.speed*Math.sin(f.pitch))*196.85,

@@ -11,6 +11,7 @@
  * gun sights show their fixed reticle only. */
 import type {Avio} from './avionics';
 import {CW_HUDS} from './galleryCabinColdWar';
+import {HERITAGE_HUDS} from './heritageCabins';
 
 export type HudFamily='usGD'|'usMD'|'usNavy'|'usA10'|'hmd'|'ru'|'ru5'|'zh'|'euro'|'sight';
 export type Sight='asp'|'lcoss'|'ggs'|'csf'|'asp17';
@@ -232,5 +233,5 @@ export const HUDS:Record<string,HudCfg|null>={
  mirage3c:sightH('csf','幻影 IIIC：CSF 97 瞄准具，只画固定环与水平基准','imp',2),
  b1b:null,b2:null,b21:null,h6k:null,h6n:null,tu22m:null,t4:null,
 };
-Object.assign(HUDS,CW_HUDS);
+Object.assign(HUDS,CW_HUDS,HERITAGE_HUDS);
 export const hudOf=(id:string)=>HUDS[id]??undefined;

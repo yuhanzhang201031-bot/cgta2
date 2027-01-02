@@ -14,7 +14,8 @@ import type {Inst} from './galleryCabinFaces';
 export type Fid='photo'|'partial'|'inferred';
 /** Solid-panel shape (galleryPanel3d.ts): `outline` = panel polygons in artwork px ('plates' = one per sub-plate),
  * `coaming` = glare-shield overhang and thickness in px over the top polygon, `lip` the same for lower side plates. */
-export type Shape3d={outline:'plates'|[number,number][][];coaming?:[number,number];lip?:[number,number]};
+export type Shape3d={outline:'plates'|[number,number][][];coaming?:[number,number];lip?:[number,number];
+ /** own glare-shield top line, [x, y] px with y up from the panel top, overhang and thickness in px */ crest?:{line:[number,number][];over:number;mid?:number;thick:number}};
 export type Layout={units:'imp'|'met';fid:Fid;basis:string;src:string[];plates?:[number,number,number,number][];inst:Inst[];shape?:Shape3d};
 
 // --- compact constructors ---

@@ -12,6 +12,9 @@
 import * as T from 'three';
 import {Part} from './kit';
 import {interiorOf,type Interior,type Module,type Hud,type Mirror,type Palette} from './cockpitInteriorSpecs';
+import {HUDS} from './hudSymbology';
+import {HERITAGE_BASE} from './heritageCabins';
+import {specOf} from './galleryCabinSpecs';
 
 /** Where the airframe's cockpit opening is, relative to the seat node (set by canopyAndCockpit). */
 export type CabinFit={wallL:number;wallR:number;sill:number;floor:number;zFront:number;zRear:number;rear?:[number,number,number];
@@ -19,7 +22,7 @@ export type CabinFit={wallL:number;wallR:number;sill:number;floor:number;zFront:
  other?:[number,number,number]};
 export type HudPose={x:number;y:number;z:number;rotX:number;w:number;h:number};
 export type Detail=0|1;
-const FALLBACK:CabinFit={wallL:.4,wallR:-.4,sill:-.3,floor:-.85,zFront:1,zRear:-1};
+export const FALLBACK:CabinFit={wallL:.4,wallR:-.4,sill:-.3,floor:-.85,zFront:1,zRear:-1};
 
 /** Tiny deterministic random source so every build of a type looks the same. */
 function rng(seed:string){let h=2166136261;for(const ch of seed)h=Math.imul(h^ch.charCodeAt(0),16777619);
@@ -45,6 +48,10 @@ class Kit{
   const bv=Math.min(r*.6,d*.35);
   const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*bv),bevelEnabled:this.d===0,bevelSize:bv,bevelThickness:bv,bevelSegments:2,curveSegments:this.d?2:4});
   g.translate(0,0,-(d-2*bv)/2);this.put(g.applyMatrix4(mx),col);}
+ /** Side profile given as [z,y] points, extruded across the cockpit (x) with rounded edges. */
+ prof(pts:[number,number][],w:number,col:number,x=0,bevel=.004){
+  const s=new T.Shape(pts.map(([z,y])=>new T.Vector2(-z,y))),b=this.d?0:bevel;
+  this.put(new T.ExtrudeGeometry(s,{depth:w-2*b,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:4}).translate(0,0,-(w-2*b)/2).rotateY(Math.PI/2).translate(x,0,0),col);}
  tube(pts:T.Vector3[],r:number,col:number,seg=16){
   this.put(new T.TubeGeometry(new T.CatmullRomCurve3(pts),this.d?Math.max(4,seg>>1):seg,r,this.d?4:6,false),col);}
 }
@@ -257,6 +264,9 @@ function tub(k:Kit,s:Interior,fit:CabinFit,zFrontPanel:number,wells:number[]=[0]
  }
  // rear bulkhead behind the seat(s)
  k.box(span,fit.sill-fit.floor+.12,.016,cx,(fit.sill+fit.floor+.12)/2,z0+.008,p.tub);
+ // a tub that stops level with the panel is carried on to a bulkhead behind it, or one sees the ground past the rudder pedals
+ if(z1<zFrontPanel+.16){const e=zFrontPanel+.42,n=e-z1,zm=(e+z1)/2,hw=fit.sill-fit.floor;
+  k.box(span,hw,.016,cx,fit.floor+hw/2,e,p.tub);k.box(span,.012,n,cx,fit.floor-.006,zm,p.floor);for(const x of [fit.wallL,fit.wallR])k.box(.012,hw,n,x,fit.floor+hw/2,zm,p.tub);}
  // front foot well below the instrument panel: knee panel, side walls and rudder pedals
  const zk=zFrontPanel+.05,top=-.3,bot=fit.floor+.27;
  for(const wx of wells){
@@ -298,42 +308,98 @@ function sideSeat(k:Kit,s:Interior,fit:CabinFit,z0:number,z1:number,depth:number
   k.cyl(.011,.009,.3,ox,fit.floor+.08,.34,0x7d8387,10,-.12);
   k.cyl(.02,.018,.11,ox,fit.floor+.37,.31,0x1a1b1c,12,-.2);
  }
+ if(specOf(s.id)?.shape?.crest)return; // the board itself runs across to the other seat
  const n=Math.max(1,s.rear?.screens??2),w=.6,pitch=w/n;
  k.box(w+.04,.26,.08,ox,panelTop-.13,depth+.04,s.palette.plate);
  k.box(w+.06,.03,.2,ox,panelTop+.01,depth+.08,0x2a2d2f);
  for(let i=0;i<n;i++){const x=ox-w/2+pitch*(i+.5);k.box(pitch*.84,.13,.01,x,panelTop-.11,depth-.002,0x0b0c0c);k.box(pitch*.68,.1,.002,x,panelTop-.11,depth-.008,0x2d5a3a);}
 }
 
-function hudUnit(k:Kit,h:Hud,depth:number,glare:number):HudPose{
- const [bw,bh,bd]=h.base,zb=depth+.005;
- k.box(bw,bh,bd,0,glare+bh/2,zb,0x1d1f20);
- k.box(bw*.9,.003,bd*.8,0,glare+bh+.0015,zb+.005,0x0c0d0d);
- if(h.frame==='posts'){
-  // optical sight body (ASP family): range/span knobs on the flanks, a split seam and the collimator lens under the reflector
-  k.box(bw*1.03,.01,bd*1.01,0,glare+bh*.58,zb,0x2d3331);
-  for(const u of [-1,1]){k.put(new T.CylinderGeometry(.013,.013,.022,12).rotateZ(Math.PI/2).translate(u*(bw/2+.011),glare+bh*.62,zb-.025),0x101112);
-   k.put(new T.CylinderGeometry(.008,.008,.016,10).rotateZ(Math.PI/2).translate(u*(bw/2+.008),glare+bh*.3,zb+.02),0x3a3f3d);}
-  k.put(new T.CylinderGeometry(.032,.036,.012,20).translate(0,glare+bh+.006,zb-.012),0x0a0b0b);
-  k.put(new T.CylinderGeometry(.026,.026,.002,20).translate(0,glare+bh+.0125,zb-.012),0x1f3b46);
- }
+/** Types whose cockpits really carry an angle-of-attack indexer beside the sight or head-up display. */
+const INDEXER=new Set(['f16a','f16b','f16c','f16d','fa18e','f14d','f4e','f5e','f20','f111','a4','a6','a7','f8','av8b','su33','j15']);
+/** The Soviet and early Western optical sights have their own shapes; everything else is a head-up display. */
+const SIGHT:Record<string,'asp'|'asp17'|'usgun'>={mig15:'asp',mig17:'asp',mig19:'asp',mig21:'asp',su7:'asp',su9:'asp',su15:'asp',mig23:'asp17',mig25:'asp17',mig27:'asp17',su17:'asp17',su25:'asp17',yak38:'asp17',
+ f86:'usgun',f100:'usgun',f101:'usgun',f102:'usgun',f104:'usgun',f105:'usgun',f106:'usgun',f8:'usgun',a4:'usgun',f4e:'usgun',f5e:'usgun',f111:'usgun',a6:'usgun',meteorf8:'usgun',mirage3c:'usgun'};
+const INK=0x17191a,EDGE=0x2b2e30,GRIPS=0x0c0d0d;
+
+function hudUnit(k:Kit,h:Hud,depth:number,glare:number,id=''):HudPose{
+ const [bw,bh,bd]=h.base,zb=depth+.005,z0=zb-bd/2,z1=zb+bd/2;
+ const kind=SIGHT[id]??SIGHT[HERITAGE_BASE[id]??''];
  const y=glare+h.lift,z=depth-.025,a=-h.tilt;
- const cw=h.w/2+.008,ch=h.h/2+.01;
+ const cw=h.w/2+.004,ch=h.h/2+.004;
  const local=(px:number,py:number,pz=0)=>new T.Vector3(px,py*Math.cos(a)-pz*Math.sin(a),py*Math.sin(a)+pz*Math.cos(a)).add(new T.Vector3(0,y,z));
- if(h.frame==='posts'||h.frame==='arch'){
-  for(const u of [-1,1]){
-   const lo=local(u*cw,-ch-.01),hi=local(u*cw,ch);
-   k.tube([new T.Vector3(u*cw*.9,glare+bh,zb-.01),lo,hi],.006,0x26292a,6);
+ /** thin flat bar between two points of the glass plane, d deep along the line of sight */
+ const bar=(p:T.Vector3,q:T.Vector3,w:number,d:number,col:number)=>{
+  const dir=q.clone().sub(p),len=dir.length(),m=new T.Matrix4().lookAt(p,q,new T.Vector3(0,0,1));
+  k.put(new T.BoxGeometry(w,d,len).applyMatrix4(m.setPosition(p.clone().add(q).multiplyScalar(.5))),col);
+ };
+ if(kind){
+  const low=k.d===1,sg=low?12:28;
+  // mounting bracket and sight head: cast body with a round collimator lens looking up at the reflector
+  k.prof([[z0+.01,glare-.012],[z0,glare+bh*.35],[z0+.008,glare+bh*.78],[z0+.03,glare+bh],[z1-.02,glare+bh*.92],[z1,glare+bh*.3],[z1,glare-.012]],bw*(kind==='asp17'?1:.72),0x1d2021,0,.006);
+  k.put(new T.CylinderGeometry(bw*.27,bw*.3,.022,sg).translate(0,glare+bh+.008,zb-.008),0x101212);
+  k.put(new T.TorusGeometry(bw*.265,.0035,6,sg).rotateX(Math.PI/2).translate(0,glare+bh+.02,zb-.008),0x3c4143);
+  k.put(new T.CylinderGeometry(bw*.245,bw*.245,.002,sg).translate(0,glare+bh+.0185,zb-.008),0x24424a);
+  // gyro motor housings across the body (ASP family) or the film magazine box (US sights)
+  if(kind==='usgun'){
+   k.prof([[z0+.004,glare+.004],[z0-.006,glare+bh*.5],[z0+.004,glare+bh*.8],[z0+.02,glare+bh*.8],[z0+.02,glare+.004]],bw*.5,0x26292a,0,.003);
+   for(const u of [-1,1])k.put(new T.CylinderGeometry(.012,.012,.016,sg).rotateZ(Math.PI/2).translate(u*(bw*.36+.006),glare+bh*.45,zb),0x0d0e0e);
+  }else{
+   for(const u of [-1,1]){
+    k.put(new T.CylinderGeometry(bh*.3,bh*.3,bw*.2,sg).rotateZ(Math.PI/2).translate(u*(bw*.36+bw*.08),glare+bh*.42,zb-.004),0x1a1d1e);
+    k.put(new T.CylinderGeometry(bh*.24,bh*.24,.004,sg).rotateZ(Math.PI/2).translate(u*(bw*.46+bw*.085),glare+bh*.42,zb-.004),0x454a4c);
+    k.put(new T.CylinderGeometry(bh*.33,bh*.33,.005,sg).rotateZ(Math.PI/2).translate(u*(bw*.37),glare+bh*.42,zb-.004),0x3a3f40);
+   }
+   // range drum with its white scale on the pilot's side, focus and brightness knobs
+   if(!low)for(let i=0;i<7;i++)k.box(.0012,.0045,.0008,-.016+i*.0053,glare+bh*.62,z0-.0005,0xe8e4d6);
+   k.box(.044,.011,.002,0,glare+bh*.45,z0+.0005,0x0b0c0c);
+   for(const u of [-1,1])k.put(new T.CylinderGeometry(.0065,.0075,.009,low?8:14).rotateX(Math.PI/2).translate(u*.021,glare+bh*.24,z0-.002),0x2f3335);
   }
-  const tl=local(-cw,ch),tr=local(cw,ch);
-  if(h.frame==='arch')k.tube([tl,local(0,ch+.012),tr],.0055,0x26292a,10);
-  else k.tube([tl,tr],.005,0x26292a,4);
+  // padded crash roll facing the pilot
+  k.put(new T.CapsuleGeometry(.0095,bw*.56,low?2:4,low?6:12).rotateZ(Math.PI/2).translate(0,glare+bh*.9,z0+.004),0x0e0f0f);
+  // reflector glass in a light alloy clip frame
+  const arm=.0055;
+  for(const u of [-1,1]){bar(new T.Vector3(u*cw*.92,glare+bh*.72,zb-.012),local(u*cw,-ch*.7),arm,.012,0x1b1e1f);bar(local(u*cw,-ch*.72),local(u*cw,ch),arm,.006,0x2e3233);}
+  bar(local(-cw,-ch),local(cw,-ch),.004,.006,0x2e3233);
+  if(kind!=='asp')bar(local(-cw,ch),local(cw,ch),.0035,.005,0x2e3233);
  }else{
-  for(const v of [-1,1]){const a0=local(-cw,v*ch),a1=local(cw,v*ch);k.tube([a0,a1],.005,0x26292a,4);}
-  for(const u of [-1,1]){const a0=local(u*cw,-ch),a1=local(u*cw,ch);k.tube([a0,a1],.005,0x26292a,4);}
+  // ---- head-up display: optics housing sunk into the glare shield, big exit lens, slim combiner frame
+  const low2=k.d===1,fl=bw*.5,lens=Math.min(bw*.42,bd*.46);
+  k.prof([[z0+.012,glare-.02],[z0,glare+bh*.42],[z0+.006,glare+bh*.86],[z0+.02,glare+bh],[z1-.012,glare+bh*.86],[z1+.02,glare+bh*.2],[z1+.02,glare-.02]],bw,INK,0,.006);
+  for(const u of [-1,1]){ // shoulder fairings blend the housing into the shield
+   k.prof([[z0+.02,glare-.02],[z0+.01,glare+bh*.3],[z0+.03,glare+bh*.55],[z1,glare+bh*.4],[z1+.01,glare-.02]],bw*.16,0x131516,u*(fl+bw*.07),.005);
+  }
+  // control face: recessed plate with its screws, mode knobs and a row of small keys; round camera window on the right
+  {const fy=glare+bh*.5,fz=z0-.0035,w=bw*.78,hh=Math.min(.05,bh*.52);
+   k.box(w,hh,.003,0,fy,fz+.001,0x222628);k.box(w*.985,hh*.94,.003,0,fy,fz,0x101213);
+   const hh0=[...id].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5),nk=3+hh0%4,flip=hh0>>3&1?-1:1;
+   if(!low2){for(const u of [-1,1])for(const v of [-1,1])k.put(new T.CylinderGeometry(.0026,.0026,.003,8).rotateX(Math.PI/2).translate(u*w*.465,fy+v*hh*.36,fz-.001),0x6b7072);
+    for(const u of hh0>>4&1?[-.34,-.22]:[-.33])k.put(new T.CylinderGeometry(.0068,.008,.011,16).rotateX(Math.PI/2).translate(flip*u*w,fy,fz-.006),0x2c3032);
+    for(let q=0;q<nk;q++){const kx=flip*(.07+(q-(nk-1)/2)*.075)*w;k.box(.0105,.0085,.005,kx,fy+hh*.13,fz-.002,0x3a3f41);k.box(.0085,.0014,.001,kx,fy-hh*.1,fz-.002,0x9a9c90);}
+    k.put(new T.CylinderGeometry(.0085,.0095,.006,18).rotateX(Math.PI/2).translate(flip*w*.37,fy,fz-.003),0x1b1e1f);k.put(new T.CylinderGeometry(.006,.006,.001,18).rotateX(Math.PI/2).translate(flip*w*.37,fy,fz-.0065),0x1d3440);}}
+  // exit lens in its recessed bezel, tilted towards the combiner
+  const lm=new T.Matrix4().makeRotationX(.1).setPosition(0,glare+bh*.965,zb-.004),sg=k.d?14:36;
+  k.put(new T.CylinderGeometry(lens*1.12,lens*1.16,.008,sg).scale(Math.min(1.35,bw*.44/lens),1,1).applyMatrix4(lm),0x090a0a);
+  k.put(new T.CylinderGeometry(lens,lens,.002,sg).scale(Math.min(1.35,bw*.44/lens),1,1).translate(0,.0045,0).applyMatrix4(lm),0x17352c);
+  // side arms: flat plates that widen into the housing
+  for(const u of [-1,1]){
+   const foot=new T.Vector3(u*Math.min(cw,fl*.98),glare+bh*.55,zb-.006),lo=local(u*cw,-ch*.94);
+   bar(foot,lo,.005,.026,EDGE);bar(lo,local(u*cw,h.frame==='arch'?ch*.72:ch),.0042,h.frame==='box'?.014:.009,EDGE);
+   if(!k.d){k.cyl(.003,.003,.002,u*(cw+.0025),glare+bh*.7,zb-.01,0x5b6062,8,0,Math.PI/2);}
+  }
+  if(h.frame==='arch'){
+   const top=[...Array(13)].map((_,i)=>{const t=-1+i/6;return local(t*cw,ch*.72+ch*.3*Math.sqrt(Math.max(0,1-t*t*t*t)));});
+   k.tube(top,.0021,EDGE,24);
+  }else bar(local(-cw,ch),local(cw,ch),.0036,.007,EDGE);
+  bar(local(-cw,-ch),local(cw,-ch),.003,.007,EDGE);
+  // rubber bumper on the housing's top edge
+  k.put(new T.CapsuleGeometry(.006,bw*.82,2,k.d?6:10).rotateZ(Math.PI/2).translate(0,glare+bh*.95,z0+.012),GRIPS);
  }
- // angle-of-attack and air-refuelling indexers either side of the HUD
- for(const u of [-1,1]){const ix=u*(bw/2+.03);k.box(.022,.04,.02,ix,glare+.02,zb-.03,0x151617);
-  for(let i=0;i<3;i++)k.box(.012,.007,.002,ix,glare+.031-i*.011,zb-.0405,u>0?[0x48c25a,0xd8a63a,0xc0392b][i]!:[0x48c25a,0x48c25a,0xd8a63a][i]!);}
+ if(INDEXER.has(id))for(const u of id.startsWith('f16')||id==='f5e'?[1,-1]:[1]){
+  // angle-of-attack indexer: chevron, ring, chevron in a small hooded box (unlit; the live one is on the panel face)
+  const ix=u*(bw/2+.034),iz=zb-.035;k.box(.02,.044,.02,ix,glare+.024,iz,0x141617);k.box(.023,.004,.03,ix,glare+.048,iz-.004,0x0c0d0d);
+  for(let i=0;i<3;i++)k.box(.011,.0075,.0015,ix,glare+.037-i*.0125,iz-.0105,[0x1f4527,0x4d3a17,0x4a1c17][i]!);
+ }
  return {x:0,y,z,rotX:a,w:h.w,h:h.h};
 }
 
@@ -371,7 +437,7 @@ export type InteriorBuild={group:T.Group;hud?:HudPose;triangles:number;dispose()
  * placement; hinge is the canopy's opening part (mirrors fixed to the canopy follow it).
  * Hides the generic tub meshes while the detailed interior is shown.
  */
-export function cockpitInterior(id:string,seat:T.Object3D,hinge:T.Object3D|undefined,depth:number,panelTop:number,detail:Detail=0):InteriorBuild|undefined{
+export function cockpitInterior(id:string,seat:T.Object3D,hinge:T.Object3D|undefined,depth:number,panelTop:number,detail:Detail=0,arch?:T.Vector3[]):InteriorBuild|undefined{
  const s=interiorOf(id);if(!s)return;
  const fit:CabinFit={...FALLBACK,...(seat.userData.cabinFit as CabinFit|undefined)};
  const low=detail===1;
@@ -384,8 +450,8 @@ export function cockpitInterior(id:string,seat:T.Object3D,hinge:T.Object3D|undef
  if(fit.other)sideSeat(k,s,fit,z0,z1,depth,panelTop);
  else consoleSide(k,s,fit,-1,z0,z1,s.right,s.id+'R',false);
  const glare=panelTop+.014;
- const hud=s.hud&&hudUnit(k,s.hud,depth,glare);
- if(s.bowHandle)k.tube([new T.Vector3(-.06,.2,.4),new T.Vector3(-.05,.17,.38),new T.Vector3(.05,.17,.38),new T.Vector3(.06,.2,.4)],.008,0x2b2d2e,10);
+ const hud=HUDS[id]!==null&&s.hud&&hudUnit(k,s.hud,depth,glare,id);
+ if(s.bowHandle&&!arch)k.tube([new T.Vector3(-.06,.2,.4),new T.Vector3(-.05,.17,.38),new T.Vector3(.05,.17,.38),new T.Vector3(.06,.2,.4)],.008,0x2b2d2e,10);
  rearCockpit(k,s,fit,true);
  const group=new T.Group();group.name='cockpit-interior:'+id;seat.add(group);
  k.part.build(group,false);
@@ -423,6 +489,21 @@ export function cockpitInterior(id:string,seat:T.Object3D,hinge:T.Object3D|undef
  // borrowed interiors (rigJets.ts AS) have no canopy frame to hang them on
  for(const mr0 of seat.userData.seatAs?[]:s.mirrors){
   let mr=mr0;
+  if(arch){
+   // on the windscreen arch itself: centre mirror under its crown, side mirrors on its shoulders
+   const middle=Math.abs(mr.x)<.03,mr1=mr;let clear=false;
+   for(const a of middle?[Math.PI/2]:[.68,.56,.44,.34]){
+    const want=mr1.x>=0?a:Math.PI-a;let at=arch[0]!,d=9;
+    for(const p of arch){const q=Math.abs(Math.atan2(p.y-.02,p.x)-want);if(q<d){d=q;at=p;}}
+    const c=eye.clone().sub(at);c.z=0;c.normalize();
+    mr={...mr1,canopy:false,x:at.x+c.x*(.026+mr1.h/2*Math.abs(c.y)+mr1.w/2*Math.abs(c.x)*.6),y:at.y+c.y*(.026+mr1.h/2),z:at.z-.03};
+    // side mirrors slide down the frame until they no longer cover the sight glass
+    if(middle||!hud||!s.hud||(Math.abs(mr.x)-mr.w/2)/mr.z>(s.hud.w/2+.012)/hud.z||(mr.y-mr.h/2-.038)/mr.z>(hud.y+s.hud.h/2-.038)/hud.z){clear=true;break;}
+   }
+   if(!clear)continue;
+   if(hud&&s.hud&&Math.abs(mr.x)<.06&&(mr.y-mr.h/2-.038)/mr.z<(hud.y+s.hud.h/2-.038)/hud.z)continue; // it would cover the sight
+   mirrorAt(mk,glassGeos,mr,new T.Matrix4());continue;
+  }
   const targets=mr.canopy?glassParts:fixedParts;
   if(targets.length){
    const dir=new T.Vector3(mr.x,mr.y,mr.z).sub(eye).normalize();

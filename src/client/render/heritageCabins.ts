@@ -39,7 +39,13 @@ const LOOK:Record<string,Partial<Theme>>={
 };
 const pts=(s:string)=>s.split(' ').map(p=>p.split(',').map(Number) as [number,number]);
 
-function dial(tok:string,n:Nation,met:boolean,old:boolean):Inst[]{
+/** Fuel gauge range: never less than full tanks, a whole number of numbered steps, at most seven of them. */
+function fuelScale(full:number,met:boolean,asked:number){
+ const want=Math.max(full,asked||(met?2000:4000)),step=(met?[500,1000,2000,5000,10000]:[1000,2000,3000,5000,10000]).find(s=>Math.ceil(want/s)<=7)??20000;
+ return {max:Math.ceil(want/step)*step,step};
+}
+/** `full` = full tanks in kg */
+function dial(tok:string,n:Nation,met:boolean,old:boolean,full:number):Inst[]{
  const a=tok.trim().split(/\s+/),k=a[0]!,x=+a[1]!,y=+a[2]!,r=+a[3]!,o=a[4]?+a[4]:0,w=WORDS[n],side=/[LR]$/.test(k)?k.slice(-1):'',e=side==='R'?1:0,key=side?k.slice(0,-1):k;
  const tag=side?' '+(n==='ru'?(side==='L'?'Л':'П'):n==='ja'?(side==='L'?'左':'右'):n==='fr'||n==='it'?(side==='L'?(n==='fr'?'G':'S'):'D'):side):'';
  const g=(v:Read,min:number,max:number,step:number,c:Parameters<typeof gau>[8]={})=>gau(x,y,r,v,min,max,step,w[key as Dial]+tag,{e,...c});
@@ -54,9 +60,12 @@ function dial(tok:string,n:Nation,met:boolean,old:boolean):Inst[]{
   case 'turn':case 'comb':return [{k:'turn',x,y,r}];case 'clk':return [{k:'clock',x,y,r}];
   case 'gm':return [{k:'gm',x,y,r,min:-4,max:10,limit:7.33}];case 'uap':return [{k:'uap',x,y,r,amax:25,gmax:8}];
   case 'aoa':return [{k:'aoa',x,y,r,max:o||30,mode:o?'deg':'units',on:o?12:18}];
-  case 'rpm':return o>200?[gau(x,y,r,'rpm',0,110,10,w.rpm+tag,{div:110/(o/1000),e,from:-150,sweep:300,nums:.16,unit:'×1000',zones:[[65,98,G],[101,104,R]]})]:[g('rpm',0,110,10,{div:10,sub:2,from:-150,sweep:300,zones:[[65,98,G],[101,104,R]]})];
+  case 'rpm':{if(o<=200)return [g('rpm',0,110,10,{div:10,sub:2,from:-150,sweep:300,zones:[[65,98,G],[101,104,R]]})];
+   // scale in thousands of turns: numbered every 1, 2 or 3 thousand so that every numeral is a whole number
+   const top=o/1000,every=[1,2,3,5].find(k=>top%k===0&&top/k<=9)??top;
+   return [gau(x,y,r,'rpm',0,110,110*every/top,w.rpm+tag,{div:110/top,sub:every===3?3:2,e,from:-150,sweep:300,nums:.16,unit:'×1000',zones:[[65,98,G],[101,104,R]]})];}
   case 'egt':return [g('egt',200,1000,100,{div:100,nums:.17,zones:[[300,700,G],[820,1000,R]]})];
-  case 'fuel':{const m=o||(met?2000:4000);return [met?g('fuel',0,m,m>4000?2000:500,{div:m>4000?1000:100,from:-130,sweep:260,zones:[[0,m*.15,R]]}):g('fuelLb',0,m,1000,{div:1000,from:-130,sweep:260,zones:[[0,m*.15,R]]})];}
+  case 'fuel':{const {max:m,step}=fuelScale(met?full:full*2.20462,met,o);return [met?g('fuel',0,m,step,{div:m>4000?1000:100,from:-130,sweep:260,zones:[[0,m*.15,R]]}):g('fuelLb',0,m,step,{div:1000,from:-130,sweep:260,zones:[[0,m*.15,R]]})];}
   case 'oil':return [met?g('oil',0,8,2,{sub:4,zones:[[2,5,G]]}):g('psi',0,100,25,{zones:[[25,60,G]]})];
   case 'hyd':return [met?g('hyd',0,300,100,{sub:5,zones:[[190,230,G]]}):g('hydPsi',0,4000,1000,{div:1000,zones:[[2800,3200,G]]})];
   case 'ffl':return [met?g('ff',0,6000,2000,{div:1000}):g('pph',0,12000,3000,{div:1000})];
@@ -86,8 +95,9 @@ export const HERITAGE_SPECS:Spec[]=Object.entries(HERITAGE_ROWS).map(([id,[natio
  HERITAGE_HUDS[id]=!sight?null:sight==='hud'?{family:'euro',fovH:20,fovV:15,color:'#64ff8a',units:theme.units!,lang:'en',basis:name+'：平显布局近似'} as HudCfg
   :{family:'sight',fovH:16,fovV:12,color:sight==='ggs'?'#ffb070':'#ff8a52',units:theme.units!,sight:sight as Sight,depress:2,basis:name+'：瞄准具（固定环）'} as HudCfg;
  HERITAGE_STICK[stick as Stick]!.push(id);HERITAGE_THROTTLE[stick==='yoke'?'pedestal2':+en!>1?'twin':'single']!.push(id);
- const met=theme.units==='met',inst=panel?panel.split('; ').flatMap(t=>dial(t,n,met,true)):[],line=crest?pts(crest):[];
+ const met=theme.units==='met',inst=panel?panel.split('; ').flatMap(t=>dial(t,n,met,true,+fuel!)):[],line=crest?pts(crest):[];
  return {id,name,theme,cab,basis,fid:/推断/.test(basis)?'inferred':'partial',src:src.split('; '),plates:[],inst,
   shape:panel?{outline:[pts(outline)],crest:{line,over:56,mid:line.length>5?76:60,thick:18}}:undefined} as Spec;
 });
-HERITAGE_BASE.e2839late='e2839';
+// the later E.28/39 shares the first one's cockpit; the flight data is looked up under its own id
+HERITAGE_BASE.e2839late=HERITAGE_BASE.e2839!;HERITAGE_ENGINES.e2839late=HERITAGE_ENGINES.e2839!;HERITAGE_HUDS.e2839late=HERITAGE_HUDS.e2839!;

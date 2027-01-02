@@ -101,7 +101,7 @@ export function coastFloor(H: Float32Array, x: number, z: number) {
 }
 
 /** The streamed map is flown over higher up, where no reflection is drawn any more: fade the mirror out instead of freezing its last picture. */
-const bigFrag = () => frag.replace(bottomGLSL, bigBottomGLSL).replace('useMirror > 0.5', 'useMirror > 0.001').replace('mix(skyRefl, mirrorRGB, valid)', 'mix(skyRefl, mirrorRGB, valid * useMirror)')
+const bigFrag = () => '#define STREAMED_SEA\n' + frag.replace(bottomGLSL, bigBottomGLSL).replace('useMirror > 0.5', 'useMirror > 0.001').replace('mix(skyRefl, mirrorRGB, valid)', 'mix(skyRefl, mirrorRGB, valid * useMirror)')
   // over wide water the ease back to plain sky at the picture's edges shows as dark strips: fold the picture over there instead
   .replace('smoothstep(0.004, 0.059, min(edge.x, edge.y))', 'smoothstep(-0.2, -0.1, min(edge.x, edge.y))').replace('clamp(muv, 0.004, 0.996)', 'abs(1.0 - abs(1.0 - muv))');
 
@@ -180,12 +180,35 @@ vec2 sampleSlope(vec2 p, float chop, out float gust) {
   const mat2 wind = mat2(0.94, -0.342, 0.342, 0.94);
   const mat2 crossWind = mat2(0.60, 0.80, -0.80, 0.60);
   vec2 a = wind * p;
-  vec2 b = crossWind * p;
   vec2 longWave = texture2D(normalMap, a / vec2(218.0, 427.0) - vec2(0.010, 0.001) * time).rg * 2.0 - 1.0;
   gust = clamp(dot(longWave, vec2(2.0, 1.5)), -1.0, 1.0);
-  vec2 ridge = texture2D(normalMap, a / vec2(55.0, 129.0) - vec2(0.026, 0.002) * time).rg * 2.0 - 1.0;
-  vec2 crossing = texture2D(normalMap, b / vec2(91.0, 65.0) + vec2(0.002, 0.015) * time).rg * 2.0 - 1.0;
-  vec2 ripple = texture2D(normalMap, b / vec2(17.0, 11.0) + vec2(-0.012, 0.040) * time).rg * 2.0 - 1.0;
+  #ifdef STREAMED_SEA
+    // Keep the original gust for foam. Anchor the three lighting bands
+    // in metres so a change of viewing distance never slides their UVs.
+    vec2 q = vWorld.xz;
+    vec2 bend = sin(vec2(dot(q, vec2(0.0036, -0.0021)), dot(q, vec2(0.0017, 0.0043))));
+    vec2 curl = sin(vec2(dot(q, vec2(0.048, 0.029)), dot(q, vec2(-0.027, 0.062))));
+    vec2 ridgeUV = wind * (q + 5.2 * curl + 27.0 * bend) / vec2(39.0, 103.0);
+    // Limit texture drift on broad facets and the finest glints.
+    vec2 crossUV = crossWind * (q + 86.0 * bend) / vec2(839.0, 451.0) + vec2(0.001, 0.006) * time;
+    vec2 rippleUV = crossWind * (q + 4.6 * curl) / vec2(5.1, 2.7) + vec2(-0.005, 0.017) * time;
+  #else
+    vec2 b = crossWind * p;
+    vec2 ridgeUV = a / vec2(55.0, 129.0);
+    vec2 crossUV = b / vec2(91.0, 65.0) + vec2(0.002, 0.015) * time;
+    vec2 rippleUV = b / vec2(17.0, 11.0) + vec2(-0.012, 0.040) * time;
+  #endif
+  vec2 ridge = texture2D(normalMap, ridgeUV - vec2(0.026, 0.002) * time).rg * 2.0 - 1.0;
+  vec2 crossing = texture2D(normalMap, crossUV).rg * 2.0 - 1.0;
+  vec2 ripple = texture2D(normalMap, rippleUV).rg * 2.0 - 1.0;
+  #ifdef STREAMED_SEA
+    // Fade unresolved slopes by projected footprint, including at grazing angles.
+    float footprint = max(length(dFdx(q)), length(dFdy(q)));
+    longWave *= 0.47;
+    ripple *= 2.04 * (1.0 - smoothstep(0.045, 0.26, footprint));
+    ridge *= 1.36 * (1.0 - smoothstep(0.55, 3.5, footprint));
+    crossing *= mix(0.71, 1.44, smoothstep(0.35, 5.0, footprint));
+  #endif
   return ((longWave * 1.2 + ridge) * vec2(1.0, 0.62)) * wind
        + ((crossing + ripple * (0.54 + 0.22 * chop)) * vec2(0.78, 1.0)) * crossWind;
 }
@@ -267,6 +290,17 @@ void main() {
   // or less of the horizon light. This leaves distant texture after the
   // individual periodic crests have faded.
   skyRefl *= 1.0 + 0.17 * windSea * gust;
+  #ifdef STREAMED_SEA
+    // Soften the grazing reflection as unresolved facets merge. Retain
+    // the sky's own day/night colours and a trace of the water beneath.
+    float offshore = smoothstep(350.0, 4900.0, dist);
+    float facet = clamp(dot(rough, vec2(0.9, 0.7)), -0.60, 0.60);
+    float broad = facet * offshore;
+    float horizonMix = (1.0 - smoothstep(0.0, 0.42, cosT)) * (0.52 + 0.34 * offshore);
+    skyRefl = mix(skyRefl, mix(horizon, zenith, 0.28), horizonMix * 0.42);
+    skyRefl *= 1.0 + 0.13 * broad;
+    fresnel *= 1.0 - horizonMix * (0.27 + 0.09 * rain);
+  #endif
   if (useMirror > 0.5 && vMirror.w > 0.003) {
     vec2 dis = N.xz * (0.035 + rain * 0.007) * (1.0 - flatK);
     vec2 rawUV = vMirror.xy / vMirror.w;
@@ -281,6 +315,14 @@ void main() {
     refl = skyRefl;
   }
   vec3 body = mix(shallow, deep, smoothstep(1.0, 38.0, depth));
+  #ifdef STREAMED_SEA
+    // Tint the sandy shelf in linear light. Red fades first, then green;
+    // at depth return to the map palette, still lit by scatter and bodyK.
+    vec3 shelfLight = exp(-depth * vec3(0.24, 0.094, 0.072));
+    vec3 bed = shallow * vec3(1.28, 1.34, 1.10) + vec3(0.077, 0.089, 0.053);
+    body = mix(body, mix(deep, bed, shelfLight), 0.76 - 0.35 * rain);
+    body *= 1.0 + 0.22 * broad + 0.17 * facet * shelfLight.g * (1.0 - rain);
+  #endif
   #ifdef COAST_WATER
     // Light returned from the sandy bed falls off fastest in red.
     // Broad shallow patches inherit the local palette and wave normals.

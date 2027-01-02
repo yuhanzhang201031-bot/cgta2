@@ -33,11 +33,19 @@ export function practicePanelFov(eye:Vector3,body:Quaternion,id:string,aspect:nu
  }
  if(id!=='t4'||!(aspect>0&&aspect<.76))return baseFov;
  const fit=clamp((.76-aspect)/.16,0,1);
- eye.add(delta.set(-.03*fit,0,-.11*fit).applyQuaternion(body));
  // Fascia half-width .259 plus trim; its centre is .03 inboard of the seat.
  const halfWidth=.273+.03*(1-fit),depth=.592+.11*fit;
  const fitFov=Math.atan(halfWidth/(depth*aspect))*360/Math.PI;
- return Math.max(baseFov,Math.min(84,fitFov));
+ const fov=Math.max(baseFov,Math.min(84,fitFov));
+ let setback=.11*fit;
+ if(fitFov>fov){
+   // Once the lens reaches its limit, fit the trim by moving back.
+   // Bound the extra travel to one normal adjustment for very thin windows.
+   const requiredDepth=halfWidth/(aspect*Math.tan(fov*Math.PI/360));
+   setback+=Math.min(.11,requiredDepth-depth);
+ }
+ eye.add(delta.set(-.03*fit,0,-setback).applyQuaternion(body));
+ return fov;
 }
 /** Close exterior orbit for unarmed practice only. The camera uses a fixed
  * world bearing plus user drag and re-centres on the aircraft every frame. */

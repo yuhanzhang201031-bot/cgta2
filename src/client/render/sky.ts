@@ -162,7 +162,42 @@ export class SkySystem {
         float glare = smoothstep( 0.50, 0.995, cosTheta ) * mix( 0.092, 0.41, lowSun );
         float halo = 1.0 + 1600.0 * max( 0.0, 1.0 - cosTheta );
         Lin *= halo / ( halo + excess * glare * ( halo - 0.42 ) );
-        vec3 texColor = ( Lin + L0 )`);
+        #ifndef COAST_SKY
+          // Keep some headroom for sunlit edges above a bright lower sky.
+          vec3 clearAir = mix(vec3(.23, .37, .53), vec3(.73, .49, .51), lowSun);
+          Lin *= mix(clearAir, vec3(1.), uStorm);
+        #endif
+        vec3 texColor = ( Lin + L0 )`)
+        // The night selector is fixed for the life of the dome.
+        .replace('uniform float uNight;', 'const float uNight = 0.0;')
+        .replace('vec2 cloudCells = fixedCloudUV * 1000.0;', `
+          vec2 cloudCells = fixedCloudUV * 1000.0;
+          #ifndef COAST_SKY
+            // Scale before the existing derivative filter and octave cutoff.
+            cloudCells *= 2.18;
+          #endif`)
+        .replace('float zenithAngle =', `
+          #ifndef COAST_SKY
+            // Evaluate derivatives before returning the fog colour directly.
+            float skyPixel = max(length(dFdx(direction)), length(dFdy(direction)));
+            if (direction.y <= 0.0) {
+              gl_FragColor = vec4(uHorizon, 1.);
+              return;
+            }
+          #endif
+          float zenithAngle =`)
+        .replace('cloudColor += sunColor', `
+        #ifndef COAST_SKY
+          // A cool base, warm shoulder and shaded side. Use the slope
+          // already computed by the first octave at medium/high quality.
+          float flank = ${gfx.effects === 'low' ? '0.0' : 'broadCloudFlank'};
+          float shadow = smoothstep(.09, .46, depth) * (.82 - .18 * flank);
+          vec3 bounce = mix(vec3(.23, .33, .49), vec3(.18, .15, .24), lowSun);
+          vec3 direct = mix(vec3(1., .96, .88), vec3(1., .40, .14), lowSun);
+          vec3 daylight = bounce + direct * (.64 + .36 * flank) * (1.0 - shadow) * 2.2;
+          cloudColor = mix(cloudColor, daylight, .97 * (1.0 - uStorm));
+        #endif
+        cloudColor += sunColor`);
     }
     sky.material.fragmentShader = sky.material.fragmentShader
       // Carry the dome's existing density into the display pass; this gives
@@ -210,6 +245,38 @@ export class SkySystem {
         tint = linearToOutputTexel(sRGBTransferEOTF(vec4(tint, 1.0))).rgb;
         float opacity = layer * coverage * (0.14 + 0.56 * cover) * (1.0 - 0.45 * forwardGlow);
         gl_FragColor.rgb = mix(gl_FragColor.rgb, tint, opacity);
+      }
+    #elif ${env.night ? 0 : 1} // daylight on the ordinary dome
+      // Match the current fog exactly at and below the horizon. Keep
+      // the solar disc visible while blending the broader aureole.
+      float y = direction.y;
+      float forwardGlow = pow(max(0.0, cosTheta), 6.0);
+      float lift = smoothstep(0.0, .29 - .11 * forwardGlow, y);
+      float disc = smoothstep(.99980, .99996, cosTheta) * smoothstep(0., .02, y);
+      lift = mix(lift, 1.0, disc);
+      gl_FragColor.rgb = mix(uHorizon, gl_FragColor.rgb, lift);
+
+      // A wind-relative, cylindrical band of distant cumulus. Using the
+      // ray's xz components avoids a seam at the azimuth wrap.
+      float band = smoothstep(.028, .109, y) * (1.0 - smoothstep(.21, .32, y));
+      band *= smoothstep(0.0, .56, cloudCoverage) * (1.0 - smoothstep(1800., 4600., cameraPosition.y));
+      band *= (1.0 - uStorm) * (1.0 - disc);
+      if (band > .001) {
+        vec2 p = (cloudOrigin + direction.xz * 36800.) * .00021;
+        float form = noise(p);
+        vec2 q = p * 3.35 - direction.xz * (31. * y + .31 * form);
+        float billow = noise(q);
+        float edge = noise(q * 3.33 + .42 * billow) * (1.0 - smoothstep(.004, .009, skyPixel));
+        float curl = ${gfx.effects === 'low' ? '0.0' : 'noise(q * 9.1 + .45 * edge) * (1.0 - smoothstep(.0014, .0034, skyPixel))'};
+        float crest = .127 + .159 * form + .058 * billow + .022 * edge + .009 * curl;
+        float mass = smoothstep(-.013, .027, crest - y);
+        float lit = smoothstep(.073, .173, y + billow * .041 + edge * .024 + curl * .012);
+        lit = lit * (1.0 - .40 * smoothstep(.01, .135, crest - y)) + .26 * (1.0 - mass);
+        float sunset = 1.0 - smoothstep(.12, .44, vSunDirection.y);
+        vec3 base = mix(vec3(.54, .65, .75), vec3(.55, .43, .51), sunset);
+        vec3 top = mix(vec3(1., 1., .98), vec3(1., .73, .49), sunset);
+        vec3 tint = mix(base, top, min(1.0, lit));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, tint, band * mass * .83 * (1.0 - .72 * forwardGlow));
       }
     #else
     float hb = 1.0 - smoothstep( 0.0, 0.09, direction.y );

@@ -14,7 +14,6 @@ const plane = icon(
   '<path d="M0 12.3l8-1.7L15 0h2.4l-3.3 10.1L23 10l4-3.6h1.6l-1.2 5.9 1.2 5.9H27l-4-3.6-8.9-.1 3.3 10.1H15L8 14z" transform="translate(30 0) scale(-1 1)"/>',
   '0 0 30 25',
 );
-const skip = icon('<path d="M3 4.5 16 12 3 19.5zM17 4.5h3v15h-3z"/>');
 const replay = icon(
   '<path stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M4 11a8 8 0 1 1 2.1 6.7M4 4v7h7"/>',
 );
@@ -49,7 +48,6 @@ export function makeHUD(parent, lang = 'zh-CN') {
           ${compass()}
           <div class="controls">
             <button class="control pause" type="button" aria-label="${w.pause}" title="${w.pause}">${pause}</button>
-            <button class="control skip" type="button">${w.skip} ${skip}</button>
             <button class="control replay" type="button" hidden>${replay} ${w.replay}</button>
           </div>
         </header>
@@ -87,7 +85,6 @@ export function makeHUD(parent, lang = 'zh-CN') {
     track = find('.track'),
     text = find('[role=status]');
   const start = find('.start'),
-    skipButton = find('.skip'),
     again = find('.replay'),
     pauseButton = find('.pause');
   const bearing = find('.bearing div'),
@@ -125,7 +122,6 @@ export function makeHUD(parent, lang = 'zh-CN') {
       start.hidden = state !== 'ready' && state !== 'error';
       start.firstElementChild.textContent = state === 'error' ? w.retry : w.start;
       const locked = state === 'error' || state === 'static' || state === 'boot';
-      skipButton.hidden = state !== 'intro';
       again.hidden = state !== 'ready' && state !== 'hold';
       if (locked || view.classList.contains('still')) again.hidden = true;
       pauseButton.hidden = locked || view.classList.contains('still');
@@ -173,7 +169,6 @@ export function makeHUD(parent, lang = 'zh-CN') {
     view,
     canvas,
     start,
-    skipButton,
     again,
     pauseButton,
     update,

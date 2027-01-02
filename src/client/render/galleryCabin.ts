@@ -14,6 +14,7 @@ import {galleryControls} from './galleryControls';
 import {cockpitInterior,FALLBACK,type Detail} from './cockpitInterior';
 import {hudCombiner} from './hudCombiner';
 import {hasFgCockpit,loadFgCockpit,type FgCockpit} from './fgCockpit';
+import {hasCockpitModel,loadCockpitModel,SCREEN_SLOT,type CockpitModel} from './cockpitModel';
 import {panel3d,chooseFold,foldMeshes,glareShield,outlineOf,panelBody,type Crest} from './galleryPanel3d';
 import {cabinCut,railOf} from './cabinCut';
 import type {CabinFit} from './cockpitInterior';
@@ -186,6 +187,12 @@ function dress(i:Inst,block:(x:number,y:number,z:number,w:number,h:number,d:numb
  }
 }
 
+/** The display of a modelled cockpit before the radar picture is drawn over it: a dark tube with its standby text. */
+function idleScreen(c:Pen,lang:string){
+ const [x,y,w,h]=SCREEN_SLOT;c.save();c.fillStyle='#07110c';c.fillRect(x,y,w,h);c.strokeStyle='#3f8f62';c.fillStyle='#5fc98a';c.lineWidth=2;
+ c.beginPath();for(const k of [.3,.6,.9]){const r=h*k;c.moveTo(x+w/2+r*Math.cos(-2.4),y+h+r*Math.sin(-2.4));c.arc(x+w/2,y+h,r,-2.4,-.74);}c.moveTo(x+w/2,y+h);c.lineTo(x+w/2,y+h*.1);c.stroke();
+ c.font='22px monospace';c.textAlign='left';c.fillText(lang==='zh'?'雷达 待机':lang==='ru'?'РЛС  ГОТОВ':'RDR  STBY',x+18,y+32);c.restore();
+}
 /** Game entries that are the same aircraft, or a sub-version with the same front panel, as a type with its own cockpit. */
 const SAME:Record<string,string>={mig15bis:'mig15',mig15uti:'mig15',mig17f:'mig17',mig19s:'mig19',su7b:'su7',su9fishpot:'su9',su15tm:'su15',mig23ml:'mig23',mig25p:'mig25',su17m4:'su17',
  f86f30:'f86',f86f40:'f86',rf86f40:'f86',f100d:'f100',f102a:'f102',f104c:'f104',f105d:'f105',f106a:'f106',a4e:'a4',a7e:'a7',f8e:'f8',b1a:'b1b',e2839late:'e2839'};
@@ -322,7 +329,7 @@ export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicM
    }
  }
  if(fold)foldMeshes(group,fold); // the plate bends with the board it is riveted to
- const cut=cabinCut(seat,hinge,depth,{id,low:detail===1});
+ let cut=cabinCut(seat,hinge,depth,{id,low:detail===1});
  const edge=hinge&&legacy&&seal(hinge,classic,legacy?0x8ab7c5:hex(spec.theme.ink));
  // detailed seat, consoles, tub, pedals, HUD housing and mirrors where this type has them (cockpitInteriorSpecs.ts)
  // Built before the HUD so its 'sh-hud-mount' (glass centre and size) is there for hudCombiner to find.
@@ -330,7 +337,7 @@ export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicM
  const ctl=controlsOf(id),controls=ctl&&galleryControls(seat,ctl,depth,.038-depth*.16,make,interior?.hud);
  // Head-up display: conformal symbology on the interior's HUD glass, or above the glare shield (null for types without one).
  const shieldTopPx=cab.hood==='tall'?33:cab.hood==='split'?21:18;
- const hud=hudCombiner(id,seat,{glareTop:group.position.y+shieldTopPx*unit,panelDepth:depth-.03,make});
+ let hud=hudCombiner(id,seat,{glareTop:group.position.y+shieldTopPx*unit,panelDepth:depth-.03,make});
  const face=legacy?undefined:facePainter(spec,make),slot=legacy?undefined:radarSlot(spec);
  const bg=face?face.background():background(classic,make);
  // Converted open-source cockpit (fgCockpit.ts, GPL; credits in licenses/OPEN-SOURCE-MODELS.json) takes over the
@@ -343,14 +350,36 @@ export function galleryCabin({id:entry,seat,hinge}:GallerySeat,live:T.MeshBasicM
   for(const o of seat.children)if(/^(cockpit-interior|gallery-controls|gallery-hud)/.test(o.name))o.visible=false;
   if(interior)interior.group.visible=false;
  }).catch(()=>{});
+ // A complete modelled cockpit (cockpitModel.ts) takes over everything in the seat, canopy frame included, in the same way.
+ let model:CockpitModel|undefined;const shown:T.Object3D[]=[];
+ if(hasCockpitModel(id)&&live.map)loadCockpitModel(id,detail===1,live.map).then(c=>{
+  if(gone){c.dispose();return;}
+  model=c;group.visible=false;
+  const hide=(o:T.Object3D)=>{if(o.visible){o.visible=false;shown.push(o);}};
+  for(const o of seat.children)if(/^(cockpit-interior|gallery-controls|gallery-hud)/.test(o.name))hide(o);
+  if(interior)hide(interior.group);
+  if(c.canopy){cut.dispose();if(hinge)hide(hinge);cut=cabinCut(seat,hinge,depth,{id,tub:c.tub});
+   // whatever the exterior carries inside the cockpit (its own canopy frames, glass, tub and seat) gives way to the model
+   const root=seat.parent;root?.updateWorldMatrix(true,true);const into=new T.Matrix4().copy(seat.matrixWorld).invert(),b=new T.Box3(),room=new T.Box3(new T.Vector3(-.75,-1.5,-2),new T.Vector3(.75,.75,2.06)),m=new T.Matrix4();
+   root?.traverse(o=>{const x=o as T.Mesh;if(!x.isMesh)return;for(let q:T.Object3D|null=x;q;q=q.parent)if(q===seat)return;
+    if(!x.geometry.boundingBox)x.geometry.computeBoundingBox();if(room.containsBox(b.copy(x.geometry.boundingBox!).applyMatrix4(m.multiplyMatrices(into,x.matrixWorld))))hide(x);});
+  }
+  hud?.dispose();hud=undefined;
+  if(interior?.hud)interior.group.traverse(o=>{if(o.name==='sh-hud-mount')o.name='';});
+  seat.add(c.group);
+  if(c.hud)hud=hudCombiner(id,seat,{glareTop:0,panelDepth:depth,make});
+ }).catch(()=>{});
  return {
-  draw(c:Pen,f:Values){if(fg){fg.update(f);return;}if(face)face.draw(c,bg,f);else paintLegacy(c,bg,classic,f);controls?.update(f);hud?.update(f,0);},
-  hud,
+  draw(c:Pen,f:Values){
+   if(model){model.update(f);if(model.screen)idleScreen(c,spec.theme.lang);hud?.update(f,0);return;}
+   if(fg){fg.update(f);return;}if(face)face.draw(c,bg,f);else paintLegacy(c,bg,classic,f);controls?.update(f);hud?.update(f,0);
+  },
+  get hud(){return hud;},
   /** Where the radar picture goes on the board (face units); none on the converted cockpits, which draw their own. */
-  get radar(){return fg||legacy?undefined:slot;},
+  get radar(){return model?model.screen?SCREEN_SLOT:undefined:fg||legacy?undefined:slot;},
   dispose(){
    for(const o of hidden)o.visible=true;
-   gone=true;cut.dispose();fg?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();
+   gone=true;for(const o of shown)o.visible=true;cut.dispose();fg?.dispose();model?.dispose();controls?.dispose();hud?.dispose();interior?.dispose();p3?.dispose();
    for(const part of [group,edge])if(part){
     part.removeFromParent();
     for(const child of part.children)if(child instanceof T.Mesh){

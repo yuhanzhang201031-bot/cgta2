@@ -40,6 +40,39 @@
       "converter": "tools/mig21-cockpit/cockpit_edit.py; upstream originals in tools/mig21-cockpit/upstream"
     },
     {
+      "name": "Su-27SK cockpit",
+      "usedFor": [
+        "su27"
+      ],
+      "part": "the whole cockpit: instrument panel and instruments, ILS-31 sight, side consoles, stick, throttles, pedals, K-36 seat, sills, canopy frame",
+      "authors": [
+        "Yanes Bechir",
+        "FGUK team",
+        "Sidi Liang"
+      ],
+      "group": "SU-27SK for FlightGear; its README also thanks the MiG-29, F-15 and Mirage 2000-5 developers, whose parts it uses",
+      "repo": "https://github.com/yanes19/SU-27SK",
+      "commit": "925cb5317f3c66fa323a9e186e24d574e0b0881d",
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/GPL-3.0.txt",
+      "licenseNote": "README: 'licensed under the terms of GPLv3 or at your option any Later version'; the LICENSE and COPYING files in the repository hold the GPLv2 text",
+      "modified": true,
+      "changes": [
+        "pilot figure, exterior, radar warning lamps and tinted canopy glass removed; only what can be seen from the seat is kept",
+        "265k triangles reduced to 73k (24k for phones)",
+        "blue-grey paint toned to the grey-green of the real aircraft, warning lamps shown unlit, a deck added in front of the hood",
+        "openness to the sky baked per corner; textures packed into one WebP atlas",
+        "instruments, stick, throttles, pedals and gear handle driven by the game's flight data; the display shows the game's radar; the sight shows the game's own symbology"
+      ],
+      "files": [
+        "src/client/render/cockpitModels/fg-su27.bin",
+        "src/client/render/cockpitModels/fg-su27.webp",
+        "src/client/render/cockpitModels/fg-su27-low.bin",
+        "src/client/render/cockpitModels/fg-su27-low.webp"
+      ],
+      "converter": "tools/fg-cockpits (source: the repository above at that commit)"
+    },
+    {
       "name": "Muster — WWII Model Archive",
       "usedFor": [
         "Battle of Britain aircraft",

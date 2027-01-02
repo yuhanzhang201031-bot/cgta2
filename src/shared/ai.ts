@@ -806,8 +806,8 @@ function siteBot(m: Match, e: Ent, b: Brain, dt: number) {
     // incoming guided weapons first, then drones and aircraft
     let best: { x: number; y: number; z: number; id: number; d: number; msl: boolean } | null = null;
     for (const ms of m.miss) {
-      // falling bombs (no motor, small and cold) are not tracked; missiles and aircraft are
-      if (ms.team === e.team || ms.spec.guidance === 'saclos' || ms.spec.guidance === 'gbu') continue;
+      // falling bombs (no motor, small and cold) and torpedoes (under water) are not tracked; missiles and aircraft are
+      if (ms.team === e.team || ms.spec.guidance === 'saclos' || ms.spec.guidance === 'gbu' || ms.spec.guidance === 'torp') continue;
       const d = Math.hypot(ms.x - piv.x, ms.y - piv.y, ms.z - piv.z);
       if (d < 3000 && (!best || d < best.d)) best = { x: ms.x, y: ms.y, z: ms.z, id: ms.id, d, msl: true };
     }

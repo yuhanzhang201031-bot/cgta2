@@ -1344,7 +1344,8 @@ export class Match {
       const tol = kind === 'msl' ? 0.09 : id === e.lockTarget ? 0.12 : 0.035;
       if (ang < tol && (!best || d < best.d)) best = { kind, id, x, y, z, d };
     };
-    for (const m of this.miss) if (m.team !== e.team) consider('msl', m.id, m.x, m.y, m.z);
+    // torpedoes run under water, out of a beam's reach (threatsFor leaves them out for ships too)
+    for (const m of this.miss) if (m.team !== e.team && m.spec.guidance !== 'torp') consider('msl', m.id, m.x, m.y, m.z);
     for (const t of this.ents.values()) if (t.alive && t.team !== e.team && (isAir(t.def.cls) || t.kind === 'drone')) consider('ent', t.id, t.s.x, t.s.y, t.s.z);
     let end = o.clone().addScaledVector(dir, slot.range);
     const prevTarget = L.target;

@@ -426,6 +426,26 @@
       "changes": [
         "simplified, resized and recoloured; an original engine design, not the F119"
       ]
+    },
+    {
+      "name": "Amazon Lumberyard Bistro (ORCA, 2017)",
+      "usedFor": [
+        "Metro map"
+      ],
+      "part": "three street buildings: bakery apartments, arcade hotel, brick terrace",
+      "authors": [
+        "Amazon Lumberyard",
+        "elite3d studios (original art)",
+        "Ethan Truong / 2Retr0 (Godot port, MIT)"
+      ],
+      "repo": "https://developer.nvidia.com/orca/amazon-lumberyard-bistro",
+      "license": "CC-BY-4.0",
+      "licenseFile": "licenses/CC-BY-4.0.txt",
+      "modified": true,
+      "changes": [
+        "three buildings isolated, recentred and reduced; normals, tangents and materials rebuilt; textures repacked and resampled",
+        "taken from github.com/2Retr0/GodotLumberyardBistro at 63b453a19a; no endorsement implied"
+      ]
     }
   ]
 }

@@ -92,8 +92,8 @@ export class MetroBlocks {
   }
   private async fetchNear(id: Id) {
     const s = this.sheets[id]; s.asked = true;
-    // Optional daytime facade choice. Reuse the existing near batches and transforms.
-    if (!this.night && typeof location !== 'undefined' && new URLSearchParams(location.search).get('civicBistro') === '1') {
+    // Daytime street fronts (Bistro). On by default; ?civicBistro=0 keeps the earlier ones. Same batches and transforms.
+    if (!this.night && typeof location !== 'undefined' && new URLSearchParams(location.search).get('civicBistro') !== '0') {
       try {
         const { loadCivicSkin } = await import('./civicBistro/skins');
         if (this.gone) return;

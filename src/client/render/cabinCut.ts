@@ -94,7 +94,7 @@ function strip(pts:T.Vector3[],side:T.Vector3,inward:(p:T.Vector3)=>T.Vector3,wi
  return list;
 }
 
-export type CutSpec={id:string;low?:boolean};
+export type CutSpec={id:string;low?:boolean;/** only clear the skin out of this box: the cockpit model brings its own sides, glass and frames */ tub?:Box};
 /** Apply to the seat's aircraft; returns the undo and the arch the mirrors hang on. */
 export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number,o:CutSpec):{arch?:T.Vector3[];dispose():void}{
  const undo:(()=>void)[]=[],root=seat.parent;if(!root)return {dispose(){}};
@@ -102,12 +102,7 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
  root.updateWorldMatrix(true,true);
  const toSeat=new T.Matrix4().copy(seat.matrixWorld).invert();
  // ---- skin: a box as wide as the tub, from behind the seat to just past the back of the panel, up to the top of the shield
- if(fit){
-  const wide=Math.min(.62,Math.max(.3,Math.abs(fit.wallR)))+.01,left=Math.min(.62,Math.max(.3,fit.wallL))+.01;
-  const boxes:Box[]=[{min:new T.Vector3(fit.other?fit.wallR:-wide,fit.floor-.02,-.5),max:new T.Vector3(left,Math.max(-.02,fit.sill+.01),depth+.1)}];
-  // and the wedge the pilot looks through over the glare shield: nothing of the airframe may stand in front of the sight
-  boxes.push({min:new T.Vector3(-.24,-.2,-.3),max:new T.Vector3(.24,.2,depth+.06)});
-  root.traverse(x=>{
+ const clearOut=(boxes:Box[])=>root.traverse(x=>{
    const mesh=x as T.Mesh;if(!mesh.isMesh||!mesh.visible||mesh.userData.genericCabin||(mesh as unknown as T.SkinnedMesh).isSkinnedMesh)return;
    const mat=mesh.material as T.Material;if(Array.isArray(mesh.material)||mat.transparent)return;
    for(let p:T.Object3D|null=mesh;p&&p!==root;p=p.parent)if(p===seat||p===hinge||p.userData.role==='lodfar'||p.name==='far'||/^(cockpit|coaming)/.test(p.name))return;
@@ -117,6 +112,13 @@ export function cabinCut(seat:T.Object3D,hinge:T.Object3D|undefined,depth:number
    for(const b of boxes){mesh.geometry=g;const n=outside(mesh,toSeat,b);if(n){if(g!==old)g.dispose();g=n;}}
    mesh.geometry=g;if(g!==old)undo.push(()=>{mesh.geometry=old;g.dispose();});
   });
+ if(o.tub){clearOut([o.tub]);return {dispose(){while(undo.length)undo.pop()!();}};}
+ if(fit){
+  const wide=Math.min(.62,Math.max(.3,Math.abs(fit.wallR)))+.01,left=Math.min(.62,Math.max(.3,fit.wallL))+.01;
+  const boxes:Box[]=[{min:new T.Vector3(fit.other?fit.wallR:-wide,fit.floor-.02,-.5),max:new T.Vector3(left,Math.max(-.02,fit.sill+.01),depth+.1)}];
+  // and the wedge the pilot looks through over the glare shield: nothing of the airframe may stand in front of the sight
+  boxes.push({min:new T.Vector3(-.24,-.2,-.3),max:new T.Vector3(.24,.2,depth+.06)});
+  clearOut(boxes);
  }
  // ---- cockpit sides: padded sill rail and lining from behind the seat to the foot of the windscreen, closing in ahead of
  // the board. The tub built with the exterior stops short, and below elbow height one looked straight out of the aircraft.

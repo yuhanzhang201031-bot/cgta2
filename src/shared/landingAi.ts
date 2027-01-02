@@ -34,7 +34,7 @@ export const LANDING = {
   lineUpM: 60,
 };
 
-interface LandBrain { rtb?: { af: number; dir: 1 | -1; tan: number; fin: number; phase: 'back' | 'out' | 'final' | 'roll'; t0: number; taxi?: boolean; go?: boolean }; rtbCd?: number }
+interface LandBrain { rtb?: { af: number; dir: 1 | -1; tan: number; fin: number; phase: 'back' | 'out' | 'final' | 'roll'; t0: number; taxi?: boolean; go?: boolean; up?: boolean }; rtbCd?: number }
 
 const empty = (e: Ent) => !e.wpn.some((w) => (w.slot.kind === 'missile' || w.slot.kind === 'bomb') && w.ammo > 0);
 
@@ -132,7 +132,8 @@ export function landingPilot(m: Match, e: Ent, brain: unknown, dt: number): bool
       const cut = clamp(-side / 900, -0.9, 0.9);
       dir.set(ux * Math.cos(cut) - uz * Math.sin(cut), 0, uz * Math.cos(cut) + ux * Math.sin(cut));
       if (along > -400 || (head < 0 && along > -R.fin)) R.phase = 'back'; // 冲过去了或者方向反了：再绕
-      if (Math.abs(side) < 120 && head > 0.9 && along < -600) R.phase = 'final';
+      // 还高得会被最后进近马上判复飞就先不进（原来这样会每一步来回切，一直转不下来）
+      if (Math.abs(side) < 120 && head > 0.9 && along < -600 && s.y - (af.y + -along * tan + 2) < LANDING.abortHighM * 0.8) R.phase = 'final';
     }
     // 高度：跟着下滑道在这个距离上该有的高度（进最后进近时正好在道上），绕三边时不低于离地 250 米，切中线时 150 米
     const onPath = af.y + Math.max(0, -along) * tan + 2;
@@ -141,6 +142,11 @@ export function landingPilot(m: Match, e: Ent, brain: unknown, dt: number): bool
     inp.throttle = clamp(0.5 + (vRef * 1.5 - s.speed) * 0.06, 0.15, 1);
     inp.ab = s.speed < vRef * 1.05;
     s.gear = false; inp.brake = s.speed > vRef * 1.9; // 太快就开减速板，转弯半径小一些
+    // 刚复飞、还很低：先沿跑道方向直着爬到 150 米再转弯（原来贴着坡就转，雪山上会撞山）
+    if (R.up) {
+      if (agl > 150 || along > af.length * 2) R.up = false;
+      else { dir.set(ux, 0.3, uz); inp.throttle = 1; inp.ab = true; inp.brake = false; glideControl(s, inp, dir); return true; }
+    }
   } else {
     // 最后进近：沿中线、下滑道
     const toTd = -along; // 离接地点还有多远
@@ -148,16 +154,21 @@ export function landingPilot(m: Match, e: Ent, brain: unknown, dt: number): bool
     const above = s.y - gy;
     if (Math.abs(side) > (toTd < 800 ? 50 : 200) || above > LANDING.abortHighM || above < -25 || toTd < -af.length * 0.35) {
       // 复飞：重新绕回去
-      R.phase = 'back'; R.t0 = m.t; inp.throttle = 1; inp.ab = true; s.gear = false;
+      R.phase = 'back'; R.up = true; R.t0 = m.t; inp.throttle = 1; inp.ab = true; s.gear = false;
       const c = airAutopilot(s, new Vector3(fwd.x, 0.25, fwd.z).normalize()); inp.pitch = c.pitch; inp.roll = c.roll; inp.yaw = c.yaw;
       return true;
     }
-    const cut = clamp(-side / 150, -0.4, 0.4); // 往中线切
+    // 往中线切：和 out 段差不多的斜率，再按横向速度提前收。原来 side / 150 切得太猛，重的飞机（米格-31、F-4E）
+    // 摆到另一边 50 多米，800 米处就被判复飞，一圈圈永远落不下来
+    const drift = -s.vx * uz + s.vz * ux;
+    const cut = clamp(-side / 420 - drift / Math.max(60, s.speed) * 0.9, -0.25, 0.25);
     dir.set(ux + uz * -cut, 0, uz - ux * -cut).normalize();
     const sink = -tan + clamp(-above / 150, -0.05, 0.1); // 高了只多压一点（最多再陡 3 度），免得冲下去
     dir.y = sink;
     // 拉平：离地 25 米以下按高度定下沉率（20 米时每秒 7 米，5 米时 1.8 米），接地时不超过每秒 7.5 米（physics.ts 的限度）
     if (agl < 25) dir.y = Math.max(dir.y, -Math.max(1.5, agl * 0.35) / Math.max(30, s.speed));
+    // 6.5 度下滑来得快，接地前收得不够（歼-20 在雪山以每秒 9 米砸在跑道上）：跑道附近早一点、多收一点
+    if (tan > 0.1 && toTd < 400 && agl < 30) dir.y = Math.max(dir.y, -Math.max(1.5, agl * 0.25) / Math.max(30, s.speed));
     if (toTd < 4500) s.gear = true;
     // 放了起落架阻力大，要带着油门：按速度差调
     inp.throttle = clamp(0.7 + (vRef - s.speed) * 0.08, 0.15, 1);
@@ -175,7 +186,7 @@ export function landingPilot(m: Match, e: Ent, brain: unknown, dt: number): bool
       const ra = (px - af.x) * ux + (pz - af.z) * uz, rs = -(px - af.x) * uz + (pz - af.z) * ux;
       if (fin && Math.abs(ra) < af.length / 2 + 60 && Math.abs(rs) < af.width) break;
       dir.y = Math.max(dir.y, 0.3);
-      if (fin) { R.phase = 'back'; R.t0 = m.t; }
+      if (fin) { R.phase = 'back'; R.up = true; R.t0 = m.t; }
       break;
     }
   }

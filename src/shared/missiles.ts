@@ -200,6 +200,8 @@ export const ORIGIN: Record<string, string> = {
   pl10: 'china', pl15: 'china', ls6: 'china', yj83k: 'china', kd88: 'china', yj12: 'china', yj18: 'china', hhq9: 'china',
   ssm1b: 'japan', spike: 'israel',
   hydra70: 'usa', s8: 'russia', mk82: 'usa', mk84: 'usa', fab500: 'russia', jassm: 'usa', kh101: 'russia', kd20: 'china', kh22: 'russia',
+  aim9b: 'usa', aim9d: 'usa', aim9j: 'usa', aim9l: 'usa', aim4d: 'usa', aim4f: 'usa', aim4g: 'usa', aim7e: 'usa', aim47: 'usa', ffar: 'usa', redtop: 'uk', rb27: 'sweden', rb28: 'sweden', r530: 'france', super530: 'france',
+  r3s: 'russia', r60: 'russia', rs2us: 'russia', r8mr: 'russia', r98: 'russia', r4r: 'russia', k9: 'russia', r24r: 'russia', r40r: 'russia', r27r: 'russia',
   yj62: 'china', yj8: 'china', rgm109c: 'usa', stormshadow: 'europe',
 };
 
@@ -252,7 +254,28 @@ export const SAM = (id: string, name: string, range = 9000, speed = 900) => miss
 /** Small diameter bomb: light, four to a rack. The F-15EX preset carries this same definition. */
 export const SDB = GBU('gbu39', 'GBU-39 SDB', 300, 14, { cost: 0.7, perStation: 4, env: [1.8, 0.19, 0.2] });
 /** Stores that no factory preset carries but the armory offers (so every configuration has an aircraft store). */
+/**
+ * The missiles of the older airframes. They are in the armory for everybody, but automatic loadouts hang one only where
+ * the airframe's own table names it (LEGACY), so a Su-57 flown by the AI never turns up with an R-3S.
+ */
+const PERIOD_AAM: MissileSpec[] = [
+  IR('aim9b', 'AIM-9B', 0.2, 0.6, 2400), IR('aim9d', 'AIM-9D', 0.3, 0.7, 2900), IR('aim9j', 'AIM-9J', 0.35, 0.75, 2800), IR('aim9l', 'AIM-9L', 0.48, 0.85, 3400),
+  IR('aim4d', 'AIM-4D Falcon', 0.28, 0.65, 2600), IR('aim4g', 'AIM-4G Falcon', 0.3, 0.65, 2900), IR('rb28', 'Rb 28 Falcon', 0.28, 0.65, 2600), IR('redtop', 'Red Top', 0.4, 0.7, 3300),
+  IR('r3s', 'R-3S', 0.2, 0.6, 2400), IR('r60', 'R-60M', 0.45, 0.92, 2500),
+  RAD('aim4f', 'AIM-4F Falcon', 3800, 720, 0.45, 0.25), RAD('rb27', 'Rb 27 Falcon', 3800, 720, 0.45, 0.25), RAD('aim7e', 'AIM-7E', 5500, 700, 0.38, 0.22),
+  // one on the centreline, as the Mirage III carried it
+  missile('mrAAM', 'r530', 'R.530', { range: 5200, speed: 700, turn: 0.36, cmResist: 0.25, mount: ['belly', 'fus'] }), RAD('super530', 'Super 530F', 7000, 800, 0.42, 0.38),
+  RAD('rs2us', 'RS-2US', 3000, 640, 0.35, 0.3), RAD('r8mr', 'R-8MR', 4200, 680, 0.34, 0.22), RAD('r98', 'R-98MR', 5000, 700, 0.36, 0.25), RAD('k9', 'K-9-155', 4200, 720, 0.34, 0.22),
+  RAD('r4r', 'R-4R', 6000, 660, 0.3, 0.25), RAD('r24r', 'R-24R', 7000, 760, 0.42, 0.35), RAD('r27r', 'R-27R', 8000, 780, 0.47, 0.42), RAD('r40r', 'R-40RD', 8500, 860, 0.3, 0.32),
+  LR('aim47', 'AIM-47A Falcon', 11500, 880, 0.3, 0.3),
+  // the unguided rockets of the all-weather interceptors: used against aircraft, a near burst counts
+  missile('rocketPod', 'ffar', 'Mk 4 FFAR 70mm', { dumb: true, rounds: 12, targets: 'any', dmg: 70, radius: 10, pen: 60, range: 2500, mount: ['tip', 'wing', 'wingIn', 'fus'] }),
+  // the same missiles as the J-10A's (duelair.ts)
+  missile('srAAM', 'pl8', 'PL-8', { cmResist: 0.55, turn: 0.9, range: 3600, nation: 'china' }), missile('mrAAM', 'pl12', 'PL-12', { range: 8200, speed: 750, turn: 0.5, cmResist: 0.5, nation: 'china' }),
+];
+export const LEGACY: ReadonlySet<string> = new Set(PERIOD_AAM.map((m) => m.id));
 export const EXTRA_AIR_STORES: MissileSpec[] = [
+  ...PERIOD_AAM,
   HEAVY_AIR('lrasm', 'AGM-158C LRASM'),
   FAST_AIR('yj12', 'YJ-12'),
   // unguided rocket pods: each pod fires its rockets two at a time

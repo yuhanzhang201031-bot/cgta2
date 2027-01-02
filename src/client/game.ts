@@ -67,6 +67,7 @@ import { animateAir } from './render/airanim';
 import { flightModel } from './render/stores';
 import { MISSILES as MISSILE_ART, MissileFX, createMissileVisual, pumpSkinBakes, setSkinBaking, type MissileVisual } from './ext/missiles/index.js';
 import { AIR_STORES, Item, customWeapons, itemsFromCode } from '../shared/armory';
+import { LOOK_SHELLS } from '../shared/lookGuns';
 import { SkySystem } from './render/sky';
 import { GLOW, addNavGlows } from './render/glow';
 import { installSoloRelief } from './render/hollows';
@@ -123,7 +124,7 @@ for (const sys of Object.values(AD_SYSTEMS)) if (sys.missile) MISSILE_SPECS.set(
 // armory-only stores (no factory preset carries them, e.g. LRASM and YJ-12) are fired from custom and AI loadouts:
 // without them here those missiles flew as a grey placeholder cylinder with no exhaust and no name in the HUD
 for (const sp of AIR_STORES) if (!MISSILE_SPECS.has(sp.id)) MISSILE_SPECS.set(sp.id, sp);
-const SHELL_SPECS = new Map<string, ShellSpec>();
+const SHELL_SPECS = new Map<string, ShellSpec>(LOOK_SHELLS.map((s) => [s.id, s]));
 for (const v of [...ALL_VEHICLES, ...DUEL_AIR]) for (const ws of [v.weapons, ...(v.loadouts ?? []).map((l) => l.weapons)]) for (const s of ws) {
   if (s.kind === 'gun') SHELL_SPECS.set(s.shell.id, s.shell);
   if (s.kind === 'cannon' || s.kind === 'battery') for (const sh of s.shells) SHELL_SPECS.set(sh.id, sh);

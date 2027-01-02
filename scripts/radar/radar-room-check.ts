@@ -69,14 +69,16 @@ function duel(look: string, enemy: string, want: 'ir' | 'radar', z = 1500) {
   const slot = (x: Ent, g: string) => x.wpn.findIndex((w) => w.slot.kind === 'missile' && w.slot.missile.guidance === g && w.slot.missile.targets === 'air');
   return { m, p, q, e, o, slot, hold: (sec: number, face: boolean, each?: () => void) => { for (let i = 0; i < sec * 40; i++) { pose(e, 0); pose(o, z, !face); if (want) { p.ws = Math.max(0, slot(e, want)); e.lockTarget = o.id; q.ws = Math.max(0, slot(o, 'radar')); o.lockTarget = e.id; } m.step(1 / 40); each?.(); } } };
 }
-for (const look of ['spitfire', 'mig15', 'me262a', 'a10']) {
+const GUNS_ONLY = ['mig15', 'me262a']; // 这两架本来就没有导弹；没有雷达又带红外弹的由 f100、a10 来测
+for (const look of ['spitfire', 'mig15', 'me262a', 'f100', 'a10']) {
   const d = duel(look, 'f15ex', 'ir'), warner = AIR_SENSORS[look].rwr !== false; let rwr = 0, mws = 0, w = 0, locked = 0;
   const watch = () => { const v = d.m.privateFor(d.p) as any; rwr += v.rwr; mws += v.mws; w += decodeRadar(v)?.warnings.length ?? 0; locked = Math.max(locked, d.m.radar!.core.lockOf(d.o.id).progress); };
   d.hold(5, true, watch); // 真的朝它打一枚雷达弹
   const sl = d.o.wpn[d.slot(d.o, 'radar')].slot as any; d.m.launchMissile(d.o, sl.missile, d.e.id, false, sl); d.hold(2, true, watch);
   const v = d.m.privateFor(d.p) as any, sc = decodeRadar(v); const gone = !sc?.fitted || sc.scan === 3;
   ok(`${look} 雷达屏收起`, gone, sc); ok(`${look} 被锁住、被导弹追时${warner ? '有' : '没有'}告警`, locked === 1 && (warner ? rwr > 0 && mws > 0 && w > 0 : rwr === 0 && mws === 0 && w === 0), { rwr, mws, w, locked });
-  const i = duel(look, 'f15ex', 'ir', 1200); const s = i.slot(i.e, 'ir'); i.hold(4, false); ok(`${look} 红外弹照常锁定`, s >= 0 && i.e.lockProgress === 1, [s, i.e.lockProgress, i.e.wpn.map((x) => x.slot.name)]);
+  const i = duel(look, 'f15ex', 'ir', 1200); const s = i.slot(i.e, 'ir'); i.hold(4, false);
+  if (GUNS_ONLY.includes(look)) ok(`${look} 只有机炮`, i.e.wpn.every((x) => x.slot.kind === 'gun'), i.e.wpn.map((x) => x.slot.name)); else ok(`${look} 红外弹照常锁定`, s >= 0 && i.e.lockProgress === 1, [s, i.e.lockProgress, i.e.wpn.map((x) => x.slot.name)]);
   const n = duel(look, 'f15ex', 'ir', 350), g = n.e.wpn.findIndex((x) => x.slot.kind === 'gun'); n.hold(4.5, false); const had = n.e.wpn[g]?.ammo ?? 0, hp = n.o.hp; n.p.trig = 1; n.hold(2, false, () => { n.p.trig = 1; });
   ok(`${look} 机炮照常打中`, g >= 0 && n.e.wpn[g].ammo < had && (n.o.hp < hp || !n.o.alive), [g, had, n.e.wpn[g]?.ammo, hp, n.o.hp]);
 }

@@ -16,6 +16,7 @@
 | sable | SableSwitch | 底层带商铺的高层住宅 |
 | meridian | pa33-meridian-hall | 百货楼 |
 | library | tidemark-library | 图书馆 |
+| bakery、arcade、brick | `src/client/render/civicBistro/` | 老城区三种街屋（Bistro，CC BY 4.0），`*.near.glb`、`*.far.glb` 直接从那里读 |
 | aster、harbor、loom、rill | pa39-aster、pa39-harbor、pa39-loom、pa39-rill | 四种店面 |
 
 ## 怎么跑

@@ -3,11 +3,10 @@ import { createCivicCatalog, type CivicAsset } from './catalog';
 
 type Attach = (geometry: THREE.BufferGeometry, material: THREE.Material, name: string) => THREE.InstancedMesh;
 
-// Only these existing civilian art slots have a compatible front and silhouette.
+// Names in metroBlocks.ts.
 function facade(id: string): CivicAsset | undefined {
-  if (id === 'loom') return 'bakery';
-  if (id === 'meridian') return 'arcade';
-  if (id === 'aster') return 'brick-house';
+  if (id === 'bakery' || id === 'arcade') return id;
+  if (id === 'brick') return 'brick-house';
 }
 
 /** Optional close-up appearance. No scene placement or instance state lives here. */

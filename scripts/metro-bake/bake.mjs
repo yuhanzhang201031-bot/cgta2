@@ -10,7 +10,11 @@ const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(h
 const MODELS = {
   sable: ['SableSwitch', 9, 1], meridian: ['pa33-meridian-hall', 8, 1.1], library: ['tidemark-library', 7, 1.1],
   aster: ['pa39-aster', 15, .55], harbor: ['pa39-harbor', 15, .55], loom: ['pa39-loom', 15, .55], rill: ['pa39-rill', 15, .55],
+  // street buildings that live beside the client code as <name>.near.glb / <name>.far.glb
+  bakery: ['civic/bakery', 11, 1.7], arcade: ['civic/arcade', 9, .9], brick: ['civic/brick-house', 11, .7],
 };
+const CIVIC = path.join(root, 'src/client/render/civicBistro');
+const source = (dir, level) => dir.startsWith('civic/') ? path.join(CIVIC, `${dir.slice(6)}.${level}.glb`) : path.join(IN, dir, level + '.glb');
 const HELP = `node scripts/metro-bake/bake.mjs [options]
   --only aster,rill   just these models (${Object.keys(MODELS).join(', ')}); default: all
   --in <folder>       where the model folders are; default gpt/ready
@@ -30,7 +34,7 @@ const IN = opt.in ? path.resolve(opt.in) : path.join(root, 'gpt/ready'), OUT = o
 const ids = opt.only ? opt.only.split(',').map((s) => s.trim()).filter(Boolean) : Object.keys(MODELS);
 for (const id of ids) {
   if (!Object.hasOwn(MODELS, id)) fail(`no model called ${id}; there are ${Object.keys(MODELS).join(', ')}`);
-  for (const f of ['near.glb', 'far.glb']) { const p = path.join(IN, MODELS[id][0], f); if (!fs.existsSync(p)) fail(`missing ${p}\nsee scripts/metro-bake/README.md for where the models come from`); }
+  for (const f of ['near', 'far']) { const p = source(MODELS[id][0], f); if (!fs.existsSync(p)) fail(`missing ${p}\nsee scripts/metro-bake/README.md for where the models come from`); }
 }
 
 const need = async (name) => { try { return await import(name); } catch (e) { return fail(`${name} is not installed; run npm ci in ${root}\n(${e.message.split('\n')[0]})`); } };
@@ -42,8 +46,8 @@ const server = http.createServer((q, s) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), send = (type, body) => { s.writeHead(200, { 'content-type': type }); s.end(body); };
   if (p === '/index.html') return send('text/html; charset=utf-8', fs.readFileSync(path.join(here, 'index.html')));
   if (p === '/bake.js') return send('text/javascript; charset=utf-8', js);
-  const m = /^\/ready\/([^/]+)\/(near|far)\.glb$/.exec(p);
-  if (m && Object.values(MODELS).some(([dir]) => dir === m[1])) return send('model/gltf-binary', fs.readFileSync(path.join(IN, m[1], m[2] + '.glb')));
+  const m = /^\/ready\/(.+)\/(near|far)\.glb$/.exec(p);
+  if (m && Object.values(MODELS).some(([dir]) => dir === m[1])) return send('model/gltf-binary', fs.readFileSync(source(m[1], m[2])));
   s.writeHead(404); s.end();
 });
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
